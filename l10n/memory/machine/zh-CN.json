@@ -2263,6 +2263,13 @@
     "status": "machine",
     "text": "**缺失表示未绑定到任何对象。** 若 Manifest 未将某个挂载绑定到目录中的任何\n  FeatureRecipe，该挂载就不携带 `realization`。对这样的组合进行构建，会在渲染前中止，并指明未映射的挂载——但处于此角色的策略在该中止之前就会被调用，因此它可能遇到不携带该字段的挂载。上面的规则会跳过这样的挂载，因为其规则体首先绑定 `realization`；想要报告这种情况的规则需要显式检测该键是否缺失。"
   },
+  "02cc1957f296763d": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "02cc1957f296763d",
+    "status": "machine",
+    "text": "导入会在模板旁边的 `source/` 中草拟 Aggrega 文件。它将模板与标准库目录对照，并为导入器的默认目标 `cloudformation` 草拟，因此 Release 会指明它所需的 Manifest。它读取 `orders/import-answers.yaml` 中的两个答案，即函数的镜像和存储桶的 Region，然后 pull 草拟的 Release 所依赖的内容："
+  },
   "02cc542160a852cd": {
     "at": "2026-10-22T08:03:58.541373+00:00",
     "job": "msgbatch_01JG3MCod2kUphSC2Zwegw3H",
@@ -2588,6 +2595,13 @@
     "srcHash": "031ba1042cbd6d6a",
     "status": "machine",
     "text": "`parameters:` 支柱承载由 Release 填充、经契约校验的参数值。其可访问性由两种并行的心智模型决定："
+  },
+  "031ce08e89b64bab": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "031ce08e89b64bab",
+    "status": "machine",
+    "text": "签名通过以文本形式书写的 `AWSTemplateFormatVersion`，或通过 `Resources` 和 `Transform`，在名为 `*.yaml`、`*.yml` 或 `*.template` 的 YAML 文件或名为 `*.json` 或 `*.template` 的 JSON 文件中识别模板，并通过上述形式之一在 JSON 文件中识别参数文件；针对 `Resources` 和 `Transform` 的 JSON 签名仅涵盖 `*.json`，不涵盖 `*.template`。既没有版本行也没有 `Transform` 的模板，通过指定 `--format cloudformation` 来导入。目录通过这些模式所指明的文件、在任意深度读取，其中既不是模板也不是参数文件的文件，会在未读取的来源中被指明。当目录包含多个参数文件时，一个也不读取，导入会给出 `parameter-files-not-read` 警告。"
   },
   "031ceaaeab72f6cf": {
     "at": "2026-11-08T11:45:32.538Z",
@@ -3580,6 +3594,17 @@
     "srcHash": "048464ed2340a85b",
     "status": "machine",
     "text": "起草的 Release 从 `DIFY_SECRET_KEY` 读取应用密钥，从 `DIFY_OWNER_PASSWORD` 读取所有者密码，并在回环地址的端口 5001 上发布 API，在 3001 上发布前端 `console`："
+  },
+  "04847d1f0d7d0c0a": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "revision": {
+      "from": "78d63473176c161f",
+      "reviewed": false
+    },
+    "srcHash": "04847d1f0d7d0c0a",
+    "status": "machine",
+    "text": "位于被导入目录之外、或位于 S3 地址之类 URL 的子模板不会被读取：导入从不打开所给目录之外的文件，也从不获取文件。它会发出警告，指明资源和原因，并按原样将该栈资源起草出来，把模板所读取的、该模板的每个输出，都作为在栈部署时由 CloudFormation 求值的文本携带过来："
   },
   "04862baf643b0c9f": {
     "at": "2026-10-17T19:24:15.582Z",
@@ -7642,6 +7667,13 @@
     "status": "machine",
     "text": "**每个步骤都可以折叠，页面打开时显示仍需完成的内容。** 每个步骤右上角的插入符号用于展开和折叠它。条件已满足的步骤打开时处于折叠状态，未满足的步骤打开时会将其说明展示在你面前——因此你阅读的是仍需完成的工作，而不是已完成的工作。**折叠的步骤保留其标题和所有按钮**，只隐藏说明：一旦你了解某个步骤的用途，无需再次阅读即可对它进行操作。"
   },
+  "09a1548cf1b415f6": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "09a1548cf1b415f6",
+    "status": "machine",
+    "text": "把子模板放进被导入的目录，下一次导入就会读取它。"
+  },
   "09a185849c39f328": {
     "at": "2026-10-22T03:12:40.354254+00:00",
     "job": "msgbatch_014XaJkkEi3rvZLnLM2UmemD",
@@ -7907,6 +7939,13 @@
     "status": "machine",
     "text": "[Visual Studio Code 的 Aggrega 扩展](../authoring/editor/README.md)会启动 `aggrega serve`，并使其在该工作区中持续运行。它显示的每个答复都来自 `aggrega` 二进制文件：大多数来自该守护进程——其中包括编辑时的诊断、悬停提示、补全、转到定义、查找引用、构建和预览构建——其余则来自运行该二进制文件自身的命令。"
   },
+  "09efff8b065d1521": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "09efff8b065d1521",
+    "status": "machine",
+    "text": "[import-cloudformation](import-cloudformation/README.md) (`advanced`) — 一个声明 AWS Serverless Application Model 转换的 AWS CloudFormation 模板 — 其中有一个 Lambda 函数、一个 S3 存储桶、一个读取另一个堆栈两个导出值的 RDS PostgreSQL 实例，以及一个 Amazon SES 配置集 — 由 `aggrega import` 起草为 Aggrega 文件：函数、存储桶和实例映射到标准库的 Components，没有任何目录 Component 与之对应的配置集，则根据模板起草。"
+  },
   "09f361a05dfb06d4": {
     "at": "2026-11-01T18:36:36.216Z",
     "job": "session-0009-20261101183636",
@@ -8054,6 +8093,13 @@
     "srcHash": "0a2f1b268d477f13",
     "status": "machine",
     "text": "**对于 Compose：** compose provider 将排序表达为边界渲染到的文件中各服务之间的 `depends_on`：目标声明了 `healthcheck` 时以目标的健康状态为条件，未声明时以其启动为条件。`depends_on` 只能指向同一文件内的服务，因此无法表达跨两个 compose 文件的排序；运维人员在 `docker compose up` 调用层编排各个独立的 compose 项目。"
+  },
+  "0a306a92f7a2e1a7": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "0a306a92f7a2e1a7",
+    "status": "machine",
+    "text": "子模板的资源起草时，会在逻辑 ID 之前加上父模板的资源名称，因此子模板的 `OrdersDb` 会变成实例 `database-orders-db`。"
   },
   "0a33b6add03ae276": {
     "at": "2026-10-22T05:14:14.914265+00:00",
@@ -8959,6 +9005,13 @@
     "srcHash": "0b62b5d9fee8c6bc",
     "status": "machine",
     "text": "以及当失败的是求值而非谓词时："
+  },
+  "0b646b37a97dd3a2": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "0b646b37a97dd3a2",
+    "status": "machine",
+    "text": "导入器报告下表中的代码，此外还有 `credential-carried` 和 `credential-emptied`，如[导入报告的内容](#what-an-import-reports)所列。命令把每条打印为 `<severity>: <message>`，不带代码；编辑器会话的 `aggrega/import` 方法和助手的 `import` 工具返回每条时都附带其 `code`，读取代码要到那里去看。"
   },
   "0b64e7f2e5ecb169": {
     "at": "2026-10-22T08:03:58.541373+00:00",
@@ -9908,6 +9961,13 @@
     "status": "machine",
     "text": "示例 17：Feature 原子性与附加项所属的拓扑"
   },
+  "0c8c1ec3bfc4f143": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "0c8c1ec3bfc4f143",
+    "status": "machine",
+    "text": "模板中没有导入器可以携带的资源，例如 `Resources: {}`。"
+  },
   "0c8d7b18ffee459e": {
     "at": "2026-10-22T03:31:15.615761+00:00",
     "job": "msgbatch_011cmDQ3j2qXo4wRgZxr6pvJ",
@@ -10167,6 +10227,13 @@
     "srcHash": "0d089e719824db9a",
     "status": "machine",
     "text": "对 GitOps 控制器或 Helm 应用的资源进行排序。当 wave 不为 `0` 时，每个渲染出的资源都带有 `argocd.argoproj.io/sync-wave`，由 chart 模板生成的 hook 资源还额外带有 `helm.sh/hook-weight`。"
+  },
+  "0d0ff33986ed1b91": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "0d0ff33986ed1b91",
+    "status": "machine",
+    "text": "导入 CloudFormation 模板——一个 SAM 函数、一个存储桶、一个 PostgreSQL 实例和一个邮件配置集"
   },
   "0d14b2f1ff11ca64": {
     "at": "2026-10-22T03:00:38.891470+00:00",
@@ -14840,6 +14907,17 @@
     "status": "machine",
     "text": "**正是这种开放性，使未定义的类型会被拒绝而不是被跳过。**仅凭形状，宿主无法区分一个它未定义的值和一个将来版本会定义的值——因此跳过它的宿主会在每次构建中悄悄丢弃该步骤想要表达的内容，而该步骤却报告成功。拒绝使扩展点保持开放而不成为漏洞：本次构建未定义的类型会被报告为未定义，并引用步骤发送的值，而不是被接受后忽略。"
   },
+  "12fa6143de6ffd40": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "revision": {
+      "from": "24f1d453b07739f8",
+      "reviewed": false
+    },
+    "srcHash": "12fa6143de6ffd40",
+    "status": "machine",
+    "text": "模板位于文件夹 `orders` 中，该文件夹旁边的 `.aggrega-config.yaml` 使这个目录成为工作区，因此导入会把草稿写在那里："
+  },
   "12fae7889ed64406": {
     "at": "2026-10-17T19:34:06.759Z",
     "job": "a60071eb72a7",
@@ -16687,6 +16765,13 @@
     "status": "machine",
     "text": "**角色**：平台架构师。平台的“程序员”。他们把每个组件放到可运维本体中，编写可编程策略（Wasm 变换器和校验器），并建立语义鸭子类型标签。"
   },
+  "15868f9368d61992": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "15868f9368d61992",
+    "status": "machine",
+    "text": "配置集在标准库中没有对应的 Component，所以导入会在工作区的 `catalog` 文件夹下起草一个，并附带一个 Recipe：Component `imported/component/aws-ses-configurationset` 声明模板赋予该资源的 `name`，以及一个 `overrides` 对象，用来按供应商自己的名称保存模板所写的其他所有属性；Recipe `aws-ses-configurationset` 则写入一个 `AWS::SES::ConfigurationSet` 资源。这些草稿是普通文件，供你阅读和编辑："
+  },
   "158e331b65405f68": {
     "at": "2026-11-14T09:58:41.460Z",
     "job": "session-0007-20261114095841",
@@ -18139,6 +18224,17 @@
     "srcHash": "1759e341b549e344",
     "status": "machine",
     "text": "[`release-selfhosted.yaml`](release-selfhosted.yaml)、\n  [`release-managed.yaml`](release-managed.yaml)、\n  [`release-external.yaml`](release-external.yaml) — 运维人员为每个部署设定的规格：\n  集群内部署的存储和引擎版本，托管部署的存储以及高可用和备份，\n  引用部署的现有服务器地址。"
+  },
+  "175efe8657e3547f": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "revision": {
+      "from": "4e99a5bf4167be68",
+      "reviewed": false
+    },
+    "srcHash": "175efe8657e3547f",
+    "status": "machine",
+    "text": "使该文件夹成为工作区的 `.aggrega-config.yaml`，以及 `orders/`：模板 `template.yaml`、`src/` 中函数的代码，还有 `import-answers.yaml`，它回答了导入留空的两个值，即函数的镜像和存储桶的 Region"
   },
   "175f6c099682769d": {
     "at": "2026-11-15T00:47:07.183Z",
@@ -21445,6 +21541,13 @@
     "status": "machine",
     "text": "**AWS SAM 和 Serverless Framework** 把 YAML 规约静态翻译为无服务器函数和 API 网关资源——这是 Aggrega 插槽可以面向的制品空间中一个聚焦的子集。"
   },
+  "1bb0db25415d7ccc": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "1bb0db25415d7ccc",
+    "status": "machine",
+    "text": "或者像[嵌套栈](#nested-stacks)所展示的那样，把 `root` 设置为 `template.yaml`，再导入文件夹。无论哪种方式，导入读取的都是你写的模板，而不是构建所生成的模板。"
+  },
   "1bb40b1856e1c4fa": {
     "at": "2026-10-22T03:00:38.891470+00:00",
     "job": "msgbatch_018TuANWNnugzXZUxyABeHjT",
@@ -22798,6 +22901,13 @@
     "srcHash": "1d81f7446baee178",
     "status": "machine",
     "text": "**[ArtifactLibrary](../language-reference/entities/artifactlibrary.md)**——可复用制品包的共享库：属于同一组的具名辅助输出文件集合，例如 CRD 及其 RBAC。Recipe 或 FeatureRecipe 在一个 `artifacts:` 条目中导入一个包，并输出其中的每个文件。"
+  },
+  "1d83baa24a8f714d": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "1d83baa24a8f714d",
+    "status": "machine",
+    "text": "回答导入所需的内容"
   },
   "1d8a648f78c6e03f": {
     "at": "2026-10-22T02:42:41.008096+00:00",
@@ -25857,6 +25967,13 @@
     "status": "machine",
     "text": "有关默认作用域模式，请参阅 [architecture/06-data-taxonomy-and-composition.md §7](../../architecture/06-data-taxonomy-and-composition.md)。"
   },
+  "215761968fbf0b8b": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "215761968fbf0b8b",
+    "status": "machine",
+    "text": "查看堆栈模板"
+  },
   "2158e8f732667e2b": {
     "at": "2026-11-12T10:28:37.720Z",
     "job": "session-0012-20261112102837",
@@ -26298,6 +26415,17 @@
     "srcHash": "21fecfe7ce2a5c0c",
     "status": "machine",
     "text": "一次清除所清空的一个缓存。"
+  },
+  "220215afbd48c1fe": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "revision": {
+      "from": "ca077f26f6bae46c",
+      "reviewed": false
+    },
+    "srcHash": "220215afbd48c1fe",
+    "status": "machine",
+    "text": "本演练导入一个小型 AWS CloudFormation 模板——一个写成 AWS SAM 函数的 Lambda 函数、一个 S3 存储桶、一个读取另一个堆栈两个导出值的 RDS PostgreSQL 实例，以及一个 Amazon SES 配置集——并将结果构建为一个 CloudFormation 堆栈模板。该模板声明了 AWS Serverless Application Model 转换，因此它同时也是 SAM 模板，导入以同样的方式读取它。导入会起草 Aggregate、Release 和 Manifest：函数、存储桶和实例成为对标准库 Components 的引用，没有任何 Component 对应的配置集则根据模板起草，模板以 Release 能接受的形式声明的值则带入 Release。有两个值它无法带入，即函数的镜像和存储桶的 Region，会向你询问一次；另有少数值它会留下，本页会指出是哪些以及在哪里。下面的每个文件和每段输出都来自一次真实运行；模板和演练的每个阶段都位于 [import-cloudformation](../../language-reference/examples/import-cloudformation/README.md) 示例中，其中的检查脚本会再次运行导入，将它写入的内容、打印的内容以及本页引用的各段内容与保存在那里的文件进行比较，并验证和构建起草出的 Release。"
   },
   "220743b462b5ee2c": {
     "at": "2026-10-22T08:15:42.630087+00:00",
@@ -30693,6 +30821,13 @@
     "status": "machine",
     "text": "只使用 Aggrega 的工具，不要自己创建任何文件夹。如果工作区文件夹中还没有 `ai-gateway-prompt-injection-shield` 文件夹，就调用一次 `scaffold` 工具，将 `example` 设为 `ai-gateway-prompt-injection-shield`，且不提供 `dir`：它会把示例写入一个新的 `ai-gateway-prompt-injection-shield` 文件夹。然后调用 `build` 工具，将 `workspace_root` 设为 `ai-gateway-prompt-injection-shield`，`release` 设为 `release.yaml`，`auto_pull` 设为 true，`write` 设为 true。告诉我构建写入了哪些文件；它们位于 `ai-gateway-prompt-injection-shield/dist/` 下。"
   },
+  "2796b0c53bdda308": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "2796b0c53bdda308",
+    "status": "machine",
+    "text": "**模板为服务其他部分而创建的底层资源。** 例如，日志组属于操作员：创建日志组的模板，即类型为 `AWS::Logs::LogGroup` 的 `AppLogs`，会收到这条警告，并在 Aggregate 中得到一条注释："
+  },
   "2797036bd944e6f0": {
     "at": "2026-10-30T01:37:41.675Z",
     "job": "session-0047-20261030013741",
@@ -31931,6 +32066,13 @@
     "status": "machine",
     "text": "[./aggrega-pull.md](./aggrega-pull.md) — 消费端，负责解析并固定 `push` 发布的内容。"
   },
+  "2925542df114e1cf": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "2925542df114e1cf",
+    "status": "machine",
+    "text": "指定包含模板的文件夹："
+  },
   "29275f4ea1c55c63": {
     "at": "2026-10-22T01:50:22.319444+00:00",
     "job": "msgbatch_01VwQyd4vfmNKqBKVTg2vP5W",
@@ -32320,6 +32462,17 @@
     "srcHash": "29a5f9546f78a8a0",
     "status": "machine",
     "text": "这是由该表面的 `.context` 决定的：它只携带 `instance_id`、`labels` 和 `annotations`，别无其他。因此，`.context.inject` 和 `.context.uses` 是该表面的上下文未定义的键，该引用会按上文“Template references a root the render context does not define（模板引用了渲染上下文未定义的根）”所述，在解析时、任何渲染开始之前停止构建。诊断信息会指出该模板所属的机制和交付键，并列出 `.context` 在此处定义的键——因此同一份报告既涵盖真正试图读取跨节点数据的情况，也涵盖诸如 `{{ .context.nmae }}` 这样的普通拼写错误；后者是更常见的错误，否则会被渲染为空。"
+  },
+  "29acc0eec67c5fbc": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "revision": {
+      "from": "a9246d39fc3fbef2",
+      "reviewed": false
+    },
+    "srcHash": "29acc0eec67c5fbc",
+    "status": "machine",
+    "text": "`aggrega import orders` 写入的文件（未经修改，不含 `release.lock`），以及它打印的内容：`stdout.txt` 为标准输出，`import.txt` 为标准错误。草拟的 Release 可原样验证并构建，其中已写入这些答案"
   },
   "29b3b2cec948baad": {
     "at": "2026-10-22T04:56:15.693842+00:00",
@@ -33500,6 +33653,13 @@
     "status": "machine",
     "text": "路径从何处解析，遵循语言参考为每个键说明的同一规则：Release 的 `aggregate:` 和 `manifest:`，以及 Manifest 的 `extends:`，相对于命令或请求所指定的 Release 解析——对于你单独指定的 Manifest，则相对于该 Manifest 解析；Release 的 `extends:` 和 parameters 的 `$import:`，相对于书写它的 Release 解析，因此 `extends:` 链的每一环都相对于自身指定其父级。诊断会给出解析所依据的目录。"
   },
+  "2b3fa0fa5b417c9a": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "2b3fa0fa5b417c9a",
+    "status": "machine",
+    "text": "导入器条目的 `mapping_overrides` 设置先按格式 `cloudformation`、再按资源类型作为键，把该类型映射到已存在的 Component，警告打印出的条目就是要写入的条目（[设置](../../language-reference/plugins/core-importers.md#settings)）。这个 Component 没有类别标签，所以警告要求提供一个：在目录中给 Component 加上 `component.aggrega.ai/category` 标签，并把相同的值写成条目的 `category`。两者都具备后，下一次导入就会引用该 Component："
+  },
   "2b40413fdc4b4399": {
     "at": "2026-11-12T09:22:17.424Z",
     "job": "session-0008-20261112092217",
@@ -34260,6 +34420,13 @@
     "status": "machine",
     "text": "**修复方法：**按照该作用域可用的字段重写模板，或更改 FeatureRecipe 的 `executionScope`。边界作用域的 FeatureRecipes 引用 `.boundary.path`、`.boundary.boundary_name`、`.boundary.components`、`.boundary.*_uses_edges` 集合、`.boundary.labels`、`.boundary.annotations` 和 `.boundary.feature_attachments`。Component 作用域的 FeatureRecipes 引用 `.context.instance_id`、`.context.inject`、`.context.uses`、`.context.labels`、`.context.annotations`。两种作用域共享 `.values`、`.infra`、`.locals`、`.provides`、`.steps` 和 `.metadata`。Release 参数在此接口上不是独立的支柱——它通过引用它的 `values` 或 `infra` 条目进入 FeatureRecipe 模板。"
   },
+  "2c442d61af1a2813": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "2c442d61af1a2813",
+    "status": "machine",
+    "text": "SAM 模板"
+  },
   "2c4650cfe230fe2c": {
     "at": "2026-10-22T02:13:05.447791+00:00",
     "job": "msgbatch_01EP4VHoVp3GUUNothAVw7Eq",
@@ -34519,6 +34686,13 @@
     "srcHash": "2c87756b777ebdd0",
     "status": "machine",
     "text": "模块提供的命令。"
+  },
+  "2c88a5dc2656a4a6": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "2c88a5dc2656a4a6",
+    "status": "machine",
+    "text": "实例的条目带有 Release 所持有的设置、以 `Fn::ImportValue` 表示的导出，其余部分使用 Recipe 自身的设置。其 `Properties` 内容如下："
   },
   "2c8bf10b846df1f5": {
     "at": "2026-11-13T16:12:39.970Z",
@@ -35233,6 +35407,13 @@
     "srcHash": "2d9c672f353a191c",
     "status": "machine",
     "text": "`release-terraform-aws-backup.yaml` 则由一个绑定 `terraform/backup-aws-backup` 的 Manifest 构建。此实现在数据库的模块旁写出附加自己的模块，其中包含一个备份保管库、一个计划和一个指定该实例的选择："
+  },
+  "2d9f321d37354e47": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "2d9f321d37354e47",
+    "status": "machine",
+    "text": "Release 不再与编辑之前写入的 `release.lock` 匹配，所以编辑之后的构建需要 `--auto-pull`，它会重新解析；没有它，构建会停止并指明 `aggrega pull`。其中 `<workspace>` 代表你运行它的文件夹："
   },
   "2da0b6273d0dd9d8": {
     "at": "2026-10-22T04:05:10.557953+00:00",
@@ -37818,6 +37999,17 @@
     "status": "machine",
     "text": "Aggrega Workload schema"
   },
+  "30c4d39623e96f0d": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "revision": {
+      "from": "3459a3c7a7b2caca",
+      "reviewed": false
+    },
+    "srcHash": "30c4d39623e96f0d",
+    "status": "machine",
+    "text": "若要审查你自己的草稿，请先让助手验证它，并告诉你它在哪里停止。"
+  },
   "30c754e93d667f21": {
     "at": "2026-10-22T04:31:59.273856+00:00",
     "job": "msgbatch_01V4iinZ1EB2Yt7N23KCFLbG",
@@ -38286,6 +38478,17 @@
     "srcHash": "317b49391b17db09",
     "status": "machine",
     "text": "平台拥有的类型"
+  },
+  "317edf2c1c1fdbac": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "revision": {
+      "from": "97d2354898ac5d66",
+      "reviewed": false
+    },
+    "srcHash": "317edf2c1c1fdbac",
+    "status": "machine",
+    "text": "显式指定源格式，覆盖根据导入器签名进行的检测（例如 langflow、flowise、n8n、mcp、compose、dify、crewai、langgraph、google-adk、agent-framework、cloudformation-schema、terraform-schema、arm-schema、arm 或 cloudformation）"
   },
   "317f518b1449d64b": {
     "at": "2026-10-22T02:02:14.297198+00:00",
@@ -39034,6 +39237,17 @@
     "srcHash": "329229423bd500b2",
     "status": "machine",
     "text": "告诉智能体你的名字并问它一个问题，重启它，然后在同一段对话中问它你的名字："
+  },
+  "329419b5665893a1": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "revision": {
+      "from": "9e18cd56753889fe",
+      "reviewed": false
+    },
+    "srcHash": "329419b5665893a1",
+    "status": "machine",
+    "text": "Release 中 `mailer` 的条目为空。Component 声明了必填的 `name`，而草稿没有写入它，因此导入在写出草稿后，会报告它缺失并结束。请按 Component 的声明，将它写入 Aggregate。"
   },
   "3296e6fb67bce696": {
     "at": "2026-10-29T18:53:24.886Z",
@@ -42214,6 +42428,17 @@
     "status": "machine",
     "text": "从该 Recipe 的 source 渲染结果中省去的内容——适用于按原样采用、却会渲染出 Release 不得发布之物的 source：所获取的 chart 渲染出的文档，例如保存着 chart 每次渲染都重新生成的密钥的 Secret；所获取的 compose 文件捆绑的 service、volume 或 config；或所获取的 CloudFormation 模板声明的资源。大多数 Recipes 从不需要它。每个条目按种类、名称以及（条目给出时的）命名空间和其来源的 subchart 指定 source 渲染的一个单元，均使用渲染该 source 的 provider 的词汇——对于 chart，是按文档自身的 `kind` 和 `metadata.name` 指定的文档；对于 compose 文件，是按其在 `services:`、`volumes:` 或 `configs:` 下的键指定的 `service`、`volume` 或 `config`；对于 CloudFormation 模板，是按其 `Type` 和逻辑 ID 指定的资源。该 provider 会省去条目匹配的每个单元；条目匹配什么、provider 因条目而拒绝什么，均属于该 provider 自身有文档的契约。无法省去任何内容的 provider 会在渲染任何内容之前拒绝声明此键的 Recipe。只有 `source:` 渲染的内容会被过滤——`workload:` 或 `artifacts:` 条目永远不会——因此该键要求 `source`。每个值都是模板，针对 `valuesMapping` 所用的同一上下文求值。条目的 `when` 最先求值，`when` 渲染为假值的条目会被丢弃。每个保持激活的条目都必须省去某些内容：未匹配到 source 渲染的任何内容的激活条目会中止构建，并指出该条目。source 仍会完整渲染——chart 的每个模板仍会运行，因此失败的模板仍会导致构建失败——只有其输出被省去。至少 1 个条目。"
   },
+  "36d6e435ee9f7a4b": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "6430894764d664f8",
+      "reviewed": false
+    },
+    "srcHash": "36d6e435ee9f7a4b",
+    "status": "machine",
+    "text": "拒绝信息会在你要修改的文档中指出要改什么以及在哪里。"
+  },
   "36d9f26a8df168cf": {
     "at": "2026-10-29T21:31:42.799Z",
     "job": "session-0022-20261029213142",
@@ -42340,6 +42565,13 @@
     "srcHash": "370e739c71298e0d",
     "status": "machine",
     "text": "编译器通过严格的级联查找来解析编译期间遇到的每个实体引用。这三层——本地路径、工作区与缓存、registry——对应健康的 Aggrega 项目中并存的三种编写工作流：Release 指向其旁边的文件；团队使用已签入的 catalog 以及先前拉取的缓存；以及拉取操作为尚未获取的工件访问 registry。同一级联中的工作区与缓存层和 registry 层用于求值 Aggregates 中的 `type` 字段、Manifest 映射中的 URI 值、Recipes 和 FeatureRecipes 上的 `implements` 声明，以及 Recipe 和 FeatureRecipe 流水线中的 `plugin` 引用；只有 Release 及其 Manifest 所指向的文件才会到达本地路径层。"
+  },
+  "370f94322855e9b4": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "370f94322855e9b4",
+    "status": "machine",
+    "text": "折叠与附加"
   },
   "3710e23f00d9c6ba": {
     "at": "2026-10-22T04:56:15.693842+00:00",
@@ -43896,6 +44128,13 @@
     "status": "machine",
     "text": "**语义 DSL & 运维本体：**开发者使用一组封闭的通用云原语（例如 `server`、`worker`、`stateful-server`），在 Aggrega 保留的 `component.aggrega.ai/type` 标签上映射其架构。所有高级上下文——例如 AI 智能体的自主性、生成能力或数据合规性——都通过静态的 Duck-Typing 标签叠加在其上，而一个按自身维度对组件进行分类的目录会添加一个属于自己的标签键。"
   },
+  "394a6bccd71d0fd8": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "srcHash": "394a6bccd71d0fd8",
+    "status": "machine",
+    "text": "`deploy` 会创建更改集并执行它；使用 `--no-execute-changeset` 时，它在创建更改集后停止，以便你在不带该标志运行命令之前先阅读。已存在的堆栈名称会被更新，因此新名称会创建新堆栈，构建出的模板就是这种情况：[读取堆栈模板](#read-the-stack-template)说明了为什么更新源所部署的堆栈会替换构建写出的逻辑 ID 与之不同的每个资源。`--template-body` 接受最大 51,200 字节的模板，更大的模板需要 `deploy` 使用 `--s3-bucket`。函数以模板指定的角色运行，因此堆栈不创建任何 IAM 资源，也不需要 `--capabilities`；确实创建此类资源的模板则需要。堆栈部署之前，实例读取的两个导出 `shared-db-subnets` 和 `shared-db-security-group` 必须存在于堆栈所在的区域，角色必须存在，镜像必须位于该区域的 Amazon ECR 中。[CloudFormation 提供者](../../language-reference/providers/cloudformation.md)页面说明了组装后的堆栈包含什么以及其名称如何构建。"
+  },
   "394a86800c77795d": {
     "at": "2026-10-22T02:54:42.494843+00:00",
     "job": "msgbatch_01AzobJHavYkSpJutrCSntfY",
@@ -44644,6 +44883,13 @@
     "status": "machine",
     "text": "AttachCandidatesParams"
   },
+  "3a229e021b191b32": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "3a229e021b191b32",
+    "status": "machine",
+    "text": "对参数的 `Ref` 就是该参数本身，对资源的则是该资源的实例的标识符，对 `AWS::AccountId` 这样的伪参数的则是 CloudFormation 在栈部署时求值的文本；`AWS::NoValue` 会省略包含它的成员或条目。对 Systems Manager 参数类型且被赋予字面值的参数的 `Ref`，是读取该参数的动态引用。"
+  },
   "3a2370ac8047246f": {
     "at": "2026-10-29T21:34:59.076Z",
     "job": "session-0024-20261029213459",
@@ -44713,6 +44959,13 @@
     "srcHash": "3a3babbc820b9bc3",
     "status": "machine",
     "text": "**Compose。** 该 Feature 在 Compose 上没有实现：Compose 栈会把一个组中的每个\n  服务放在同一个网络上，而一个服务的配置无法把另一个服务移出该网络，\n  因此在 Compose 上绑定此 Feature 的 Release 会因缺少实现而中止。"
+  },
+  "3a3dd29ca619151f": {
+    "at": "2026-11-27T11:10:15.676Z",
+    "job": "session-0001-20261127111015",
+    "srcHash": "3a3dd29ca619151f",
+    "status": "machine",
+    "text": "**CloudFormation** — 一个 AWS CloudFormation 模板（其中包括 AWS SAM 模板）及其参数文件；每个资源被起草为其类型所匹配的目录 Component，通过导入器自带的一张表实现，该表在构建时由 hub 的 `cloudformation` Recipes 生成，或者被起草为由模板生成的 Component 和 Recipe，并附带一个承载模板所述内容的 `Release`、一个面向 `cloudformation` 目标的 `Manifest`、留给运维人员的由模板创建的底层基础设施、被当作其模板资源来读取的嵌套堆栈，以及被起草为实例之间连接的资源对另一个资源的引用。导入器将 `cloudformation` 声明为其默认目标。"
   },
   "3a4187e6a0a87496": {
     "at": "2026-10-22T02:42:41.008096+00:00",
@@ -47975,6 +48228,13 @@
     "status": "machine",
     "text": "默认的 `subDirectory:` 会给每个 provider 一个独立的子路径，因此只有当声明被写成求值结果相同时，两个 provider 才会落到同一路径，例如两个边界共用一个 `directory:`，并且都把 `subDirectory:` 固定为同一个字面值。"
   },
+  "3e8402ccf42043ba": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "3e8402ccf42043ba",
+    "status": "machine",
+    "text": "在草稿无法读作开关的条件下部署的资源，会被无条件起草。"
+  },
   "3e871a5dc20fc575": {
     "at": "2026-11-26T04:38:23.947Z",
     "job": "session-0021-20261126043823",
@@ -48780,6 +49040,13 @@
     "status": "machine",
     "text": "关于 Aggrega"
   },
+  "3f7c5b967c207d70": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "3f7c5b967c207d70",
+    "status": "machine",
+    "text": "**存储桶的 Region。** 模板从不声明其堆栈所部署的 Region，而存储桶的 Recipe 把堆栈固定在一个 Region 上，所以 `infra.region` 也是所欠的，并在同一个文件中回答。"
+  },
   "3f7cb6b198c21b35": {
     "at": "2026-10-22T02:36:32.846651+00:00",
     "job": "msgbatch_01FfT6U4CN67izAFuMsFbtGF",
@@ -49002,6 +49269,13 @@
     "srcHash": "3fdd47014f8fa38d",
     "status": "machine",
     "text": "[import-crewai](import-crewai/README.md) (`start`) — 一个采用经典布局的 CrewAI 项目中的智能体与任务声明 — 两个智能体共用一个 OpenAI 模型，各有一个任务 — 由 `aggrega import` 起草为 Aggrega 文件，经审阅后为 Docker Compose 构建。"
+  },
+  "3fdfef3523fda2fd": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "3fdfef3523fda2fd",
+    "status": "machine",
+    "text": "由模板起草的资源读取另一个资源的凭据。"
   },
   "3fe1406a8254afd4": {
     "at": "2026-10-22T03:31:15.615761+00:00",
@@ -49326,6 +49600,13 @@
     "status": "machine",
     "text": "当目标完全未声明 `provides:` 键时，没有可列出的替代项，因此消息在组件类型之后结束——或者在附加 Feature 的块上，在 FeatureRecipe 之后结束。"
   },
+  "403164e89c278eeb": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "403164e89c278eeb",
+    "status": "machine",
+    "text": "模板读取器拒绝某个模板，或读取参数文件所用的解析器拒绝该文件，并指明文件和原因。"
+  },
   "403351924c47e54b": {
     "at": "2026-10-29T23:55:51.039Z",
     "job": "session-0034-20261029235551",
@@ -49499,6 +49780,17 @@
     "srcHash": "406b9120fdbf9031",
     "status": "machine",
     "text": "**流水线步骤所指定、但没有任何来源持有的 Plugin 同样会使拉取中止。** Recipe 或 FeatureRecipe 的 `pipeline` 所指定的每个 Plugin 都与该 Release 的其他依赖一起解析——来自目录（catalog）目录、编译器二进制文件中的副本、内容缓存或注册表——而所有这些都不持有的 Plugin，构建同样无法加载。因此拉取会在写入任何内容之前停止，指出该 Plugin 以及其流水线指定了它的 Recipe 或 FeatureRecipe，并给出构建到达该步骤时引发的条件（[A plugin reference is not a Plugin entity（插件引用不是 Plugin 实体）](../errors/fatal-halts.md#a-plugin-reference-is-not-a-plugin-entity)）。这适用于 Manifest 绑定的每个 Recipe 和 FeatureRecipe，包括该 Release 中没有任何内容附加的那些，因为无论是否渲染，每一个都会被解析并固定版本。发布该 Plugin，或将它与构建好的 `.wasm` 一起放入 catalog 目录，然后再次拉取。"
+  },
+  "40716f828c8b9d9d": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "revision": {
+      "from": "bfc6d04526ee95ac",
+      "reviewed": false
+    },
+    "srcHash": "40716f828c8b9d9d",
+    "status": "machine",
+    "text": "**`info` 行**说明导入器无需询问就做出的决定。第一行说明草稿面向 `cloudformation`。第二行说明配置集根据模板起草，作为它自己的 Component 和 Recipe，并说明导入也可以改用 `--format cloudformation-schema`，根据厂商对该类型的描述来起草，如[部署目录中没有的服务](resource-schemas.md)所述。"
   },
   "4073a7758749002f": {
     "at": "2026-11-02T15:04:50.607Z",
@@ -50349,6 +50641,13 @@
     "status": "machine",
     "text": "三个敏感性单位"
   },
+  "41baf25d122da793": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "41baf25d122da793",
+    "status": "machine",
+    "text": "函数的条目运行答案文件所指定的镜像，使用其连接传递的变量、模板写出的角色和超时设置，其余部分使用 Recipe 自身的设置："
+  },
   "41bd0706e7ad366c": {
     "at": "2026-10-22T05:07:43.448651+00:00",
     "job": "msgbatch_017U8zLucNunw6USSWNfR6c8",
@@ -50981,6 +51280,17 @@
     "status": "machine",
     "text": "语义缓存"
   },
+  "42a30dfd4ab92f82": {
+    "at": "2026-11-27T11:10:15.676Z",
+    "job": "session-0001-20261127111015",
+    "revision": {
+      "from": "ca2560735aa42e40",
+      "reviewed": false
+    },
+    "srcHash": "42a30dfd4ab92f82",
+    "status": "machine",
+    "text": "**命令、编辑器和助手执行的是同一个导入。**[`aggrega import <file or directory>`](../language-reference/cli/aggrega-import.md) 在终端中执行导入；编辑器通过其会话的 [`aggrega/import`](../language-reference/cli/aggrega-serve.md#what-an-import-response-tells-you) 请求执行同一操作，AI 助手则通过 `aggrega mcp` 的 [`import` 工具](../language-reference/cli/aggrega-mcp.md#turning-a-foreign-description-into-draft-entities)执行。三者以相同方式选择导入器，范围是工作区目录中的导入器以及编译器的核心导入器：若某个 `plugins.importer` 附加项指定了一个声明支持该格式的导入器，就选它；否则选择唯一声明支持该格式的导入器的最高版本——若同一格式有两个不同名称的导入器且都未被附加，导入将停止并列出两者，详见[哪个导入器把源转换为草稿](../language-reference/cli/configuration.md#which-importer-turns-a-source-into-drafts)。三者都会在草稿旁报告映射决策。命令在标准错误输出上为每个已映射节点打印一行，列出为其选择的 Component 或草稿、它是被引用还是被起草、匹配层级，以及在导入器权衡过候选项时最佳候选项的得分；编辑器显示相同的行，编辑器会话的结果和助手的回答则完整携带每项决策。因此，无论在哪个界面执行导入，作者无需打开草稿即可看到导入在哪里做了猜测。`--format` 显式指定源格式——例如 `langflow`、`flowise`、`n8n`、`mcp`、`compose`、`dify`、`crewai`、`langgraph`、`google-adk`、`agent-framework`、`arm` 或 `cloudformation`——以代替自动识别。命令将导入生成的实体和任何脚手架文件写入工作区根目录下，或写入 `--output-dir` 指定的目录下；`--dry-run` 执行命令的全部操作但不写入，而是将起草的文件作为内容返回并注明每个文件的目标路径，使作者能在向工作树提交任何内容之前审阅脚手架。"
+  },
   "42a5907e52fc083e": {
     "at": "2026-10-22T05:14:14.914265+00:00",
     "job": "msgbatch_01SJr5F7Uh6g5vmdkzNw4vuV",
@@ -51481,6 +51791,13 @@
     "srcHash": "433ed8912e2901c4",
     "status": "machine",
     "text": "文档文本，用于要求显示文档而非写入的请求。"
+  },
+  "434011e92c3dd7be": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "434011e92c3dd7be",
+    "status": "machine",
+    "text": "嵌套堆栈或无服务器应用通过 URL、通过离开所导入目录的路径，或通过模板计算出的值来链接模板。"
   },
   "4340ecbb711fd11c": {
     "at": "2026-10-22T05:25:45.661574+00:00",
@@ -52992,6 +53309,13 @@
     "status": "machine",
     "text": "**修复方法：**将字段名改为路径模板允许列表中的名称，或者删除该引用。`directory:` 的允许列表为 `{{ .capability }}`、`{{ .boundary_name }}`、`{{ .parameters.X }}`、`{{ .manifest.recipe_name }}` 和 `{{ .parent_boundary.* }}`；`subDirectory:` 另外增加 `{{ .component_id }}`。其他编写面（Recipe `valuesMapping`、FeatureRecipe `injectMapping` 等）使用不同的上下文结构；对 `.context.*`、`.values`、`.infra` 或 `.locals` 的引用有意不向路径模板公开，因为路径生成是结构层面的问题，而不是值渲染层面的问题。"
   },
+  "45130302737f6912": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "45130302737f6912",
+    "status": "machine",
+    "text": "一个声明了 AWS Serverless Application Model 转换的 AWS CloudFormation 模板——包含一个 Lambda 函数、一个 S3 存储桶、一个读取另一个堆栈两个导出值的 RDS PostgreSQL 实例，以及一个 Amazon SES 配置集——由 `aggrega import` 草拟为 Aggrega 文件：函数、存储桶和实例映射到标准库的 Components，配置集没有任何目录中的 Component 与之对应，因此根据模板草拟。构建会写出一个 CloudFormation 堆栈模板。构建使用的每个 Recipe 都自行写出其资源，因此该示例除目录外无需任何网络即可运行。"
+  },
   "4514e0580264c622": {
     "at": "2026-10-22T03:31:15.615761+00:00",
     "job": "msgbatch_011cmDQ3j2qXo4wRgZxr6pvJ",
@@ -53076,6 +53400,17 @@
     "srcHash": "451e219a2953a89b",
     "status": "machine",
     "text": "在此期间，可组合为跨边界路由方案的架构原语已在各自的页面中说明："
+  },
+  "4522d6b220b8b912": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "revision": {
+      "from": "d96e373616d61f04",
+      "reviewed": false
+    },
+    "srcHash": "4522d6b220b8b912",
+    "status": "machine",
+    "text": "构建会写出一个文件 `dist/cloudformation/cloudformation-stack.json`：即组装好的堆栈，格式为 JSON，使用长格式内置函数，`Resources` 下为组件写出的每个资源各有一个条目，条目名称由该组件的实例 id 写成首字母大写的单词而成："
   },
   "4523bd1ba57fcec1": {
     "at": "2026-11-12T08:27:11.899Z",
@@ -53404,6 +53739,17 @@
     "srcHash": "4596db03377c1c98",
     "status": "machine",
     "text": "a plugin has no representation for a value it was given\n> compose publishes a port's transport as a tcp or udp suffix; this port declares a transport compose cannot express"
+  },
+  "459946b8b03916f1": {
+    "at": "2026-11-27T12:33:25.624Z",
+    "job": "session-0017-20261127123325",
+    "revision": {
+      "from": "4dbbdc5e1066c698",
+      "reviewed": false
+    },
+    "srcHash": "459946b8b03916f1",
+    "status": "machine",
+    "text": "在导入收到多个模板时，导入起始模板在所导入目录内的路径，如 [ARM 导入器](#the-arm-importer)和 [CloudFormation 导入器](#the-cloudformation-importer)所述。没有它时，导入从没有其他模板链接的那个模板开始，两个互不链接的模板会使其以 `source-refused` 停止，并指明两个文件和 `root`。指向所导入目录之外的链接不会被读取，并警告 `linked-source-not-read`。由 ARM 导入器和 CloudFormation 导入器读取；不是文本的值会以 `source-refused` 中止导入。"
   },
   "45a0959880dacfb7": {
     "at": "2026-10-30T02:04:27.098Z",
@@ -54325,6 +54671,13 @@
     "srcHash": "46c580a78f785893",
     "status": "machine",
     "text": "这里读取的载荷是附件最终携带的载荷，而不是作者编写的块。一个处于 Feature 的 schema 声明为 `default` 的值上的叶子，与作者写在该处的叶子一同列出：被填充的默认值是载荷携带的数据，而仅从编写的块中读取的标记会使其无法被列出。"
+  },
+  "46c7a41e17e71b4a": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "46c7a41e17e71b4a",
+    "status": "machine",
+    "text": "草稿不会创建日志组，构建写出的堆栈中也没有：Release 部署的位置上，该资源已经存在，或者你用导入的模板来部署它。"
   },
   "46c92df027f5812d": {
     "at": "2026-10-22T08:15:42.630087+00:00",
@@ -57245,6 +57598,13 @@
     "status": "machine",
     "text": "错误可以携带一个 `data` 对象，其中每个键只指代一件事。`file` 是失败所涉及的源文档——正在验证的文档、加载失败的 Release、声明了无法解析的名称的工作区文档，或[渲染期间引发的拒绝](#a-refusal-raised-while-rendering)所指向的文档——随附的 `line` 和 `column` 即在该文档中定位位置。这两者本身是可选的：涉及整个文档的失败只携带 `file`。`lockfile` 是一个 lockfile。`release` 是错误所涉及的 Release，写法与请求中的指定方式一致，因此客户端无需从消息中解析即可组合出 `aggrega pull --release <release>`。`unreachable` 表示被拒绝的请求所指定的注册表无法访问：指定了某个注册表的被拒绝的索引刷新会携带它，其值读取自失败本身；已应答的注册表则不带此键。每个键都是可选的，仅当守护进程掌握该值时才出现；没有哪个键代替另一个键，因此一个键指向什么从不取决于其旁边的错误码。"
   },
+  "4a70438feb2f278d": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "4a70438feb2f278d",
+    "status": "machine",
+    "text": "嵌套栈"
+  },
   "4a708227405a43b9": {
     "at": "2026-10-30T04:10:32.182Z",
     "job": "session-0054-20261030041032",
@@ -57827,6 +58187,13 @@
     "status": "machine",
     "text": "`dist/boundaries/production/api-deployment.yaml`——Kubernetes Deployment"
   },
+  "4b3356a862e46499": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "4b3356a862e46499",
+    "status": "machine",
+    "text": "**函数的镜像。** 目录中运行函数的 Component 运行的是容器镜像。如果模板把函数代码作为 `.zip` 包部署，就像这里的 `CodeUri: ./src` 那样，草稿不会承载代码。导入会给出警告，并且仍然欠着 `infra.image`："
+  },
   "4b382c42639a2601": {
     "at": "2026-10-22T04:05:10.557953+00:00",
     "job": "msgbatch_01Pqt8yvyetbk47g1hoiAyit",
@@ -58191,6 +58558,13 @@
     "srcHash": "4bb53decb78ef17c",
     "status": "machine",
     "text": "这与插件字节发生漂移是不同的问题。那种情况拒绝运行一个并非已审查版本的插件——这是身份问题。这里拒绝在已审查门禁完全缺失的情况下进行构建——这是存在问题。相应的补救办法也不同：前者恢复制品，后者恢复挂接。"
+  },
+  "4bb54da4ee54a876": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "4bb54da4ee54a876",
+    "status": "machine",
+    "text": "`importer/cloudformation` 导入器读取项目所含的 AWS CloudFormation 模板（其中包括 AWS Serverless Application Model (SAM) 模板）以及模板旁的参数文件，并起草面向标准库 `cloudformation` 目标的 Recipes 所组成的 Release 所需的内容：一个 Aggregate，其中为它所承载的每个资源设一个实例；一个 Release，承载模板为其堆栈所声明的内容；一个面向 `cloudformation` 目标的 Manifest；以及，对于目录中没有任何 Component 与之对应的资源，一个由模板起草的 Component 和一个 Recipe。它建立在基础设施格式的导入器所共用的、与格式无关的核心之上，因此无论资源以何种顺序书写，同一个来源都会起草出同一个字节序列。[导入 CloudFormation 或 SAM 模板](../../authoring/import/cloudformation.md)带你从导入到已部署的堆栈，逐步走完一个模板。"
   },
   "4bb95ce3a719b12c": {
     "at": "2026-10-29T21:34:59.076Z",
@@ -59269,6 +59643,13 @@
     "status": "machine",
     "text": "只使用 Aggrega 工具，不要自行创建任何文件夹。如果工作区文件夹中还没有 `extends-wrapper` 文件夹，调用一次 `draft` 工具，将 `example` 设为 `extends-wrapper`，且不设置 `dir`：它会把示例写入新的 `extends-wrapper` 文件夹。然后调用 `build` 工具，将 `workspace_root` 设为 `extends-wrapper`，`release` 设为 `release-reviewed.yaml`，`auto_pull` 设为 true，`write` 设为 true。告诉我这次构建写入了哪些文件；它们位于 `extends-wrapper/dist/` 下。"
   },
+  "4d6089aaae89bb04": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "4d6089aaae89bb04",
+    "status": "machine",
+    "text": "有两个值是任何模板都无法包含、仍需回答的：存储桶所在的区域，模板从未说明，存储桶的 Recipe 也不会设默认值；以及函数运行的镜像。凡是无法回答某个问题的地方，导入会把所欠的值写入模板旁的 `import-answers.yaml`，每个值带着它的键和一个空答案，并列出它们，然后以状态 1 退出。不带该文件导入模板，会在上面各行之后显示："
+  },
   "4d61547bf883be7b": {
     "at": "2026-11-08T10:34:42.436Z",
     "job": "session-0005-20261108103442",
@@ -59946,6 +60327,13 @@
     "srcHash": "4e36473bfaef51ce",
     "status": "machine",
     "text": "**修复方法：**首先找出消息所指 component 两次构建之间的差异——构建两次并比较输出。如果差异是你引用的 chart 在每次渲染时重新生成的值——随机密码、生成的密钥、Secret 或 ConfigMap 中的时间戳——那么问题出在该 chart 的输出而不是 provider，你可以通过以下两种方式之一自行解决。通过 chart 为该值提供的任意设置，从 Recipe 的 `valuesMapping:` 提供该值，使 chart 不再生成它。或者，如果生成的文档是 Release 不应交付的——例如由运维人员单独提供的 Secret——则用 Recipe 上的 `omits:` 条目将其排除在构建之外；参见 [Recipe → `omits:` 字段](../entities/recipe.md#the-omits-field--leaving-rendered-documents-out-of-a-source)。否则，问题出在 provider 而不是你的文档，你写什么都无法解决。请将其报告给提供该 provider 的插件的发布者，并指明消息所标识的 component——常见原因是时间戳、随机值，或按 map 迭代顺序而非作者编写顺序进行的排序。在修复之前，普通构建模式不受影响，将插件固定到通过检查的版本是切实可行的办法。"
+  },
+  "4e39456e8481d9be": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "4e39456e8481d9be",
+    "status": "machine",
+    "text": "资源属于哪个 Component"
   },
   "4e3a57f8a3231dbc": {
     "at": "2026-10-22T03:12:40.354254+00:00",
@@ -63637,6 +64025,13 @@
     "status": "machine",
     "text": "构建时跨字段验证。每个条目是一个具名断言：键是在错误消息中显示的稳定规则标识符；值是具有 `{{ fail \"message\" }}` 停止语义的 Go 模板字符串。每个实体的多个具名断言按实例、按作者声明的顺序评估；第一个失败的断言会停止构建。Feature 断言在解析之后、分析器关卡之后、渲染之前评估，用于表达契约的架构不变量。模板上下文：.values / .infra / .uses / .features / .metadata。评估器使用 missingkey=error：引用未定义的键会以 no-such-key 诊断停止。由于裸引用在任何回退得以运行之前就会停止，在此处单纯的 `default` 无法为可选字段提供回退——请用 `hasKey` 守护该引用，或使用直接执行存在性检查的 `optional` 辅助函数。通过 `index` 读取该键同样无法提供回退：`index` 遇到 map 中不存在的键时会停止，并指出该键。"
   },
+  "52e164e71b2458ba": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "52e164e71b2458ba",
+    "status": "machine",
+    "text": "环境 `development` 是导入写入的默认值，因为没有任何模板指定环境。实例的引擎版本和存储作为 Component 自身的设置 `engine_version` 和 `storage.size` 带入。Component 没有对应设置的内容，会以模板自己的属性名放在 `infra.overrides` 下：实例类、删除策略，以及两个导出，Release 以简写形式的文本 `!ImportValue …` 保存它们。Recipe 把每一个写成它所指名的内置函数，所以堆栈模板中包含 `{\"Fn::ImportValue\": \"shared-db-subnets\"}`，如[阅读堆栈模板](#read-the-stack-template)所示。实例上方的注释列出了草稿未放置的一个属性 `ManageMasterUserPassword`：PostgreSQL Recipe 自己将它写为 `true`，这正是模板所声明的值。"
+  },
   "52e20e37e0edde99": {
     "at": "2026-10-22T04:56:15.693842+00:00",
     "job": "msgbatch_01WhSSFNVABxaLkxubBM2sHx",
@@ -64594,6 +64989,13 @@
     "srcHash": "541b2d8a45f75485",
     "status": "machine",
     "text": "**Schema 支柱重叠 lint（目录加载）。** 当某个 Feature 的 `spec.schema` 在 `infra` 和 `values` 两个支柱中声明了相同的属性名时，会触发一条建议性警告。这种重叠很少是有意为之——跨支柱的同名属性会使编写意图含混（当注解指向该共享名称时，哪个支柱生效？），并使诊断消息复杂化。该警告不会阻断，也无法退出：有意重叠的作者保留重叠和警告，无意重叠的作者则在其中一个支柱中重命名该属性。"
+  },
+  "541bc587f9776a3d": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "541bc587f9776a3d",
+    "status": "machine",
+    "text": "导入中不含任何模板、`root` 设置不是文本或指明了不含 `Resources` 的来源，以及存在多个互不链接的模板且没有 `root` 指明其中之一，同样会以 `source-refused` 停止导入。当导入拿到多个模板时，它从没有被其他模板链接的那一个开始，读取该模板及其链接的每个模板；根未能到达的模板，会在未读取的来源中被指明。导入器读取 `root` 设置，即起始模板在所导入目录内的路径。已构建的 SAM 项目在 `template.yaml` 旁含有 `.aws-sam/build/template.yaml`，因此导入其文件夹会指明两者，并要求设置 `root`。"
   },
   "541d72aa69c8cc85": {
     "at": "2026-11-15T02:27:56.103Z",
@@ -67226,6 +67628,13 @@
     "srcHash": "57a92f28d9e4fa86",
     "status": "machine",
     "text": "**比较哪些名称，取决于 provider 如何处理装配的输出。**若 provider 将该输出合并为单个文档——一个栈模板、一个 compose 文件——则比较的是该文档内部的名称彼此之间，而输出被写成独立文件的贡献者位于该文档之外。它的名称不会与任何其他名称相遇，因此它们之间不会中止，你改任何名称也不会改变这一点。若 provider 改为把每个贡献者的输出写成各自的文件——一次 chart 渲染、一组清单——则装配的每个贡献者都会与其他每个贡献者比较，因为此类输出中的名称须在把这些文件作为一个集合读取的整体范围内唯一，而不只是在单个文件内唯一。"
+  },
+  "57b032e4fc6b151f": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "57b032e4fc6b151f",
+    "status": "machine",
+    "text": "没有 Recipe 接受的资源、容器、事件、连接器或折叠的子项，或超出嵌套堆栈所部署内容上限的堆栈。"
   },
   "57b03fc209e78b8e": {
     "at": "2026-11-06T04:04:45.137Z",
@@ -69979,6 +70388,17 @@
     "srcHash": "5b15b0bff9004d72",
     "status": "machine",
     "text": "为此 provider 能力（即 Recipe 的 spec.capability 所绑定的词，例如 compose 或 helm）草拟一个 Manifest，将每个草拟的 component 类型映射到工作区目录为其提供的该能力的唯一 Recipe，并让草拟的 Release 指向它。目录中没有任何 Recipe 绑定的能力会在导入器运行之前被拒绝。不使用该标志时不会草拟 Manifest，但 --sync 会复用先前导入时指定的目标。"
+  },
+  "5b17a5d3307f20fb": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "revision": {
+      "from": "68ecb1d3124654fe",
+      "reviewed": false
+    },
+    "srcHash": "5b17a5d3307f20fb",
+    "status": "machine",
+    "text": "只使用 Aggrega 工具，不要自行创建任何文件夹。如果 Workspace 文件夹中还没有 `import-cloudformation` 文件夹，请调用一次 `draft` 工具，将 `example` 设为 `import-cloudformation`，且不设 `dir`：它会把示例写入新的 `import-cloudformation` 文件夹。然后调用 `import` 工具，将 `workspace_root` 设为 `import-cloudformation/source`，`source` 设为 `orders`：它会把草稿写入 `import-cloudformation/source`，并拉取草稿所需的内容。然后调用 `build` 工具，将 `workspace_root` 设为 `import-cloudformation/source`，`release` 设为 `release.yaml`，`auto_pull` 设为 true，`write` 设为 true。告诉我构建写出了哪些文件；它们位于 `import-cloudformation/source/dist/` 下。"
   },
   "5b1ae9514d1e1aa8": {
     "at": "2026-11-02T15:04:50.607Z",
@@ -78086,6 +78506,17 @@
     "status": "machine",
     "text": "验证连接"
   },
+  "65b34ea894917a6c": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "revision": {
+      "from": "0df67be8d51fef63",
+      "reviewed": false
+    },
+    "srcHash": "65b34ea894917a6c",
+    "status": "machine",
+    "text": "安装 [Visual Studio Code 的 Aggrega 扩展](../editor/install.md#installing-the-extension) 后，在 VS Code 中打开导入写入草稿的文件夹 `import-cloudformation/source`。该文件夹只包含一个 Release，即生成的 `release.yaml`，因此编辑器会为你选中它，并在你编辑草稿时根据该 Release 检查草稿，在文件中和“问题”面板中标出发现的内容。命令面板中的 **Aggrega: Show topology graph** 会绘制该 Release 的组件及其之间的连接。**Aggrega: Build**、**Aggrega: Preview build** 和 **Aggrega: Pull** 作用于同一个 Release，并且每个命令也是活动栏中 **Aggrega** 视图的 **Commands** 面板上的一个按钮；Build 会将文件写入该文件夹的 `dist/` 中。其余内容见 [在 Visual Studio Code 中使用 Aggrega](../editor/README.md)。"
+  },
   "65b35a0560177f19": {
     "at": "2026-10-22T02:13:05.447791+00:00",
     "job": "msgbatch_01EP4VHoVp3GUUNothAVw7Eq",
@@ -78899,6 +79330,13 @@
     "status": "machine",
     "text": "按实体扩展 `metadata.labels` 和 `metadata.annotations`"
   },
+  "66a44b82eae3a70d": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "66a44b82eae3a70d",
+    "status": "machine",
+    "text": "资源之间的引用是实例之间的连接，或是一个指针。当某个资源读取另一资源的 Recipe 所发布的属性时，Aggregate 会向该实例画出一条连接，并通过该连接的 `inject`，以读取方所用的名称传递这个值，因此无论构建把生产方放在哪里，这个值都会随之而行，模板自带的内置函数也不会被复制。`DependsOn`，以及没有任何 `inject` 携带的引用，是不带条目的连接；草稿无法连通的引用会在连接上方的注释中指明，并以 `reference-not-wired` 发出警告。生产方先于其消费方被起草，平局按资源的标识符决出先后。"
+  },
   "66a7107f9593ae81": {
     "at": "2026-11-10T14:01:12.681Z",
     "job": "session-0001-20261110140112",
@@ -79121,6 +79559,13 @@
     "srcHash": "66dd8211a8629bfb",
     "status": "machine",
     "text": "携带：它们只处理请求它们的轮换计划。"
+  },
+  "66dd8e6d8be61c34": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "66dd8e6d8be61c34",
+    "status": "machine",
+    "text": "当 `root` 设置为父模板时，导入会读取 `app/main.yaml` 以及其 `TemplateURL` 所指明的子模板，并把另一个候选排除在外。它会在 Aggregate 的头部指明它读取了的每个部分和没有读取的每个部分："
   },
   "66e03587d85d0cc0": {
     "at": "2026-10-22T03:53:00.119047+00:00",
@@ -79525,6 +79970,13 @@
     "srcHash": "6776d14f2613d8fa",
     "status": "machine",
     "text": "编译期间所用 Release 路由文件的确切语义版本。"
+  },
+  "6776d1a149315f5e": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "6776d1a149315f5e",
+    "status": "machine",
+    "text": "草稿不写出的值或表达式，连同它本应写入的键。"
   },
   "677a2bc1bddcd994": {
     "at": "2026-10-22T01:39:34.791258+00:00",
@@ -79985,6 +80437,17 @@
     "srcHash": "683230b7af815c2a",
     "status": "machine",
     "text": "**图中保存的编写块副本。**IR 图按编写原样保留每个组件的 `uses:` 块，其中连接附件保留其 `type` 和 `description`，不保留任何 `values`。这些值只出现一次，位于消费方所携带的附件上，其中 Feature 声明为敏感的值会被隐去。"
+  },
+  "683331280ff36b61": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "revision": {
+      "from": "1b4e4cdae3f1d12e",
+      "reviewed": false
+    },
+    "srcHash": "683331280ff36b61",
+    "status": "machine",
+    "text": "**`mapped` 行**说明每个资源变成了什么。`OrdersDb` 是标准库 `core/datastore/postgres` 的一个实例，在高档位匹配并被引用，存储桶和函数也同样分别是 `core/storage/s3-object-store` 和 `core/compute/function` 的实例。`Mailer` 不匹配任何 Component，因此是一份没有匹配的草稿。"
   },
   "6833d4a7984a1d9f": {
     "at": "2026-10-22T01:39:34.791258+00:00",
@@ -83151,6 +83614,17 @@
     "status": "machine",
     "text": "Component 或 Feature 的 `spec.schema` 块承载实体的数据支柱，它只接受三个键：`values`，即开发者为每个实例填写的结构；`infra`，即运维人员提供的物理规格；以及 `provides`，即实体向其使用方公开的键。当该块的顶层出现其他键时，就会出现此条件。"
   },
+  "6c425c9667d7cdbd": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "revision": {
+      "from": "77de6ee74d21fec6",
+      "reviewed": false
+    },
+    "srcHash": "6c425c9667d7cdbd",
+    "status": "machine",
+    "text": "由模板起草"
+  },
   "6c438ea6c7e853a3": {
     "at": "2026-10-22T08:15:42.630087+00:00",
     "job": "msgbatch_01LUbCfEJyTdJEKDU86sBZQP",
@@ -83319,6 +83793,17 @@
     "srcHash": "6c69e6375f7e5cb0",
     "status": "machine",
     "text": "一次生成产生的一个目录文档。"
+  },
+  "6c6a46deeafb0c80": {
+    "at": "2026-11-27T11:49:15.264Z",
+    "job": "session-0013-20261127114915",
+    "revision": {
+      "from": "6ecd16f130de5985",
+      "reviewed": false
+    },
+    "srcHash": "6c6a46deeafb0c80",
+    "status": "machine",
+    "text": "与其中两个同时匹配的来源会被拒绝并指出这两种格式，通过 `--format` 指明其中一个即可导入。Langflow、Flowise、n8n、LangGraph 和资源 schema 导入器通过提供 `parse:json` 的解析器读取其来源；MCP 导入器将在 `servers` 下列出其服务器的配置通过提供 `parse:jsonc` 的解析器读取，其他所有来源则通过提供 `parse:json` 的解析器读取；Compose、Dify、Google ADK 和 Agent Framework 导入器通过提供 `parse:yaml` 的解析器读取；CrewAI 导入器将经典项目的文件通过提供 `parse:yaml` 的解析器读取，其他文件通过提供 `parse:jsonc` 的解析器读取：即你的工作区目录所提供的解析器（若有提供），否则为编译器自身针对该语法携带的解析器（参见 [Embedded plugins](embedded-plugins.md)）。因此通过其中任何一个导入都不需要你的目录中有解析器，也不会为此获取任何内容。你的目录确实提供的解析器即为所用的解析器，编译器自带的解析器不起作用。Langflow、Flowise、n8n、Dify 和 Agent Framework 导入器不声明文件模式，因此每个只读取一个文件，通过它们中任何一个导入目录都会被拒绝；MCP 导入器声明了四个客户端文件名，因此目录通过其中包含的客户端配置读取；Compose 导入器声明了八个 Compose 文件名，因此目录通过其中包含的 Compose 文件读取；CrewAI 导入器声明了项目声明的六个名称，因此项目目录仅通过其声明读取，不读取其他任何内容；LangGraph 导入器声明了 `langgraph.json`，因此应用目录仅通过其配置读取，绝不会读取其代码或环境文件；Google ADK 导入器声明了 `root_agent.yaml`，因此应用目录仅通过其根配置读取——其子 agent 所指定的配置只有在其挂载的 `with.sources` 下才会到达导入器——绝不会读取其代码或环境文件；资源 schema 导入器声明了 `*.json`（Azure 则为 `types.json`），因此目录通过其中包含的每个符合该模式的文件读取（任何深度），不读取其他文件；ARM 导入器同样声明 `*.json`，通过提供 `parse:jsonc` 的解析器读取每个文件，目录中既不是模板也不是参数文件的文件，会被列入它未读取的来源；CloudFormation 导入器声明了 `*.yaml`、`*.yml`、`*.template` 和 `*.json`，通过其自带的模板读取器读取每个模板，通过提供 `parse:json` 的解析器读取参数文件，并将目录中的其他文件列入它未读取的来源。不指定文件的签名——Langflow、Flowise 和 n8n 导入器的签名、MCP 导入器针对注册表服务器描述的签名、LangGraph 导入器针对指明其 schema 的配置的签名、Dify 导入器和 Agent Framework 导入器的签名——适用于每个单独导入的文件：未指明格式的导入会将此类文件分别按 JSON 和 YAML 读取以进行尝试，无论它面向哪个导入器，都通过上述相同的解析器——编译器两者都携带，因此两者都无需获取任何内容。包含注释或尾随逗号的文件无法解析为 JSON，因此任何读取 JSON 的签名都不会识别它；CrewAI 导入器针对 `crew.jsonc`、`agents/<name>.jsonc` 及其 `.json` 写法的签名，以及 MCP 导入器针对 `.vscode/mcp.json` 的签名，读取带注释的 JSON，在你的目录未提供解析器时通过编译器针对该语法携带的解析器读取。"
   },
   "6c6dbc4cff8bdb8a": {
     "at": "2026-10-29T23:52:11.486Z",
@@ -84127,6 +84612,13 @@
     "srcHash": "6d76059edcf7a8ff",
     "status": "machine",
     "text": "本页只讲解一个概念，即凭据如何到达需要它的组件，它并不是一个可运行的工作区。[高级平台——多边界 Kubernetes 平台](advanced-platform/README.md) 在你自行构建的工作区中展示了两种交付模型；用以下命令将其写入你自己的文件夹："
+  },
+  "6d783508b7f93756": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "6d783508b7f93756",
+    "status": "machine",
+    "text": "整体就是动态引用的文本，在读取 Secrets Manager 或 Systems Manager 的 `SecureString` 处是它所读取的机密，在读取普通 Systems Manager 参数处则是 CloudFormation 求值的文本。动态引用永远不会被解析。"
   },
   "6d7a66dd47b49bc9": {
     "at": "2026-11-01T14:54:04.024Z",
@@ -85483,6 +85975,17 @@
     "status": "machine",
     "text": "复制进流水线的覆盖层后，同一命令会中止："
   },
+  "6ef9d54e161bcd6a": {
+    "at": "2026-11-27T11:48:59.906Z",
+    "job": "session-0011-20261127114859",
+    "revision": {
+      "from": "6e4e4167444d4e76",
+      "reviewed": false
+    },
+    "srcHash": "6ef9d54e161bcd6a",
+    "status": "machine",
+    "text": "它们都基于 Go 工具包的 importer 包 `github.com/aggrega-ai/aggrega-pdk/go/pkg/importer` 构建。对于 Langflow、Flowise 和 n8n 导入器，导入器无论格式如何都要做的一切——将工作区目录中的 Components 与每个节点进行评分匹配、决定引用已有的还是起草新的、排布草稿、携带其中的凭据值或按设置要求将其写为空值、写出草稿以及读取下文的设置——都由该包完成，只有读取格式以及了解其 flow 所运行的平台是各导入器特有的。MCP 导入器为每个服务器起草一个 Component 的实例，因此不做任何评分；它与该包共享所读设置的读取方式、对凭据值的判断，以及草稿命名和描述所遵循的约定，详见 [MCP 导入器](#the-mcp-importer)。Compose 导入器通过同一个包，以 flow 导入器判断节点的方式判断它匹配的每个服务，以相同方式渲染草稿，并像 MCP 导入器一样共享其余部分，详见 [Compose 导入器](#the-compose-importer)。Dify 导入器通过同一个包的平台草稿（采用适用于整体安装型平台的形式），起草标准库组装的 Dify 安装并携带该应用，详见 [Dify 导入器](#the-dify-importer)。CrewAI 导入器为项目声明的每个 agent 起草一个标准库 CrewAI agent 的实例，连接到其指定的模型，并像 MCP 导入器一样共享其余部分，详见 [CrewAI 导入器](#the-crewai-importer)。LangGraph 导入器为应用配置声明的每个 graph 起草一个标准库 LangGraph agent 的实例，连接到其 checkpointer 保存状态的数据存储，并像 MCP 导入器一样共享其余部分，详见 [LangGraph 导入器](#the-langgraph-importer)。Google ADK 导入器为应用配置声明的每棵 agent 树起草一个标准库 ADK agent 的实例，在 ADK 将请求发送到 Gemini API 的情况下连接到该树指定的模型，并像 MCP 导入器一样共享其余部分，详见 [Google ADK 导入器](#the-google-adk-importer)。Agent Framework 导入器为每个声明式 agent 起草一个标准库 Agent Framework agent 的实例，连接到其指定的 OpenAI 模型——它指定的每个 MCP 服务器都写在注释中，因为模型的提供方以托管工具的形式访问它——并像 MCP 导入器一样共享其余部分，详见 [Agent Framework 导入器](#the-agent-framework-importer)。三个资源 schema 导入器读取的是供应商对某种资源类型的描述，而不是某个项目，并通过同一个包为其起草一个 Component 和一个 Recipe，详见[资源 schema 导入器](#the-resource-schema-importers)。ARM 导入器读取的是项目的模板，而不是供应商的 schema，并通过各基础设施格式的导入器共用的、与格式无关的核心起草一个 Aggregate、一个 Release 和一个 Manifest，详见 [ARM 导入器](#the-arm-importer)。CloudFormation 导入器以同样的方式、通过同一个核心读取项目的模板，详见 [CloudFormation 导入器](#the-cloudformation-importer)。导入器插槽的工作方式及其接收的内容，见[导入器插槽](plugin-contract.md#the-importer-socket--draft-authoring-output)。"
+  },
   "6efc9be8d62beb55": {
     "at": "2026-10-22T04:49:50.527667+00:00",
     "job": "msgbatch_01HwjQt2GEKUPBmjkDpPghCQ",
@@ -86203,6 +86706,13 @@
     "srcHash": "6fd4041c1aa6eb75",
     "status": "machine",
     "text": "**你从进程的错误流收集所有这些内容，这就是全部的交付方式。** 没有需要配置的导出器，没有需要指定的文件，也没有任何设置可以开启、关闭或重定向其中任何内容：监管该进程的任何系统——容器运行时、服务管理器、日志传输器——负责收集该流，也是你之后查询它的地方。通过标准输入和输出时，同一流承载的是可读的文本，因为读取它的客户端启动了该进程，并且位于同一台机器上。"
+  },
+  "6fd72fe1a4268ff3": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "6fd72fe1a4268ff3",
+    "status": "machine",
+    "text": "**`warn` 行**在上面的输出中被省略，它说明函数的代码是一个 `.zip` 包，不会被带入：标准库从容器镜像运行函数，因此镜像留给你自己提供，如[回答导入所需的内容](#answer-what-the-import-owes)所示。"
   },
   "6fd9f3d4ebf5dbf4": {
     "at": "2026-10-22T03:24:54.319294+00:00",
@@ -87791,6 +88301,17 @@
     "status": "machine",
     "text": "它影响哪些内容，不影响哪些内容："
   },
+  "72358fc0b4718ecc": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "d37a24c756ee0c23",
+      "reviewed": false
+    },
+    "srcHash": "72358fc0b4718ecc",
+    "status": "machine",
+    "text": "`manifest.yaml`——在 `cloudformation` 上实现每个组件所用的 Recipe："
+  },
   "723685e9be567dbf": {
     "at": "2026-10-22T03:53:00.119047+00:00",
     "job": "msgbatch_013WHPBfgnxTj5isCEqnpB8T",
@@ -88064,6 +88585,13 @@
     "status": "machine",
     "text": "运行时，Terraform 置备数据库并将 URL 保存到保管库。容器启动后读取保管库，即可顺利连接。AOT 编译器通过稳定的指针字符串生成了这些关系，全程无需字面 IP 地址。"
   },
+  "728dbba89e4d7a8d": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "728dbba89e4d7a8d",
+    "status": "machine",
+    "text": "`core/compute/function`"
+  },
   "72932f820fd0e2c4": {
     "at": "2026-11-01T00:51:57.735Z",
     "job": "session-0006-20261101005157",
@@ -88332,6 +88860,13 @@
     "srcHash": "72d51f44d67e3d81",
     "status": "machine",
     "text": "读取的名称"
+  },
+  "72d7040a72c14698": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "72d7040a72c14698",
+    "status": "machine",
+    "text": "指针、参数和输出"
   },
   "72da6358e57c3e57": {
     "at": "2026-11-21T13:33:53.949Z",
@@ -89241,6 +89776,13 @@
     "status": "machine",
     "text": "**`arm` —— 与 `terraform` 相同的三种形式。** 单独使用 `source:` + `valuesMapping:`，单独使用 `artifacts:`，或两者一起使用；不使用 `workload:`。"
   },
+  "7402bcff300b40df": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "7402bcff300b40df",
+    "status": "machine",
+    "text": "当某个值不在 Release 中时，采用 Recipe 的默认值：这里是备份保留期、存储类型、端口和单可用区设置。堆栈还包含一个 `Outputs` 部分，其中保存每个资源向读取它的组件发布的内容，实例的地址也在其中。"
+  },
   "74033d62b5c06f1c": {
     "at": "2026-10-22T02:30:34.989739+00:00",
     "job": "msgbatch_01BHgKyqG71NKP39yT1pobDo",
@@ -89817,6 +90359,13 @@
     "status": "machine",
     "text": "操作者未传入该标志时的默认值，以字符串表示。对于 `bool` 或 `int` 标志，它是该类型的值。缺省表示该标志未声明默认值。"
   },
+  "74c37d257a42e4e5": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "74c37d257a42e4e5",
+    "status": "machine",
+    "text": "一行可以带有针对资源属性的条件，用于区分某个类型属于哪些 Components：RDS 实例按其 `Engine` 是 `core/datastore/postgres`、`mysql`、`mariadb` 或 `sql-server`。类型以及条件所比较的值不区分大小写，因此类型为 `aws::rds::dbinstance` 的资源的 `Engine: POSTGRES` 与 `postgres` 一样被映射。当条件所读取的属性由一个既无值也无默认值的参数设置时，该资源在没有行的情况下被判定，导入会以 `discriminator-unresolved` 发出警告，指明它可能采用的行以及出路：在模板中为该值提供默认值，或通过 `mapping_overrides` 映射该类型，其键为 `cloudformation` 和模板所拼写的类型。若某资源起草的 Component 将取用目录已有、而本次导入并未起草的名称，则该资源会被扣留并以 `component-exists` 发出警告，指明需要写入的 `mapping_overrides` 条目。"
+  },
   "74c9e90848d4577e": {
     "at": "2026-10-22T03:31:15.615761+00:00",
     "job": "msgbatch_011cmDQ3j2qXo4wRgZxr6pvJ",
@@ -90391,6 +90940,13 @@
     "srcHash": "7553bb70fb57908d",
     "status": "machine",
     "text": "客体实际发起的 I/O 调用（打开文件、连接套接字）会在调用边界处失败。这正是 WASI 自身基于能力的安全模型：沙箱拒绝的是能力，而不是去监管代码。"
+  },
+  "75540fb39fa7f0cd": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "75540fb39fa7f0cd",
+    "status": "machine",
+    "text": "未指定 `--target`。导入器将 `cloudformation` 声明为默认目标，因为标准库中面向 AWS CloudFormation 的 Recipes 都绑定到它，导入会为它起草一个 Manifest；用 `--target` 指定了目标的导入则改为针对该目标起草，Manifest 会把每个 Component 映射到该目标的 Recipe。导入写在草稿旁边的记录保存着目标，`--sync` 会重复使用它。"
   },
   "755768d28bf7c511": {
     "at": "2026-11-12T09:22:17.424Z",
@@ -92284,6 +92840,17 @@
     "srcHash": "77b6d16ed6e9705e",
     "status": "machine",
     "text": "`nodeSelector` / `affinity` / `tolerations`"
+  },
+  "77b85a0ca6be88c6": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "revision": {
+      "from": "49a89666d5210f03",
+      "reviewed": false
+    },
+    "srcHash": "77b85a0ca6be88c6",
+    "status": "machine",
+    "text": "[导入 CloudFormation 或 SAM 模板](../../../authoring/import/cloudformation.md)逐步讲解了这一过程：命令、它写入的文件及每一行存在的原因、草稿留给你的值、构建，以及它写出的模板。此文件夹保存了该演练的每个阶段："
   },
   "77bb8d88a3f9e596": {
     "at": "2026-10-22T04:49:50.527667+00:00",
@@ -96948,6 +97515,13 @@
     "status": "machine",
     "text": "n8n 现在已保存这两个凭据，因此请删除 `credentials.json`："
   },
+  "7de8ba7c8dcafbd1": {
+    "at": "2026-11-27T11:48:59.906Z",
+    "job": "session-0011-20261127114859",
+    "srcHash": "7de8ba7c8dcafbd1",
+    "status": "machine",
+    "text": "AWS CloudFormation 模板（包括 AWS SAM 模板），格式为 YAML 或 JSON，以及与之并列的参数文件，起草一个 Aggregate、一个 Release、一个针对 `cloudformation` 目标的 Manifest，以及为目录中任何 Component 都未涵盖的资源起草的 Component 和 Recipe"
+  },
   "7deadc6e6c0e91ae": {
     "at": "2026-10-22T05:07:43.448651+00:00",
     "job": "msgbatch_017U8zLucNunw6USSWNfR6c8",
@@ -97764,6 +98338,13 @@
     "srcHash": "7f00b6ca3958df32",
     "status": "machine",
     "text": "`workload:` 块中某个容器的 `attachments:` 条目引用了一个附件插槽，而该引用与 Component 或 Feature 在其 `featuresSchema` 中声明的插槽不一致；或者，对于用 `connection:` 指定连接的条目，与该连接的套接字所声明的插槽不一致。指定连接的 `envFrom` 条目同样遵循这些连接规则。诊断结果会说明你遇到的是哪种情况。"
+  },
+  "7f018923a28f3d2a": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "srcHash": "7f018923a28f3d2a",
+    "status": "machine",
+    "text": "以 YAML 或 JSON 编写的模板及其参数文件，或同时包含二者及其所指名模板的目录"
   },
   "7f02e58ba2c5731c": {
     "at": "2026-10-30T18:13:14.564Z",
@@ -100881,6 +101462,13 @@
     "srcHash": "83142d55474de597",
     "status": "machine",
     "text": "有关完整示例——排除获取来的 chart 生成的 Secret、同一 chart 在没有该条目时遇到的确定性中止，以及条目未匹配任何内容时的中止，均来自真实构建——参见 [ai-gateway-own-webhook-certificate](../examples/ai-gateway-own-webhook-certificate/)。"
+  },
+  "83166a4bdcc6bee9": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "srcHash": "83166a4bdcc6bee9",
+    "status": "machine",
+    "text": "构建不会写入参数文件，也不会针对 AWS 运行任何内容：这些命令由你自己执行。它们是 AWS CLI 的命令，其选项由其 [`validate-template`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/validate-template.html) 和 [`deploy`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html) 参考文档描述。先检查模板，预览堆栈将创建的内容，然后部署:"
   },
   "831af8137b0578b8": {
     "at": "2026-10-22T02:54:42.494843+00:00",
@@ -104206,6 +104794,13 @@
     "status": "machine",
     "text": "由平台架构师在领域 2 中编写的不可变的、固有的 feature 特征。向下级联到 .context.annotations.catalog 存储桶。"
   },
+  "878785b8188a3f4b": {
+    "at": "2026-11-27T11:49:07.789Z",
+    "job": "session-0012-20261127114907",
+    "srcHash": "878785b8188a3f4b",
+    "status": "machine",
+    "text": "**CloudFormation 模板** — 能解析为 YAML 或 JSON、名为 `*.yaml`、`*.yml` 或 `*.template`，或 `*.json` 或 `*.template`，并且在 `AWSTemplateFormatVersion` 处带有文本，或在 `Resources` 处带有对象且在 `Transform` 处带有内容的来源；JSON 格式的 `.template` 文件不匹配后一种情形。或者，在 `.json` 文件中，参数文件：首项为在 `ParameterKey` 处带有文本的对象的列表，首项为文本的列表，或在 `Parameters` 处带有对象而在 `Resources` 处没有的对象。既没有版本行也没有 `Transform` 的模板，需通过 `--format cloudformation` 指定格式来导入。"
+  },
   "878cc82fb93beb70": {
     "at": "2026-10-29T20:59:44.128Z",
     "job": "session-0021-20261029205944",
@@ -106854,6 +107449,17 @@
     "srcHash": "8afb0b305dab57cc",
     "status": "machine",
     "text": "上方矩阵中的这些键标记为*保留；没有 provider 读取*：`aggrega.ai/project-name`、`aggrega.ai/region`、`aggrega.ai/account-id`、`aggrega.ai/cluster-domain`、`aggrega.ai/ingress-class`、`aggrega.ai/service-mesh`、`aggrega.ai/pod-security-standard`、`aggrega.ai/iam-role`、`aggrega.ai/chart-version`、`aggrega.ai/stack-name`、`aggrega.ai/tf-backend` 和 `aggrega.ai/azure-management-group`（边界的模板部署到的 Azure 管理组）。"
+  },
+  "8afcd065990cce4f": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "revision": {
+      "from": "404e6e018d52f26e",
+      "reviewed": false
+    },
+    "srcHash": "8afcd065990cce4f",
+    "status": "machine",
+    "text": "**将外部来源导入为草稿编写文件。** `aggrega import <file or directory>` 读取一个声明式智能体定义来源——Langflow 或 Flowise 流程、n8n 工作流、MCP 客户端的配置或注册表服务器描述——、Compose 应用、Dify 应用、CrewAI 项目声明的智能体、LangGraph 应用配置声明的图、Google ADK 应用的智能体配置声明的智能体，或 Agent Framework 声明式智能体，并生成初稿 `Aggregate` 和 `Component` YAML；对于 MCP、Compose、CrewAI、LangGraph、Google ADK 或 Agent Framework 来源，还会生成一份草稿 `Release`，供作者审阅并完成，使团队能够沿用已有的内容，而不必手工重新编写。对于流程的每个节点以及 Compose 应用的每个服务，它会对工作区自身目录中的 Components 打分——企业目录与标准库同等对待——使用一个确定性的、不依赖模型的置信度模型，并将决策——它权衡过的候选项、它分配的等级以及它做出的选择——记录为可审阅的提示，命令、编辑器和助手都会报告这些提示；当操作者选择启用时，高置信度匹配可以写为目录引用，但始终是一个由作者把关的、显式且可撤销的建议，而不是静默改写。目录新增的每个 Component 都是下一次导入要权衡的候选项。特定于格式的映射智能位于导入器插件中：编译器自带的 Langflow、Flowise、n8n、MCP、Compose、Dify、CrewAI、LangGraph、Google ADK、Agent Framework、ARM 和 CloudFormation 导入器在每个工作区中服务这些格式，在首次使用时获取并验证；目录通过持有一个声明支持某格式的导入器插件来新增该格式。目录来源通过其导入器声明的文件模式读取；Langflow、Flowise、n8n、Dify 和 Agent Framework 导入器不声明任何模式，各自读取一个导出文件或声明式智能体；而 MCP 导入器读取目录中的客户端配置，Compose 导入器读取其中的 Compose 文件，并按 Compose 的方式合并，CrewAI 导入器读取项目的声明，从不读取其程序，LangGraph 导入器读取应用的配置，从不读取其代码或环境文件——只有当其挂接把该文件交给它时，才会读取其中的名称——Google ADK 导入器读取应用的根智能体配置，从不读取其代码或其环境文件，子智能体的配置在其挂接交给它时读取——ADK 声明这种配置是实验性的，其智能体默认使用 Gemini 模型，并通过 ADK 自有的类按名称访问其他提供方的模型，或通过 LiteLLM 模型字符串访问。"
   },
   "8affa7bfd0a454a4": {
     "at": "2026-10-22T02:24:43.656154+00:00",
@@ -110280,6 +110886,13 @@
     "srcHash": "8f5dba33518e8e99",
     "status": "machine",
     "text": "路由放置的是组件。被路由子模块的每个组件都落入路由它的边界，并接受该边界的 `directory`、`subDirectory`、`syncWave` 和注解级联——与直接在 `components:` 下命名的组件获得的上下文相同，包括标记在生成产物上的 `aggrega.ai/boundary-path` 来源信息。因此，路由一个子模块，与用限定的点分路径以空主体逐一指定其每个组件，产生完全相同的产物；路由是更简短的写法，也是在不了解子模块内容时唯一的写法。"
+  },
+  "8f601780d7e21325": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "8f601780d7e21325",
+    "status": "machine",
+    "text": "`Fn::GetAtt` 无论列表形式还是字符串形式，都是对属性的引用；带字面分隔符和字面列表的 `Fn::Sub` 与 `Fn::Join` 是由字面文本、参数和引用组成的合成文本，带字面键的 `Fn::FindInMap` 是映射所持有的值。"
   },
   "8f633b77afd6a510": {
     "at": "2026-11-14T23:40:14.261Z",
@@ -114940,6 +115553,13 @@
     "status": "machine",
     "text": "因此，对于联网 pull 会替换或清除其签名的条目——例如签名者被手动编辑过的条目，或其注册表已不再附加签名的条目——离线 verify 会直接放过，只有那一行会说明这一点。气隙环境中的 verify 仍然可用；它不会告诉你的是某个 ref 此后是否已移动，或被跳过的签名是否会被再次记录。仅读取退出码的检查只有在 verify 联网运行时才能覆盖这些情况。"
   },
+  "9589aff6a9aa1d94": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "9589aff6a9aa1d94",
+    "status": "machine",
+    "text": "构建会写出 `dist/cloudformation/cloudformation-stack.json`；部署它的方法见上面链接的演练。"
+  },
   "958b1aa30772fc28": {
     "at": "2026-10-22T02:42:41.008096+00:00",
     "job": "msgbatch_01EVa3HgqoCo1GqPpjD6nota",
@@ -115614,6 +116234,13 @@
     "status": "machine",
     "text": "当出错的条目本身是路由条目时，它指向的是子模块而不是单个组件，消息会如实说明，而不会把模块前缀当作组件名呈现——下例中它遇到了一个更早被路由进另一个边界的子模块："
   },
+  "965653de41b6b58a": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "965653de41b6b58a",
+    "status": "machine",
+    "text": "导入 `template.yaml` 本身："
+  },
   "96585ab551d2f9b4": {
     "at": "2026-10-22T03:12:40.354254+00:00",
     "job": "msgbatch_014XaJkkEi3rvZLnLM2UmemD",
@@ -116098,6 +116725,17 @@
     "srcHash": "96fe0cd1a4b4a1ed",
     "status": "machine",
     "text": "每个 CLI 版本都附带其软件物料清单和构建来源证明，你可以用 gh attestation verify 进行校验。"
+  },
+  "9700ba8093ff0613": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "revision": {
+      "from": "51190ad037a284a1",
+      "reviewed": false
+    },
+    "srcHash": "9700ba8093ff0613",
+    "status": "machine",
+    "text": "`root` 设置指明从哪一个开始，位于工作区配置中 importer 的条目里，通过 `plugins.importer` 挂接设置。`uri` 通过标识和你所运行编译器的版本来指明 importer，就像 `aggrega plugin add importer` 所写入的那样（[哪个 importer 将源转换为草稿](../../language-reference/cli/configuration.md#which-importer-turns-a-source-into-drafts)）："
   },
   "97017ae641356285": {
     "at": "2026-10-22T03:18:41.939034+00:00",
@@ -119868,6 +120506,13 @@
     "status": "machine",
     "text": "以及配套的 `ConfigMap`、生成证书的 `Job`、\n`NetworkPolicy`、RBAC 和 `ServiceAccount`。Contour 和 Envoy 镜像固定到各自的发布标签，因此每个工作负载都引用不可变的镜像。"
   },
+  "9be6385f187d14eb": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "9be6385f187d14eb",
+    "status": "machine",
+    "text": "导入器作为另一资源一部分读取的资源，在其值被降级后只这样读取一次，它不是独立的实例：由内联规则指名的子项（Amazon ECS 服务的任务定义、ElastiCache 参数组、Redshift Serverless 命名空间）取代其父项所写的每个引用，由父项的链接指名的子项则作为该链接所指名的那个资源的一部分读取。任务定义把主容器放在首位，用于 Recipe 读取的镜像、环境和端口，其他每个容器都会以 `resource-not-carried` 报告。某一行折叠进其父项实例的子项会被写入该实例，并以 `resource-folded` 报告；若该行未携带它的任何内容，导入会以 `resource-not-carried` 发出警告。事件源映射和主题订阅被读作其函数和端点的依赖项。"
+  },
   "9be87ffe856e575a": {
     "at": "2026-10-22T04:43:27.484470+00:00",
     "job": "msgbatch_011EdRoGJ1y9vfgeXhA2LH6q",
@@ -121683,6 +122328,13 @@
     "status": "machine",
     "text": "目标 2 — Kubernetes（自包含）"
   },
+  "9e3817491237564c": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "srcHash": "9e3817491237564c",
+    "status": "machine",
+    "text": "[导入 CloudFormation 或 SAM 模板](cloudformation.md)"
+  },
   "9e3ab3f574994e45": {
     "at": "2026-10-22T04:05:10.557953+00:00",
     "job": "msgbatch_01Pqt8yvyetbk47g1hoiAyit",
@@ -121950,6 +122602,13 @@
     "srcHash": "9eb61908ae89d5e4",
     "status": "machine",
     "text": "**修复方法：**在每个命名该组件的位置——声明它的 Aggregate，以及放置并配置它的 Release——将其重命名为目标接受的名称。如果消息说明了长度，请不要超出。如果没有说明，请阅读目标给出的原因：通常是目标不接受的某个字符，最常见的是名称开头的大写字母——或者在 helm 目标下，开头的数字。优先使用小写字母和数字，单词之间用连字符分隔；[命名章节](../02-naming-conventions.md)说明了在每类目标下名称的代价。重命名组件会改变其资源所带的名称，因此对于已部署的应用，请像对待任何其他资源重命名一样处理。"
+  },
+  "9eb63024421d9611": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "9eb63024421d9611",
+    "status": "machine",
+    "text": "把代码构建成镜像，推送到堆栈所部署的 Region 中的 Amazon ECR，并把镜像的地址写入 `import-answers.yaml`，如[回答导入所欠的内容](#answer-what-the-import-owes)所示。"
   },
   "9eb74eb346e3edda": {
     "at": "2026-10-22T08:03:58.541373+00:00",
@@ -122772,6 +123431,13 @@
     "status": "machine",
     "text": "每个入门模板都是 Amazon RDS 上的一个托管数据库，作为 Aggregate 编写一次，并为某一个工具构建成文件。构建不需要 AWS 账户；规划或部署它写出的内容，需要你自己的 AWS 账户和凭据。与上文一样，请在你开始时所在的文件夹中运行每一个。"
   },
+  "9fe47c2bde08dd0e": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "9fe47c2bde08dd0e",
+    "status": "machine",
+    "text": "模板是一个 YAML 或 JSON 文件，它以文本形式声明 `AWSTemplateFormatVersion`，或在 `Transform` 旁包含 `Resources`，或被导入所读取的某个模板通过本地路径链接，因此嵌套堆栈的模板不需要版本行。导入器读取模板的方式与 CloudFormation 相同，经由 `cloudformation` 提供方读取基于来源的模板时所用的模板读取器：将带简写形式的 YAML 或 JSON 转为完整形式，因此模板的任何值都不来自你的目录的解析器，导入也不需要解析器。参数文件通过提供 `parse:json` 的解析器读取，即你的目录所提供的那一个（若它提供的话），否则使用编译器自带的解析器，可采用 AWS CLI 从文件读取的任一形式：包含 `ParameterKey` 和 `ParameterValue` 的对象列表、`Key=Value` 文本列表（仅当其中某个键是根模板所声明的参数时，它才是参数文件），或包含一个 `Parameters` 对象、按名称存放各值的对象。导入不读取任何云账户，也不获取任何内容：堆栈在部署时才得知的值，会按 CloudFormation 届时求值的文本原样携带。"
+  },
   "9fe6f0a203bb8937": {
     "at": "2026-10-22T08:15:42.630087+00:00",
     "job": "msgbatch_01LUbCfEJyTdJEKDU86sBZQP",
@@ -123075,6 +123741,13 @@
     "status": "machine",
     "text": "**[adhoc-uses-socket](adhoc-uses-socket/)**——一个控制台，通过其 Component 声明的 socket 连接到数据库，并通过一个没有任何目录实体声明的 socket 连接到模型端点。两条边经由同一路径传递到同一个容器环境中，渲染输出不会记录哪个 socket 是声明过的。对照 release 展示了这条界线的另一半：目标未在其 `provides` 中声明的 `inject` 键会使构建中止，无论是否为临时 socket。"
   },
+  "a038e78cf5bbfe8d": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "a038e78cf5bbfe8d",
+    "status": "machine",
+    "text": "没有行映射的资源，会像 `importer/cloudformation-schema` 导入器依据厂商的模式起草资源那样被起草：一个 Component，位于 `target_namespace` 所指名的命名空间下，带有模板以厂商自己的名称写出的属性；以及一个 Recipe，它写出该类型的一个资源，并只把资源的标识符发布为其 `id` 键，即 `Ref` 在每种类型上读取的值。同一类型、没有行映射的两个资源共用一个 Component 和一个 Recipe，依据两者所写的全部属性一次起草。草稿的替换提示指明 `aggrega import --format cloudformation-schema`，它改为依据模式起草 Component。草稿是一个普通文件，你可以阅读和编辑。"
+  },
   "a03a1376a1edb79c": {
     "at": "2026-10-22T02:13:05.447791+00:00",
     "job": "msgbatch_01EP4VHoVp3GUUNothAVw7Eq",
@@ -123180,6 +123853,17 @@
     "srcHash": "a04dc6d8ecaeb1ac",
     "status": "machine",
     "text": "**`spec.implements` 是对映射表的一致性检查。** 已解析 Recipe 的 `spec.implements` 值必须（MUST）与该映射条目的 Manifest component 类型键匹配——或与该键所 `extends` 的某个基类型匹配（可在继承链的任意深度），因为针对基类型编写的 Recipe 实现了所有扩展它的类型。两者都不匹配的值会产生 `OPS_ERROR`，并给出清晰的诊断，指出该 Manifest 条目、已解析的 Recipe 以及冲突的 `spec.implements` 值。该检查对每个 Manifest 映射条目执行一次，作用于组合后的 Manifest，且在解析任何 Recipe 之前进行——它是静态的、确定性的，除了被映射类型自身的 `extends` 链之外不遍历任何内容。关于基类型的 Recipe 能为特化类型省去什么、不能省去什么，参见 [`../vocabulary/inheritance-and-interface.md`](../vocabulary/inheritance-and-interface.md)。"
+  },
+  "a0521e0330a03cf0": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "85a48d5ad70084f7",
+      "reviewed": false
+    },
+    "srcHash": "a0521e0330a03cf0",
+    "status": "machine",
+    "text": "该 Aggregate、Release 和 Manifest 命名为 `imported/orders`，取自导入所读取的文件夹——作为文件导入的模板按文件命名，即 `template`——位于导入器的 `target_namespace` 设置所设定的命名空间下，除非你另行设置，否则该命名空间为 `imported`（[设置](../../language-reference/plugins/core-importers.md#settings)）。"
   },
   "a05265f63659bcae": {
     "at": "2026-11-17T14:51:17.613Z",
@@ -124456,6 +125140,13 @@
     "srcHash": "a1b2947e6b9c0f8d",
     "status": "machine",
     "text": "工作区通过 `.aggrega-config.yaml` 中的 `catalog_dirs` 解析其实体，因此不需要 `--catalog` 标志。"
+  },
+  "a1b5fc572d4d4157": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "a1b5fc572d4d4157",
+    "status": "machine",
+    "text": "导入中没有模板，或模板处于转换之下，或包含 CloudFormation 在部署堆栈时求值的调用或循环，或有若干互不链接的模板且没有 `root` 设置指明其中之一，或 `root` 设置不是文本，或指明的模板并不在导入之中。"
   },
   "a1bbf4638ef7b570": {
     "at": "2026-10-22T03:18:41.939034+00:00",
@@ -128274,6 +128965,13 @@
     "status": "machine",
     "text": "这个精简示例将开发者编写的 `Aggregate` 中的单个 **MySQL** 数据库编译到两个目标："
   },
+  "a666f964e12d262b": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "a666f964e12d262b",
+    "status": "machine",
+    "text": "对某个资源的条件，若把只允许 `true` 和 `false` 这两个值的参数与 `true` 比较，则成为实例的 `active`，从该参数读取。任何其他条件都不会被携带：资源会以无条件方式起草，导入会以 `condition-not-carried` 发出警告，指明该条件，并说明手动关闭该实例需要同时关闭其连接所能到达的每个实例。嵌套模板的资源除自身条件外，还会带上部署它的那些资源的条件。"
+  },
   "a668022aed26067d": {
     "at": "2026-10-22T08:15:42.630087+00:00",
     "job": "msgbatch_01LUbCfEJyTdJEKDU86sBZQP",
@@ -131134,6 +131832,17 @@
     "srcHash": "aa39e7de6a3ef318",
     "status": "machine",
     "text": "more than one importer recognises the source (source `\"<source>\"`, recognised as `\"<format>\"`, `\"<format>\"`). Pass --format to name the one to read it as (for example --format `<format>` or --format `<format>`)"
+  },
+  "aa3c73986812fb9e": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "eceea1c058515c80",
+      "reviewed": false
+    },
+    "srcHash": "aa3c73986812fb9e",
+    "status": "machine",
+    "text": "起草的 Release 按当前状态即可通过验证："
   },
   "aa4586929341f6f3": {
     "at": "2026-10-29T23:14:13.329Z",
@@ -135467,6 +136176,17 @@
     "status": "machine",
     "text": "Recipe 很小：映射位于库中，Recipe 保留属于它自己的内容——它渲染的 chart 以及它发布的地址。由于映射将 chart 的 `fullnameOverride` 固定为 `.context.rendered_name`，Recipe 可以计算出主节点的 Service 名称，而不必假定它。"
   },
+  "af92c3fd7afad44e": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "revision": {
+      "from": "7d4142335f34d1e8",
+      "reviewed": false
+    },
+    "srcHash": "af92c3fd7afad44e",
+    "status": "machine",
+    "text": "导入器声明 `cloudformation` 为其默认目标，因此未指明目标的导入会为 `cloudformation` 起草一个 Manifest，目录中的某个 Recipe 在此处与之绑定，如[目标带来的内容](#what-a-target-adds)所述。Manifest 把每种组件类型映射到其行的 Recipe，把每个已起草的实例映射到为它起草的 Recipe，而后者只存在于 `cloudformation` 目标上；指明了其他目标的导入会让已起草的实例保持未映射，并由警告指明。构建出的模板是一个新堆栈：CloudFormation 通过逻辑 ID 在多次更新之间识别资源，因此把它作为源所部署堆栈的更新来部署，会替换构建所写逻辑 ID 与之不同的每个资源。"
+  },
   "af933bbde64b8753": {
     "at": "2026-10-22T08:03:58.541373+00:00",
     "job": "msgbatch_01JG3MCod2kUphSC2Zwegw3H",
@@ -138547,6 +139267,13 @@
     "status": "machine",
     "text": "**`--list`**——仅显示标识符。Component 列出其名称及其 uses 插槽名称；MappingLibrary 列出其映射名称；Aggregate 列出其组件名称及其类型。"
   },
+  "b359c4687520e328": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "b359c4687520e328",
+    "status": "machine",
+    "text": "导入器为每个资源指定一个类别，如 [类别](#classes) 为 ARM 导入器所列：折叠进另一个资源的实例、底层、未携带、已映射、已起草或已扣留。导入器留给运维人员、因此在 `substrate-left-to-operator` 下不起草任何内容的资源类型包括：组件运行所在的网络（除作为主机的实例和启动模板之外的 `AWS::EC2::*`）、身份与访问（`AWS::IAM::*`）、主机及其分组、集群与镜像（`AWS::EC2::Instance`、`AWS::AutoScaling::*`、`AWS::EKS::*`、`AWS::ImageBuilder::*`）、服务运行所在的 Amazon ECS 集群、日志组、数据库和缓存的子网组、负载均衡器及其监听器、服务的伸缩、函数的调用权限，以及写入记录的托管区域。目标组、监听器规则和告警不会被携带，因为 hub 中没有为 Amazon ECS 实现公共入口的 Feature，也没有导入可以映射的告警；服务读取的目标组会以 `value-not-carried` 报告。Systems Manager 参数、RDS 参数组和 REST API 会根据模板起草，尽管目录中每一种附近都有一个 Recipe，因为没有任何 Recipe 实现模板所写的内容。"
+  },
   "b35a0548e4c9efa2": {
     "at": "2026-10-29T17:05:51.577Z",
     "job": "session-0001-20261029170551",
@@ -138980,6 +139707,13 @@
     "srcHash": "b3c1cbdc70529ef0",
     "status": "machine",
     "text": "connection alias is already used by another connection of the same component (`\"<alias>\"`, on component `\"<component>\"`, this connection wired into socket `\"<socket>\"`, with target `\"<target>\"`, written in `\"<file>\"`, at `\"<key path>\"`, the connection already holding the alias wired into socket `\"<socket>\"`, with target `\"<target>\"`, written in `\"<file>\"`, at `\"<key path>\"`). Give one of the two connections an alias of its own: a component reads each connection by its alias, whatever socket it is wired into. A list entry takes its target's name as its alias, so a target listed twice is listed once, or written as two keyed entries under two aliases. (该连接别名已被同一 component 的另一个连接使用（括号内依次为别名、component、本连接所接入的 socket、目标、编写所在的文件和键路径，以及已占用该别名的连接的 socket、目标、文件和键路径）。请为两个连接之一指定单独的别名：component 按别名读取每个连接，无论其接入哪个 socket。列表条目以其目标的名称作为别名，因此被列出两次的目标应只列出一次，或写成两个使用不同别名的键控条目。)"
+  },
+  "b3c5adb24dbb8af2": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "b3c5adb24dbb8af2",
+    "status": "machine",
+    "text": "它读取 `root`、`target_namespace`、`reuse_mode`、`reuse_threshold`、`emit_hints`、`render_mode`、`mapping_overrides` 和 `empty_credentials`，如[设置](#settings)所述，不读取其他设置；`mapping_overrides` 先按 `cloudformation` 再按资源类型作键。对这个导入器而言，`reuse_mode: hints-only` 不引用任何 Component：每个由行映射的资源改为起草成自己的 Component，强匹配记录为提示。在 `render_mode: llm` 下，决策记录单独写成 `import-decisions.json`，不写任何草稿。`layout` 和 `attach_egress_allowlist` 适用于导入器起草的平台，而这个导入器不起草平台，因此两者都不读取。"
   },
   "b3c6e8c730161195": {
     "at": "2026-10-22T04:49:50.527667+00:00",
@@ -141674,6 +142408,17 @@
     "status": "machine",
     "text": "两个标识由 `--` 连接。单个编码后的标识绝不包含这对字符，因此连接后的名称可以明确地表明一个标识在何处结束、另一个在何处开始。"
   },
+  "b73110bc19c8c44d": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "revision": {
+      "from": "d6fa2952168509f7",
+      "reviewed": false
+    },
+    "srcHash": "b73110bc19c8c44d",
+    "status": "machine",
+    "text": "在文档仓库的检出副本中，`check.sh` 会重新运行导入，将其写入和打印的内容与 `draft/` 比较，将演练引用的代码块与这些文件比较，并验证和构建草拟的 Release。它需要将标准库目录（[获取途径](../../../authoring/import/README.md#how-an-import-runs)）检出在此仓库旁边，或在 `AGGREGA_CATALOG_DIRS` 中指定其目录。"
+  },
   "b732ccc930329322": {
     "at": "2026-10-22T04:05:10.557953+00:00",
     "job": "msgbatch_01Pqt8yvyetbk47g1hoiAyit",
@@ -142671,6 +143416,17 @@
     "status": "machine",
     "text": "**服务的引用保持原有形式。** 短形式列出模型名称（`models: [llm]`）；长形式将每个模型映射到 `endpoint_var` 和 `model_var`，即接收模型运行器地址和模型标识符的变量名。两种形式都按片段使用的形式和顺序写出，并随其服务一起携带。长形式未指定变量名时，由 Compose 在运行文件时为其命名。"
   },
+  "b8995202e958005e": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "abbd79b31b5b2a1e",
+      "reviewed": false
+    },
+    "srcHash": "b8995202e958005e",
+    "status": "machine",
+    "text": "`aggregate.yaml`——每个资源一个条目，按其逻辑 ID 命名："
+  },
   "b89e5cd1e7efd11d": {
     "at": "2026-11-12T07:54:52.875Z",
     "job": "session-0003-20261112075452",
@@ -142830,6 +143586,17 @@
     "srcHash": "b8c84a712e95edf7",
     "status": "machine",
     "text": "[`../examples/policy-data-class-route/`](../examples/policy-data-class-route/README.md) — 一条针对路由的 `ir-verdict` 规则，分别为 Rego 引擎、CEL 引擎以及参考适配器 guest 背后的 OPA 编写，每个引擎通过一个 `--config` 文件按构建挂载，并附有一个脚本，检查三者在每个 Release 上得出相同的结果。"
+  },
+  "b8ca81b7ee8a859d": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "revision": {
+      "from": "0e20f599e0cc826d",
+      "reviewed": false
+    },
+    "srcHash": "b8ca81b7ee8a859d",
+    "status": "machine",
+    "text": "并写入 `release.yaml`，只改动那一行，即 `size: \"50Gi\"`；你写在它旁边的值保持不变，`import-answers.yaml` 中的答案（`--sync` 像导入一样读取它们）也保留在 Release 中。源文件未改动的部分会保持磁盘上的现状，无论是否被编辑过；如果源文件修改了你编辑过的部分，它会停止、指明该部分且不写入任何内容，由你手动协调。[aggrega import](../../language-reference/cli/aggrega-import.md) 完整描述了这些规则和所有标志。"
   },
   "b8d04f1d1b4a05dd": {
     "at": "2026-10-22T03:00:38.891470+00:00",
@@ -143528,6 +144295,13 @@
     "srcHash": "b9be74d6e6ef1f2d",
     "status": "machine",
     "text": "**问题：**在微服务之间手动串联 IP 地址、数据库连接字符串（DSN）和网络端口，会造成脆弱且与环境绑定的架构。虽然组织目前用复杂的变量覆盖层、Kustomize 补丁或重复的部署脚本来应对这些变化，但在把工作负载从本地笔记本推进到生产云时，维护这套手工翻译逻辑会带来显著的运维摩擦和认知负担。"
+  },
+  "b9c2f0ccc7e58726": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "b9c2f0ccc7e58726",
+    "status": "machine",
+    "text": "构建出的模板是一个新堆栈，而不是模板已更改的源堆栈。CloudFormation 通过逻辑 ID 在多次更新之间识别资源，因此若把构建出的模板作为源所部署堆栈的更新来部署，会替换构建写出的逻辑 ID 与源不同的每个资源，而类型已变化的资源（如函数的资源）同样会被替换。这里的四个逻辑 ID 保留了源所写的名称，这是此模板名称的一个特性，而不是承诺：若某个实例名称折叠为单词后与源所用的 ID 不同，草稿会在该实例上方的注释中说明。请将构建出的模板作为独立的堆栈来部署，或先把更新作为变更集进行预览。"
   },
   "b9c3ec81670751cf": {
     "at": "2026-10-22T02:18:58.122887+00:00",
@@ -146561,6 +147335,13 @@
     "srcHash": "bd97807f789931b2",
     "status": "machine",
     "text": "`binding` 有三种取值，第三种并不是第二种的变体："
+  },
+  "bd98389b6923fcc1": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "bd98389b6923fcc1",
+    "status": "machine",
+    "text": "**另一个堆栈的导出值。** 实例的子网组和安全组来自模板中不包含的某个堆栈的导出值。草稿以读取它们的内置函数来承载它们，而导出它们的堆栈必须存在于本堆栈的部署位置。"
   },
   "bd98af282c77529e": {
     "at": "2026-10-22T04:31:59.273856+00:00",
@@ -152413,6 +153194,13 @@
     "status": "machine",
     "text": "元数据信封"
   },
+  "c4dfccfa4dc67f1a": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "srcHash": "c4dfccfa4dc67f1a",
+    "status": "machine",
+    "text": "导入通过 `AWSTemplateFormatVersion` 行，或通过 `Resources` 旁边的 `Transform` 来识别模板，没有声明版本行的 SAM 模板就是这样被识别的；它将模板读取为使用简写内置函数 `!Ref`、`!GetAtt`、`!ImportValue` 等的 YAML，或读取为 JSON。它会把每个资源与工作区目录中的 Components 进行比对，目录的读取方式如[导入如何运行](README.md#how-an-import-runs)所述；它不会读取任何 AWS 账户：模板在部署时计算的值，例如 `Fn::ImportValue`，会按计算它的内置函数原样带入，绝不会去查询。"
+  },
   "c4dfe68c20db31de": {
     "at": "2026-10-22T05:25:45.661574+00:00",
     "job": "msgbatch_01GK3s5ypk3MzMWPEKha5JkC",
@@ -153976,6 +154764,13 @@
     "status": "machine",
     "text": "`E0258` 已停用：现在没有任何内容报告它，且该编号永远不会分配给其他条件。此编号所指的条件已被撤销，没有任何构建会报告它。"
   },
+  "c71c70a3d5f9c9a5": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "c71c70a3d5f9c9a5",
+    "status": "machine",
+    "text": "CloudFormation 导入器"
+  },
   "c71de7172d3b699e": {
     "at": "2026-10-22T02:02:14.297198+00:00",
     "job": "msgbatch_016CHyieYQChUE1r8UVGktgV",
@@ -154662,6 +155457,13 @@
     "status": "machine",
     "text": "**地址路径中的密钥。** 如果服务器从路径而不是查询字符串中读取密钥，则工具的地址是去掉路径中该部分后的地址，而 Secret 保存完整地址。"
   },
+  "c7d970a9e70fe2f9": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "c7d970a9e70fe2f9",
+    "status": "machine",
+    "text": "由某一行映射的实例在凭证槽位读取的 Secrets Manager 机密不是独立的实例，而是作为该槽位接纳的 Feature 被附加。由 Secrets Manager 生成的机密，在读取它的第一个实例上是 `core/random-password`，带有其键、长度、标点和名称；在其他每个实例上则是指名第一个实例机密的 `core/referenced-secret`；持有模板所写值的机密在每个读取方上是 `core/referenced-secret`，其 `origin` 为该机密的名称，其值永远不会被写出。第二个读取方的 Recipe 在该槽位只接受 `core/random-password`，它会在该槽位处中止构建，决定中指明修复办法，即它自己的 `core/random-password`。根据模板起草的读取方不是由某行映射的实例：它会以 `credential-flow` 发出警告，为它起草的 Recipe 把该属性读作机密。"
+  },
   "c7dda195c02b2ef1": {
     "at": "2026-10-22T05:25:45.661574+00:00",
     "job": "msgbatch_01GK3s5ypk3MzMWPEKha5JkC",
@@ -154707,6 +155509,13 @@
     "srcHash": "c7e16920d6597d5b",
     "status": "machine",
     "text": "**[cloudformation-rds-stack](cloudformation-rds-stack/)** —— 一个托管数据库\n  及读取它的应用，组装成 AWS CloudFormation 栈模板，其中有**两个自带资源的附加项**：数据库上的一个 component 作用域告警，以及一个覆盖整个边界的共享设置参数。展示附加项的资源在组装后的栈中落在何处，以及两部分如何按不同规则命名——资源逻辑 ID 来自附加项自身的 Recipe，而输出则按宿主 component 命名。同一意图既可构建为一个栈，也可构建为两个栈，因此应用对数据库的引用在第一种情况下是同一模板内的引用，在第二种情况下是按名称读回的导出值。第三个 release 会停止：它把告警两次附加到同一个 component 上，构建会指出发生冲突的两端，以及它们落入了栈的两个命名空间中的哪一个。"
+  },
+  "c7e85ffe71685bcc": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "c7e85ffe71685bcc",
+    "status": "machine",
+    "text": "函数的变量来自连接：`ORDERS_DB_HOST` 读取实例的 `host`，`EXPORT_BUCKET` 读取存储桶的 `bucket`，二者都通过连接上的 `inject` 块，函数的 `values.runtime` 则携带模板的 `Runtime`。在 Release 中，函数的条目在 `infra.overrides` 下保存模板所写的角色和超时，两个答案位于说明它们留给 Release 的注释之下：`infra.image` 和存储桶的 `infra.region`。"
   },
   "c7e9289c9b933493": {
     "at": "2026-11-01T00:51:57.735Z",
@@ -155005,6 +155814,17 @@
     "status": "machine",
     "text": "`release-negative-name-collision.yaml` 与 `aggregate-name-collision.yaml` — **预期会失败。** 两个 component 的实例 ID 会变成同一个符号名称。"
   },
+  "c83a523f1b64a819": {
+    "at": "2026-11-27T11:10:15.676Z",
+    "job": "session-0001-20261127111015",
+    "revision": {
+      "from": "a8be221e7a6b3cdc",
+      "reviewed": false
+    },
+    "srcHash": "c83a523f1b64a819",
+    "status": "machine",
+    "text": "**格式是一种能力，而非编译器特性。** 导入器将其处理的格式作为能力进行声明——`import:langflow`、`import:flowise`、`import:n8n`、`import:mcp`、`import:compose`、`import:dify`、`import:crewai`、`import:langgraph`、`import:google-adk`、`import:agent-framework`、`import:arm`、`import:cloudformation` 等——宿主按请求的格式解析出导入器，运行它，并取回它起草的实体。这与解析器插槽通过 `parse:<format>` 采用的模型相同，即即插即用、按能力声明：编译器核心不持有内置的可导入格式列表，因此支持一种新格式只需发布一个声明该格式的导入器插件，而无需发布核心版本。"
+  },
   "c83d4cb3d3e300c7": {
     "at": "2026-10-22T01:28:14.340357+00:00",
     "job": "msgbatch_01VgMDjmtoUBcnFhMoL2dHBt",
@@ -155064,6 +155884,24 @@
     "srcHash": "c84da650eb842acb",
     "status": "machine",
     "text": "**错误形态。** 该层的 schema 验证错误遵循第 2 层的形态——实体、路径（注解键加子键路由）、约束详情。侧与支柱的划分违规以及路由歧义失败归属于编写该注解值的文档，因此由 Aggregate 携带的错误以 `[DEVELOPER_ERROR]` 标头开始，由 Release 携带的错误以 `[OPS_ERROR]` 标头开始，两者都会指明注解键、所路由的支柱、编写侧以及源位置。"
+  },
+  "c84dad9c47615ddf": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "c84dad9c47615ddf",
+    "status": "machine",
+    "text": "示例保留了两项都已回答的文件，镜像地址是你构建并推送的镜像的占位符："
+  },
+  "c84fc33305f1be05": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "revision": {
+      "from": "c998856323fd5b64",
+      "reviewed": false
+    },
+    "srcHash": "c84fc33305f1be05",
+    "status": "machine",
+    "text": "**草稿不放置的值。** Release 中每个条目的注释都会列出草稿不放置的属性，这样模板的设置会被明确说明，而不是被悄悄丢弃。如果 Component 为其中某项提供了位置，就由你来写入。"
   },
   "c85292f872b6e400": {
     "at": "2026-11-17T13:32:02.402Z",
@@ -160596,6 +161434,17 @@
     "status": "machine",
     "text": "示例 9：人在回路——审批关卡"
   },
+  "cf0b918a997c99ee": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "revision": {
+      "from": "1543a539f3f0cb35",
+      "reviewed": false
+    },
+    "srcHash": "cf0b918a997c99ee",
+    "status": "machine",
+    "text": "目标"
+  },
   "cf0dfc584a94475a": {
     "at": "2026-10-22T05:25:45.661574+00:00",
     "job": "msgbatch_01GK3s5ypk3MzMWPEKha5JkC",
@@ -161959,6 +162808,13 @@
     "status": "machine",
     "text": "**`aggrega` 在终端上打印的代码是短代码，而不是这个代码。** 一条中止诊断以一个方括号头部开头，其中携带条件的短代码，若该次出现有类别，则类别位于其旁——`[DEVELOPER_ERROR E0007]`；若条件由插件引发、代码由引发它的插件限定，则为 `[TRANSLATION_ERROR provider/example:1.0.0/E0007]`；若该失败没有可引导你去的关注方，则为 `[E0007]`——随后是源位置以及 [fatal-halts.md](./fatal-halts.md) 中收录的消息文本。描述性代码用文字命名条件，对于该位置而言过宽：对于最长的条件，它会在消息开始之前就占满一个窄终端，这正是第二个紧凑标识符存在的全部原因。因此，当你手头只有打印输出时，应以短代码为依据，它可在本页下方的[所有条件的表格](#every-condition-by-short-code)中解析：从一个可以在电话中读出的编号，你就能找到该条件、其访问器及其消息文本。`aggrega explain <code>` 在终端中完成这一解析——它接受条件的任一代码，打印该条件以及记录编写修复方法的条目，详见 [aggrega explain](../cli/aggrega-explain.md)。若要依据措辞而非标识符排查，仍可使用 [fatal-halts.md](./fatal-halts.md) 中以消息为键的视图。"
   },
+  "d0b790898c32addc": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "d0b790898c32addc",
+    "status": "machine",
+    "text": "内置函数"
+  },
   "d0bac0e3b3e7a228": {
     "at": "2026-10-22T08:23:20.000561+00:00",
     "job": "msgbatch_01HzD7wD8iu4mXKJLFLJkdaf",
@@ -162007,6 +162863,13 @@
     "srcHash": "d0bf0d632cf88854",
     "status": "machine",
     "text": "[model-server-caller-allowlist](model-server-caller-allowlist/README.md)（`start`）— 在集群中运行的模型服务器会应答任何能访问其地址的调用方。"
+  },
+  "d0c0fe6d7cca277f": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "d0c0fe6d7cca277f",
+    "status": "machine",
+    "text": "草拟的 Release 可原样验证并构建："
   },
   "d0c12de9e768d6f9": {
     "at": "2026-10-22T03:00:38.891470+00:00",
@@ -162986,6 +163849,17 @@
     "status": "machine",
     "text": "闭包所达到的插件。"
   },
+  "d1d9057397e95e97": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "revision": {
+      "from": "c0851b1e7a977569",
+      "reviewed": false
+    },
+    "srcHash": "d1d9057397e95e97",
+    "status": "machine",
+    "text": "它读取记录所保存的目标 `cloudformation`，并且只修改导入写入的内容。在 `template.yaml` 中，实例的 `AllocatedStorage` 从 `\"20\"` 变为 `\"50\"` 后，导入会输出："
+  },
   "d1de8b6dad8233ae": {
     "at": "2026-11-11T02:35:48.230Z",
     "job": "session-0002-20261111023548",
@@ -163375,6 +164249,13 @@
     "srcHash": "d257f534df2f9b48",
     "status": "machine",
     "text": "输出的消息。先给出状况，然后是每个引用：所在模板、引用的资源、引用方式，以及以模板根开始的路径表示的位置："
+  },
+  "d2590dffee2322d5": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "d2590dffee2322d5",
+    "status": "machine",
+    "text": "表中的一行把资源类型映射到代表它的目录 Component，以及实现它的 `cloudformation` 能力的 Recipe。这些行由 hub 的 `cloudformation` Recipes 生成——每个 Recipe 所写的资源、它连同标签一起实现的 Component，以及 Recipe 的文本对属性去向的说明（既针对资源本身，也针对作为其一部分读取的资源）——并在 Recipe 的文本未作说明之处手工补全。SAM 的无服务器类型以及运行 Redis 的缓存集群的行，源自它们所部署成的类型的行。导入器的 Plugin 实体在其描述中写明其表所读取的 hub 修订版本，因此之后加入 hub 的 Recipe 会由导入器的后续版本映射，而没有任何行映射的类型，则如 [由模板起草](#drafted-from-the-template) 所述，根据模板起草。"
   },
   "d25aa94afc721fe0": {
     "at": "2026-10-22T02:13:05.447791+00:00",
@@ -166615,6 +167496,13 @@
     "status": "machine",
     "text": "任何依赖运行时状态的内容都表示为一个**确定性指针字符串**——稳定的 DNS 名称、Terraform 插值字符串、CloudFormation 资源引用——由 Ops Recipe 提供。编译器原样传递该指针而不解析它。最终的物理数据由运行时环境（集群、IaC 状态管理器）解析。"
   },
+  "d6d072bfebd27b26": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "d6d072bfebd27b26",
+    "status": "machine",
+    "text": "逻辑 ID 会变成实例的名称，使用小写并以连字符连接，`OrdersDb` 变为 `orders-db`；构建出的堆栈再次根据实例的名称为资源命名，使用首字母大写的单词，因此两者在这里一致。Component 从模板获取的值是 `values`：数据库 `orders` 及其用户 `orders_app`。配置集是导入起草的类型的 Component，即 `imported/component/aws-ses-configurationset`，其 `name` 由模板给出。"
+  },
   "d6d08a13a5e819ab": {
     "at": "2026-10-22T05:14:14.914265+00:00",
     "job": "msgbatch_01SJr5F7Uh6g5vmdkzNw4vuV",
@@ -167777,6 +168665,13 @@
     "srcHash": "d86236ccfa6427cc",
     "status": "machine",
     "text": "**修复方法：**从 Recipe 的 `artifacts:` 输入中，以卷所引用的名称输出该文件——两者按该名称匹配，因此卷所请求的与 Recipe 输出的不一致是常见原因。如果内容本应来自其他地方，卷就不是合适的机制：属于环境变量的值应放到环境中。"
+  },
+  "d862b29ad73fd2a1": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "d862b29ad73fd2a1",
+    "status": "machine",
+    "text": "CloudFormation 部署方式与书写内容不同的模板，会以 `source-refused` 被拒绝，并指明转换或调用，以及模板书写它的位置：`AWS::Include`、`AWS::CodeDeployBlueGreen`、账户的宏（无论是在 `Transform` 下声明的，还是通过 `Fn::Transform` 调用的），以及语言扩展的循环，即以 `Fn::ForEach` 开头的键，其各项只有在 CloudFormation 求值之后才能知晓。消息会指向 CloudFormation 为已部署堆栈写出的已处理模板，即 `aws cloudformation get-template --template-stage Processed`，导入会读取它。AWS Serverless Application Model 的转换、未书写循环时的 `AWS::LanguageExtensions`、Secrets Manager 的转换，以及 `AWS::ServiceCatalog`，都按模板所写的内容读取。"
   },
   "d8630cd777ca8529": {
     "at": "2026-10-22T01:28:14.340357+00:00",
@@ -170127,6 +171022,13 @@
     "status": "machine",
     "text": "在文档仓库的检出中（它包含由 `aggrega draft --example` 写出的副本所不具备的共享构建辅助脚本），`./check.sh` 会构建全部六个 Releases 并检查每个结果。它为每个 Release 打印一行，并且仅当每个都按本页所述结束时才以 0 退出："
   },
+  "db60c08142eba313": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "db60c08142eba313",
+    "status": "machine",
+    "text": "针对把一个参数与字面值比较的条件的 `Fn::If`，是由该参数的值所选中的分支；参数文件未给出值时则取其默认值，并且导入会以 `value-not-carried` 发出警告，指明被省略的分支以及模板写出该分支的位置。"
+  },
   "db669af634b75c7f": {
     "at": "2026-10-22T01:39:34.791258+00:00",
     "job": "msgbatch_01NzZHjUiYAJW3BfQRFzEVzQ",
@@ -170516,6 +171418,13 @@
     "srcHash": "dbb6d031ba2a3eff",
     "status": "machine",
     "text": "**格式是一种能力，而非编译器特性。** 导入器将其处理的格式作为能力进行声明——`import:langflow`、`import:flowise`、`import:n8n`、`import:mcp`、`import:compose`、`import:dify`、`import:crewai`、`import:langgraph`、`import:google-adk`、`import:agent-framework` 等——宿主按请求的格式解析出导入器，运行它，并取回它起草的实体。这与解析器插槽通过 `parse:<format>` 采用的模型相同，即即插即用、按能力声明：编译器核心不持有内置的可导入格式列表，因此支持一种新格式只需发布一个声明该格式的导入器插件，而无需发布核心版本。"
+  },
+  "dbba6a7eefedfb87": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "dbba6a7eefedfb87",
+    "status": "machine",
+    "text": "SAM 项目把模板保存在 `template.yaml`。运行 `sam build` 之后，项目中还会有 `.aws-sam/build/template.yaml`，这是 SAM 针对其构建的代码重写的模板。导入项目文件夹会同时读取两者，而由于两者都没有指明对方，导入会停止并指明这两个模板："
   },
   "dbbd5804ddfe1be1": {
     "at": "2026-10-22T02:13:05.447791+00:00",
@@ -171954,6 +172863,13 @@
     "status": "machine",
     "text": "**`admitted_sources` 中的某个来源同时指定了地址范围和 pod，\n  或两者都未指定。**"
   },
+  "dd6ed332fe2ff9a9": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "dd6ed332fe2ff9a9",
+    "status": "machine",
+    "text": "类型为 `AWS::CloudFormation::Stack` 且 `TemplateURL` 为相对路径的资源，以及 `Location` 为相对路径的 `AWS::Serverless::Application`，会部署所导入目录中的一个模板，导入器把它读作该模板的资源，因此草稿将它们作为一个堆栈部署。每个这样的资源都是 Aggregate 的资源，其逻辑 ID 是部署它的资源的 ID 加上它自己的 ID，因此堆栈 `Database` 的 `OrdersDb` 就是实例 `database-orders-db`；它的参数读取部署它的资源提供的值，模板的输出则在部署它的资源的输出所在之处读取。部署它的资源本身不会被起草为实例。链接只在所导入的目录内跟随：通过 URL、通过离开该目录的路径或通过模板计算出的值链接的模板，以及通过 ID 定位的应用，不会被读取，导入会给出 `linked-source-not-read` 警告并指明资源和原因，该资源会被起草为独立的资源，它所读取模板的每个输出，都按 CloudFormation 在堆栈部署时求值的文本携带。部署其他模板的嵌套模板按同样方式读取；链接了上层已在部署的模板（无论直接还是经由其他模板）的模板不会被再次读取，导入会给出 `linked-source-not-read` 警告，并按所写内容起草该资源。一次导入的嵌套堆栈最多部署其所读取的 10000 个资源，超出该上限的堆栈会在 `resource-not-carried` 下按所写内容起草。"
+  },
   "dd74aedce7fc3918": {
     "at": "2026-10-22T05:14:14.914265+00:00",
     "job": "msgbatch_01SJr5F7Uh6g5vmdkzNw4vuV",
@@ -172595,6 +173511,13 @@
     "srcHash": "de1412bd91446aa4",
     "status": "machine",
     "text": "每个目标都是一个 Release，每次运行构建一个；pull 写入构建所读取的锁文件。先构建 Docker Compose——下文每个目标的章节给出各自的命令："
+  },
+  "de146f3a44f46e00": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "de146f3a44f46e00",
+    "status": "machine",
+    "text": "机密通过引用附加，绝不会被写出。某个行所映射的实例在凭据槽位读取的模板机密，会成为附件（[上文](#folding-and-attachments)）；已起草的读取方会以 `credential-flow` 警告，而整段是读取 Secrets Manager 或 Systems Manager `SecureString` 的动态引用的文本，会被读作它所指名的机密。模板或参数文件为凭据槽位持有的字面量，由 `empty_credentials` 设置判定，并在一条从不显示它的警告中指名。`NoEcho` 参数以及指名它的文本绝不会写成值，导入会对包含它的值以 `value-not-carried` 发出警告。已映射的 RDS 实例的 `MasterUserPassword` 会列在 Release 的注释所说草稿不放置的属性之中，而由模板起草的资源所读取的密码，仍是已起草的 Recipe 的模板的部署时参数，由注释指明，供你在部署模板时传入。"
   },
   "de1484b7f0d73144": {
     "at": "2026-10-22T04:56:15.693842+00:00",
@@ -175067,6 +175990,13 @@
     "status": "machine",
     "text": "[Features and Policies](examples/03-features-and-policies.md) —— 示例 7 至 10：附加一个在 AI 网关上屏蔽敏感文本的 Feature、Duck-Typing 标签结合语义选择器与互操作性约束、Human-in-the-Loop 审批关卡、可编程策略——标签转换与图裁决。"
   },
+  "e0d78cba87f64582": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "e0d78cba87f64582",
+    "status": "machine",
+    "text": "因此，你导入的目录是父模板以及其 `TemplateURL` 所指明的每个子模板的共同祖先。父模板通过 `../shared/database.yaml` 到达的模板位于父模板文件夹旁边，所以导入时要给出同时包含二者的文件夹。目录下的每个模板都会交给 importer，根是没有其他模板指明的那一个。如果有两个模板都没有被其他模板指明，就没有唯一的根，导入会停止，并指明这两个模板，以及用于选定其一的设置："
+  },
   "e0d8849e7d6651ae": {
     "at": "2026-10-30T01:14:26.544Z",
     "job": "session-0044-20261030011426",
@@ -175675,6 +176605,13 @@
     "srcHash": "e1aa973c38bbfc0c",
     "status": "machine",
     "text": "共享的 Aggregate"
+  },
+  "e1aa9aa90bdd8bce": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "e1aa9aa90bdd8bce",
+    "status": "machine",
+    "text": "模板的每个内置函数、动态引用和条件都会被降级为核心读取的值："
   },
   "e1ad9b8ac4fc873b": {
     "at": "2026-10-22T04:56:15.693842+00:00",
@@ -177106,6 +178043,13 @@
     "status": "machine",
     "text": "`.boundary.path` — 该边界求值后的 `directory:` 路径（取代 `.context.instance_id`）。"
   },
+  "e3704433d6696919": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "e3704433d6696919",
+    "status": "machine",
+    "text": "模板将该函数写为 `AWS::Serverless::Function`，内存为 512 MB，而条目中是 `AWS::Lambda::Function`，内存为 128：函数由 Recipe 写出，因此模板中的 `MemorySize`、`Handler` 和 `CodeUri`（这些是包自身的设置）不在其中，Release 的注释将它们列在草稿未放置的属性之中。`Runtime` 以变量 `FUNCTION_RUNTIME` 的形式到达函数，这是 Component 的 `runtime` 值默认使用的名称。存储桶的版本控制处于同样的情形：其条目上方的注释列出了 `Properties.VersioningConfiguration`，下方的条目包含 Recipe 的公开访问和所有权设置以及名称，而不是模板的版本控制："
+  },
   "e3741548f2549c18": {
     "at": "2026-10-22T04:31:59.273856+00:00",
     "job": "msgbatch_01V4iinZ1EB2Yt7N23KCFLbG",
@@ -177601,6 +178545,13 @@
     "status": "machine",
     "text": "**如何修复：**将其报告给提供该 provider 的插件的发布者，并指明消息所标识的组件。provider 应履行的义务载于插件契约的[省略已渲染单元](../plugins/plugin-contract.md#leaving-rendered-units-out)一节。"
   },
+  "e4217fb304c42f2c": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "srcHash": "e4217fb304c42f2c",
+    "status": "machine",
+    "text": "导入 CloudFormation 或 SAM 模板"
+  },
   "e4246a830cf74474": {
     "at": "2026-10-29T23:55:51.039Z",
     "job": "session-0034-20261029235551",
@@ -178076,6 +179027,13 @@
     "srcHash": "e4bb74c031051b0c",
     "status": "machine",
     "text": "检查和管理工作区配置"
+  },
+  "e4be90ad083364c0": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "srcHash": "e4be90ad083364c0",
+    "status": "machine",
+    "text": "CloudFormation 和 SAM"
   },
   "e4bea43fb75a1715": {
     "at": "2026-10-22T03:12:40.354254+00:00",
@@ -179362,6 +180320,13 @@
     "status": "machine",
     "text": "**不支持客户端代理：**Aggrega 严格来说是后端基础设施编译器。它无法为完全在最终用户的 Chrome 浏览器或移动边缘设备中运行的非托管 AI 模型生成配置。"
   },
+  "e6584fe47aef2837": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "e6584fe47aef2837",
+    "status": "machine",
+    "text": "SAM 项目"
+  },
   "e659851978dff04c": {
     "at": "2026-11-14T10:24:10.503Z",
     "job": "session-0020-20261114102410",
@@ -180071,6 +181036,13 @@
     "srcHash": "e75d93e15bbf475c",
     "status": "machine",
     "text": "**(D) 动态业务上下文（级联注解）**\n`labels` 定义不可变的目录 DNA，而动态业务上下文（如 SOC2 审计范围划定或 FinOps 成本跟踪）则随部署应用的人和运行位置而变化。这些上下文由 **Annotations** 管控，它们由开发者的 `subsystems`、运维的 `Release` 边界或治理 `label-transform` 自动标记器动态注入。"
+  },
+  "e762241b9141f20f": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "e762241b9141f20f",
+    "status": "machine",
+    "text": "草稿将其作为 Component 的资源，会获得导入根据其类型选择的名称：配置集对应 `imported/component/aws-ses-configurationset`。如果工作区的某个目录文件夹或 hub 中已经存在同名的 Component，且并非本次导入起草，导入不会覆盖它，也不会猜测。它会扣留该资源，既不起草也不引用，并给出警告。在第一次导入把 Component 写入工作区的 `catalog` 文件夹之后，用 `--output-dir second` 把示例第二次导入到同一工作区的另一个文件夹，会显示："
   },
   "e76313afe98b51f6": {
     "at": "2026-10-29T23:15:21.899Z",
@@ -182961,6 +183933,13 @@
     "srcHash": "eb607f98824ee02d",
     "status": "machine",
     "text": "plugin `\"<reference>\"` is not on this machine: the binary does not carry its module, no catalog folder holds its Plugin entity and the content cache a pull fetches into does not hold it: plugin artifact not found on this machine（该插件不在本机上：二进制文件未携带其模块，没有任何目录文件夹持有其 Plugin 实体，拉取所写入的内容缓存中也没有它：在本机上找不到插件制品）"
+  },
+  "eb630e478319d31e": {
+    "at": "2026-11-27T12:33:25.624Z",
+    "job": "session-0017-20261127123325",
+    "srcHash": "eb630e478319d31e",
+    "status": "machine",
+    "text": "**作为源的模板读取的内容。** YAML 模板按 CloudFormation 的读取方式读取。简写形式会被读取为它所指的内置函数，包括写在映射上的简写，例如写在 `Fn::Sub` 映射上的 `!Base64`；`!Condition`、`!Transform` 和 `!GetStackOutput` 分别被读取为 `Condition`、`Fn::Transform` 和 `Fn::GetStackOutput`。带引号的 `\"!Ref X\"` 仍是文本。指向带有简写形式的节点的别名，会被读取为该简写形式。不带引号的日期，例如 `2010-09-09`，仍是模板所写的文本。在展开后会超出读取器所复制范围的位置被别名引用的简写形式，同样会被拒绝。在自身内容内部被别名引用的锚点会被拒绝，消息会指明该锚点，因为文档将无限展开。JSON 模板按其所写的原样读取。这些拒绝中的每一种都会中止构建，而该模板的导入会以 `parse-failed` 中止。"
   },
   "eb6458486c77efe1": {
     "at": "2026-10-30T04:21:50.177Z",
@@ -186806,6 +187785,20 @@
     "status": "machine",
     "text": "构建两次，两棵输出树恰好在这三个值上不同。普通构建只渲染每个 component 一次，因此会写出它碰巧生成的密钥而不会察觉；正是这项检查让差异变得可见。\n如果应用该文件，它会替换运维人员创建的 Secret。"
   },
+  "f00ee78746490ad3": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "f00ee78746490ad3",
+    "status": "machine",
+    "text": "从属于底层的资源读取的值是指针，`Ref` 和 `Fn::GetAtt` 都不能指名构建所写入的堆栈中不包含的资源。读取它的实例的键留给[答案文件](../import-answers.md)，键上方的注释指明该资源，Release 的条目会说明每个这样留下的键。从另一个堆栈的导出读取的值，以读取它的 `Fn::ImportValue` 原样携带。"
+  },
+  "f0106fc8c0d41d28": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "srcHash": "f0106fc8c0d41d28",
+    "status": "machine",
+    "text": "`template.yaml` 是一个用 YAML 编写的 CloudFormation 模板，使用简写的内置函数形式。它声明了 SAM 转换和四个资源：一个写成 `AWS::Serverless::Function` 的函数，其代码是 `src` 中的一个 `.zip` 包，并带有它运行时所用的角色；一个存储桶；一个 RDS 上的 PostgreSQL 实例，它从另一个堆栈的导出值中获取子网组和安全组；以及一个用于 Amazon SES 的配置集。函数通过其环境读取存储桶的名称和实例的地址："
+  },
   "f0114aa947c27ee8": {
     "at": "2026-10-17T20:18:43.436Z",
     "job": "8d592c9c4a6c",
@@ -187238,6 +188231,13 @@
     "srcHash": "f07e77f51b0c5f27",
     "status": "machine",
     "text": "`web-server`（通过被渲染的 component 间接引用）—— **kebab-case**。Aggregate 中由用户编写的实例名；开发者选择了连字符形式。同样也可以是 `web_server`（snake_case）；按照实例名模式，两者均有效。"
+  },
+  "f07f62d5ea08de74": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "f07f62d5ea08de74",
+    "status": "machine",
+    "text": "实例的键由其逻辑 ID 的各个单词构成，因此 `OrdersDb` 对应 `orders-db`。当构建所写入的堆栈对某个资源的命名不同于模板时——Recipe `sqs` 把其实例 `queue` 的队列 `Queue` 命名为 `QueueQueue`——，实例上方的注释会说明这一点，因为更新由模板部署的堆栈会替换该资源。"
   },
   "f080d1285f0c33f9": {
     "at": "2026-11-08T10:48:22.903Z",
@@ -188142,6 +189142,13 @@
     "status": "machine",
     "text": "什么会停止服务器"
   },
+  "f1a926cf7e8635b0": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "f1a926cf7e8635b0",
+    "status": "machine",
+    "text": "SAM 转换下的模板按该转换的读取方式读取，每个无服务器资源保持其类型。模板所声明的 `Globals` 会在读取其任何值之前，按转换合并它们的方式合并到其所指明类型的每个资源中，且只合并转换从 `Globals` 读取的属性。无服务器函数或状态机的事件，以及连接器（无论是 `AWS::Serverless::Connector` 还是写在资源 `Connectors` 下的连接器），都被读作依赖：函数依赖于其消息或记录调用它的资源，事件所经过的 API 依赖于函数，连接器的源依赖于它的目标。每一项都被排除在草稿之外，并在 `resource-not-carried` 下报告，指明堆栈部署时 SAM 为它写出的内容，因为草稿中没有任何实例会写出该内容；未指明 API 的事件表示 SAM 会自行创建一个。已映射的函数不接受 `AutoPublishAlias`、`DeploymentPreference`、`Policies`、`InlineCode` 和 `CodeUri`：每一项都会以 `value-not-carried` 报告，指明 SAM 为它写出的内容以及修复办法。无服务器资源所写的或从 `Globals` 获取的其他所有属性都会保留。代码为 `.zip` 包的函数会在不含该包的情况下被起草，导入给出 `value-not-carried` 警告，并仍欠着函数的 Recipe 所运行的容器镜像，正如演练所展示的那样。"
+  },
   "f1b13073cef51572": {
     "at": "2026-10-22T02:13:05.447791+00:00",
     "job": "msgbatch_01EP4VHoVp3GUUNothAVw7Eq",
@@ -188785,6 +189792,13 @@
     "srcHash": "f29f8a4ca09cf633",
     "status": "machine",
     "text": "A component the composition holds is placed in no boundary（组合中的某个组件未放入任何边界）"
+  },
+  "f2a23b0bc747ee30": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "f2a23b0bc747ee30",
+    "status": "machine",
+    "text": "导入读取该文件，把两个答案写入 Release，然后继续进行拉取；上面引用的那次运行就是这次运行。之后的导入和 `--sync` 读取同一个文件，因此答案只需给出一次。[导入答案文件](../../language-reference/import-answers.md)对它有完整说明。"
   },
   "f2a50a2d8c207d5a": {
     "at": "2026-11-10T00:52:32.955Z",
@@ -191944,6 +192958,13 @@
     "status": "machine",
     "text": "宿主注册的命令动词，即操作者调用的 `aggrega <name>` 令牌，也是宿主在调用时传给插件的区分符，使支撑多个命令的单个插件能够根据被调用的命令进行路由。"
   },
+  "f65d547eccfbfc44": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "f65d547eccfbfc44",
+    "status": "machine",
+    "text": "实例读入某个 `values` 键的模板参数，是 Aggregate 的一个参数，声明在 `spec.parameters` 下，带有模板给它的类型、描述、允许值、范围和字面默认值，参数文件中的值取代默认值的位置。供给某个 `infra` 或 `infra.overrides` 键的参数，会作为其值写入 Release 的条目，即参数文件中的值，否则是模板的字面默认值；或者该键留给答案文件，由注释指明参数及原因。值为 `NoEcho` 的参数绝不会写成值，其默认值同样不会。模板没有给出的 Component 必填值——例如证书的域名——会成为 Aggregate 的字符串参数，在 Release 中留空；函数的容器镜像和存储桶的区域，是 hub 的 Recipes 所要求而模板从不声明的，留给答案文件。根模板的每个输出都在 Aggregate 的头部指明，附上携带它的实例和 `provides` 键，或注明无人携带；输出的 `Export` 不会被导出。"
+  },
   "f6610da9749547f7": {
     "at": "2026-11-21T04:28:13.516Z",
     "job": "session-0004-20261121042813",
@@ -192782,6 +193803,13 @@
     "status": "machine",
     "text": "`catalog`——从已配置的目录（catalog）目录中解析出的实体。在此列表中 `file` 为空，`name` 即完整地址。之所以为空，是因为列表报告的是目录查找所枚举的内容，即一个标识而非一个文档，所以该条目没有可报告的路径——并不是因为其所在位置而隐瞒了路径。如需该文档，请用同一名称请求 `aggrega/entityDefinition`：该请求会解析实体，并按照[上述规则](#how-a-reported-path-is-spelled)报告其 `file`，因此位于工作区根目录之外的目录（catalog）目录在那里以绝对路径指称。`name` 本来就是 Aggregate、Recipe 和目录查找共同使用的坐标。"
   },
+  "f74ecabcd29b1328": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "f74ecabcd29b1328",
+    "status": "machine",
+    "text": "一个模板可以通过 `AWS::CloudFormation::Stack` 资源部署另一个模板，该资源的 `TemplateURL` 以相对路径指明旁边的一个文件。导入会读取被导入目录内的子模板：它从一个模板（根）开始，读取根所指明的每个模板，并把所有这些模板的资源起草为一个 Aggregate。"
+  },
   "f74fcfbb888da7ff": {
     "at": "2026-11-01T19:00:07.009Z",
     "job": "session-0010-20261101190007",
@@ -193456,6 +194484,13 @@
     "srcHash": "f83bb58fe4dc2752",
     "status": "machine",
     "text": "随后编译器渲染 `my-agent` 的 Recipe。其 `.context.uses` 管道携带 Oracle 节点的 `provides`，inject 契约已依据它们解析出 `ORACLE_DSN`。"
+  },
+  "f83f37ecbddde2de": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "f83f37ecbddde2de",
+    "status": "machine",
+    "text": "嵌套堆栈与无服务器应用"
   },
   "f84125585a80dc14": {
     "at": "2026-10-22T05:07:43.448651+00:00",
@@ -194790,6 +195825,13 @@
     "srcHash": "f9fd8a28cf11d503",
     "status": "machine",
     "text": "构建："
+  },
+  "f9ff7bf45d78a128": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "f9ff7bf45d78a128",
+    "status": "machine",
+    "text": "任何其他函数——`Fn::ImportValue`、`Fn::Select`、`Fn::Split`、`Fn::GetAZs`、`Fn::Base64`、`Fn::Cidr`——以及上述函数中读取导入器无法解析内容的任何一个，都会作为 CloudFormation 在栈部署时求值的文本被携带，并以简写形式写在一行上。一行容纳不下的文本（如多行的 `Fn::Sub`）和没有简写形式的函数不会被携带：导入会以 `value-not-carried` 发出警告。`Fn::GetStackOutput` 以及整体就是某种简写形式、放置它的 Recipe 会将其读作该函数的值，同样不会被携带：导入会以 `value-not-carried` 发出警告，并指明该值本应写入的键。"
   },
   "fa030f39ee3c3f4f": {
     "at": "2026-10-22T08:15:42.630087+00:00",
@@ -197638,6 +198680,17 @@
     "status": "machine",
     "text": "[在 Visual Studio Code 中使用 Aggrega](editor/README.md)——适用于 Visual Studio Code 的 Aggrega 扩展：它的运行要求、欢迎页、各个面板和拓扑图，以及所有设置和命令。"
   },
+  "fd962b6dfeb4fa8e": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "revision": {
+      "from": "01fd2f3cfe2e7910",
+      "reviewed": false
+    },
+    "srcHash": "fd962b6dfeb4fa8e",
+    "status": "machine",
+    "text": "**拉取**是导入获取已起草的 Release 所依赖的内容，如同 [`aggrega pull`](../../language-reference/cli/aggrega-pull.md) 所做的那样，写入 `release.lock`。Manifest 指定的 Recipes 自行写出各自的资源，不从任何来源获取内容，因此 `source_artifacts` 为 `0`，拉取也不会为任何事情走出目录之外。"
+  },
   "fd9cd417fb9d44e9": {
     "at": "2026-10-22T01:28:14.340357+00:00",
     "job": "msgbatch_01VgMDjmtoUBcnFhMoL2dHBt",
@@ -199125,6 +200178,13 @@
     "srcHash": "ff9cd5def1cd28aa",
     "status": "machine",
     "text": "发布的内容"
+  },
+  "ff9fc5db7b4623e3": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "ff9fc5db7b4623e3",
+    "status": "machine",
+    "text": "被模板读取器拒绝的模板会以 `parse-failed` 停止导入，并指明文件和读取器自己给出的原因。读取器会拒绝不是 YAML 或 JSON 的文档、重复的键、在自身内容内部被别名引用的锚点（消息会指明它），以及展开范围超出其愿意复制上限的带别名简写形式。它把不带引号的日期读作模板所写的文本，把指向简写形式的别名读作该简写形式，并把 `!Condition`、`!Transform` 和 `!GetStackOutput` 分别读作 `Condition`、`Fn::Transform` 和 `Fn::GetStackOutput`。目录中被读取器拒绝、包含 `AWSTemplateFormatVersion`、且既不是导入起点也不是其所读取的模板的来源，会以同样方式停止导入，并提示你设置 `root`。"
   },
   "ffa048e207a7ae38": {
     "at": "2026-10-29T21:31:42.799Z",

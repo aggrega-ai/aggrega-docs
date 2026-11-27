@@ -1772,6 +1772,13 @@
     "status": "machine",
     "text": "**不存在表示未繫結任何東西。**Manifest 未將其繫結到目錄所持有之任何 FeatureRecipe 的附加項目，不帶 `realization`。這類組成的建置會在渲染之前中止，指名未對應的附加項目——但此角色的原則是在該中止之前被詢問，因此它可能遇到不帶它的附加項目。上述規則會略過這類附加項目，因為其主體先繫結 `realization`；想回報它的規則則會明確測試缺少的鍵。"
   },
+  "02cc1957f296763d": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "02cc1957f296763d",
+    "status": "machine",
+    "text": "匯入會在範本旁邊的 `source/` 中草擬 Aggrega 檔案。它將範本與標準程式庫目錄對照，並為匯入器的預設目標 `cloudformation` 草擬，因此 Release 會指明它所需的 Manifest。它讀取 `orders/import-answers.yaml` 中的兩個答案，即函式的映像檔和儲存貯體的 Region，然後 pull 草擬的 Release 所相依的內容："
+  },
   "02cc542160a852cd": {
     "at": "2026-11-19T11:47:01.109Z",
     "job": "session-0102-20261119114701",
@@ -2075,6 +2082,13 @@
     "srcHash": "031ba1042cbd6d6a",
     "status": "machine",
     "text": "`parameters:` 支柱承載由 Release 填入、經契約驗證的參數值。兩種平行的心智模型決定它的可存取性："
+  },
+  "031ce08e89b64bab": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "031ce08e89b64bab",
+    "status": "machine",
+    "text": "特徵會透過以文字形式撰寫的 `AWSTemplateFormatVersion`，或透過 `Resources` 和 `Transform`，在名為 `*.yaml`、`*.yml` 或 `*.template` 的 YAML 檔案或名為 `*.json` 或 `*.template` 的 JSON 檔案中辨識範本，並透過上述形式之一在 JSON 檔案中辨識參數檔；針對 `Resources` 和 `Transform` 的 JSON 特徵僅涵蓋 `*.json`，不涵蓋 `*.template`。既沒有版本行也沒有 `Transform` 的範本，透過指定 `--format cloudformation` 來匯入。目錄會透過這些模式所指明的檔案、在任意深度讀取，其中既不是範本也不是參數檔的檔案，會在未讀取的來源中被指明。當目錄包含多個參數檔時，一個也不讀取，匯入會給出 `parameter-files-not-read` 警告。"
   },
   "031ceaaeab72f6cf": {
     "at": "2026-11-18T18:17:18.156Z",
@@ -2894,6 +2908,17 @@
     "srcHash": "048464ed2340a85b",
     "status": "machine",
     "text": "草稿 Release 從 `DIFY_SECRET_KEY` 讀取應用程式機密，從 `DIFY_OWNER_PASSWORD` 讀取擁有者的密碼，並在回送位址上將 API 發布於連接埠 5001，並將前端 `console` 發布於 3001："
+  },
+  "04847d1f0d7d0c0a": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "revision": {
+      "from": "78d63473176c161f",
+      "reviewed": false
+    },
+    "srcHash": "04847d1f0d7d0c0a",
+    "status": "machine",
+    "text": "位於被匯入目錄之外、或位於 S3 位址之類 URL 的子範本不會被讀取：匯入從不開啟所給目錄之外的檔案，也從不取得檔案。它會發出警告，指明資源和原因，並按原樣將該堆疊資源草擬出來，把範本所讀取的、該範本的每個輸出，都作為在堆疊部署時由 CloudFormation 求值的文字攜帶過來："
   },
   "04862baf643b0c9f": {
     "at": "2026-11-18T07:13:03.194Z",
@@ -6242,6 +6267,13 @@
     "status": "machine",
     "text": "**每個步驟都能摺疊，而頁面開啟時顯示仍需要的部分。**每個步驟右上角的插入號會開啟與關閉它。條件已滿足的步驟開啟時是摺疊起來的，條件未滿足的步驟開啟時則把說明放在你面前——因此閱讀的是你仍有的工作，而不是你已做完的工作。**摺疊的步驟保有其標題與每一個按鈕**，只隱藏說明：一旦你知道步驟的用途，仍可以不必再讀一次就對它動作。"
   },
+  "09a1548cf1b415f6": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "09a1548cf1b415f6",
+    "status": "machine",
+    "text": "把子範本放進被匯入的目錄，下一次匯入就會讀取它。"
+  },
   "09a185849c39f328": {
     "at": "2026-11-18T18:26:44.273Z",
     "job": "session-0049-20261118182644",
@@ -6458,6 +6490,13 @@
     "status": "machine",
     "text": "[適用於 Visual Studio Code 的 Aggrega 擴充功能](../authoring/editor/README.md)會啟動 `aggrega serve`，並在工作區中讓它持續執行。它顯示的每個回答都來自 `aggrega` 二進位檔：大多數來自該常駐程式——包括你編輯時的診斷、暫留提示、完成、前往定義、尋找參考、建置與預覽建置——其餘則來自執行該二進位檔自己的命令。"
   },
+  "09efff8b065d1521": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "09efff8b065d1521",
+    "status": "machine",
+    "text": "[import-cloudformation](import-cloudformation/README.md) (`advanced`) — 一個宣告 AWS Serverless Application Model 轉換的 AWS CloudFormation 範本 — 其中有一個 Lambda 函式、一個 S3 儲存貯體、一個讀取另一個堆疊兩個匯出值的 RDS PostgreSQL 執行個體，以及一個 Amazon SES 設定集 — 由 `aggrega import` 草擬為 Aggrega 檔案：函式、儲存貯體與執行個體對應到標準程式庫的 Components，沒有任何目錄 Component 與之對應的設定集，則根據範本草擬。"
+  },
   "09f361a05dfb06d4": {
     "at": "2026-11-18T13:54:14.793Z",
     "job": "session-0017-20261118135414",
@@ -6576,6 +6615,13 @@
     "srcHash": "0a2f1b268d477f13",
     "status": "machine",
     "text": "**對於 Compose：** compose 提供者把排序表達為邊界所渲染成的檔案中各服務之間的 `depends_on`，當目標宣告了 `healthcheck` 時以其健康狀態為條件，未宣告時則以其啟動為條件。`depends_on` 指名的是單一檔案內的服務，因此跨兩個 compose 檔案的排序無法表達；操作員要在 `docker compose up` 的呼叫層級為各別的 compose 專案排序。"
+  },
+  "0a306a92f7a2e1a7": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "0a306a92f7a2e1a7",
+    "status": "machine",
+    "text": "子範本的資源草擬時，會在邏輯 ID 之前加上父範本的資源名稱，因此子範本的 `OrdersDb` 會變成執行個體 `database-orders-db`。"
   },
   "0a3521fcf152012c": {
     "at": "2026-11-18T17:59:53.471Z",
@@ -7356,6 +7402,13 @@
     "srcHash": "0b62b5d9fee8c6bc",
     "status": "machine",
     "text": "而當失敗的是求值而不是述詞時："
+  },
+  "0b646b37a97dd3a2": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "0b646b37a97dd3a2",
+    "status": "machine",
+    "text": "匯入器回報下表中的代碼，此外還有 `credential-carried` 與 `credential-emptied`，如[匯入回報的內容](#what-an-import-reports)所列。命令把每則印出為 `<severity>: <message>`，不帶代碼；編輯器工作階段的 `aggrega/import` 方法與助理的 `import` 工具回傳每則時都附帶其 `code`，讀取代碼要到那裡去看。"
   },
   "0b64e7f2e5ecb169": {
     "at": "2026-11-19T11:31:44.361Z",
@@ -8211,6 +8264,13 @@
     "status": "machine",
     "text": "節點已解析工作負載所宣告的 Service 的鍵，依工作負載宣告的順序，在身分於該工作負載解析之後才確定且工作負載宣告了任何 Service 時帶有。目標從元件身分與 Service 的鍵為節點所發出的每個 Service 命名的客體，讀取它們來判定每個這類名稱。鍵由 Recipe 或 FeatureRecipe 的作者撰寫，而不是由撰寫身分的人撰寫，因此客體對某個鍵造成的拒絕，也要為該作者措詞。不存在表示主機對此問題沒有帶任何鍵：節點未宣告工作負載、其工作負載未宣告 Service，或身分在任何工作負載解析之前就已確定。客體於是不判定由 Service 鍵組成的名稱，且回答得與該欄位不存在時完全相同。"
   },
+  "0c8c1ec3bfc4f143": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "0c8c1ec3bfc4f143",
+    "status": "machine",
+    "text": "範本中沒有匯入器可以攜帶的資源，例如 `Resources: {}`。"
+  },
   "0c8d7b18ffee459e": {
     "at": "2026-11-19T03:40:49.770Z",
     "job": "session-0068-20261119034049",
@@ -8447,6 +8507,13 @@
     "srcHash": "0d089e719824db9a",
     "status": "machine",
     "text": "排定 GitOps 控制器或 Helm 所套用的資源。波次不是 `0` 時，每個渲染出的資源都帶有 `argocd.argoproj.io/sync-wave`，而 chart 範本產生的 hook 資源另外帶有 `helm.sh/hook-weight`。"
+  },
+  "0d0ff33986ed1b91": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "0d0ff33986ed1b91",
+    "status": "machine",
+    "text": "匯入 CloudFormation 範本——一個 SAM 函式、一個儲存貯體、一個 PostgreSQL 執行個體和一個郵件設定集"
   },
   "0d177c82ae4e0b09": {
     "at": "2026-11-18T15:49:09.302Z",
@@ -12438,6 +12505,13 @@
     "status": "machine",
     "text": "**這種開放性正是未定義的種類會被拒絕而不是略過的原因。** 主機未定義的值，單憑形狀無法與之後版本將定義的值區分——因此略過它的主機，會在每次建置中悄悄丟棄步驟用它所要表達的任何內容，而該步驟卻回報成功。拒絕使擴充點保持開放，又不使它成為漏洞：此建置未定義的種類會被回報為未定義，並引用步驟所送出的值，而不是被接受後忽略。"
   },
+  "12fa6143de6ffd40": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "srcHash": "12fa6143de6ffd40",
+    "status": "machine",
+    "text": "範本位於資料夾 `orders` 中，該資料夾旁邊的 `.aggrega-config.yaml` 使這個目錄成為工作區，因此匯入會把草稿寫在那裡："
+  },
   "12fae7889ed64406": {
     "at": "2026-11-18T07:06:16.115Z",
     "job": "session-0001-20261118070616",
@@ -13975,6 +14049,13 @@
     "status": "machine",
     "text": "**角色：** 平台架構師（Platform Architect）。平台的「程式設計師」。他們將每個元件放進營運本體論（operational ontology）中，撰寫可程式化的原則（Wasm 變更器與驗證器），並建立語意上的鴨子型別（duck-typing）標籤。"
   },
+  "15868f9368d61992": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "15868f9368d61992",
+    "status": "machine",
+    "text": "設定集在標準程式庫中沒有對應的 Component，所以匯入會在工作區的 `catalog` 資料夾下草擬一個，並附帶一個 Recipe：Component `imported/component/aws-ses-configurationset` 宣告範本賦予該資源的 `name`，以及一個 `overrides` 物件，用來依廠商自己的名稱保存範本所寫的其他所有屬性；Recipe `aws-ses-configurationset` 則寫入一個 `AWS::SES::ConfigurationSet` 資源。這些草稿是一般檔案，供你閱讀和編輯："
+  },
   "15912767fa78f2a6": {
     "at": "2026-11-18T18:07:33.777Z",
     "job": "session-0044-20261118180733",
@@ -15141,6 +15222,13 @@
     "srcHash": "17568ae75072f1a6",
     "status": "machine",
     "text": "流程本身不會被攜帶，也不會讀取任何欄位的值。"
+  },
+  "175efe8657e3547f": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "175efe8657e3547f",
+    "status": "machine",
+    "text": "使該資料夾成為工作區的 `.aggrega-config.yaml`，以及 `orders/`：範本 `template.yaml`、`src/` 中函式的程式碼，還有 `import-answers.yaml`，它回答了匯入留空的兩個值，即函式的映像檔和儲存貯體的 Region"
   },
   "175f6c099682769d": {
     "at": "2026-11-19T04:30:28.102Z",
@@ -17829,6 +17917,13 @@
     "status": "machine",
     "text": "**AWS SAM 與 Serverless Framework** 以靜態方式把 YAML 規格轉譯成無伺服器函式與 API 閘道資源——這是 Aggrega 插槽能鎖定的成品空間中一個專注的子集。"
   },
+  "1bb0db25415d7ccc": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "1bb0db25415d7ccc",
+    "status": "machine",
+    "text": "或者像[巢狀堆疊](#nested-stacks)所展示的那樣，把 `root` 設定為 `template.yaml`，再匯入資料夾。無論哪種方式，匯入讀取的都是你寫的範本，而不是建置所生成的範本。"
+  },
   "1bb40b1856e1c4fa": {
     "at": "2026-11-19T01:03:08.499Z",
     "job": "session-0058-20261119010308",
@@ -18920,6 +19015,13 @@
     "srcHash": "1d81f7446baee178",
     "status": "machine",
     "text": "**[ArtifactLibrary](../language-reference/entities/artifactlibrary.md)** — 共用的可重複使用成品組合程式庫：具名的輔助輸出檔案集合，這些檔案彼此相屬，例如 CRD 與其 RBAC。Recipe 或 FeatureRecipe 以一個 `artifacts:` 項目匯入一個組合，並輸出其中的每個檔案。"
+  },
+  "1d83baa24a8f714d": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "1d83baa24a8f714d",
+    "status": "machine",
+    "text": "回答匯入所需的內容"
   },
   "1d8a648f78c6e03f": {
     "at": "2026-11-18T18:17:18.645Z",
@@ -21425,6 +21527,13 @@
     "status": "machine",
     "text": "預設範圍模式請見 [architecture/06-data-taxonomy-and-composition.md §7](../../architecture/06-data-taxonomy-and-composition.md)。"
   },
+  "215761968fbf0b8b": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "215761968fbf0b8b",
+    "status": "machine",
+    "text": "讀取堆疊範本"
+  },
   "2158e8f732667e2b": {
     "at": "2026-11-19T11:31:44.361Z",
     "job": "session-0100-20261119113144",
@@ -21840,6 +21949,17 @@
     "srcHash": "21fecfe7ce2a5c0c",
     "status": "machine",
     "text": "清除所清空的一個快取。"
+  },
+  "220215afbd48c1fe": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "revision": {
+      "from": "ca077f26f6bae46c",
+      "reviewed": false
+    },
+    "srcHash": "220215afbd48c1fe",
+    "status": "machine",
+    "text": "本逐步說明匯入一個小型 AWS CloudFormation 範本——一個寫成 AWS SAM 函式的 Lambda 函式、一個 S3 儲存貯體、一個讀取另一個堆疊兩個匯出值的 RDS PostgreSQL 執行個體，以及一個 Amazon SES 設定集——並把結果建置為一個 CloudFormation 堆疊範本。該範本宣告了 AWS Serverless Application Model 轉換，因此它同時也是 SAM 範本，匯入以同樣的方式讀取它。匯入會草擬 Aggregate、Release 與 Manifest：函式、儲存貯體與執行個體成為對標準程式庫 Components 的引用，沒有任何 Component 對應的設定集則由範本草擬，範本以 Release 能接受的形式宣告的值則帶入 Release。有兩個值它無法帶入，即函式的映像檔與儲存貯體的 Region，會向你詢問一次；另有少數值它會留下，本頁會指出是哪些以及在哪裡。以下每個檔案與每段輸出都來自一次真實執行；範本與逐步說明的每個階段都位於 [import-cloudformation](../../language-reference/examples/import-cloudformation/README.md) 範例中，其中的檢查指令碼會再次執行匯入，把它寫入的內容、印出的內容以及本頁引用的各段內容與保留在那裡的檔案比較，並驗證與建置草擬出的 Release。"
   },
   "2207b1bdafbbf839": {
     "at": "2026-11-19T07:35:31.572Z",
@@ -25359,6 +25479,13 @@
     "status": "machine",
     "text": "回答對伺服器檔案系統透露什麼"
   },
+  "2796b0c53bdda308": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "2796b0c53bdda308",
+    "status": "machine",
+    "text": "**範本為了服務其他部分而建立的底層資源。** 例如，記錄群組屬於操作員：建立記錄群組的範本，即型別為 `AWS::Logs::LogGroup` 的 `AppLogs`，會收到這則警告，並在 Aggregate 中得到一則註解："
+  },
   "2797036bd944e6f0": {
     "at": "2026-11-19T10:51:44.952Z",
     "job": "session-0094-20261119105144",
@@ -26390,6 +26517,13 @@
     "status": "machine",
     "text": "[./aggrega-pull.md](./aggrega-pull.md) — 使用端，會解析並固定 `push` 所發布的內容。"
   },
+  "2925542df114e1cf": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "2925542df114e1cf",
+    "status": "machine",
+    "text": "指定包含範本的資料夾："
+  },
   "29275f4ea1c55c63": {
     "at": "2026-11-18T15:38:54.285Z",
     "job": "session-0018-20261118153854",
@@ -26728,6 +26862,13 @@
     "srcHash": "29a5f9546f78a8a0",
     "status": "machine",
     "text": "這個介面的 `.context` 正是造成這種情況的原因：它只帶有 `instance_id`、`labels` 與 `annotations`，沒有別的。因此 `.context.inject` 與 `.context.uses` 是這個介面的情境未定義的鍵，而這個參照會在解析時、在任何東西渲染之前，以上方的「Template references a root the render context does not define（範本參照了渲染情境未定義的根）」中止。診斷會指名範本所屬的機制與傳遞鍵，並列出 `.context` 在此定義的鍵，所以同一份回報涵蓋了確實想取得跨節點資料的情況，以及像 `{{ .context.nmae }}` 這樣的單純拼錯，後者是更常見的錯誤，否則會渲染成空無一物。"
+  },
+  "29acc0eec67c5fbc": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "29acc0eec67c5fbc",
+    "status": "machine",
+    "text": "`aggrega import orders` 寫入的檔案（未經修改，不含 `release.lock`），以及它印出的內容：`stdout.txt` 為標準輸出，`import.txt` 為標準錯誤。草擬的 Release 可原樣驗證並建置，其中已寫入這些答案"
   },
   "29b3b2cec948baad": {
     "at": "2026-11-19T09:14:54.815Z",
@@ -27752,6 +27893,13 @@
     "status": "machine",
     "text": "每個鍵的路徑從何處解析，與語言參考所教的規則相同：Release 的 `aggregate:` 與 `manifest:`，以及 Manifest 的 `extends:`，都在命令或請求所指名的 Release 旁邊解析——或者對你單獨指名的 Manifest，在該 Manifest 旁邊；Release 的 `extends:` 與參數的 `$import:`，在寫下它的 Release 旁邊解析，所以 `extends:` 鏈的每一環都在它自己旁邊指名它的上層。診斷會指名它被解析時所在的目錄。"
   },
+  "2b3fa0fa5b417c9a": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "2b3fa0fa5b417c9a",
+    "status": "machine",
+    "text": "匯入器項目的 `mapping_overrides` 設定先依格式 `cloudformation`、再依資源型別作為鍵，把該型別對應到已存在的 Component，警告印出的項目就是要寫入的項目（[設定](../../language-reference/plugins/core-importers.md#settings)）。這個 Component 沒有類別標籤，所以警告要求提供一個：在目錄中為 Component 加上 `component.aggrega.ai/category` 標籤，並把相同的值寫成項目的 `category`。兩者都具備後，下一次匯入就會參照該 Component："
+  },
   "2b40413fdc4b4399": {
     "at": "2026-11-19T03:33:10.421Z",
     "job": "session-0067-20261119033310",
@@ -28375,6 +28523,13 @@
     "status": "machine",
     "text": "**修正方式：** 依該範圍可用的欄位改寫範本，或變更 FeatureRecipe 的 `executionScope`。邊界範圍的 FeatureRecipes 可參照 `.boundary.path`、`.boundary.boundary_name`、`.boundary.components`、`.boundary.*_uses_edges` 集合、`.boundary.labels`、`.boundary.annotations` 與 `.boundary.feature_attachments`。Component 範圍的 FeatureRecipes 可參照 `.context.instance_id`、`.context.inject`、`.context.uses`、`.context.labels`、`.context.annotations`。兩種範圍都共用 `.values`、`.infra`、`.locals`、`.provides`、`.steps` 與 `.metadata`。在這個介面上，Release 參數本身不是獨立的支柱，它是透過參照該參數的 `values` 或 `infra` 項目傳入 FeatureRecipe 範本。"
   },
+  "2c442d61af1a2813": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "2c442d61af1a2813",
+    "status": "machine",
+    "text": "SAM 範本"
+  },
   "2c4650cfe230fe2c": {
     "at": "2026-11-18T16:47:58.833Z",
     "job": "session-0029-20261118164758",
@@ -28568,6 +28723,13 @@
     "srcHash": "2c87756b777ebdd0",
     "status": "machine",
     "text": "模組所提供的命令。"
+  },
+  "2c88a5dc2656a4a6": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "2c88a5dc2656a4a6",
+    "status": "machine",
+    "text": "實例的項目帶有 Release 所持有的設定、以 `Fn::ImportValue` 表示的匯出，其餘部分使用 Recipe 自身的設定。其 `Properties` 內容如下："
   },
   "2c8bf10b846df1f5": {
     "at": "2026-11-19T08:37:17.957Z",
@@ -29159,6 +29321,13 @@
     "srcHash": "2d9c672f353a191c",
     "status": "machine",
     "text": "`release-terraform-aws-backup.yaml` 是由改為繫結 `terraform/backup-aws-backup` 的 Manifest 所建置。這個實現會在資料庫的模組旁，寫出附加項目自己的模組，其中包含一個備份保存庫、一個計畫，以及一個指名該執行個體的選取項目："
+  },
+  "2d9f321d37354e47": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "2d9f321d37354e47",
+    "status": "machine",
+    "text": "Release 不再與編輯之前寫入的 `release.lock` 相符，所以編輯之後的建置需要 `--auto-pull`，它會重新解析；沒有它，建置會停止並指明 `aggrega pull`。其中 `<workspace>` 代表你執行它的資料夾："
   },
   "2da0b6273d0dd9d8": {
     "at": "2026-11-19T07:12:05.895Z",
@@ -31398,6 +31567,17 @@
     "status": "machine",
     "text": "Aggrega Workload 結構描述"
   },
+  "30c4d39623e96f0d": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "revision": {
+      "from": "3459a3c7a7b2caca",
+      "reviewed": false
+    },
+    "srcHash": "30c4d39623e96f0d",
+    "status": "machine",
+    "text": "若要審查你自己的草稿，請先請助理驗證草稿，並告訴你它在哪裡停止。"
+  },
   "30cbf0f0d0ee8a79": {
     "at": "2026-11-18T11:36:26.060Z",
     "job": "session-0004-20261118113626",
@@ -31784,6 +31964,17 @@
     "srcHash": "317b49391b17db09",
     "status": "machine",
     "text": "平台擁有的種類"
+  },
+  "317edf2c1c1fdbac": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "revision": {
+      "from": "97d2354898ac5d66",
+      "reviewed": false
+    },
+    "srcHash": "317edf2c1c1fdbac",
+    "status": "machine",
+    "text": "明確指定來源格式，覆寫由匯入器特徵所做的偵測（例如 langflow、flowise、n8n、mcp、compose、dify、crewai、langgraph、google-adk、agent-framework、cloudformation-schema、terraform-schema、arm-schema、arm 或 cloudformation）"
   },
   "317f518b1449d64b": {
     "at": "2026-11-18T16:06:03.597Z",
@@ -32407,6 +32598,17 @@
     "srcHash": "3291726c3a8643f0",
     "status": "machine",
     "text": "公開的開發者 API。供下游呼叫端 inject 解析使用的契約性輸出變數。編譯器對自足的情境求值 provides 範本，彼此之間順序不拘——沒有任何 provides 項目讀取另一個。節點的 locals 在 locals 前置段中，於其 provides 之前解析，因此 provides 範本可以讀取 '.locals' 並取得解析後的值；指名 locals 區塊未宣告之鍵會中止。呼叫端在 inject 水合時依這些值解析 inject 鍵。值是純量——管道原樣攜帶它們，並在注入邊界以確定性方式轉為字串。"
+  },
+  "329419b5665893a1": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "revision": {
+      "from": "9e18cd56753889fe",
+      "reviewed": false
+    },
+    "srcHash": "329419b5665893a1",
+    "status": "machine",
+    "text": "Release 中 `mailer` 的項目為空。Component 宣告了必填的 `name`，而草稿沒有寫入它，因此匯入在寫出草稿後，會回報它缺少並結束。請依 Component 的宣告，將它寫入 Aggregate。"
   },
   "3296e6fb67bce696": {
     "at": "2026-11-18T13:54:14.793Z",
@@ -34943,6 +35145,17 @@
     "status": "machine",
     "text": "macOS 可執行檔是 `aggrega-<version>-darwin-arm64`（適用於 Apple silicon 的 Mac）與 `aggrega-<version>-darwin-amd64`（適用於 Intel 處理器的 Mac）；Apple 選單中的 **About This Mac** 會顯示你是哪一種。發行版本中它們旁邊的除錯與輕量變體，安裝方式相同。Apple silicon 的 Mac 在已安裝 Rosetta 2 的情況下也能透過它執行 Intel 檔案，但專為它建置的是 Apple silicon 檔案。"
   },
+  "36d6e435ee9f7a4b": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "6430894764d664f8",
+      "reviewed": false
+    },
+    "srcHash": "36d6e435ee9f7a4b",
+    "status": "machine",
+    "text": "拒絕訊息會在你要修改的文件中指出要改什麼以及在哪裡。"
+  },
   "36d9f26a8df168cf": {
     "at": "2026-11-18T15:43:56.416Z",
     "job": "session-0019-20261118154356",
@@ -35033,6 +35246,13 @@
     "srcHash": "370e739c71298e0d",
     "status": "machine",
     "text": "編譯器會透過嚴格的層疊查找，解析編譯期間遇到的每一個實體參照。這三層——本機路徑、工作區與快取、登錄庫——對應三種在健全的 Aggrega 專案中並存的撰寫工作流程：Release 指名其旁的檔案、團隊使用已簽入的目錄加上先前拉取的快取，以及為取得尚未擷取的成品而連到登錄庫的 pull。同一個層疊中的工作區與快取層及登錄庫層，會評估 Aggregates 中的 `type` 欄位、Manifest 對應中的 URI 值、Recipes 與 FeatureRecipes 上的 `implements` 宣告，以及 Recipe 與 FeatureRecipe 管線內的 `plugin` 參照；本機路徑層只會由 Release 及其 Manifest 所指名的檔案觸及。"
+  },
+  "370f94322855e9b4": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "370f94322855e9b4",
+    "status": "machine",
+    "text": "摺疊與附加項目"
   },
   "3712aed4dfab1607": {
     "at": "2026-11-18T11:27:19.320Z",
@@ -36286,6 +36506,13 @@
     "status": "machine",
     "text": "**語意 DSL 與運作本體論：** 開發者使用一組封閉的通用雲端基本元素（例如 `server`、`worker`、`stateful-server`），在 Aggrega 保留的 `component.aggrega.ai/type` 標籤上描繪其架構。所有進階情境——例如 AI 代理程式的自主性、生成能力或資料合規——都透過靜態的鴨子型別（Duck-Typing）標籤疊加其上，而在自有軸線上對元件分類的目錄，則會加入自己的標籤鍵。"
   },
+  "394a6bccd71d0fd8": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "srcHash": "394a6bccd71d0fd8",
+    "status": "machine",
+    "text": "`deploy` 會建立變更集並執行它；使用 `--no-execute-changeset` 時，它會在建立變更集後停止，讓你在不帶該旗標執行命令之前先閱讀。已存在的堆疊名稱會被更新，因此新名稱會建立新堆疊，建置出的範本就是這種情況：[讀取堆疊範本](#read-the-stack-template)說明了為什麼更新來源所部署的堆疊，會取代建置寫出的邏輯 ID 與之不同的每個資源。`--template-body` 接受最大 51,200 位元組的範本，更大的範本需要 `deploy` 使用 `--s3-bucket`。函式以範本指定的角色執行，因此堆疊不會建立任何 IAM 資源，也不需要 `--capabilities`；確實建立此類資源的範本則需要。堆疊部署之前，實例讀取的兩個匯出 `shared-db-subnets` 與 `shared-db-security-group` 必須存在於堆疊所在的區域，角色必須存在，映像檔必須位於該區域的 Amazon ECR 中。[CloudFormation 提供者](../../language-reference/providers/cloudformation.md)頁面說明了組裝後的堆疊包含什麼以及其名稱如何建構。"
+  },
   "394a86800c77795d": {
     "at": "2026-11-18T18:45:13.017Z",
     "job": "session-0053-20261118184513",
@@ -36904,6 +37131,13 @@
     "status": "machine",
     "text": "AttachCandidatesParams"
   },
+  "3a229e021b191b32": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "3a229e021b191b32",
+    "status": "machine",
+    "text": "對參數的 `Ref` 就是該參數本身，對資源的則是該資源實例的識別碼，對 `AWS::AccountId` 這類虛擬參數的則是 CloudFormation 在堆疊部署時評估的文字；`AWS::NoValue` 會省略包含它的成員或項目。對 Systems Manager 參數型別且被賦予字面值的參數的 `Ref`，是讀取該參數的動態參照。"
+  },
   "3a2370ac8047246f": {
     "at": "2026-11-18T17:16:50.032Z",
     "job": "session-0035-20261118171650",
@@ -36966,6 +37200,13 @@
     "srcHash": "3a3babbc820b9bc3",
     "status": "machine",
     "text": "**Compose。** Feature 不在那裡實現：Compose 堆疊把一個群組的每個服務放在同一個網路上，而且一個服務的設定無法把另一個服務移出該網路，因此在 Compose 上繫結這個 Feature 的 Release 會因為缺少實現而中止。"
+  },
+  "3a3dd29ca619151f": {
+    "at": "2026-11-27T11:10:15.676Z",
+    "job": "session-0001-20261127111015",
+    "srcHash": "3a3dd29ca619151f",
+    "status": "machine",
+    "text": "**CloudFormation** — 一份 AWS CloudFormation 範本（其中包括 AWS SAM 範本）及其參數檔；每個資源會被草擬為其類型所符合的目錄 Component，透過匯入器自帶的一張表達成，該表在建置時由 hub 的 `cloudformation` Recipes 產生，或者被草擬為由範本產生的 Component 與 Recipe，並附帶一個承載範本所述內容的 `Release`、一個針對 `cloudformation` 目標的 `Manifest`、留給操作員的由範本建立的底層基礎架構、被當作其範本資源來讀取的巢狀堆疊，以及被草擬為實例之間連線的資源對另一個資源的參照。匯入器將 `cloudformation` 宣告為其預設目標。"
   },
   "3a438dbf8694da46": {
     "at": "2026-11-19T07:12:05.895Z",
@@ -39716,6 +39957,13 @@
     "status": "machine",
     "text": "預設的 `subDirectory:` 給每個提供者自己的子路徑，所以兩個提供者只有在宣告被寫成求值相同時才會到達同一個路徑：例如，兩個邊界共用 `directory:`，且都把 `subDirectory:` 固定為同一個字面值。"
   },
+  "3e8402ccf42043ba": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "3e8402ccf42043ba",
+    "status": "machine",
+    "text": "在草稿無法讀作開關的條件下部署的資源，會被無條件草擬。"
+  },
   "3e871a5dc20fc575": {
     "at": "2026-11-26T04:38:23.947Z",
     "job": "session-0021-20261126043823",
@@ -40395,6 +40643,13 @@
     "status": "machine",
     "text": "關於 Aggrega"
   },
+  "3f7c5b967c207d70": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "3f7c5b967c207d70",
+    "status": "machine",
+    "text": "**儲存貯體的 Region。** 範本從不宣告其堆疊所部署的 Region，而儲存貯體的 Recipe 把堆疊固定在一個 Region 上，所以 `infra.region` 也是所欠的，並在同一個檔案中回答。"
+  },
   "3f7cb6b198c21b35": {
     "at": "2026-11-18T17:53:15.721Z",
     "job": "session-0040-20261118175315",
@@ -40582,6 +40837,13 @@
     "srcHash": "3fdb18587034711c",
     "status": "machine",
     "text": "使用端"
+  },
+  "3fdfef3523fda2fd": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "3fdfef3523fda2fd",
+    "status": "machine",
+    "text": "由範本草擬的資源讀取另一個資源的認證。"
   },
   "3fe1406a8254afd4": {
     "at": "2026-11-19T04:17:55.611Z",
@@ -40844,6 +41106,13 @@
     "status": "machine",
     "text": "當目標完全沒有宣告任何 `provides:` 鍵時，就沒有可列出的替代項，所以訊息在元件型別之後結束——或在附加之 Feature 的區塊上，在 FeatureRecipe 之後結束。"
   },
+  "403164e89c278eeb": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "403164e89c278eeb",
+    "status": "machine",
+    "text": "範本讀取器拒絕某個範本，或讀取參數檔所用的剖析器拒絕該檔案，並指明檔案與原因。"
+  },
   "403351924c47e54b": {
     "at": "2026-11-19T04:17:55.611Z",
     "job": "session-0071-20261119041755",
@@ -40999,6 +41268,17 @@
     "srcHash": "406b9120fdbf9031",
     "status": "machine",
     "text": "**管線步驟所指名、卻沒有任何東西持有的 Plugin 也會讓 pull 中止。** Recipe 或 FeatureRecipe 的 `pipeline` 所指名的每個 Plugin，都會與 Release 的其他相依性一起解析——從目錄資料夾、編譯器二進位檔內的副本、內容快取或登錄庫——而沒有任何一處持有的，建置也同樣無法載入。所以 pull 會在寫入任何東西之前停止，指名該 Plugin 以及其管線指名它的 Recipe 或 FeatureRecipe，並附上建置在抵達該步驟時引發的條件（[A plugin reference is not a Plugin entity（外掛程式參照不是 Plugin 實體）](../errors/fatal-halts.md#a-plugin-reference-is-not-a-plugin-entity)）。這對 Manifest 所繫結的每個 Recipe 與 FeatureRecipe 都成立，包括此 Release 中沒有任何東西附加的那一個，因為每一個無論是否渲染都會被解析與固定。請發布該 Plugin，或把它連同建置好的 `.wasm` 放在目錄資料夾中，然後再次 pull。"
+  },
+  "40716f828c8b9d9d": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "revision": {
+      "from": "bfc6d04526ee95ac",
+      "reviewed": false
+    },
+    "srcHash": "40716f828c8b9d9d",
+    "status": "machine",
+    "text": "**`info` 行**說明匯入器不經詢問就做出的決定。第一行說明草稿是針對 `cloudformation`。第二行說明設定集由範本草擬，作為它自己的 Component 和 Recipe，並說明匯入也可以改用 `--format cloudformation-schema`，根據廠商對該型別的描述來草擬，如[部署目錄中沒有的服務](resource-schemas.md)所述。"
   },
   "4074bac0e1860843": {
     "at": "2026-11-18T11:27:19.320Z",
@@ -41679,6 +41959,13 @@
     "status": "machine",
     "text": "三個敏感性單位"
   },
+  "41baf25d122da793": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "41baf25d122da793",
+    "status": "machine",
+    "text": "函式的項目會執行答案檔所指定的映像檔，使用其連線傳遞的變數、範本寫出的角色與逾時設定，其餘部分使用 Recipe 自身的設定："
+  },
   "41bd0706e7ad366c": {
     "at": "2026-11-19T09:43:54.120Z",
     "job": "session-0092-20261119094354",
@@ -42226,6 +42513,17 @@
     "status": "machine",
     "text": "語意快取"
   },
+  "42a30dfd4ab92f82": {
+    "at": "2026-11-27T11:10:15.676Z",
+    "job": "session-0001-20261127111015",
+    "revision": {
+      "from": "ca2560735aa42e40",
+      "reviewed": false
+    },
+    "srcHash": "42a30dfd4ab92f82",
+    "status": "machine",
+    "text": "**命令、編輯器與助理執行的是同一個匯入。** [`aggrega import <file or directory>`](../language-reference/cli/aggrega-import.md) 從終端機執行匯入；編輯器透過其工作階段的 [`aggrega/import`](../language-reference/cli/aggrega-serve.md#what-an-import-response-tells-you) 請求執行相同的操作，AI 助理則透過 `aggrega mcp` 的 [`import` 工具](../language-reference/cli/aggrega-mcp.md#turning-a-foreign-description-into-draft-entities)執行。三者以相同方式選擇匯入器，範圍是工作區目錄所持有的匯入器與編譯器的核心匯入器：若 `plugins.importer` 附加項目指名了一個宣告支援該格式的匯入器，就用它，否則用宣告支援該格式的那個匯入器的最高版本——若有兩個不同名稱的匯入器支援同一格式且都未附加，匯入會停止並指名兩者，如[哪個匯入器把來源轉成草稿](../language-reference/cli/configuration.md#which-importer-turns-a-source-into-drafts)所述。三者都會在草稿旁回報對應決策。命令會在標準錯誤上為每個已對應的節點印出一行，指名為它選擇的 Component 或草稿、是引用還是草擬、比對層級，以及在匯入器權衡過候選項目時，最佳候選項目的分數；編輯器顯示相同的行，而編輯器工作階段的結果與助理的回答則完整攜帶每個決策。因此無論由哪個介面執行，作者都能在不開啟草稿的情況下看出匯入在哪裡做了猜測。`--format` 明確指名來源格式——例如 `langflow`、`flowise`、`n8n`、`mcp`、`compose`、`dify`、`crewai`、`langgraph`、`google-adk`、`agent-framework`、`arm` 或 `cloudformation`——以取代辨識。命令會把匯入產生的實體與任何搭建檔案放在工作區根目錄下，或 `--output-dir` 所指名的目錄下；`--dry-run` 會做命令所做的一切，唯獨不寫入，並以內容的形式交回草擬的檔案，同時指名每個檔案的用途，讓作者在把任何內容提交到工作樹之前先檢閱搭建結果。"
+  },
   "42a5907e52fc083e": {
     "at": "2026-11-19T11:07:07.888Z",
     "job": "session-0096-20261119110707",
@@ -42647,6 +42945,13 @@
     "srcHash": "433ed8912e2901c4",
     "status": "machine",
     "text": "文件的文字，供要求顯示它而不是寫入的請求使用。"
+  },
+  "434011e92c3dd7be": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "434011e92c3dd7be",
+    "status": "machine",
+    "text": "巢狀堆疊或無伺服器應用程式透過 URL、透過離開所匯入目錄的路徑，或透過範本計算出的值來連結範本。"
   },
   "4340ecbb711fd11c": {
     "at": "2026-11-19T11:26:52.798Z",
@@ -43883,6 +44188,13 @@
     "status": "machine",
     "text": "**修正方式：** 把欄位名稱改成路徑範本允許清單中的其中一個，或移除該參照。`directory:` 的允許清單是 `{{ .capability }}`、`{{ .boundary_name }}`、`{{ .parameters.X }}`、`{{ .manifest.recipe_name }}` 與 `{{ .parent_boundary.* }}`；`subDirectory:` 另外加上 `{{ .component_id }}`。其他介面（Recipe 的 `valuesMapping`、FeatureRecipe 的 `injectMapping` 等）使用不同的情境形狀；對 `.context.*`、`.values`、`.infra` 或 `.locals` 的參照刻意不向路徑範本公開，因為路徑輸出是結構性的考量，而不是值渲染的考量。"
   },
+  "45130302737f6912": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "45130302737f6912",
+    "status": "machine",
+    "text": "一個宣告了 AWS Serverless Application Model 轉換的 AWS CloudFormation 範本——包含一個 Lambda 函式、一個 S3 儲存貯體、一個讀取另一個堆疊兩個匯出值的 RDS PostgreSQL 執行個體，以及一個 Amazon SES 設定集——由 `aggrega import` 草擬為 Aggrega 檔案：函式、儲存貯體和執行個體對應到標準程式庫的 Components，設定集沒有任何目錄中的 Component 與之對應，因此根據範本草擬。建置會寫出一個 CloudFormation 堆疊範本。建置使用的每個 Recipe 都自行寫出其資源，因此該範例除目錄外無需任何網路即可執行。"
+  },
   "4514e0580264c622": {
     "at": "2026-11-19T04:25:53.489Z",
     "job": "session-0072-20261119042553",
@@ -43917,6 +44229,17 @@
     "srcHash": "451c69f00a34aec2",
     "status": "machine",
     "text": "**`aggrega registry remove` 旗標**"
+  },
+  "4522d6b220b8b912": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "revision": {
+      "from": "d96e373616d61f04",
+      "reviewed": false
+    },
+    "srcHash": "4522d6b220b8b912",
+    "status": "machine",
+    "text": "建置會寫出一個檔案 `dist/cloudformation/cloudformation-stack.json`：也就是組裝好的堆疊，格式為 JSON，使用長格式內建函式，`Resources` 之下為元件寫出的每個資源各有一個項目，項目名稱由該元件的實例 id 寫成首字母大寫的單詞而成："
   },
   "4523bd1ba57fcec1": {
     "at": "2026-11-19T03:33:10.421Z",
@@ -44202,6 +44525,17 @@
     "srcHash": "4595157a12ccb59a",
     "status": "machine",
     "text": "The build consumes an artifact its publisher has deprecated（建置使用了其發布者已棄用的成品）"
+  },
+  "459946b8b03916f1": {
+    "at": "2026-11-27T12:33:25.624Z",
+    "job": "session-0017-20261127123325",
+    "revision": {
+      "from": "4dbbdc5e1066c698",
+      "reviewed": false
+    },
+    "srcHash": "459946b8b03916f1",
+    "status": "machine",
+    "text": "在匯入收到多個範本時，匯入起始範本在所匯入目錄內的路徑，如 [ARM 匯入器](#the-arm-importer)與 [CloudFormation 匯入器](#the-cloudformation-importer)所述。沒有它時，匯入從沒有其他範本連結的那個範本開始，兩個互不連結的範本會使其以 `source-refused` 停止，並指明兩個檔案和 `root`。指向所匯入目錄之外的連結不會被讀取，並警告 `linked-source-not-read`。由 ARM 匯入器與 CloudFormation 匯入器讀取；不是文字的值會以 `source-refused` 中止匯入。"
   },
   "45a0959880dacfb7": {
     "at": "2026-11-19T11:16:27.564Z",
@@ -45014,6 +45348,13 @@
     "srcHash": "46c580a78f785893",
     "status": "machine",
     "text": "此處所讀的酬載是附加項目最終攜帶的那一個，而不是作者所寫的區塊。位於 Feature 結構描述宣告為 `default` 之值的葉節點，會與作者在該處所寫的一併被指名：填入的預設值是酬載所攜帶的資料，而只從所寫區塊讀出的標示會讓它未被指名。"
+  },
+  "46c7a41e17e71b4a": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "46c7a41e17e71b4a",
+    "status": "machine",
+    "text": "草稿不會建立記錄群組，建置寫出的堆疊中也沒有：Release 部署的位置上，該資源已經存在，或者你用匯入的範本來部署它。"
   },
   "46c92df027f5812d": {
     "at": "2026-11-19T11:47:01.109Z",
@@ -47430,6 +47771,13 @@
     "status": "machine",
     "text": "錯誤可以帶有 `data` 物件，其中每個鍵都只指名一件事。`file` 是該失敗所關於的來源文件，也就是正在驗證的文件、載入失敗的 Release、宣告了沒有任何東西解析的名稱的工作區文件，或是[在渲染時引發的拒絕](#a-refusal-raised-while-rendering)所指的文件，而任何隨附的 `line` 與 `column` 就是在其中定位一個位置。這兩者本身也是選用的：關於整份文件的失敗只帶有 `file`。`lockfile` 是一個鎖定檔。`release` 是該錯誤所關於的 Release，依請求指名它的方式拼寫，使用戶端可以組成 `aggrega pull --release <release>`，而不必從訊息中解析回來。`unreachable` 表示被拒絕的請求所指名的登錄庫無法連上：指名單一登錄庫而被拒絕的索引重新整理會帶有它，取自失敗本身，而有回答的登錄庫則不帶它。每個鍵都是選用的，且只在常駐程式手上有該值時才出現；沒有任何鍵取代另一個，所以一個鍵所指的內容絕不取決於它旁邊的代碼。"
   },
+  "4a70438feb2f278d": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "4a70438feb2f278d",
+    "status": "machine",
+    "text": "巢狀堆疊"
+  },
   "4a708227405a43b9": {
     "at": "2026-11-19T12:25:33.980Z",
     "job": "session-0106-20261119122533",
@@ -47980,6 +48328,13 @@
     "status": "machine",
     "text": "`terraform/postgres-rds`，一個 RDS 執行個體"
   },
+  "4b3356a862e46499": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "4b3356a862e46499",
+    "status": "machine",
+    "text": "**函式的映像檔。** 目錄中執行函式的 Component 執行的是容器映像檔。如果範本把函式程式碼作為 `.zip` 套件部署，就像這裡的 `CodeUri: ./src` 那樣，草稿不會承載程式碼。匯入會發出警告，並且仍然欠著 `infra.image`："
+  },
   "4b382c42639a2601": {
     "at": "2026-11-19T07:12:05.895Z",
     "job": "session-0076-20261119071205",
@@ -48284,6 +48639,13 @@
     "srcHash": "4bb53decb78ef17c",
     "status": "machine",
     "text": "這與位元組已漂移的外掛程式是不同的問題。那一個拒絕執行不是已審查版本的外掛程式——是身分的問題。這一個拒絕在已審查的閘門完全缺席時建置——是存在與否的問題。補救方式也因此不同：還原成品，相對於還原附加項目。"
+  },
+  "4bb54da4ee54a876": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "4bb54da4ee54a876",
+    "status": "machine",
+    "text": "`importer/cloudformation` 匯入器會讀取專案所含的 AWS CloudFormation 範本（包括 AWS Serverless Application Model（SAM）範本）以及範本旁的參數檔，並草擬標準程式庫中以 `cloudformation` 為目標的 Recipes 所組成的 Release 所需的內容：一個 Aggregate，其中為它所承載的每個資源設一個實例；一個 Release，承載範本為其堆疊所宣告的內容；一個以 `cloudformation` 為目標的 Manifest；以及，對於目錄中沒有任何 Component 與之對應的資源，一個由範本草擬的 Component 和一個 Recipe。它建立在基礎架構格式的匯入器所共用、與格式無關的核心之上，因此無論資源以何種順序撰寫，同一個來源都會草擬出同一個位元組序列。[匯入 CloudFormation 或 SAM 範本](../../authoring/import/cloudformation.md)會帶你從匯入到已部署的堆疊，逐步說明一個範本。"
   },
   "4bb95ce3a719b12c": {
     "at": "2026-11-18T17:16:50.032Z",
@@ -49155,6 +49517,13 @@
     "status": "machine",
     "text": "只使用 Aggrega 工具，不要自己建立任何資料夾。如果工作區資料夾中還沒有 `extends-wrapper` 資料夾，請呼叫一次 `draft` 工具，將 `example` 設為 `extends-wrapper`，且不指定 `dir`：它會將範例寫入一個新的 `extends-wrapper` 資料夾。接著呼叫 `build` 工具，將 `workspace_root` 設為 `extends-wrapper`、`release` 設為 `release-reviewed.yaml`、`auto_pull` 設為 true，並將 `write` 設為 true。告訴我建置寫出了哪些檔案；它們位於 `extends-wrapper/dist/` 之下。"
   },
+  "4d6089aaae89bb04": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "4d6089aaae89bb04",
+    "status": "machine",
+    "text": "有兩個值是任何範本都無法包含、仍需回答的：儲存貯體所在的區域，範本從未說明，儲存貯體的 Recipe 也不會設預設值；以及函式執行的映像檔。凡是無法回答某個問題的地方，匯入會把所欠的值寫入範本旁的 `import-answers.yaml`，每個值帶著它的鍵和一個空答案，並列出它們，然後以狀態 1 結束。不帶該檔案匯入範本，會在上面各行之後顯示："
+  },
   "4d6919db2039738e": {
     "at": "2026-11-18T16:47:58.833Z",
     "job": "session-0029-20261118164758",
@@ -49711,6 +50080,13 @@
     "srcHash": "4e36473bfaef51ce",
     "status": "machine",
     "text": "**修正方式：** 先找出訊息所指名的元件，兩次建置之間有什麼不同，請建置兩次並比較輸出。若差異是你所使用的來源的圖表在每次渲染時重新產生的值，例如隨機密碼、產生的金鑰，或 Secret 或 ConfigMap 中的時間戳記，則錯誤出在該圖表的輸出，而不是提供者，你可以用兩種方式之一自行排除。從 Recipe 的 `valuesMapping:` 透過圖表為它提供的任何設定來提供該值，讓圖表不再產生它。或者，當所產生的文件是 Release 不得發布的，例如由操作員另外提供的 Secret，就在 Recipe 上以 `omits:` 項目將它排除在建置之外；見 [Recipe → The `omits:` field](../entities/recipe.md#the-omits-field--leaving-rendered-documents-out-of-a-source)。否則錯誤是提供者的，而不是你的文件的，你寫什麼都無法排除它。請向發布服務該提供者之外掛程式的人回報，並指名訊息所識別的元件，常見的原因是時間戳記、隨機值，或是依循對應表迭代、而不是作者所寫順序的排序。在修正之前，一般建置模式不受影響，而把外掛程式固定在通過的版本上是實際可行的辦法。"
+  },
+  "4e39456e8481d9be": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "4e39456e8481d9be",
+    "status": "machine",
+    "text": "資源屬於哪個 Component"
   },
   "4e3a57f8a3231dbc": {
     "at": "2026-11-19T03:23:28.993Z",
@@ -52804,6 +53180,13 @@
     "status": "machine",
     "text": "取得了多少個渲染所耗用的外部輸入。"
   },
+  "52e164e71b2458ba": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "52e164e71b2458ba",
+    "status": "machine",
+    "text": "環境 `development` 是匯入寫入的預設值，因為沒有任何範本指定環境。實例的引擎版本與儲存空間會作為 Component 自身的設定 `engine_version` 和 `storage.size` 帶入。Component 沒有對應設定的內容，會以範本自己的屬性名稱放在 `infra.overrides` 下：實例類別、刪除原則，以及兩個匯出，Release 以簡寫形式的文字 `!ImportValue …` 保存它們。Recipe 把每一個寫成它所指名的內建函式，所以堆疊範本中包含 `{\"Fn::ImportValue\": \"shared-db-subnets\"}`，如[讀取堆疊範本](#read-the-stack-template)所示。實例上方的註解列出草稿未放置的一個屬性 `ManageMasterUserPassword`：PostgreSQL Recipe 自己將它寫為 `true`，這正是範本所宣告的值。"
+  },
   "52e20e37e0edde99": {
     "at": "2026-11-19T09:10:01.152Z",
     "job": "session-0089-20261119091001",
@@ -53645,6 +54028,13 @@
     "srcHash": "541b2d8a45f75485",
     "status": "machine",
     "text": "**結構描述支柱重疊 lint（目錄載入）。** 當 Feature 的 `spec.schema` 在 `infra` 與 `values` 兩個支柱中宣告相同的屬性名稱時，會觸發建議性警告。這種重疊很少是有意的——跨支柱的同名屬性會混淆撰寫意圖（註記以共用名稱為目標時，哪個支柱會觸發？），並使診斷訊息變得複雜。該警告不會阻擋，也沒有退出機制：有意保留重疊的作者保留它與警告，無意的作者則在其中一個支柱重新命名該屬性。"
+  },
+  "541bc587f9776a3d": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "541bc587f9776a3d",
+    "status": "machine",
+    "text": "匯入中不含任何範本、`root` 設定不是文字或指明了不含 `Resources` 的來源，以及存在多個互不連結的範本且沒有 `root` 指明其中之一，同樣會以 `source-refused` 停止匯入。當匯入拿到多個範本時，它從沒有被其他範本連結的那一個開始，讀取該範本及其連結的每個範本；根未能到達的範本，會在未讀取的來源中被指明。匯入器讀取 `root` 設定，即起始範本在所匯入目錄內的路徑。已建置的 SAM 專案在 `template.yaml` 旁含有 `.aws-sam/build/template.yaml`，因此匯入其資料夾會指明兩者，並要求設定 `root`。"
   },
   "541d72aa69c8cc85": {
     "at": "2026-11-19T08:12:17.812Z",
@@ -55901,6 +56291,13 @@
     "srcHash": "57a92f28d9e4fa86",
     "status": "machine",
     "text": "**比較哪些名稱，取決於提供者如何處理組裝的輸出。** 當提供者把該輸出合併成單一份文件——一個堆疊範本、一個 compose 檔——就會把那一份文件之內的名稱彼此比較，而輸出寫成自己各別檔案的貢獻者則站在其外。它的名稱不會遇上任何其他人的，所以它們之間不會中止，而你能改名的任何東西都不會改變這一點。當提供者改為把每個貢獻者的輸出寫成自己的檔案——chart 渲染、一組資訊清單——組裝的每個貢獻者都會與其他每一個比較，因為這類輸出中的名稱，在把這些檔案當作一組來讀取的任何東西之間是唯一的，而不是在任何單一檔案之內。"
+  },
+  "57b032e4fc6b151f": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "57b032e4fc6b151f",
+    "status": "machine",
+    "text": "沒有 Recipe 接受的資源、容器、事件、連接器或摺疊的子項，或超出巢狀堆疊所部署內容上限的堆疊。"
   },
   "57b537b14910102c": {
     "at": "2026-11-19T11:16:27.564Z",
@@ -58188,6 +58585,13 @@
     "srcHash": "5b15a9fdc8639fd3",
     "status": "machine",
     "text": "**`mapped` 行**說明 ChatOpenAI 節點成為標準程式庫的 OpenAI 模型 `core/ai-model/openai`，是被參照而非草擬，因為它在高階層以 0.9 相符：它是自己的元件，連接到平台的 `model` 插槽。"
+  },
+  "5b17a5d3307f20fb": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "srcHash": "5b17a5d3307f20fb",
+    "status": "machine",
+    "text": "只使用 Aggrega 工具，不要自行建立任何資料夾。如果 Workspace 資料夾中還沒有 `import-cloudformation` 資料夾，請呼叫一次 `draft` 工具，將 `example` 設為 `import-cloudformation`，且不設 `dir`：它會把範例寫入新的 `import-cloudformation` 資料夾。接著呼叫 `import` 工具，將 `workspace_root` 設為 `import-cloudformation/source`，`source` 設為 `orders`：它會把草稿寫入 `import-cloudformation/source`，並 pull 草稿所需的內容。接著呼叫 `build` 工具，將 `workspace_root` 設為 `import-cloudformation/source`，`release` 設為 `release.yaml`，`auto_pull` 設為 true，`write` 設為 true。告訴我建置寫出了哪些檔案；它們位於 `import-cloudformation/source/dist/` 下。"
   },
   "5b1ae9514d1e1aa8": {
     "at": "2026-11-18T15:49:09.302Z",
@@ -64820,6 +65224,13 @@
     "status": "machine",
     "text": "驗證連線"
   },
+  "65b34ea894917a6c": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "srcHash": "65b34ea894917a6c",
+    "status": "machine",
+    "text": "安裝 [Visual Studio Code 的 Aggrega 擴充功能](../editor/install.md#installing-the-extension) 後，在 VS Code 中開啟匯入寫入草稿的資料夾 `import-cloudformation/source`。該資料夾只包含一個 Release，即草擬的 `release.yaml`，因此編輯器會為你選取它，並在你編輯草稿時依據該 Release 檢查草稿，在檔案中和「問題」面板中標出發現的內容。命令選擇區中的 **Aggrega: Show topology graph** 會繪製該 Release 的元件及其之間的連線。**Aggrega: Build**、**Aggrega: Preview build** 與 **Aggrega: Pull** 作用於同一個 Release，並且每個命令也是活動列中 **Aggrega** 檢視的 **Commands** 面板上的一個按鈕；Build 會將檔案寫入該資料夾的 `dist/` 中。其餘內容見 [在 Visual Studio Code 中使用 Aggrega](../editor/README.md)。"
+  },
   "65b822d079d0f31a": {
     "at": "2026-11-19T04:25:53.489Z",
     "job": "session-0072-20261119042553",
@@ -65425,6 +65836,13 @@
     "status": "machine",
     "text": "在 Aggregate 與 Release 中使用草稿"
   },
+  "66a44b82eae3a70d": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "66a44b82eae3a70d",
+    "status": "machine",
+    "text": "資源之間的參照是實例之間的連線，或是一個指標。當某個資源讀取另一資源的 Recipe 所發布的屬性時，Aggregate 會向該實例畫出一條連線，並透過該連線的 `inject`，以讀取方所用的名稱傳遞這個值，因此無論建置把生產方放在哪裡，這個值都會隨之而行，範本自帶的內建函式也不會被複製。`DependsOn`，以及沒有任何 `inject` 攜帶的參照，是不帶項目的連線；草稿無法連通的參照會在連線上方的註解中指明，並以 `reference-not-wired` 發出警告。生產方先於其消費方被草擬，平手時依資源的識別碼決定先後。"
+  },
   "66a768910816cdcf": {
     "at": "2026-11-19T12:14:13.058Z",
     "job": "session-0105-20261119121413",
@@ -65625,6 +66043,13 @@
     "srcHash": "66dd8211a8629bfb",
     "status": "machine",
     "text": "帶入：它們只處理要求它們的輪替排程。"
+  },
+  "66dd8e6d8be61c34": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "66dd8e6d8be61c34",
+    "status": "machine",
+    "text": "當 `root` 設定為父範本時，匯入會讀取 `app/main.yaml` 以及其 `TemplateURL` 所指明的子範本，並把另一個候選排除在外。它會在 Aggregate 的標頭中指明它讀取了的每個部分和沒有讀取的每個部分："
   },
   "66e03587d85d0cc0": {
     "at": "2026-11-19T04:37:57.244Z",
@@ -65961,6 +66386,13 @@
     "srcHash": "6776d14f2613d8fa",
     "status": "machine",
     "text": "編譯時所用 Release 路由檔案的精確語意化版本。"
+  },
+  "6776d1a149315f5e": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "6776d1a149315f5e",
+    "status": "machine",
+    "text": "草稿不寫出的值或運算式，連同它本應寫入的鍵。"
   },
   "677a2bc1bddcd994": {
     "at": "2026-11-18T12:54:50.695Z",
@@ -66369,6 +66801,17 @@
     "srcHash": "683230b7af815c2a",
     "status": "machine",
     "text": "**圖中所撰寫區塊的複本。** IR 圖按所撰寫的樣子保留每個元件的 `uses:` 區塊，而在那裡，連線附加項目保留它的 `type` 與 `description`，不保留它的任何 `values`。這些值只出現一次，在使用端所帶的附加項目上，而 Feature 宣告為敏感的值會在那裡被遮蔽。"
+  },
+  "683331280ff36b61": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "revision": {
+      "from": "1b4e4cdae3f1d12e",
+      "reviewed": false
+    },
+    "srcHash": "683331280ff36b61",
+    "status": "machine",
+    "text": "**`mapped` 行**說明每個資源變成了什麼。`OrdersDb` 是標準程式庫 `core/datastore/postgres` 的一個實例，在高層級比對並被引用，儲存貯體和函式也同樣分別是 `core/storage/s3-object-store` 和 `core/compute/function` 的實例。`Mailer` 不符合任何 Component，因此是一份沒有比對結果的草稿。"
   },
   "6833d4a7984a1d9f": {
     "at": "2026-11-18T07:06:16.115Z",
@@ -69042,6 +69485,13 @@
     "status": "machine",
     "text": "Component 或 Feature 的 `spec.schema` 區塊攜帶實體的資料支柱，而它只接受三個鍵：`values`，開發者為每個實例填入的形狀；`infra`，操作員提供的底層規格；以及 `provides`，實體向任何使用它者公開的鍵。當區塊在其頂層攜帶其他鍵時，就會發生此條件。"
   },
+  "6c425c9667d7cdbd": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "6c425c9667d7cdbd",
+    "status": "machine",
+    "text": "由範本草擬"
+  },
   "6c438ea6c7e853a3": {
     "at": "2026-11-19T11:55:10.134Z",
     "job": "session-0103-20261119115510",
@@ -69173,6 +69623,17 @@
     "srcHash": "6c69e6375f7e5cb0",
     "status": "machine",
     "text": "產生作業所產生的一份目錄文件。"
+  },
+  "6c6a46deeafb0c80": {
+    "at": "2026-11-27T11:49:15.264Z",
+    "job": "session-0013-20261127114915",
+    "revision": {
+      "from": "6ecd16f130de5985",
+      "reviewed": false
+    },
+    "srcHash": "6c6a46deeafb0c80",
+    "status": "machine",
+    "text": "符合其中兩者的來源會被拒絕並指名兩種格式，要以 `--format` 指定其中一種匯入。Langflow、Flowise、n8n、LangGraph 與資源結構描述匯入器，透過服務 `parse:json` 的解析器讀取其來源；MCP 匯入器對於在 `servers` 之下列出伺服器的設定，透過服務 `parse:jsonc` 的解析器，其他每個來源則透過服務 `parse:json` 的解析器；Compose、Dify、Google ADK 與 Agent Framework 匯入器透過服務 `parse:yaml` 的解析器；CrewAI 匯入器對經典專案的檔案透過服務 `parse:yaml` 的解析器，其他則透過服務 `parse:jsonc` 的解析器：即你的工作區目錄所提供的那一個（若它提供的話），否則是編譯器自己為該語法所攜帶的解析器（見[內嵌外掛程式](embedded-plugins.md)）。所以透過其中任何一個的匯入，都不需要你的目錄中有任何解析器，也不會為它取得任何東西。你的目錄確實提供的解析器就是被使用的那個，編譯器自己的不起任何作用。Langflow、Flowise、n8n、Dify 與 Agent Framework 匯入器不宣告檔案模式，所以每個只讀取一個檔案，透過其中任何一個匯入目錄都會被拒絕；MCP 匯入器宣告四個用戶端檔案名稱，所以目錄是透過它所持有的用戶端設定來讀取；Compose 匯入器宣告八個 Compose 檔案名稱，所以目錄是透過它所持有的 Compose 檔案來讀取；CrewAI 匯入器宣告專案宣告的六個名稱，所以專案的目錄是透過其宣告來讀取，且僅此而已；LangGraph 匯入器宣告 `langgraph.json`，所以應用程式的目錄只透過其設定來讀取，既不會讀取其程式碼，也不會讀取環境檔案；而 Google ADK 匯入器宣告 `root_agent.yaml`，所以應用程式的目錄只透過其根設定來讀取——其子代理程式所指名的設定只在其附加項目的 `with.sources` 之下才會到達匯入器——既不會讀取其程式碼，也不會讀取其環境檔案；而資源結構描述匯入器宣告 `*.json`，Azure 則為 `types.json`，所以目錄是透過它所持有、符合該模式的每個檔案來讀取，任何深度皆然，且僅此而已；ARM 匯入器同樣宣告 `*.json`，透過服務 `parse:jsonc` 的解析器讀取每個檔案，目錄中既不是範本也不是參數檔案的檔案，會被列入它未讀取的來源；CloudFormation 匯入器宣告 `*.yaml`、`*.yml`、`*.template` 與 `*.json`，透過它自帶的範本讀取器讀取每個範本，並透過服務 `parse:json` 的解析器讀取參數檔案，目錄中的其他檔案則會被列入它未讀取的來源。不指名檔案的特徵——Langflow、Flowise 與 n8n 匯入器的、MCP 匯入器對登錄庫伺服器描述的、LangGraph 匯入器對指名其結構描述的設定的、Dify 匯入器的與 Agent Framework 匯入器的——適用於單獨匯入的每個檔案：未指名格式的匯入會把這樣的檔案讀成 JSON，並讀成 YAML，以嘗試兩者，無論它要給哪個匯入器，都透過同樣那些解析器——編譯器兩者都攜帶，所以兩者都不需要取得任何東西。含有註解或尾端逗號的檔案無法解析為 JSON，所以任何讀取 JSON 的特徵都不會辨識它；CrewAI 匯入器對 `crew.jsonc`、`agents/<name>.jsonc` 及其 `.json` 寫法的特徵，以及 MCP 匯入器對 `.vscode/mcp.json` 的特徵，會讀取含註解的 JSON，在你的目錄沒有提供解析器之處，透過編譯器為該語法所攜帶的解析器。"
   },
   "6c6dbc4cff8bdb8a": {
     "at": "2026-11-19T07:12:05.895Z",
@@ -69821,6 +70282,13 @@
     "srcHash": "6d76059edcf7a8ff",
     "status": "machine",
     "text": "本頁說明一個概念，也就是認證如何送達需要它的元件，它不是可執行的工作區。[進階平台 — 多邊界 Kubernetes 平台](advanced-platform/README.md) 以你自行建置的工作區示範兩種傳遞模型；請用以下命令將它寫入你自己的資料夾："
+  },
+  "6d783508b7f93756": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "6d783508b7f93756",
+    "status": "machine",
+    "text": "整體就是動態參照的文字，在讀取 Secrets Manager 或 Systems Manager 的 `SecureString` 之處是它所讀取的機密，在讀取一般 Systems Manager 參數之處則是 CloudFormation 評估的文字。動態參照永遠不會被解析。"
   },
   "6d7a66dd47b49bc9": {
     "at": "2026-11-18T12:38:48.225Z",
@@ -70860,6 +71328,17 @@
     "status": "machine",
     "text": "複製進管線的覆蓋層後，同一個命令會中止："
   },
+  "6ef9d54e161bcd6a": {
+    "at": "2026-11-27T11:48:59.906Z",
+    "job": "session-0011-20261127114859",
+    "revision": {
+      "from": "6e4e4167444d4e76",
+      "reviewed": false
+    },
+    "srcHash": "6ef9d54e161bcd6a",
+    "status": "machine",
+    "text": "它們建構於 Go 套件的匯入器套件 `github.com/aggrega-ai/aggrega-pdk/go/pkg/importer` 之上。對 Langflow、Flowise 與 n8n 匯入器而言，匯入器無論格式為何所做的一切——依每個節點為工作區目錄的 Components 評分、決定要參照既有的還是草擬新的、安排草稿的佈局、依設定要求攜帶其持有的認證值或把它們寫成空值、寫入草稿，以及讀取下列設定——都屬於該套件，而只有讀取格式，以及了解其流程所執行的平台，是各匯入器特有的。MCP 匯入器為每個伺服器草擬一個 Component 的實例，所以它不評分任何東西；它與該套件共用對它所讀取設定的讀法、對認證值的決定，以及其草稿命名與描述所依的慣例，如 [MCP 匯入器](#the-mcp-importer)所述。Compose 匯入器透過同一個套件，以流程匯入器決定節點的方式決定它所比對到的每個服務，如它們一樣渲染其草稿，並如 MCP 匯入器一樣共用其餘部分，如 [Compose 匯入器](#the-compose-importer)所述。Dify 匯入器草擬標準程式庫所組裝的 Dify 安裝，並攜帶該應用程式，透過同一個套件的平台草稿，採用平台為整個安裝時所採取的形式，如 [Dify 匯入器](#the-dify-importer)所述。CrewAI 匯入器為專案所宣告的每個代理程式草擬一個標準程式庫 CrewAI 代理程式的實例，連接到它所指名的模型，並如 MCP 匯入器一樣共用其餘部分，如 [CrewAI 匯入器](#the-crewai-importer)所述。LangGraph 匯入器為應用程式設定所宣告的每個圖草擬一個標準程式庫 LangGraph 代理程式的實例，連接到其檢查點保存狀態的資料存放區，並如 MCP 匯入器一樣共用其餘部分，如 [LangGraph 匯入器](#the-langgraph-importer)所述。Google ADK 匯入器為應用程式設定所宣告的每個代理程式樹草擬一個標準程式庫 ADK 代理程式的實例，連接到該樹所指名、ADK 把請求送往 Gemini API 的模型，並如 MCP 匯入器一樣共用其餘部分，如 [Google ADK 匯入器](#the-google-adk-importer)所述。Agent Framework 匯入器為每個宣告式代理程式草擬一個標準程式庫 Agent Framework 代理程式的實例，連接到它所指名的 OpenAI 模型——它所指名的每個 MCP 伺服器都寫在註解中，因為模型的提供者是把它當作託管工具來存取——並如 MCP 匯入器一樣共用其餘部分，如 [Agent Framework 匯入器](#the-agent-framework-importer)所述。三個資源結構描述匯入器讀取的是廠商對資源型別的描述，而不是專案，並透過同一個套件為它草擬 Component 與 Recipe，如[資源結構描述匯入器](#the-resource-schema-importers)所述。ARM 匯入器讀取的是專案的範本，而不是廠商的結構描述，並透過各基礎架構格式的匯入器共用、與格式無關的核心草擬 Aggregate、Release 與 Manifest，如 [ARM 匯入器](#the-arm-importer)所述。CloudFormation 匯入器以同樣的方式、透過同一個核心讀取專案的範本，如 [CloudFormation 匯入器](#the-cloudformation-importer)所述。匯入器插槽如何運作，以及它收到什麼，在[匯入器插槽](plugin-contract.md#the-importer-socket--draft-authoring-output)之下說明。"
+  },
   "6efc9be8d62beb55": {
     "at": "2026-11-19T09:01:32.422Z",
     "job": "session-0088-20261119090132",
@@ -71483,6 +71962,13 @@
     "srcHash": "6fd4041c1aa6eb75",
     "status": "machine",
     "text": "**你從處理程序的錯誤串流收集所有這些，而這就是遞送的全部。** 沒有要設定的匯出器，沒有要指名的檔案，也沒有任何設定可以把其中任何一部分開啟、關閉或改送他處：監督此處理程序的任何東西，無論是容器執行環境、服務管理員還是記錄轉送程式，就是收集該串流的東西，以及你之後查詢它的地方。透過標準輸入與輸出時，同一個串流改為帶有可讀的文字，因為讀取它的用戶端啟動了該處理程序，並且位於同一台機器上。"
+  },
+  "6fd72fe1a4268ff3": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "6fd72fe1a4268ff3",
+    "status": "machine",
+    "text": "**`warn` 行**在上面的輸出中被省略，它說明函式的程式碼是一個 `.zip` 套件，不會被帶入：標準程式庫從容器映像檔執行函式，因此映像檔留給你自己提供，如[回答匯入所需的內容](#answer-what-the-import-owes)所示。"
   },
   "6fde58e7765ac51a": {
     "at": "2026-11-18T17:16:49.357Z",
@@ -72826,6 +73312,17 @@
     "status": "machine",
     "text": "這影響到什麼，以及不影響什麼："
   },
+  "72358fc0b4718ecc": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "d37a24c756ee0c23",
+      "reviewed": false
+    },
+    "srcHash": "72358fc0b4718ecc",
+    "status": "machine",
+    "text": "`manifest.yaml`——在 `cloudformation` 上實現每個元件所用的 Recipe："
+  },
   "723685e9be567dbf": {
     "at": "2026-11-19T04:37:57.244Z",
     "job": "session-0074-20261119043757",
@@ -73035,6 +73532,13 @@
     "status": "machine",
     "text": "[ArtifactLibrary](entities/artifactlibrary.md)——可重複使用的輔助輸出檔案套組，以 `$import: <Library>#/artifacts/<name>` 匯入 Recipe 或 FeatureRecipe 的 `artifacts:`。套組是重複使用的單位：一次匯入會展開為套組中每個檔案各一個輸出。"
   },
+  "728dbba89e4d7a8d": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "728dbba89e4d7a8d",
+    "status": "machine",
+    "text": "`core/compute/function`"
+  },
   "7296449f3d8412f0": {
     "at": "2026-11-19T03:23:28.993Z",
     "job": "session-0065-20261119032328",
@@ -73241,6 +73745,13 @@
     "srcHash": "72d51f44d67e3d81",
     "status": "machine",
     "text": "它讀取的名稱"
+  },
+  "72d7040a72c14698": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "72d7040a72c14698",
+    "status": "machine",
+    "text": "指標、參數與輸出"
   },
   "72da6358e57c3e57": {
     "at": "2026-11-21T13:33:53.949Z",
@@ -74074,6 +74585,13 @@
     "status": "machine",
     "text": "**`arm`——與 `terraform` 相同的三種形態。** 單獨的 `source:` + `valuesMapping:`、單獨的 `artifacts:`，或兩者一起；沒有 `workload:`。"
   },
+  "7402bcff300b40df": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "7402bcff300b40df",
+    "status": "machine",
+    "text": "當某個值不在 Release 中時，採用 Recipe 的預設值：這裡是備份保留期、儲存類型、連接埠和單一可用區設定。堆疊還包含一個 `Outputs` 區段，其中保存每個資源向讀取它的元件發布的內容，實例的位址也在其中。"
+  },
   "74033d62b5c06f1c": {
     "at": "2026-11-18T17:28:02.111Z",
     "job": "session-0038-20261118172802",
@@ -74538,6 +75056,13 @@
     "srcHash": "74c257a9de547ab8",
     "status": "machine",
     "text": "操作員未傳遞旗標時它的預設值，以字串表示。對 `bool` 或 `int` 旗標，它是該型別的值。不存在表示旗標不宣告預設值。"
+  },
+  "74c37d257a42e4e5": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "74c37d257a42e4e5",
+    "status": "machine",
+    "text": "一列可以帶有針對資源屬性的條件，用來區分某個型別屬於哪些 Components：RDS 執行個體依其 `Engine` 而是 `core/datastore/postgres`、`mysql`、`mariadb` 或 `sql-server`。型別以及條件所比較的值不分大小寫，因此型別為 `aws::rds::dbinstance` 的資源的 `Engine: POSTGRES` 與 `postgres` 一樣被對應。當條件所讀取的屬性由一個既無值也無預設值的參數設定時，該資源會在沒有列的情況下被判定，匯入會以 `discriminator-unresolved` 發出警告，指出它可能採用的列以及出路：在範本中為該值提供預設值，或透過 `mapping_overrides` 對應該型別，其鍵為 `cloudformation` 與範本所拼寫的型別。若某資源所草擬的 Component 將取用目錄已有、而本次匯入並未草擬的名稱，則該資源會被保留並以 `component-exists` 發出警告，指出需要寫入的 `mapping_overrides` 項目。"
   },
   "74cc2e0ca9ca37f0": {
     "at": "2026-11-26T04:54:28.259Z",
@@ -75062,6 +75587,13 @@
     "srcHash": "7553bb70fb57908d",
     "status": "machine",
     "text": "客體實際發出的 I/O 呼叫——開啟檔案、撥接通訊端——會在呼叫邊界失敗。這是 WASI 自己以能力為基礎的安全模型：沙箱拒絕的是能力，而不是管制程式碼。"
+  },
+  "75540fb39fa7f0cd": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "75540fb39fa7f0cd",
+    "status": "machine",
+    "text": "未指定 `--target`。匯入器將 `cloudformation` 宣告為預設目標，因為標準程式庫中適用於 AWS CloudFormation 的 Recipes 都繫結到它，匯入會為它草擬一個 Manifest；用 `--target` 指定了目標的匯入則改為針對該目標草擬，Manifest 會把每個 Component 對應到該目標的 Recipe。匯入寫在草稿旁邊的記錄保存著目標，`--sync` 會重複使用它。"
   },
   "755768d28bf7c511": {
     "at": "2026-11-19T03:33:10.421Z",
@@ -76633,6 +77165,17 @@
     "srcHash": "77b6d16ed6e9705e",
     "status": "machine",
     "text": "`nodeSelector` / `affinity` / `tolerations`"
+  },
+  "77b85a0ca6be88c6": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "revision": {
+      "from": "49a89666d5210f03",
+      "reviewed": false
+    },
+    "srcHash": "77b85a0ca6be88c6",
+    "status": "machine",
+    "text": "[匯入 CloudFormation 或 SAM 範本](../../../authoring/import/cloudformation.md)逐步說明了這一過程：命令、它寫入的檔案及每一行存在的原因、草稿留給你的值、建置，以及它寫出的範本。此資料夾保存了該逐步說明的每個階段："
   },
   "77bb8d88a3f9e596": {
     "at": "2026-11-19T09:10:01.152Z",
@@ -80465,6 +81008,13 @@
     "status": "machine",
     "text": "n8n 現在持有這兩個認證，所以刪除 `credentials.json`："
   },
+  "7de8ba7c8dcafbd1": {
+    "at": "2026-11-27T11:48:59.906Z",
+    "job": "session-0011-20261127114859",
+    "srcHash": "7de8ba7c8dcafbd1",
+    "status": "machine",
+    "text": "AWS CloudFormation 範本（包含 AWS SAM 範本），格式為 YAML 或 JSON，以及與之並列的參數檔，草擬一個 Aggregate、一個 Release、一個針對 `cloudformation` 目標的 Manifest，以及為目錄中任何 Component 都未涵蓋的資源草擬的 Component 與 Recipe"
+  },
   "7deadc6e6c0e91ae": {
     "at": "2026-11-19T09:51:55.702Z",
     "job": "session-0093-20261119095155",
@@ -81136,6 +81686,13 @@
     "srcHash": "7f00b6ca3958df32",
     "status": "machine",
     "text": "`workload:` 區塊內容器的 `attachments:` 項目指向一個附加槽位，而該參照與 Component 或 Feature 在其 `featuresSchema` 中宣告的槽位不一致——或者，對於以 `connection:` 指名連線的項目，與該連線的插槽所宣告的槽位不一致。指名連線的 `envFrom` 項目也受同樣的連線規則約束。發現會指出你屬於這些形態中的哪一種。"
+  },
+  "7f018923a28f3d2a": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "srcHash": "7f018923a28f3d2a",
+    "status": "machine",
+    "text": "以 YAML 或 JSON 撰寫的範本及其參數檔，或同時包含兩者及其所指名範本的目錄"
   },
   "7f02e58ba2c5731c": {
     "at": "2026-11-19T04:17:55.611Z",
@@ -83701,6 +84258,13 @@
     "srcHash": "830ffa10ba773c25",
     "status": "machine",
     "text": "伺服器在連線時告訴模型什麼"
+  },
+  "83166a4bdcc6bee9": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "srcHash": "83166a4bdcc6bee9",
+    "status": "machine",
+    "text": "建置不會寫入參數檔，也不會針對 AWS 執行任何內容：這些命令由你自行執行。它們是 AWS CLI 的命令，其選項由其 [`validate-template`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/validate-template.html) 與 [`deploy`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html) 參考文件說明。先檢查範本，預覽堆疊將建立的內容，然後部署:"
   },
   "831af8137b0578b8": {
     "at": "2026-11-18T18:45:13.017Z",
@@ -86521,6 +87085,13 @@
     "status": "machine",
     "text": "由平台架構師（Platform Architect）在 Domain 2 撰寫的不可變、功能本身固有的特性。串接到 .context.annotations.catalog 類別。"
   },
+  "878785b8188a3f4b": {
+    "at": "2026-11-27T11:49:07.789Z",
+    "job": "session-0012-20261127114907",
+    "srcHash": "878785b8188a3f4b",
+    "status": "machine",
+    "text": "**CloudFormation 範本** — 可解析為 YAML 或 JSON、名稱為 `*.yaml`、`*.yml` 或 `*.template`，或 `*.json` 或 `*.template`，且在 `AWSTemplateFormatVersion` 處帶有文字，或在 `Resources` 處帶有物件且在 `Transform` 處帶有內容的來源；JSON 格式的 `.template` 檔案不符合後一種情況。或者，在 `.json` 檔案中，為參數檔案：首個項目是在 `ParameterKey` 處帶有文字之物件的清單、首個項目為文字的清單，或在 `Parameters` 處帶有物件而在 `Resources` 處沒有的物件。既沒有版本行也沒有 `Transform` 的範本，需透過 `--format cloudformation` 指定格式來匯入。"
+  },
   "878cc82fb93beb70": {
     "at": "2026-11-18T07:06:16.115Z",
     "job": "session-0001-20261118070616",
@@ -88693,6 +89264,17 @@
     "srcHash": "8af5ceec8dd50144",
     "status": "machine",
     "text": "它不認識的助理"
+  },
+  "8afcd065990cce4f": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "revision": {
+      "from": "404e6e018d52f26e",
+      "reviewed": false
+    },
+    "srcHash": "8afcd065990cce4f",
+    "status": "machine",
+    "text": "**把外來來源匯入成草擬的撰寫檔案。** `aggrega import <file or directory>` 讀取宣告式的代理程式定義來源——Langflow 或 Flowise 流程、n8n 工作流程，或 MCP 用戶端的設定或登錄庫伺服器描述——Compose 應用程式、Dify 應用程式、CrewAI 專案宣告的代理程式、LangGraph 應用程式的設定所宣告的圖、Google ADK 應用程式的代理程式設定所宣告的代理程式，或 Agent Framework 的宣告式代理程式，並鷹架出初稿的 `Aggregate` 與 `Component` YAML，而從 MCP、Compose、CrewAI、LangGraph、Google ADK 或 Agent Framework 來源則另外鷹架出初稿的 `Release`，供作者檢閱並完成，讓團隊能延續既有的成果，而不必手動重新撰寫。對於流程的每個節點與 Compose 應用程式的每個服務，它會以確定性、不使用模型的信心模型，為工作區自己目錄的 Components（企業目錄的與標準程式庫的同樣適用）評分，並把決策——它權衡過的候選項目、指派的層級，以及做出的選擇——記錄為可供檢閱的提示，由命令、編輯器與助理全部回報；高信心的比對可以在操作員選擇啟用時寫成目錄引用，且一律是由作者把關的明確、可逆的建議，而不是無聲的改寫。目錄新增的每個 Component 都會成為下次匯入所權衡的候選項目。特定格式的對應智慧存在於匯入器外掛程式中：編譯器自己的 Langflow、Flowise、n8n、MCP、Compose、Dify、CrewAI、LangGraph、Google ADK、Agent Framework、ARM 與 CloudFormation 匯入器在每個工作區服務這些格式，於首次使用時擷取並驗證，而目錄只要持有宣告支援某格式的匯入器外掛程式，就能新增該格式。目錄來源是透過其匯入器宣告的檔案模式讀取；Langflow、Flowise、n8n、Dify 與 Agent Framework 匯入器不宣告任何模式，各自讀取一個匯出的檔案或宣告式代理程式，而 MCP 匯入器讀取目錄所持有的用戶端設定，Compose 匯入器讀取其 Compose 檔案（以 Compose 合併它們的方式合併），CrewAI 匯入器讀取專案的宣告而從不讀取其程式，LangGraph 匯入器讀取應用程式的設定而從不讀取其程式碼或環境檔案——只有在其附加項目交給它該檔案時才讀取其中的名稱——而 Google ADK 匯入器讀取應用程式的根代理程式設定，從不讀取其程式碼或環境檔案，其子代理程式的設定則在其附加項目交給它時讀取——這是 ADK 聲明為實驗性的設定，其代理程式預設使用 Gemini 模型，並透過 ADK 自己的類別或 LiteLLM 模型字串，依名稱連到其他提供者的模型。"
   },
   "8affa7bfd0a454a4": {
     "at": "2026-11-18T17:16:50.032Z",
@@ -91673,6 +92255,13 @@
     "srcHash": "8f5dba33518e8e99",
     "status": "machine",
     "text": "路由負責安置元件。路由子模組的每個元件，都落在路由它的邊界，並採用該邊界的 `directory`、`subDirectory`、`syncWave` 與註記串接——與直接在 `components:` 下命名的元件所得到的情境相同，包括標記在所產生成品上的 `aggrega.ai/boundary-path` 出處。因此，路由一個子模組，與以空本體、依限定的點分路徑逐一定址其每個元件，會產生相同的成品；路由是更簡短的寫法，也是在不知道子模組內容時唯一的寫法。"
+  },
+  "8f601780d7e21325": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "8f601780d7e21325",
+    "status": "machine",
+    "text": "`Fn::GetAtt` 無論是清單形式或字串形式，都是對屬性的參照；帶有字面分隔符號與字面清單的 `Fn::Sub` 和 `Fn::Join` 是由字面文字、參數與參照組成的組合文字，帶有字面鍵的 `Fn::FindInMap` 則是對應所持有的值。"
   },
   "8f633b77afd6a510": {
     "at": "2026-11-18T13:17:56.240Z",
@@ -95445,6 +96034,13 @@
     "status": "machine",
     "text": "所以離線驗證會放過一個已連線的 pull 會取代或清除其簽章的項目——例如其簽署者被手動編輯過，或其登錄庫不再附加它——而那一行是唯一說明這件事的東西。氣隙中的驗證仍然可用；它不會告訴你的是 ref 此後是否移動過，或被略過的簽章是否會再次被記錄。只讀取結束代碼的檢查，只有在驗證以連線方式執行時才涵蓋這些。"
   },
+  "9589aff6a9aa1d94": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "9589aff6a9aa1d94",
+    "status": "machine",
+    "text": "建置會寫出 `dist/cloudformation/cloudformation-stack.json`；部署它的方法見上面連結的逐步說明。"
+  },
   "958b1aa30772fc28": {
     "at": "2026-11-18T18:17:18.156Z",
     "job": "session-0046-20261118181718",
@@ -95978,6 +96574,13 @@
     "status": "machine",
     "text": "當有問題的項目本身是路由項目時，它所指的是子模組而非單一元件，訊息會如實說明，而不是把模組前綴當成元件名稱呈現——這裡是遇到較早被路由進另一個邊界的子模組："
   },
+  "965653de41b6b58a": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "965653de41b6b58a",
+    "status": "machine",
+    "text": "匯入 `template.yaml` 本身："
+  },
   "96585ab551d2f9b4": {
     "at": "2026-11-19T03:10:05.727Z",
     "job": "session-0063-20261119031005",
@@ -96372,6 +96975,13 @@
     "srcHash": "96fe0cd1a4b4a1ed",
     "status": "machine",
     "text": "每個 CLI 發行版本都附上其軟體物料清單與建置出處，可用 gh attestation verify 檢查。"
+  },
+  "9700ba8093ff0613": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "9700ba8093ff0613",
+    "status": "machine",
+    "text": "`root` 設定指明從哪一個開始，位於工作區設定中 importer 的項目裡，透過 `plugins.importer` 附加項目來設定。`uri` 透過識別和你所執行編譯器的版本來指明 importer，就像 `aggrega plugin add importer` 所寫入的那樣（[哪個 importer 將來源轉換為草稿](../../language-reference/cli/configuration.md#which-importer-turns-a-source-into-drafts)）："
   },
   "97017ae641356285": {
     "at": "2026-11-19T03:28:20.167Z",
@@ -99526,6 +100136,13 @@
     "status": "machine",
     "text": "每個 CloudFormation 邊界渲染成一個堆疊。當 `uses` 邊從一個邊界跨到另一個邊界時，`cloudformation` 提供者需要知道對等堆疊位於何處，才能形塑參照：同一帳戶與區域中的兩個堆疊透過堆疊匯出與匯入交換值；位於不同帳戶或區域的對等堆疊，則需要跨帳戶的堆疊輸出讀取，並可選擇在擔任的角色下進行。這些註記帶有該放置情境。每一個都在提供者形塑這類參照的當下讀取，並在當下透過一般的註記串接解析——設定在元件上的值勝過設定在邊界上的值，Release 設定的值勝過 Aggregate 宣告的值。因此邊界層級的值是表達它們的常見方式，而不是唯一方式。它們是不透明的純量指標字串——提供者把它們傳遞到它建立的參照中，從不對照即時 AWS 狀態解析它們；帳戶、區域與角色由 Release 提供或在 Aggregate 中宣告，並由執行環境解析最後的實際讀取。當每個註記都不存在時，提供者將對等端視為同帳戶且同區域，並且不提供角色。"
   },
+  "9be6385f187d14eb": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "9be6385f187d14eb",
+    "status": "machine",
+    "text": "匯入器作為另一個資源一部分所讀取的資源，在其值被降階後只這樣讀取一次，它不是獨立的實例：由內嵌規則指名的子項（Amazon ECS 服務的工作定義、ElastiCache 參數群組、Redshift Serverless 命名空間）取代其父項所寫的每個參照，由父項的連結指名的子項則作為該連結所指名的那個資源的一部分讀取。工作定義把主容器放在首位，用於 Recipe 讀取的映像檔、環境與連接埠，其他每個容器都會以 `resource-not-carried` 回報。某一列摺入其父項實例的子項會被寫入該實例，並以 `resource-folded` 回報；若該列未帶入它的任何內容，匯入會以 `resource-not-carried` 發出警告。事件來源對應與主題訂閱被讀作其函式與端點的相依項。"
+  },
   "9be907b8b1238bf5": {
     "at": "2026-11-19T03:40:49.770Z",
     "job": "session-0068-20261119034049",
@@ -101021,6 +101638,13 @@
     "status": "machine",
     "text": "目標 2——Kubernetes（獨立）"
   },
+  "9e3817491237564c": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "srcHash": "9e3817491237564c",
+    "status": "machine",
+    "text": "[匯入 CloudFormation 或 SAM 範本](cloudformation.md)"
+  },
   "9e3ab3f574994e45": {
     "at": "2026-11-19T07:22:53.221Z",
     "job": "session-0077-20261119072253",
@@ -101236,6 +101860,13 @@
     "srcHash": "9eb57bc167b6ba7d",
     "status": "machine",
     "text": "**管線的檔案是覆蓋層。** 建置會在它讀取 `.aggrega-config.yaml` 的目錄中，在其旁邊讀取 `.aggrega-config-append-ci.yaml`。它放在這裡的 `pipeline/` 中，在此目錄執行的建置不會讀取它，因為讀取它的每次建置都會中止；管線的步驟是把它複製進來："
+  },
+  "9eb63024421d9611": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "9eb63024421d9611",
+    "status": "machine",
+    "text": "把程式碼建置成映像檔，推送到堆疊所部署的 Region 中的 Amazon ECR，並把映像檔的位址寫入 `import-answers.yaml`，如[回答匯入所欠的內容](#answer-what-the-import-owes)所示。"
   },
   "9eb74eb346e3edda": {
     "at": "2026-11-19T11:38:44.163Z",
@@ -101935,6 +102566,13 @@
     "status": "machine",
     "text": "每個起始範本都是 Amazon RDS 上的受管資料庫，以 Aggregate 寫一次，並建置成適用於一種工具的檔案。建置不需要 AWS 帳戶；規劃或部署它所寫出的內容需要你自己的 AWS 帳戶與認證。如上所述，請各自從你一開始所在的資料夾執行。"
   },
+  "9fe47c2bde08dd0e": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "9fe47c2bde08dd0e",
+    "status": "machine",
+    "text": "範本是一個 YAML 或 JSON 檔案，它以文字形式宣告 `AWSTemplateFormatVersion`，或在 `Transform` 旁包含 `Resources`，或被匯入所讀取的某個範本透過本機路徑連結，因此巢狀堆疊的範本不需要版本行。匯入器讀取範本的方式與 CloudFormation 相同，經由 `cloudformation` 提供者讀取來源式範本時所用的範本讀取器：將帶有簡寫形式的 YAML 或 JSON 轉為完整形式，因此範本的任何值都不來自你的目錄的解析器，匯入也不需要解析器。參數檔會透過提供 `parse:json` 的解析器讀取，也就是你的目錄所提供的那一個（若它有提供的話），否則使用編譯器內建的解析器，可採用 AWS CLI 從檔案讀取的任一形式：包含 `ParameterKey` 和 `ParameterValue` 的物件清單、`Key=Value` 文字清單（僅當其中某個鍵是根範本所宣告的參數時，它才是參數檔），或包含一個 `Parameters` 物件、依名稱存放各值的物件。匯入不會讀取任何雲端帳戶，也不會擷取任何內容：堆疊在部署時才得知的值，會以 CloudFormation 屆時評估的文字原樣攜帶。"
+  },
   "9fe6f0a203bb8937": {
     "at": "2026-11-19T11:47:01.109Z",
     "job": "session-0102-20261119114701",
@@ -102212,6 +102850,13 @@
     "status": "machine",
     "text": "**為了固定而存在的請求是例外，也是登錄庫規則本來就帶有的同一個例外。** `aggrega/resolveDependencies` 被要求取得，因此它為了找出此 Release 使用哪些參照而執行的渲染會連線網路並寫入它所固定的內容，這使它的結果成為鎖定檔而不是報告。圖或建置請求為自己執行的渲染，都不會做這些事。"
   },
+  "a038e78cf5bbfe8d": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "a038e78cf5bbfe8d",
+    "status": "machine",
+    "text": "沒有列對應的資源，會像 `importer/cloudformation-schema` 匯入器依據廠商的結構描述草擬資源那樣被草擬：一個 Component，位於 `target_namespace` 所指名的命名空間之下，帶有範本以廠商自己的名稱寫出的屬性；以及一個 Recipe，它寫出該型別的一個資源，並只把資源的識別碼發布為其 `id` 鍵，即 `Ref` 在每種型別上讀取的值。同一型別、沒有列對應的兩個資源共用一個 Component 與一個 Recipe，依據兩者所寫的全部屬性一次草擬。草稿的替換提示指明 `aggrega import --format cloudformation-schema`，它改為依據結構描述草擬 Component。草稿是一個一般檔案，你可以閱讀與編輯。"
+  },
   "a03a1376a1edb79c": {
     "at": "2026-11-18T17:59:53.944Z",
     "job": "session-0043-20261118175953",
@@ -102313,6 +102958,13 @@
     "srcHash": "a04ccc4da85208e0",
     "status": "machine",
     "text": "**工作區可以長期要求這點，而呼叫無法將其關閉。** 工作區自己的 `auto_pull` 設定會為該工作區中的每個建置開啟同一個步驟，而呼叫上的 `auto_pull` 是附加到該設定上，而不是覆蓋它：兩者之一就已足夠，沒有任何引數能抑制工作區要求的解析。這與該設定和 [`aggrega build --auto-pull`](aggrega-build.md) 在終端機上結合的方式相同，因此無論建置從哪個介面送達，同一個工作區的回答都相同。"
+  },
+  "a0521e0330a03cf0": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "a0521e0330a03cf0",
+    "status": "machine",
+    "text": "該 Aggregate、Release 與 Manifest 命名為 `imported/orders`，取自匯入所讀取的資料夾——以檔案匯入的範本則依檔案命名，即 `template`——位於匯入器的 `target_namespace` 設定所設定的命名空間下，除非你另行設定，否則該命名空間為 `imported`（[設定](../../language-reference/plugins/core-importers.md#settings)）。"
   },
   "a05265f63659bcae": {
     "at": "2026-11-19T09:43:54.120Z",
@@ -103364,6 +104016,13 @@
     "srcHash": "a1aeb1a37758d073",
     "status": "machine",
     "text": "*下面各提供者的語意說明每個提供者如何把成品整合到它的原生輸出中。*"
+  },
+  "a1b5fc572d4d4157": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "a1b5fc572d4d4157",
+    "status": "machine",
+    "text": "匯入中沒有範本，或範本處於轉換之下，或包含 CloudFormation 在部署堆疊時求值的呼叫或迴圈，或有若干互不連結的範本且沒有 `root` 設定指明其中之一，或 `root` 設定不是文字，或指明的範本並不在匯入之中。"
   },
   "a1bbf4638ef7b570": {
     "at": "2026-11-19T03:23:28.993Z",
@@ -106433,6 +107092,13 @@
     "status": "machine",
     "text": "這個精簡範例從開發者撰寫的多個 `Aggregate`，把單一 **MySQL** 資料庫編譯到兩個目標："
   },
+  "a666f964e12d262b": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "a666f964e12d262b",
+    "status": "machine",
+    "text": "針對某個資源的條件，若將只允許 `true` 和 `false` 這兩個值的參數與 `true` 比較，則會成為實例的 `active`，並從該參數讀取。任何其他條件都不會被帶入：資源會以無條件方式草擬，匯入會以 `condition-not-carried` 發出警告，指出該條件，並說明手動關閉該實例必須連同關閉其連線所觸及的每個實例。巢狀範本的資源除了自身的條件外，還會帶上部署它的那些資源的條件。"
+  },
   "a668022aed26067d": {
     "at": "2026-11-19T11:55:10.134Z",
     "job": "session-0103-20261119115510",
@@ -108794,6 +109460,13 @@
     "srcHash": "aa39e7de6a3ef318",
     "status": "machine",
     "text": "more than one importer recognises the source (source `\"<source>\"`, recognised as `\"<format>\"`, `\"<format>\"`). Pass --format to name the one to read it as (for example --format `<format>` or --format `<format>`)（有多個匯入器辨識出該來源（來源、辨識出的格式）。請傳入 --format 指名要以哪一種格式讀取（例如 --format 加上格式名稱））"
+  },
+  "aa3c73986812fb9e": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "aa3c73986812fb9e",
+    "status": "machine",
+    "text": "草擬的 Release 依目前狀態即可通過驗證："
   },
   "aa4586929341f6f3": {
     "at": "2026-11-19T03:40:49.770Z",
@@ -112499,6 +113172,17 @@
     "status": "machine",
     "text": "Recipe 很小：對應存在程式庫中，而 Recipe 保留屬於它自己的部分——它渲染的 chart 與它發布的位址。因為對應將 chart 的 `fullnameOverride` 固定到 `.context.rendered_name`，Recipe 可以計算主要節點的 Service 名稱，而不必假設它。"
   },
+  "af92c3fd7afad44e": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "revision": {
+      "from": "7d4142335f34d1e8",
+      "reviewed": false
+    },
+    "srcHash": "af92c3fd7afad44e",
+    "status": "machine",
+    "text": "匯入器宣告 `cloudformation` 為其預設目標，因此未指明目標的匯入會為 `cloudformation` 草擬一個 Manifest，目錄中的某個 Recipe 在此處與之繫結，如[目標帶來的內容](#what-a-target-adds)所述。Manifest 把每種元件型別對應到其列的 Recipe，把每個已草擬的實例對應到為它草擬的 Recipe，而後者只存在於 `cloudformation` 目標上；指明了其他目標的匯入會讓已草擬的實例保持未對應，並由警告指明。建置出的範本是一個新堆疊：CloudFormation 透過邏輯 ID 在多次更新之間識別資源，因此把它作為來源所部署堆疊的更新來部署，會取代建置所寫邏輯 ID 與之不同的每個資源。"
+  },
   "af933bbde64b8753": {
     "at": "2026-11-19T11:31:44.361Z",
     "job": "session-0100-20261119113144",
@@ -115081,6 +115765,13 @@
     "status": "machine",
     "text": "**`--list`**——只有識別碼。Component 列出它的名稱與它的 uses 插槽名稱；MappingLibrary 列出它的對應名稱；Aggregate 列出它的元件名稱及其型別。"
   },
+  "b359c4687520e328": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "b359c4687520e328",
+    "status": "machine",
+    "text": "匯入器為每個資源指定一個類別，如 [類別](#classes) 為 ARM 匯入器所列：摺入另一個資源的實例、底層、未帶入、已對應、已草擬或已保留。匯入器留給操作員、因此在 `substrate-left-to-operator` 下不草擬任何內容的資源型別包括：元件運作所在的網路（除作為主機的執行個體與啟動範本之外的 `AWS::EC2::*`）、身分與存取（`AWS::IAM::*`）、主機及其群組、叢集與映像檔（`AWS::EC2::Instance`、`AWS::AutoScaling::*`、`AWS::EKS::*`、`AWS::ImageBuilder::*`）、服務運行所在的 Amazon ECS 叢集、記錄群組、資料庫與快取的子網路群組、負載平衡器及其監聽器、服務的擴展、函式的叫用權限，以及寫入 DNS 記錄的託管區域。目標群組、監聽器規則與警示不會被帶入，因為 hub 中沒有為 Amazon ECS 實現公開入口的 Feature，也沒有匯入可以對應的警示；服務所讀取的目標群組會以 `value-not-carried` 回報。Systems Manager 參數、RDS 參數群組與 REST API 會依據範本草擬，儘管目錄中每一種附近都有一個 Recipe，因為沒有任何 Recipe 實現範本所寫的內容。"
+  },
   "b35a0548e4c9efa2": {
     "at": "2026-11-18T07:13:03.194Z",
     "job": "session-0002-20261118071303",
@@ -115468,6 +116159,13 @@
     "srcHash": "b3c1cbdc70529ef0",
     "status": "machine",
     "text": "connection alias is already used by another connection of the same component (`\"<alias>\"`, on component `\"<component>\"`, this connection wired into socket `\"<socket>\"`, with target `\"<target>\"`, written in `\"<file>\"`, at `\"<key path>\"`, the connection already holding the alias wired into socket `\"<socket>\"`, with target `\"<target>\"`, written in `\"<file>\"`, at `\"<key path>\"`). Give one of the two connections an alias of its own: a component reads each connection by its alias, whatever socket it is wired into. A list entry takes its target's name as its alias, so a target listed twice is listed once, or written as two keyed entries under two aliases.（連線別名已被同一元件的另一條連線使用。請為兩條連線之一指定專屬的別名：元件以別名讀取每條連線，無論連接到哪個插槽。清單項目以其目標的名稱作為別名，所以被列出兩次的目標應只列一次，或寫成兩個有鍵項目、使用兩個別名）"
+  },
+  "b3c5adb24dbb8af2": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "b3c5adb24dbb8af2",
+    "status": "machine",
+    "text": "它讀取 `root`、`target_namespace`、`reuse_mode`、`reuse_threshold`、`emit_hints`、`render_mode`、`mapping_overrides` 與 `empty_credentials`，如[設定](#settings)所述，不讀取其他設定；`mapping_overrides` 先依 `cloudformation` 再依資源型別作鍵。對這個匯入器而言，`reuse_mode: hints-only` 不參照任何 Component：每個由列對應的資源改為草擬成自己的 Component，強比對記錄為提示。在 `render_mode: llm` 下，決策記錄單獨寫成 `import-decisions.json`，不寫任何草稿。`layout` 與 `attach_egress_allowlist` 適用於匯入器草擬的平台，而這個匯入器不草擬平台，因此兩者都不讀取。"
   },
   "b3c6e8c730161195": {
     "at": "2026-11-19T09:01:32.422Z",
@@ -117620,6 +118318,13 @@
     "status": "machine",
     "text": "兩個身分以 `--` 連接。單一個編碼後的身分絕不會包含這一對，因此連接後的名稱能明確說出一個身分在哪裡結束、另一個在哪裡開始。"
   },
+  "b73110bc19c8c44d": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "b73110bc19c8c44d",
+    "status": "machine",
+    "text": "在文件存放庫的簽出副本中，`check.sh` 會重新執行匯入，將其寫入和印出的內容與 `draft/` 比較，將逐步說明引用的區塊與這些檔案比較，並驗證和建置草擬的 Release。它需要將標準程式庫目錄（[取得途徑](../../../authoring/import/README.md#how-an-import-runs)）簽出在此存放庫旁邊，或在 `AGGREGA_CATALOG_DIRS` 中指定其目錄。"
+  },
   "b732ccc930329322": {
     "at": "2026-11-19T07:28:26.849Z",
     "job": "session-0078-20261119072826",
@@ -118416,6 +119121,17 @@
     "status": "machine",
     "text": "**服務的參照保留它的形式。** 短形式列出模型名稱（`models: [llm]`）；長形式把每個模型對應到 `endpoint_var` 與 `model_var`，也就是接收模型執行器位址與模型識別碼的變數名稱。兩者都依片段所用的形式與順序寫出，並隨它的服務一同移動。當長形式沒有為某個變數命名時，Compose 會在執行檔案時為它命名。"
   },
+  "b8995202e958005e": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "abbd79b31b5b2a1e",
+      "reviewed": false
+    },
+    "srcHash": "b8995202e958005e",
+    "status": "machine",
+    "text": "`aggregate.yaml`——每個資源一個項目，依其邏輯 ID 命名："
+  },
   "b89e5cd1e7efd11d": {
     "at": "2026-11-19T03:33:10.421Z",
     "job": "session-0067-20261119033310",
@@ -118538,6 +119254,13 @@
     "srcHash": "b8c84a712e95edf7",
     "status": "machine",
     "text": "[`../examples/policy-data-class-route/`](../examples/policy-data-class-route/README.md) — 一條針對路由的 `ir-verdict` 規則，分別為 Rego 引擎、CEL 引擎，以及透過參考配接器客體執行的 OPA 而寫，每個引擎各以一個 `--config` 檔案逐次建置附加，並附一個指令碼檢查三者在每個 Release 上是否得到相同結果。"
+  },
+  "b8ca81b7ee8a859d": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "b8ca81b7ee8a859d",
+    "status": "machine",
+    "text": "並寫入 `release.yaml`，只變更那一行，即 `size: \"50Gi\"`；你寫在它旁邊的值保持不變，`import-answers.yaml` 中的答案（`--sync` 像匯入一樣讀取它們）也保留在 Release 中。來源未變動的部分會保持磁碟上的現狀，無論是否被編輯過；如果來源修改了你編輯過的部分，它會停止、指明該部分且不寫入任何內容，由你手動協調。[aggrega import](../../language-reference/cli/aggrega-import.md) 完整描述了這些規則和所有旗標。"
   },
   "b8d04f1d1b4a05dd": {
     "at": "2026-11-18T18:53:29.748Z",
@@ -119132,6 +119855,13 @@
     "srcHash": "b9be74d6e6ef1f2d",
     "status": "machine",
     "text": "**問題：** 在微服務之間手動串接 IP 位址、資料庫連線字串（DSN）與網路連接埠，會造成脆弱、綁定環境的架構。雖然組織目前以複雜的變數覆寫層、Kustomize 修補或重複的部署指令碼來管理這些轉換，但在把工作負載從本機筆記型電腦推進到正式環境的雲端時，維護這種手動轉換邏輯會帶來顯著的營運摩擦與認知負荷。"
+  },
+  "b9c2f0ccc7e58726": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "b9c2f0ccc7e58726",
+    "status": "machine",
+    "text": "建置出的範本是一個新堆疊，而不是範本已變更的來源堆疊。CloudFormation 透過邏輯 ID 在多次更新之間識別資源，因此若把建置出的範本當作來源所部署堆疊的更新來部署，會取代建置寫出的邏輯 ID 與來源不同的每個資源，而型別已變化的資源（如函式的資源）同樣會被取代。這裡的四個邏輯 ID 保留了來源所寫的名稱，這是此範本名稱的一項特性，而不是承諾：若某個實例名稱摺疊為單詞後與來源所用的 ID 不同，草稿會在該實例上方的註解中說明。請將建置出的範本當作獨立的堆疊來部署，或先把更新當作變更集來預覽。"
   },
   "b9c3ec81670751cf": {
     "at": "2026-11-18T17:04:51.111Z",
@@ -121833,6 +122563,13 @@
     "srcHash": "bd97807f789931b2",
     "status": "machine",
     "text": "`binding` 有三種答案，而第三種不是第二種的變體："
+  },
+  "bd98389b6923fcc1": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "bd98389b6923fcc1",
+    "status": "machine",
+    "text": "**另一個堆疊的匯出值。** 執行個體的子網路群組與安全群組來自範本中不包含的某個堆疊的匯出值。草稿以讀取它們的內建函式來承載它們，而匯出它們的堆疊必須存在於本堆疊的部署位置。"
   },
   "bd98af282c77529e": {
     "at": "2026-11-19T07:39:19.402Z",
@@ -126674,6 +127411,13 @@
     "status": "machine",
     "text": "中繼資料封套"
   },
+  "c4dfccfa4dc67f1a": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "srcHash": "c4dfccfa4dc67f1a",
+    "status": "machine",
+    "text": "匯入透過 `AWSTemplateFormatVersion` 行，或透過 `Resources` 旁邊的 `Transform` 來辨識範本，沒有宣告版本行的 SAM 範本就是這樣被辨識的；它將範本讀取為使用簡寫內建函式 `!Ref`、`!GetAtt`、`!ImportValue` 等的 YAML，或讀取為 JSON。它會把每個資源與工作區目錄中的 Components 比對，目錄的讀取方式如[匯入如何運作](README.md#how-an-import-runs)所述；它不會讀取任何 AWS 帳戶：範本在部署時計算的值，例如 `Fn::ImportValue`，會依計算它的內建函式原樣帶入，絕不會去查詢。"
+  },
   "c4dfe68c20db31de": {
     "at": "2026-11-19T11:16:27.564Z",
     "job": "session-0097-20261119111627",
@@ -127916,6 +128660,13 @@
     "status": "machine",
     "text": "`E0258` 已停用：目前沒有任何東西會回報它，而且這個編號絕不會再交給不同的條件。這個編號所指稱的條件已被撤回，沒有任何建置會回報它。"
   },
+  "c71c70a3d5f9c9a5": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "c71c70a3d5f9c9a5",
+    "status": "machine",
+    "text": "CloudFormation 匯入器"
+  },
   "c71de7172d3b699e": {
     "at": "2026-11-18T16:14:01.937Z",
     "job": "session-0025-20261118161401",
@@ -128517,6 +129268,13 @@
     "status": "machine",
     "text": "**位於位址路徑中的金鑰。** 當伺服器從路徑而非查詢字串讀取金鑰時，工具的位址是移除了該部分路徑的位址，而 Secret 保存完整內容。"
   },
+  "c7d970a9e70fe2f9": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "c7d970a9e70fe2f9",
+    "status": "machine",
+    "text": "由某一列對應的實例在認證槽位讀取的 Secrets Manager 機密不是獨立的實例，而是作為該槽位接受的 Feature 被附加。由 Secrets Manager 產生的機密，在讀取它的第一個實例上是 `core/random-password`，帶有其鍵、長度、標點與名稱；在其他每個實例上則是指名第一個實例機密的 `core/referenced-secret`；持有範本所寫值的機密在每個讀取方上是 `core/referenced-secret`，其 `origin` 為該機密的名稱，其值永遠不會被寫出。第二個讀取方的 Recipe 在該槽位只接受 `core/random-password`，它會在該槽位處中止建置，決定中指出修正方式，即它自己的 `core/random-password`。依據範本草擬的讀取方不是由某列對應的實例：它會以 `credential-flow` 發出警告，為它草擬的 Recipe 把該屬性讀作機密。"
+  },
   "c7dda195c02b2ef1": {
     "at": "2026-11-19T11:26:52.798Z",
     "job": "session-0099-20261119112652",
@@ -128544,6 +129302,13 @@
     "srcHash": "c7e0e7958e1f522f",
     "status": "machine",
     "text": "const \"MappingLibrary\""
+  },
+  "c7e85ffe71685bcc": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "c7e85ffe71685bcc",
+    "status": "machine",
+    "text": "函式的變數來自連線：`ORDERS_DB_HOST` 讀取實例的 `host`，`EXPORT_BUCKET` 讀取儲存貯體的 `bucket`，兩者都透過連線上的 `inject` 區塊，函式的 `values.runtime` 則攜帶範本的 `Runtime`。在 Release 中，函式的項目在 `infra.overrides` 下保存範本所寫的角色與逾時，兩個答案位於說明它們留給 Release 的註解之下：`infra.image` 和儲存貯體的 `infra.region`。"
   },
   "c7e9289c9b933493": {
     "at": "2026-11-19T11:16:27.564Z",
@@ -128789,6 +129554,17 @@
     "status": "machine",
     "text": "`release-negative-name-collision.yaml` 搭配 `aggregate-name-collision.yaml`——**預期會失敗。** 兩個元件的實例 ID 會變成同一個符號名稱。"
   },
+  "c83a523f1b64a819": {
+    "at": "2026-11-27T11:10:15.676Z",
+    "job": "session-0001-20261127111015",
+    "revision": {
+      "from": "a8be221e7a6b3cdc",
+      "reviewed": false
+    },
+    "srcHash": "c83a523f1b64a819",
+    "status": "machine",
+    "text": "**格式是一種能力，而不是編譯器功能。** 匯入器將其所處理的格式公告為能力——`import:langflow`、`import:flowise`、`import:n8n`、`import:mcp`、`import:compose`、`import:dify`、`import:crewai`、`import:langgraph`、`import:google-adk`、`import:agent-framework`、`import:arm`、`import:cloudformation` 等——而主機依所要求的格式解析匯入器、執行它，並取回它所草擬的實體。這與剖析器插槽以 `parse:<format>` 所採取的隨插即用、公告能力的模型相同：編譯器核心沒有內建的可匯入格式清單，因此支援新格式就是發布公告它的匯入器外掛程式，絕不是核心發行版本。"
+  },
   "c83d4cb3d3e300c7": {
     "at": "2026-11-18T11:27:19.320Z",
     "job": "session-0003-20261118112719",
@@ -128844,6 +129620,24 @@
     "srcHash": "c84da650eb842acb",
     "status": "machine",
     "text": "**錯誤形狀。** 此層的結構描述驗證錯誤遵循第 2 層的形狀：實體、路徑（註記鍵加上子鍵路由）、限制細節。側別與支柱分割的違規，以及歧義路由的失敗，會歸屬於撰寫註記值的文件，因此由 Aggregate 帶來的錯誤會以 `[DEVELOPER_ERROR]` 開頭，由 Release 帶來的錯誤會以 `[OPS_ERROR]` 開頭，兩者都會指出註記鍵、路由到的支柱、撰寫側別，以及來源位置。"
+  },
+  "c84dad9c47615ddf": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "c84dad9c47615ddf",
+    "status": "machine",
+    "text": "範例保留了兩項都已回答的檔案，映像檔位址是你建置並推送的映像檔的預留位置："
+  },
+  "c84fc33305f1be05": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "revision": {
+      "from": "c998856323fd5b64",
+      "reviewed": false
+    },
+    "srcHash": "c84fc33305f1be05",
+    "status": "machine",
+    "text": "**草稿不放置的值。** Release 中每個項目的註解都會列出草稿不放置的屬性，這樣範本的設定會被明確說明，而不是被悄悄丟棄。如果 Component 為其中某項提供了位置，就由你來寫入。"
   },
   "c85292f872b6e400": {
     "at": "2026-11-19T07:22:53.221Z",
@@ -133645,6 +134439,13 @@
     "status": "machine",
     "text": "`release-helm.yaml`、`release-compose.yaml` — 不含金鑰的工具位址、代理程式的映像檔，以及代理程式連線上的 `endpoint` 機密。"
   },
+  "cf0b918a997c99ee": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "cf0b918a997c99ee",
+    "status": "machine",
+    "text": "目標"
+  },
   "cf0dfc584a94475a": {
     "at": "2026-11-19T11:21:58.910Z",
     "job": "session-0098-20261119112158",
@@ -134763,6 +135564,13 @@
     "status": "machine",
     "text": "**`aggrega` 在終端機印出的代碼是簡短代碼，不是這一個。** 中止的診斷以方括號開頭，帶有條件的簡短代碼，並在該次發生有類別時把類別放在旁邊——`[DEVELOPER_ERROR E0007]`，或在由外掛程式引發條件且代碼以引發它的外掛程式限定時為 `[TRANSLATION_ERROR provider/example:1.0.0/E0007]`，或在失敗沒有可供導向的關注對象時為 `[E0007]`——然後是來源位置，以及 [fatal-halts.md](./fatal-halts.md) 中所編目的訊息文字。描述性代碼以文字指名條件，對那個位置來說寬得太多：在最長的條件上，它會在訊息開始之前就填滿窄的終端機，這正是需要第二個精簡識別碼的全部原因。因此當你只有印出的輸出時，要用的 token 是簡短代碼，它會對照本頁下方的[所有條件的表格](#every-condition-by-short-code)解析：從可以在電話上念出的數字，你就能找到條件、其存取函式與其訊息文字。`aggrega explain <code>` 在終端機進行這項解析——它接受條件的任一個代碼，並印出條件以及記載撰寫修正方式的項目——說明於 [aggrega explain](../cli/aggrega-explain.md)。[fatal-halts.md](./fatal-halts.md) 中以訊息為鍵的檢視仍是從措辭而不是識別碼著手的方式。"
   },
+  "d0b790898c32addc": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "d0b790898c32addc",
+    "status": "machine",
+    "text": "內建函式"
+  },
   "d0bac0e3b3e7a228": {
     "at": "2026-11-19T12:04:42.579Z",
     "job": "session-0104-20261119120442",
@@ -134811,6 +135619,13 @@
     "srcHash": "d0bf0d632cf88854",
     "status": "machine",
     "text": "[model-server-caller-allowlist](model-server-caller-allowlist/README.md)（`start`）——在叢集中執行的模型伺服器會回答任何連到其位址的人。"
+  },
+  "d0c0fe6d7cca277f": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "d0c0fe6d7cca277f",
+    "status": "machine",
+    "text": "草擬的 Release 可原樣驗證並建置："
   },
   "d0c12de9e768d6f9": {
     "at": "2026-11-18T18:53:29.748Z",
@@ -135583,6 +136398,17 @@
     "status": "machine",
     "text": "閉包所觸及的外掛程式。"
   },
+  "d1d9057397e95e97": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "revision": {
+      "from": "c0851b1e7a977569",
+      "reviewed": false
+    },
+    "srcHash": "d1d9057397e95e97",
+    "status": "machine",
+    "text": "它讀取記錄所保存的目標 `cloudformation`，並且只變更匯入寫入的內容。在 `template.yaml` 中，執行個體的 `AllocatedStorage` 從 `\"20\"` 變為 `\"50\"` 後，匯入會輸出："
+  },
   "d1de8b6dad8233ae": {
     "at": "2026-11-18T15:49:09.302Z",
     "job": "session-0020-20261118154909",
@@ -135880,6 +136706,13 @@
     "srcHash": "d257f534df2f9b48",
     "status": "machine",
     "text": "發出的訊息。條件領頭，接著是每個參照：它所在的範本、它所指名的資源、指名的方式，以及它自範本根部起算的路徑位置："
+  },
+  "d2590dffee2322d5": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "d2590dffee2322d5",
+    "status": "machine",
+    "text": "表中的一列將資源型別對應到代表它的目錄 Component，以及實現它的 `cloudformation` 能力的 Recipe。這些列由 hub 的 `cloudformation` Recipes 產生——每個 Recipe 所寫的資源、它連同標籤一起實作的 Component，以及 Recipe 的文字對屬性去向的說明（既針對資源本身，也針對作為其一部分讀取的資源）——並在 Recipe 的文字未作說明之處以手動補齊。SAM 的無伺服器型別，以及執行 Redis 的快取叢集的列，源自它們所部署成的型別的列。匯入器的 Plugin 實體在其說明中寫明其表所讀取的 hub 修訂版本，因此之後加入 hub 的 Recipe 會由匯入器的後續版本對應，而沒有任何列對應的型別，則如 [由範本草擬](#drafted-from-the-template) 所述，依據範本草擬。"
   },
   "d25aa94afc721fe0": {
     "at": "2026-11-18T16:53:15.809Z",
@@ -138544,6 +139377,13 @@
     "status": "machine",
     "text": "任何取決於執行階段狀態的內容，都表示為由維運 Recipe 提供的**確定性指標字串（deterministic pointer string）**——穩定的 DNS 名稱、Terraform 內插字串、CloudFormation 資源參照。編譯器會把指標原樣傳遞下去，而不加以解析。最終的實體資料由執行階段環境（叢集、IaC 狀態管理器）解析。"
   },
+  "d6d072bfebd27b26": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "d6d072bfebd27b26",
+    "status": "machine",
+    "text": "邏輯 ID 會變成實例的名稱，使用小寫並以連字號連接，`OrdersDb` 變為 `orders-db`；建置出的堆疊再次依實例的名稱為資源命名，使用首字母大寫的單字，因此兩者在這裡一致。Component 從範本取得的值是 `values`：資料庫 `orders` 及其使用者 `orders_app`。設定集是匯入草擬的型別的 Component，即 `imported/component/aws-ses-configurationset`，其 `name` 由範本提供。"
+  },
   "d6d08a13a5e819ab": {
     "at": "2026-11-19T11:16:27.564Z",
     "job": "session-0097-20261119111627",
@@ -139542,6 +140382,13 @@
     "srcHash": "d86236ccfa6427cc",
     "status": "machine",
     "text": "**修正方式：** 從 Recipe 的 `artifacts:` 輸入，以磁碟區所參照的名稱發出檔案——兩者依該名稱比對，因此磁碟區所要求的與 Recipe 所發出的不符，是常見原因。若內容本意是來自別處，磁碟區就是錯的機制：屬於環境的值應改放在那裡。"
+  },
+  "d862b29ad73fd2a1": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "d862b29ad73fd2a1",
+    "status": "machine",
+    "text": "CloudFormation 部署方式與撰寫內容不同的範本，會以 `source-refused` 被拒絕，並指明轉換或呼叫，以及範本撰寫它的位置：`AWS::Include`、`AWS::CodeDeployBlueGreen`、帳戶的巨集（無論是在 `Transform` 下宣告的，還是透過 `Fn::Transform` 呼叫的），以及語言擴充的迴圈，即以 `Fn::ForEach` 開頭的鍵，其各項要等 CloudFormation 評估之後才能得知。訊息會指向 CloudFormation 為已部署堆疊寫出的已處理範本，即 `aws cloudformation get-template --template-stage Processed`，匯入會讀取它。AWS Serverless Application Model 的轉換、未撰寫迴圈時的 `AWS::LanguageExtensions`、Secrets Manager 的轉換，以及 `AWS::ServiceCatalog`，都按範本所寫的內容讀取。"
   },
   "d864e347bbc03d29": {
     "at": "2026-11-19T04:25:53.489Z",
@@ -141520,6 +142367,13 @@
     "status": "machine",
     "text": "在文件存放庫的檢出內容中，它持有由 `aggrega draft --example` 寫出的副本所不帶的共用建置輔助程式，`./check.sh` 會建置全部六個 Releases 並檢查每個結果。它每個 Release 印出一行，且只有在每個都如此頁所述地結束時，才以 0 結束："
   },
+  "db60c08142eba313": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "db60c08142eba313",
+    "status": "machine",
+    "text": "針對將一個參數與字面值比較之條件的 `Fn::If`，是由該參數的值所選中的分支；參數檔案未提供值時則取其預設值，且匯入會以 `value-not-carried` 發出警告，指出被省略的分支以及範本寫出該分支的位置。"
+  },
   "db669af634b75c7f": {
     "at": "2026-11-18T12:38:48.225Z",
     "job": "session-0009-20261118123848",
@@ -141855,6 +142709,13 @@
     "srcHash": "dbb6d031ba2a3eff",
     "status": "machine",
     "text": "**格式是一種能力，而不是編譯器功能。** 匯入器將其所處理的格式公告為能力——`import:langflow`、`import:flowise`、`import:n8n`、`import:mcp`、`import:compose`、`import:dify`、`import:crewai`、`import:langgraph`、`import:google-adk`、`import:agent-framework` 等——而主機依所要求的格式解析匯入器、執行它，並取回它所草擬的實體。這與剖析器插槽以 `parse:<format>` 所採取的隨插即用、公告能力的模型相同：編譯器核心沒有內建的可匯入格式清單，因此支援新格式就是發布公告它的匯入器外掛程式，絕不是核心發行版本。"
+  },
+  "dbba6a7eefedfb87": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "dbba6a7eefedfb87",
+    "status": "machine",
+    "text": "SAM 專案把範本保存在 `template.yaml`。執行 `sam build` 之後，專案中還會有 `.aws-sam/build/template.yaml`，這是 SAM 針對其建置的程式碼重寫的範本。匯入專案資料夾會同時讀取兩者，而由於兩者都沒有指明對方，匯入會停止並指明這兩個範本："
   },
   "dbbd5804ddfe1be1": {
     "at": "2026-11-18T16:18:33.706Z",
@@ -143153,6 +144014,13 @@
     "status": "machine",
     "text": "**`admitted_sources` 中的某個來源，同時指名位址範圍與 pod，或兩者皆未指名。**"
   },
+  "dd6ed332fe2ff9a9": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "dd6ed332fe2ff9a9",
+    "status": "machine",
+    "text": "類型為 `AWS::CloudFormation::Stack` 且 `TemplateURL` 為相對路徑的資源，以及 `Location` 為相對路徑的 `AWS::Serverless::Application`，會部署所匯入目錄中的一個範本，匯入器把它讀作該範本的資源，因此草稿會將它們作為一個堆疊部署。每個這樣的資源都是 Aggregate 的資源，其邏輯 ID 是部署它的資源的 ID 加上它自己的 ID，因此堆疊 `Database` 的 `OrdersDb` 就是實例 `database-orders-db`；它的參數讀取部署它的資源提供的值，範本的輸出則在部署它的資源的輸出所在之處讀取。部署它的資源本身不會被草擬為實例。連結只在所匯入的目錄內跟隨：透過 URL、透過離開該目錄的路徑或透過範本計算出的值連結的範本，以及透過 ID 定位的應用程式，不會被讀取，匯入會給出 `linked-source-not-read` 警告並指明資源和原因，該資源會被草擬為獨立的資源，它所讀取範本的每個輸出，都以 CloudFormation 在堆疊部署時評估的文字攜帶。部署其他範本的巢狀範本按同樣方式讀取；連結了上層已在部署的範本（無論直接還是經由其他範本）的範本不會被再次讀取，匯入會給出 `linked-source-not-read` 警告，並按所寫內容草擬該資源。一次匯入的巢狀堆疊最多部署其所讀取的 10000 個資源，超出該上限的堆疊會在 `resource-not-carried` 下按所寫內容草擬。"
+  },
   "dd74aedce7fc3918": {
     "at": "2026-11-19T11:07:07.888Z",
     "job": "session-0096-20261119110707",
@@ -143689,6 +144557,13 @@
     "srcHash": "de1412bd91446aa4",
     "status": "machine",
     "text": "每個目標是一個 Release，每次執行建置一個；pull 會寫出建置讀取的鎖定檔。先是 Docker Compose——下方每個目標的小節會給出它自己的命令："
+  },
+  "de146f3a44f46e00": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "de146f3a44f46e00",
+    "status": "machine",
+    "text": "機密以參照方式附加，絕不會被寫出。某個列所對應的實例在認證槽位讀取的範本機密，會成為附件（[上文](#folding-and-attachments)）；已草擬的讀取方會以 `credential-flow` 警告，而整段是讀取 Secrets Manager 或 Systems Manager `SecureString` 的動態參照的文字，會被讀作它所指名的機密。範本或參數檔為認證槽位持有的字面值，由 `empty_credentials` 設定判定，並在一則從不顯示它的警告中指名。`NoEcho` 參數以及指名它的文字絕不會寫成值，匯入會對包含它的值以 `value-not-carried` 發出警告。已對應的 RDS 實例的 `MasterUserPassword` 會列在 Release 的註解所說草稿不放置的屬性之中，而由範本草擬的資源所讀取的密碼，仍是已草擬的 Recipe 的範本的部署時參數，由註解指明，供你在部署範本時傳入。"
   },
   "de1484b7f0d73144": {
     "at": "2026-11-19T09:14:54.815Z",
@@ -145724,6 +146599,13 @@
     "status": "machine",
     "text": "`config` 子命令用來建立、檢視與凍結管轄建置的設定。至於某項設定該放在哪個檔案，以及各層如何結合，請見[設定](configuration.md)——它從多數專案所需的兩個檔案開始，其餘的則收在後面。"
   },
+  "e0d78cba87f64582": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "e0d78cba87f64582",
+    "status": "machine",
+    "text": "因此，你匯入的目錄是父範本以及其 `TemplateURL` 所指明的每個子範本的共同祖先。父範本透過 `../shared/database.yaml` 到達的範本位於父範本資料夾旁邊，所以匯入時要給出同時包含兩者的資料夾。目錄下的每個範本都會交給 importer，根是沒有其他範本指明的那一個。如果有兩個範本都沒有被其他範本指明，就沒有唯一的根，匯入會停止，並指明這兩個範本，以及用於選定其一的設定："
+  },
   "e0d8849e7d6651ae": {
     "at": "2026-11-19T09:14:54.815Z",
     "job": "session-0090-20261119091454",
@@ -146265,6 +147147,13 @@
     "srcHash": "e1aa973c38bbfc0c",
     "status": "machine",
     "text": "共用的 Aggregate"
+  },
+  "e1aa9aa90bdd8bce": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "e1aa9aa90bdd8bce",
+    "status": "machine",
+    "text": "範本的每個內建函式、動態參照與條件，都會被降階為核心所讀取的值："
   },
   "e1ad9b8ac4fc873b": {
     "at": "2026-11-19T09:34:43.752Z",
@@ -147523,6 +148412,13 @@
     "status": "machine",
     "text": "ConnectionCandidatesParams"
   },
+  "e3704433d6696919": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "e3704433d6696919",
+    "status": "machine",
+    "text": "範本將該函式寫為 `AWS::Serverless::Function`，記憶體為 512 MB，而項目中是 `AWS::Lambda::Function`，記憶體為 128：函式由 Recipe 寫出，因此範本中的 `MemorySize`、`Handler` 和 `CodeUri`（這些是套件自身的設定）不在其中，Release 的註解將它們列在草稿未放置的屬性之中。`Runtime` 以變數 `FUNCTION_RUNTIME` 的形式傳到函式，這是 Component 的 `runtime` 值預設使用的名稱。儲存貯體的版本控制處於同樣的情形：其項目上方的註解列出了 `Properties.VersioningConfiguration`，下方的項目包含 Recipe 的公開存取與擁有權設定以及名稱，而不是範本的版本控制："
+  },
   "e3741548f2549c18": {
     "at": "2026-11-19T08:12:17.812Z",
     "job": "session-0082-20261119081217",
@@ -147895,6 +148791,13 @@
     "srcHash": "e41fbd2fc3b19bfb",
     "status": "machine",
     "text": "**修正方式：** 回報給發布提供該提供者服務之外掛程式的人，並指出訊息所識別的元件。提供者應盡的義務，載於外掛程式契約的 [省略已渲染單元](../plugins/plugin-contract.md#leaving-rendered-units-out)。"
+  },
+  "e4217fb304c42f2c": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "srcHash": "e4217fb304c42f2c",
+    "status": "machine",
+    "text": "匯入 CloudFormation 或 SAM 範本"
   },
   "e4246a830cf74474": {
     "at": "2026-11-19T04:17:55.611Z",
@@ -148319,6 +149222,13 @@
     "srcHash": "e4bb74c031051b0c",
     "status": "machine",
     "text": "檢視並管理工作區設定"
+  },
+  "e4be90ad083364c0": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "srcHash": "e4be90ad083364c0",
+    "status": "machine",
+    "text": "CloudFormation 與 SAM"
   },
   "e4bea43fb75a1715": {
     "at": "2026-11-19T03:10:05.727Z",
@@ -149316,6 +150226,13 @@
     "status": "machine",
     "text": "**沒有用戶端代理程式：** Aggrega 嚴格來說是後端基礎架構編譯器。它無法為完全在終端使用者的 Chrome 瀏覽器或行動邊緣中執行的未受管 AI 模型產生設定。"
   },
+  "e6584fe47aef2837": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "e6584fe47aef2837",
+    "status": "machine",
+    "text": "SAM 專案"
+  },
   "e659851978dff04c": {
     "at": "2026-11-18T13:17:56.240Z",
     "job": "session-0014-20261118131756",
@@ -149912,6 +150829,13 @@
     "srcHash": "e75971d22a6a7712",
     "status": "machine",
     "text": "相依性閉包：`--closure`"
+  },
+  "e762241b9141f20f": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "e762241b9141f20f",
+    "status": "machine",
+    "text": "草稿將其作為 Component 的資源，會取得匯入依其型別為它選擇的名稱：設定集對應 `imported/component/aws-ses-configurationset`。如果工作區的某個目錄資料夾或 hub 中已經存在同名的 Component，且並非本次匯入草擬，匯入不會覆寫它，也不會猜測。它會扣留該資源，既不草擬也不參照，並發出警告。在第一次匯入把 Component 寫入工作區的 `catalog` 資料夾之後，用 `--output-dir second` 把範例第二次匯入到同一工作區的另一個資料夾，會顯示："
   },
   "e76313afe98b51f6": {
     "at": "2026-11-19T02:58:11.752Z",
@@ -152277,6 +153201,13 @@
     "srcHash": "eb607f98824ee02d",
     "status": "machine",
     "text": "plugin `\"<reference>\"` is not on this machine: the binary does not carry its module, no catalog folder holds its Plugin entity and the content cache a pull fetches into does not hold it: plugin artifact not found on this machine（此機器上沒有該外掛程式：二進位檔未攜帶其模組，沒有目錄資料夾持有其 Plugin 實體，且 pull 擷取內容所存入的內容快取也不持有它：找不到外掛程式成品）"
+  },
+  "eb630e478319d31e": {
+    "at": "2026-11-27T12:33:25.624Z",
+    "job": "session-0017-20261127123325",
+    "srcHash": "eb630e478319d31e",
+    "status": "machine",
+    "text": "**來源式範本讀取的內容。** YAML 範本依 CloudFormation 讀取的方式讀取。簡寫形式會被讀取為它所指的內建函式，包括寫在對應表上的簡寫，例如寫在 `Fn::Sub` 對應表上的 `!Base64`；`!Condition`、`!Transform` 與 `!GetStackOutput` 分別被讀取為 `Condition`、`Fn::Transform` 與 `Fn::GetStackOutput`。帶引號的 `\"!Ref X\"` 仍是文字。指向帶有簡寫形式之節點的別名，會被讀取為該簡寫形式。不帶引號的日期，例如 `2010-09-09`，仍是範本所寫的文字。在展開後會超出讀取器所複製範圍的位置被別名參照的簡寫形式，同樣會被拒絕。在自身內容內部被別名參照的錨點會被拒絕，訊息會指明該錨點，因為文件將無限展開。JSON 範本依其所寫的原樣讀取。這些拒絕中的每一種都會中止建置，而該範本的匯入會以 `parse-failed` 中止。"
   },
   "eb6458486c77efe1": {
     "at": "2026-11-19T12:14:13.058Z",
@@ -155495,6 +156426,20 @@
     "status": "machine",
     "text": "建置兩次，兩棵樹恰好在這三個值上不同。一般建置只將每個元件渲染一次，所以它寫入它所產生的任何金鑰，而不會注意到；是這項檢查讓差異可見。套用後，這個檔案會取代操作員所建立的 Secret。"
   },
+  "f00ee78746490ad3": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "f00ee78746490ad3",
+    "status": "machine",
+    "text": "從屬於底層的資源讀取的值是指標，`Ref` 與 `Fn::GetAtt` 都不能指名建置所寫入的堆疊中不包含的資源。讀取它的實例的鍵留給[答案檔](../import-answers.md)，鍵上方的註解指明該資源，Release 的項目會說明每個這樣留下的鍵。從另一個堆疊的匯出讀取的值，以讀取它的 `Fn::ImportValue` 原樣攜帶。"
+  },
+  "f0106fc8c0d41d28": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "srcHash": "f0106fc8c0d41d28",
+    "status": "machine",
+    "text": "`template.yaml` 是一個以 YAML 撰寫的 CloudFormation 範本，使用簡寫的內建函式形式。它宣告了 SAM 轉換與四個資源：一個寫成 `AWS::Serverless::Function` 的函式，其程式碼是 `src` 中的一個 `.zip` 套件，並帶有它執行時所用的角色；一個儲存貯體；一個 RDS 上的 PostgreSQL 執行個體，它從另一個堆疊的匯出值取得子網路群組與安全群組；以及一個用於 Amazon SES 的設定集。函式透過其環境讀取儲存貯體的名稱與執行個體的位址："
+  },
   "f0114aa947c27ee8": {
     "at": "2026-11-18T07:13:03.194Z",
     "job": "session-0002-20261118071303",
@@ -155820,6 +156765,13 @@
     "srcHash": "f07e77f51b0c5f27",
     "status": "machine",
     "text": "`web-server`（透過渲染後的元件間接參照）——**kebab-case**。Aggregate 中使用者撰寫的實例名稱；開發者選擇了連字號形式。同樣可以是 `web_server`（snake_case）；依實例名稱模式，兩者皆有效。"
+  },
+  "f07f62d5ea08de74": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "f07f62d5ea08de74",
+    "status": "machine",
+    "text": "實例的鍵由其邏輯 ID 的各個單字構成，因此 `OrdersDb` 對應為 `orders-db`。當建置所寫入的堆疊對某個資源的命名不同於範本時——Recipe `sqs` 把其實例 `queue` 的佇列 `Queue` 命名為 `QueueQueue`——，實例上方的註解會說明這一點，因為更新由範本部署的堆疊會取代該資源。"
   },
   "f083ce36ca62d6c7": {
     "at": "2026-11-19T11:16:27.564Z",
@@ -156604,6 +157556,13 @@
     "status": "machine",
     "text": "什麼會停止伺服器"
   },
+  "f1a926cf7e8635b0": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "f1a926cf7e8635b0",
+    "status": "machine",
+    "text": "SAM 轉換下的範本按該轉換的讀取方式讀取，每個無伺服器資源保持其類型。範本所宣告的 `Globals` 會在讀取其任何值之前，按轉換合併它們的方式合併到其所指明類型的每個資源中，且只合併轉換從 `Globals` 讀取的屬性。無伺服器函式或狀態機的事件，以及連接器（無論是 `AWS::Serverless::Connector` 還是寫在資源 `Connectors` 下的連接器），都被讀作相依性：函式相依於其訊息或記錄呼叫它的資源，事件所經過的 API 相依於函式，連接器的來源相依於它的目標。每一項都被排除在草稿之外，並在 `resource-not-carried` 下回報，指明堆疊部署時 SAM 為它寫出的內容，因為草稿中沒有任何實例會寫出該內容；未指明 API 的事件表示 SAM 會自行建立一個。已對應的函式不接受 `AutoPublishAlias`、`DeploymentPreference`、`Policies`、`InlineCode` 和 `CodeUri`：每一項都會以 `value-not-carried` 回報，指明 SAM 為它寫出的內容以及修正辦法。無伺服器資源所寫的或從 `Globals` 取得的其他所有屬性都會保留。程式碼為 `.zip` 套件的函式會在不含該套件的情況下被草擬，匯入給出 `value-not-carried` 警告，並仍欠著函式的 Recipe 所執行的映像檔，正如逐步說明所展示的那樣。"
+  },
   "f1b13073cef51572": {
     "at": "2026-11-18T16:53:15.809Z",
     "job": "session-0030-20261118165315",
@@ -157185,6 +158144,13 @@
     "srcHash": "f29f8a4ca09cf633",
     "status": "machine",
     "text": "A component the composition holds is placed in no boundary（組合所持有的元件未置於任何邊界）"
+  },
+  "f2a23b0bc747ee30": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "f2a23b0bc747ee30",
+    "status": "machine",
+    "text": "匯入讀取該檔案，把兩個答案寫入 Release，然後繼續進行 pull；上面引用的那次執行就是這次執行。之後的匯入和 `--sync` 讀取同一個檔案，因此答案只需給出一次。[匯入答案檔](../../language-reference/import-answers.md)對它有完整說明。"
   },
   "f2a50a2d8c207d5a": {
     "at": "2026-11-19T04:04:26.043Z",
@@ -159860,6 +160826,13 @@
     "status": "machine",
     "text": "**沒有分數也沒有百分比，而這並非等待補上的疏漏。** 在此回報的操作所處理的集合，其大小在工作開始時並不知道，例如一次解析會巡訪多少參照、一次發布會上傳多少層，因此任何分數都會是捏造的。請繪製不確定進度的指示器，並顯示最新的 `message`。"
   },
+  "f65d547eccfbfc44": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "f65d547eccfbfc44",
+    "status": "machine",
+    "text": "實例讀入某個 `values` 鍵的範本參數，是 Aggregate 的一個參數，宣告在 `spec.parameters` 之下，帶有範本給它的型別、描述、允許值、範圍與字面預設值，參數檔中的值取代預設值的位置。供給某個 `infra` 或 `infra.overrides` 鍵的參數，會作為其值寫入 Release 的項目，即參數檔中的值，否則是範本的字面預設值；或者該鍵留給答案檔，由註解指明參數及原因。值為 `NoEcho` 的參數絕不會寫成值，其預設值同樣不會。範本沒有給出的 Component 必填值——例如憑證的網域名稱——會成為 Aggregate 的字串參數，在 Release 中留空；函式的容器映像檔與儲存貯體的區域，是 hub 的 Recipes 所要求而範本從不聲明的，留給答案檔。根範本的每個輸出都在 Aggregate 的標頭指明，附上攜帶它的實例與 `provides` 鍵，或註明無人攜帶；輸出的 `Export` 不會被匯出。"
+  },
   "f6610da9749547f7": {
     "at": "2026-11-21T04:28:13.516Z",
     "job": "session-0004-20261121042813",
@@ -160550,6 +161523,13 @@
     "status": "machine",
     "text": "`catalog` — 從已設定的目錄資料夾解析出的實體。在這個清單上 `file` 為空，而 `name` 就是完整的位址。它為空是因為清單回報的是目錄查詢所列舉的內容，那是身分而不是文件，所以該項目沒有路徑可回報——而不是因其所在位置而遮蔽的路徑。當你想要文件時，向 `aggrega/entityDefinition` 詢問同一個名稱：該請求解析實體並依[上述規則](#how-a-reported-path-is-spelled)回報它的 `file`，所以位於工作區根目錄之外的目錄資料夾，在那裡會以絕對路徑指名。`name` 本來就是 Aggregate、Recipe 與目錄查詢共同使用的座標。"
   },
+  "f74ecabcd29b1328": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "f74ecabcd29b1328",
+    "status": "machine",
+    "text": "一個範本可以透過 `AWS::CloudFormation::Stack` 資源部署另一個範本，該資源的 `TemplateURL` 以相對路徑指明旁邊的一個檔案。匯入會讀取被匯入目錄內的子範本：它從一個範本（根）開始，讀取根所指明的每個範本，並把所有這些範本的資源草擬為一個 Aggregate。"
+  },
   "f74fcfbb888da7ff": {
     "at": "2026-11-19T08:12:17.812Z",
     "job": "session-0082-20261119081217",
@@ -161150,6 +162130,13 @@
     "srcHash": "f83bb58fe4dc2752",
     "status": "machine",
     "text": "編譯器接著渲染 `my-agent` 的 Recipe。其 `.context.uses` 管道攜帶 Oracle 節點的 `provides`，而注入契約已針對它們解析了 `ORACLE_DSN`。"
+  },
+  "f83f37ecbddde2de": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "f83f37ecbddde2de",
+    "status": "machine",
+    "text": "巢狀堆疊與無伺服器應用程式"
   },
   "f842aa7c899e9eb0": {
     "at": "2026-11-18T17:59:53.471Z",
@@ -162265,6 +163252,13 @@
     "srcHash": "f9fbf8bbfa2e4e16",
     "status": "machine",
     "text": "**已接受但無作用。**結構描述接受該介面——針對它撰寫能通過驗證——但編譯器尚未處理它。針對 `accepted but inert` 介面撰寫，會產生語法有效的建置，但該介面沒有任何渲染效果；編譯器可能發出指名該無作用介面的警告（建議的做法），也有一些目前的介面會不發警告就默默略過。下方各節項目會說明具體行為。"
+  },
+  "f9ff7bf45d78a128": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "f9ff7bf45d78a128",
+    "status": "machine",
+    "text": "任何其他函式——`Fn::ImportValue`、`Fn::Select`、`Fn::Split`、`Fn::GetAZs`、`Fn::Base64`、`Fn::Cidr`——以及上述函式中讀取匯入器無法解析之內容的任何一個，都會作為 CloudFormation 在堆疊部署時評估的文字被帶入，並以簡寫形式寫在一行上。一行容納不下的文字（例如多行的 `Fn::Sub`）以及沒有簡寫形式的函式不會被帶入：匯入會以 `value-not-carried` 發出警告。`Fn::GetStackOutput`，以及整體就是某種簡寫形式、放置它的 Recipe 會將其讀作該函式的值，同樣不會被帶入：匯入會以 `value-not-carried` 發出警告，並指出該值原本應寫入的鍵。"
   },
   "fa030f39ee3c3f4f": {
     "at": "2026-11-19T12:04:42.579Z",
@@ -164707,6 +165701,17 @@
     "status": "machine",
     "text": "[在 Visual Studio Code 中使用 Aggrega](editor/README.md) — 適用於 Visual Studio Code 的 Aggrega 擴充功能：它需要什麼、歡迎頁面、它的面板與拓撲圖，以及每個設定與命令。"
   },
+  "fd962b6dfeb4fa8e": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "revision": {
+      "from": "01fd2f3cfe2e7910",
+      "reviewed": false
+    },
+    "srcHash": "fd962b6dfeb4fa8e",
+    "status": "machine",
+    "text": "**pull** 是匯入取得已草擬的 Release 所相依的內容，如同 [`aggrega pull`](../../language-reference/cli/aggrega-pull.md) 所做的那樣，寫入 `release.lock`。Manifest 指定的 Recipes 自行寫出各自的資源，不從任何來源取得內容，因此 `source_artifacts` 為 `0`，pull 也不會為任何事情走出目錄之外。"
+  },
   "fd9cd417fb9d44e9": {
     "at": "2026-11-18T11:36:26.060Z",
     "job": "session-0004-20261118113626",
@@ -166006,6 +167011,13 @@
     "srcHash": "ff9cd5def1cd28aa",
     "status": "machine",
     "text": "所發布的內容"
+  },
+  "ff9fc5db7b4623e3": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "ff9fc5db7b4623e3",
+    "status": "machine",
+    "text": "被範本讀取器拒絕的範本會以 `parse-failed` 停止匯入，並指明檔案和讀取器自己給出的原因。讀取器會拒絕不是 YAML 或 JSON 的文件、重複的鍵、在自身內容內部被別名引用的錨點（訊息會指明它），以及展開範圍超出其願意複製上限的帶別名簡寫形式。它把不帶引號的日期讀作範本所寫的文字，把指向簡寫形式的別名讀作該簡寫形式，並把 `!Condition`、`!Transform` 和 `!GetStackOutput` 分別讀作 `Condition`、`Fn::Transform` 和 `Fn::GetStackOutput`。目錄中被讀取器拒絕、包含 `AWSTemplateFormatVersion`、且既不是匯入起點也不是其所讀取的範本的來源，會以同樣方式停止匯入，並提示你設定 `root`。"
   },
   "ffa21194bc71c0c9": {
     "at": "2026-11-18T12:24:04.851Z",

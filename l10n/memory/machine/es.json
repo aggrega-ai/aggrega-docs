@@ -2009,6 +2009,13 @@
     "status": "machine",
     "text": "**Ausente significa enlazada a nada.** Una vinculación que el Manifest no enlaza con ninguna FeatureRecipe que contenga el catálogo no lleva ninguna `realization`. Una compilación de una composición así se detiene antes de renderizar, nombrando la vinculación sin mapear — pero a una política en este rol se le pregunta antes de esa detención, así que puede encontrarse con una vinculación que no lleva ninguna. La regla de arriba deja pasar una vinculación así, porque su cuerpo enlaza primero `realization`; una regla que quiera informar de ella comprueba explícitamente la clave que falta."
   },
+  "02cc1957f296763d": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "02cc1957f296763d",
+    "status": "machine",
+    "text": "La importación esboza los archivos de Aggrega junto a la plantilla, en `source/`. Contrasta la plantilla con el catálogo de la biblioteca estándar y esboza para el destino `cloudformation`, el predeterminado del importador, de modo que la Release nombra el Manifest que necesita. Lee las dos respuestas de `orders/import-answers.yaml`, la imagen de la función y la Region del bucket, y después descarga aquello de lo que depende la Release esbozada:"
+  },
   "02cc542160a852cd": {
     "at": "2026-11-04T09:43:36.104Z",
     "job": "session-0228-20261104094336",
@@ -2317,6 +2324,13 @@
     "srcHash": "031ba1042cbd6d6a",
     "status": "machine",
     "text": "El pilar `parameters:` lleva los valores de parámetros aportados por la Release y validados con respecto al contrato. Dos modelos mentales paralelos rigen su accesibilidad:"
+  },
+  "031ce08e89b64bab": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "031ce08e89b64bab",
+    "status": "machine",
+    "text": "Las firmas reconocen una plantilla por `AWSTemplateFormatVersion` escrito como texto, o por `Resources` y `Transform`, en un archivo YAML llamado `*.yaml`, `*.yml` o `*.template` o en un archivo JSON llamado `*.json` o `*.template`, y un archivo de parámetros por una de las formas anteriores en un archivo JSON; la firma JSON para `Resources` y `Transform` abarca solo `*.json`, no `*.template`. Una plantilla sin línea de versión ni `Transform` se importa indicando `--format cloudformation`. Un directorio se lee a través de los archivos que nombran esos patrones, a cualquier profundidad, y un archivo suyo que no es ni plantilla ni archivo de parámetros se nombra entre las fuentes no leídas. Cuando un directorio contiene varios archivos de parámetros, no se lee ninguno y la importación avisa con `parameter-files-not-read`."
   },
   "031ceaaeab72f6cf": {
     "at": "2026-11-08T11:45:32.538Z",
@@ -3210,6 +3224,17 @@
     "srcHash": "048464ed2340a85b",
     "status": "machine",
     "text": "La Release en borrador lee el secreto de la aplicación de `DIFY_SECRET_KEY` y la contraseña del propietario de `DIFY_OWNER_PASSWORD`, y publica la API en el puerto 5001 y el front end, `console`, en el 3001 de la dirección de loopback:"
+  },
+  "04847d1f0d7d0c0a": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "revision": {
+      "from": "78d63473176c161f",
+      "reviewed": false
+    },
+    "srcHash": "04847d1f0d7d0c0a",
+    "status": "machine",
+    "text": "Una plantilla hija fuera del directorio importado, o en una URL como una dirección de S3, no se lee: la importación nunca abre un archivo fuera del directorio que se le dio ni obtiene ninguno. Emite una advertencia que nombra el recurso y el motivo, y redacta el recurso de stack tal como está escrito, llevando cada salida de esa plantilla que la plantilla lee como el texto que CloudFormation evalúa cuando se implementa el stack:"
   },
   "04862baf643b0c9f": {
     "at": "2026-10-17T19:24:15.582Z",
@@ -6960,6 +6985,13 @@
     "status": "machine",
     "text": "**Cada paso se pliega, y la página se abre mostrando lo que todavía falta.** Un indicador en la parte superior derecha de cada paso lo abre y lo cierra. Un paso cuya condición ya se cumple se abre plegado, y uno que no se cumple se abre con su explicación delante de ti; así, la lectura trata del trabajo que aún tienes y no del que ya has hecho. **Un paso plegado conserva su título y todos sus botones**, y solo oculta la explicación: una vez que sabes para qué sirve un paso, puedes seguir actuando sobre él sin volver a leerlo."
   },
+  "09a1548cf1b415f6": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "09a1548cf1b415f6",
+    "status": "machine",
+    "text": "Coloca la plantilla hija dentro del directorio importado y la siguiente importación la lee."
+  },
   "09a185849c39f328": {
     "at": "2026-11-03T01:42:01.047Z",
     "job": "session-0033-20261103014201",
@@ -7207,6 +7239,13 @@
     "status": "machine",
     "text": "La [extensión de Aggrega para Visual Studio Code](../authoring/editor/README.md) inicia `aggrega serve` y lo mantiene en ejecución para el espacio de trabajo. Cada respuesta que muestra procede del binario `aggrega`: la mayoría de ese daemon —entre ellas los diagnósticos mientras editas, el hover, el autocompletado, ir a la definición, buscar referencias, la compilación y la vista previa de la compilación— y el resto de ejecutar los propios comandos del binario."
   },
+  "09efff8b065d1521": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "09efff8b065d1521",
+    "status": "machine",
+    "text": "[import-cloudformation](import-cloudformation/README.md) (`advanced`) — Una plantilla de AWS CloudFormation que declara la transformación AWS Serverless Application Model — una función Lambda, un bucket de S3, una instancia de RDS PostgreSQL que lee dos exports de otro stack y un conjunto de configuración de Amazon SES — redactada como archivos de Aggrega por `aggrega import`: la función, el bucket y la instancia asignados a los Components de la biblioteca estándar y el conjunto de configuración, que ningún Component del catálogo representa, redactado a partir de la plantilla."
+  },
   "09f361a05dfb06d4": {
     "at": "2026-11-02T19:03:21.213Z",
     "job": "session-0003-20261102190321",
@@ -7336,6 +7375,13 @@
     "srcHash": "0a2f1b268d477f13",
     "status": "machine",
     "text": "**Para Compose:** el provider compose expresa el orden como `depends_on` entre los servicios del archivo en el que se renderiza una frontera, condicionado al estado de salud del destino cuando el destino declara un `healthcheck` y a su arranque cuando no lo declara. `depends_on` nombra un servicio dentro de un solo archivo, por lo que el orden entre dos archivos compose no es expresable; los operadores secuencian proyectos compose separados en la capa de invocación de `docker compose up`."
+  },
+  "0a306a92f7a2e1a7": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "0a306a92f7a2e1a7",
+    "status": "machine",
+    "text": "Los recursos de una plantilla hija se redactan con el nombre del recurso del padre antes de sus ID lógicos, de modo que el `OrdersDb` de la hija se convierte en la instancia `database-orders-db`."
   },
   "0a3521fcf152012c": {
     "at": "2026-10-22T13:22:28.626Z",
@@ -8167,6 +8213,13 @@
     "srcHash": "0b62b5d9fee8c6bc",
     "status": "machine",
     "text": "y donde lo que falló fue la evaluación y no el predicado:"
+  },
+  "0b646b37a97dd3a2": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "0b646b37a97dd3a2",
+    "status": "machine",
+    "text": "El importador emite los códigos de la tabla siguiente, además de `credential-carried` y `credential-emptied`, tal como los enumera [Qué informa una importación](#what-an-import-reports). El comando imprime cada uno como `<severity>: <message>` y sin código; el método `aggrega/import` de la sesión del editor y la herramienta `import` del asistente devuelven cada uno con su `code`, que es donde se puede leer."
   },
   "0b64e7f2e5ecb169": {
     "at": "2026-11-04T08:39:26.304Z",
@@ -9054,6 +9107,13 @@
     "status": "machine",
     "text": "Las claves de los Services que declara el workload resuelto del nodo, en el orden en que el workload las declara, transmitidas cuando la identidad se fija después de resolverse ese workload y el workload declara alguno. Un guest cuyo destino nombra cada Service que emite para el nodo a partir de la identidad del componente y la clave del Service las lee para juzgar cada uno de esos nombres. Una clave la escribe el autor de la Recipe o de la FeatureRecipe y no quien escribió la identidad, así que un guest redacta también para ese autor el rechazo que causa una clave. Ausente significa que el host no transmite ninguna clave para esta pregunta: el nodo no declara ningún workload, su workload no declara ningún Service o la identidad se fija antes de resolverse cualquier workload. Entonces el guest no juzga ningún nombre construido a partir de una clave de Service y responde exactamente como lo haría si el campo no existiera."
   },
+  "0c8c1ec3bfc4f143": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "0c8c1ec3bfc4f143",
+    "status": "machine",
+    "text": "La plantilla no contiene ningún recurso que el importador pueda transportar, como `Resources: {}`."
+  },
   "0c8d7b18ffee459e": {
     "at": "2026-11-03T13:20:59.617Z",
     "job": "session-0110-20261103132059",
@@ -9302,6 +9362,13 @@
     "srcHash": "0d089e719824db9a",
     "status": "machine",
     "text": "Ordena los recursos que aplica un controlador de GitOps o Helm. Donde la oleada no es `0`, cada recurso renderizado lleva `argocd.argoproj.io/sync-wave`, y un recurso hook generado por una plantilla del chart lleva además `helm.sh/hook-weight`."
+  },
+  "0d0ff33986ed1b91": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "0d0ff33986ed1b91",
+    "status": "machine",
+    "text": "Importar una plantilla de CloudFormation — una función SAM, un bucket, una instancia de PostgreSQL y un conjunto de configuración de correo"
   },
   "0d177c82ae4e0b09": {
     "at": "2026-10-22T11:56:03.972Z",
@@ -13478,6 +13545,17 @@
     "status": "machine",
     "text": "**Esa apertura es exactamente la razón por la que un tipo no definido se rechaza en lugar de pasarse por alto.** Un valor que el anfitrión no define no puede distinguirse, solo por su estructura, de uno que definirá una versión posterior — así que un anfitrión que lo omitiera descartaría en silencio lo que el paso quiso decir con él, en cada compilación, mientras el paso informa de éxito. Rechazar mantiene abierto el punto de extensión sin convertirlo en un agujero: un tipo que esta compilación no define se informa como no definido, citando el valor que envió el paso, en lugar de aceptarse e ignorarse."
   },
+  "12fa6143de6ffd40": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "revision": {
+      "from": "24f1d453b07739f8",
+      "reviewed": false
+    },
+    "srcHash": "12fa6143de6ffd40",
+    "status": "machine",
+    "text": "La plantilla está en la carpeta `orders`, y un `.aggrega-config.yaml` junto a esa carpeta convierte el directorio en un espacio de trabajo, de modo que la importación escribe allí sus borradores:"
+  },
   "12fae7889ed64406": {
     "at": "2026-10-17T19:34:06.759Z",
     "job": "a60071eb72a7",
@@ -15130,6 +15208,13 @@
     "status": "machine",
     "text": "**Rol:** el Platform Architect. El «programador» de la plataforma. Sitúa cada componente en la ontología operativa, escribe las políticas programables (mutadores y validadores Wasm) y establece las etiquetas semánticas de duck typing."
   },
+  "15868f9368d61992": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "15868f9368d61992",
+    "status": "machine",
+    "text": "El conjunto de configuración no tiene un Component en la biblioteca estándar, así que la importación redacta uno con una Recipe bajo la carpeta `catalog` del espacio de trabajo: el Component `imported/component/aws-ses-configurationset` declara el `name` que la plantilla da al recurso y un objeto `overrides` para cada otra propiedad que escribe la plantilla, con los nombres propios del proveedor, y la Recipe `aws-ses-configurationset` escribe un recurso `AWS::SES::ConfigurationSet`. Los borradores son archivos simples que puedes leer y editar:"
+  },
   "158e331b65405f68": {
     "at": "2026-11-14T09:58:41.460Z",
     "job": "session-0007-20261114095841",
@@ -16414,6 +16499,17 @@
     "srcHash": "1757efae47e07262",
     "status": "machine",
     "text": "**AWS CloudFormation**, **Azure Resource Manager (ARM) / Bicep** y **Google Cloud Deployment Manager** son los formatos nativos de aprovisionamiento declarativo de sus respectivas nubes. Cada uno es un destino de artefactos estáticos al que un autor puede renderizar mediante el socket abierto."
+  },
+  "175efe8657e3547f": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "revision": {
+      "from": "4e99a5bf4167be68",
+      "reviewed": false
+    },
+    "srcHash": "175efe8657e3547f",
+    "status": "machine",
+    "text": "el `.aggrega-config.yaml` que convierte la carpeta en un espacio de trabajo, y `orders/`: la plantilla `template.yaml`, el código de la función en `src/` e `import-answers.yaml`, que responde a los dos valores que la importación deja pendientes, la imagen de la función y la Region del bucket"
   },
   "175f6c099682769d": {
     "at": "2026-11-15T00:47:07.183Z",
@@ -19422,6 +19518,13 @@
     "status": "machine",
     "text": "**AWS SAM y el Serverless Framework** traducen estáticamente una especificación YAML a recursos de funciones serverless y de API gateway: un subconjunto concreto del espacio de artefactos al que puede apuntar el socket de Aggrega."
   },
+  "1bb0db25415d7ccc": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "1bb0db25415d7ccc",
+    "status": "machine",
+    "text": "o fija `root` en `template.yaml`, como muestra [Stacks anidados](#nested-stacks), e importa la carpeta. En cualquier caso la importación lee la plantilla que escribiste, no la que produjo la compilación."
+  },
   "1bb40b1856e1c4fa": {
     "at": "2026-11-03T06:09:06.251Z",
     "job": "session-0062-20261103060906",
@@ -20626,6 +20729,13 @@
     "srcHash": "1d81f7446baee178",
     "status": "machine",
     "text": "**[ArtifactLibrary](../language-reference/entities/artifactlibrary.md)** — una biblioteca compartida de bundles de artefactos reutilizables: conjuntos con nombre de archivos de salida auxiliares que van juntos, como una CRD con su RBAC. Una Recipe o una FeatureRecipe importa un bundle en una entrada de `artifacts:` y emite cada archivo que contiene."
+  },
+  "1d83baa24a8f714d": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "1d83baa24a8f714d",
+    "status": "machine",
+    "text": "Responde a lo que la importación debe"
   },
   "1d8a648f78c6e03f": {
     "at": "2026-11-03T00:27:34.341Z",
@@ -23416,6 +23526,13 @@
     "status": "machine",
     "text": "Consulta [architecture/06-data-taxonomy-and-composition.md §7](../../architecture/06-data-taxonomy-and-composition.md) para el patrón del ámbito predeterminado."
   },
+  "215761968fbf0b8b": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "215761968fbf0b8b",
+    "status": "machine",
+    "text": "Leer la plantilla del stack"
+  },
   "2158e8f732667e2b": {
     "at": "2026-11-12T10:28:37.720Z",
     "job": "session-0012-20261112102837",
@@ -23843,6 +23960,17 @@
     "srcHash": "21fecfe7ce2a5c0c",
     "status": "machine",
     "text": "Una caché que una limpieza vació."
+  },
+  "220215afbd48c1fe": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "revision": {
+      "from": "ca077f26f6bae46c",
+      "reviewed": false
+    },
+    "srcHash": "220215afbd48c1fe",
+    "status": "machine",
+    "text": "Esta guía paso a paso importa una pequeña plantilla de AWS CloudFormation — una función Lambda escrita como función de AWS SAM, un bucket de S3, una instancia de RDS PostgreSQL que lee dos exportaciones de otra pila y un conjunto de configuración de Amazon SES — y construye el resultado como una plantilla de pila de CloudFormation. La plantilla declara la transformación de AWS Serverless Application Model, de modo que también es una plantilla SAM, y la importación la lee de la misma manera. La importación esboza el Aggregate, la Release y el Manifest: la función, el bucket y la instancia pasan a ser referencias a Components de la biblioteca estándar, el conjunto de configuración, al que ningún Component representa, se esboza a partir de la plantilla, y los valores que la plantilla declara en una forma que una Release pueda admitir se trasladan. Dos valores no puede trasladarlos, la imagen de la función y la Region del bucket, y te los pide una sola vez; deja algunos más, y la página muestra cuáles y dónde. Cada archivo y cada bloque de salida que aparecen a continuación provienen de una ejecución real; la plantilla y cada etapa de la guía están en el ejemplo [import-cloudformation](../../language-reference/examples/import-cloudformation/README.md), donde un script de comprobación vuelve a ejecutar la importación, compara lo que escribe, lo que imprime y los bloques que cita esta página con los archivos guardados allí, y valida y construye la Release esbozada."
   },
   "2207b1bdafbbf839": {
     "at": "2026-11-03T18:29:45.694Z",
@@ -27801,6 +27929,13 @@
     "status": "machine",
     "text": "Usa solo las herramientas de Aggrega y no crees ninguna carpeta tú mismo. Si la carpeta del espacio de trabajo aún no contiene una carpeta `ai-gateway-prompt-injection-shield`, llama una sola vez a la herramienta `scaffold` con `example` establecido en `ai-gateway-prompt-injection-shield` y sin `dir`: escribe el ejemplo en una nueva carpeta `ai-gateway-prompt-injection-shield`. Después llama a la herramienta `build` con `workspace_root` establecido en `ai-gateway-prompt-injection-shield`, `release` establecido en `release.yaml`, `auto_pull` establecido en true y `write` establecido en true. Dime qué archivos escribió la compilación; están en `ai-gateway-prompt-injection-shield/dist/`."
   },
+  "2796b0c53bdda308": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "2796b0c53bdda308",
+    "status": "machine",
+    "text": "**El sustrato que la plantilla crea para servir a otros.** Un grupo de registros, por ejemplo, es del operador: una plantilla que crea uno, `AppLogs` de tipo `AWS::Logs::LogGroup`, recibe esta advertencia y un comentario en el Aggregate:"
+  },
   "2797036bd944e6f0": {
     "at": "2026-11-04T03:09:21.141Z",
     "job": "session-0195-20261104030921",
@@ -28915,6 +29050,13 @@
     "status": "machine",
     "text": "[./aggrega-pull.md](./aggrega-pull.md): el lado consumidor, que resuelve y fija lo que publica `push`."
   },
+  "2925542df114e1cf": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "2925542df114e1cf",
+    "status": "machine",
+    "text": "Indica la carpeta que contiene la plantilla:"
+  },
   "29275f4ea1c55c63": {
     "at": "2026-10-22T10:50:19.225Z",
     "job": "session-0031-20261022105019",
@@ -29272,6 +29414,17 @@
     "srcHash": "29a5f9546f78a8a0",
     "status": "machine",
     "text": "Es el `.context` de la superficie lo que lo determina: lleva `instance_id`, `labels` y `annotations`, y nada más. `.context.inject` y `.context.uses` son, por tanto, claves que el contexto de esta superficie no define, y la referencia detiene la compilación como «Template references a root the render context does not define (La plantilla hace referencia a una raíz que el contexto de renderizado no define)» más arriba, en el momento del análisis, antes de que se renderice nada. El diagnóstico nombra el mecanismo y la clave de entrega a los que pertenece la plantilla, y enumera las claves que `.context` sí define aquí — así que el mismo informe cubre tanto un intento real de alcanzar datos entre nodos como una simple errata como `{{ .context.nmae }}`, que es el error más común y que de otro modo se habría renderizado como nada."
+  },
+  "29acc0eec67c5fbc": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "revision": {
+      "from": "a9246d39fc3fbef2",
+      "reviewed": false
+    },
+    "srcHash": "29acc0eec67c5fbc",
+    "status": "machine",
+    "text": "los archivos que escribió `aggrega import orders`, sin cambios, sin `release.lock`, y lo que imprimió: `stdout.txt` en la salida estándar, `import.txt` en la salida de error estándar. La Release esbozada se valida y se compila tal como está, con las respuestas escritas en ella"
   },
   "29b3b2cec948baad": {
     "at": "2026-11-03T23:48:35.245Z",
@@ -30355,6 +30508,13 @@
     "status": "machine",
     "text": "Desde dónde se resuelve una ruta sigue la misma regla que la referencia del lenguaje enseña para cada clave: los `aggregate:` y `manifest:` de una Release, y el `extends:` de un Manifest, junto a la Release que nombra un comando o una solicitud — o, para un Manifest que nombras por sí solo, junto a ese Manifest; el `extends:` de una Release y un `$import:` de los parámetros, junto a la Release que lo escribe, de modo que cada eslabón de una cadena `extends:` nombra a su padre junto a sí mismo. El diagnóstico nombra el directorio desde el que se resolvió."
   },
+  "2b3fa0fa5b417c9a": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "2b3fa0fa5b417c9a",
+    "status": "machine",
+    "text": "El ajuste `mapping_overrides` de la entrada del importador, indexado por el formato, `cloudformation`, y luego por el tipo de recurso, asigna el tipo al Component que existe, y la entrada que imprime la advertencia es la que hay que escribir ([Ajustes](../../language-reference/plugins/core-importers.md#settings)). Este Component no lleva ninguna etiqueta de categoría, así que la advertencia pide una: da al Component una etiqueta `component.aggrega.ai/category` en el catálogo y escribe el mismo valor como `category` de la entrada. Con ambas, la siguiente importación hace referencia al Component:"
+  },
   "2b40413fdc4b4399": {
     "at": "2026-11-12T09:22:17.424Z",
     "job": "session-0008-20261112092217",
@@ -31045,6 +31205,13 @@
     "status": "machine",
     "text": "**Cómo corregirlo:** reescribe la plantilla en función de los campos disponibles en el nivel, o cambia el `executionScope` de la FeatureRecipe. Las FeatureRecipes de nivel de límite hacen referencia a `.boundary.path`, `.boundary.boundary_name`, `.boundary.components`, las colecciones `.boundary.*_uses_edges`, `.boundary.labels`, `.boundary.annotations` y `.boundary.feature_attachments`. Las FeatureRecipes de nivel de Component hacen referencia a `.context.instance_id`, `.context.inject`, `.context.uses`, `.context.labels`, `.context.annotations`. Ambos niveles comparten `.values`, `.infra`, `.locals`, `.provides`, `.steps` y `.metadata`. Un parámetro de la Release no es un pilar propio en esta superficie — llega a una plantilla de FeatureRecipe a través de una entrada `values` o `infra` que hace referencia a él."
   },
+  "2c442d61af1a2813": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "2c442d61af1a2813",
+    "status": "machine",
+    "text": "Plantillas SAM"
+  },
   "2c4650cfe230fe2c": {
     "at": "2026-10-22T17:21:40.169Z",
     "job": "session-0048-20261022172140",
@@ -31263,6 +31430,13 @@
     "srcHash": "2c87756b777ebdd0",
     "status": "machine",
     "text": "Los comandos que aporta el módulo."
+  },
+  "2c88a5dc2656a4a6": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "2c88a5dc2656a4a6",
+    "status": "machine",
+    "text": "La entrada de la instancia lleva los ajustes que contiene la Release, las exportaciones como `Fn::ImportValue` y los propios de la Recipe para el resto. Sus `Properties` dicen:"
   },
   "2c8bf10b846df1f5": {
     "at": "2026-11-13T16:12:39.970Z",
@@ -31929,6 +32103,13 @@
     "srcHash": "2d9c672f353a191c",
     "status": "machine",
     "text": "`release-terraform-aws-backup.yaml` se compila a partir de un Manifest que enlaza en su lugar `terraform/backup-aws-backup`. Esta realización escribe un módulo propio de la vinculación junto al de la base de datos, que contiene un almacén de copias de seguridad, un plan y una selección que nombra la instancia:"
+  },
+  "2d9f321d37354e47": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "2d9f321d37354e47",
+    "status": "machine",
+    "text": "La Release ya no coincide con un archivo `release.lock` escrito antes de una edición, así que una compilación posterior a ella necesita `--auto-pull`, que vuelve a resolverla; sin él, la compilación se detiene y nombra `aggrega pull`. Con `<workspace>` representando la carpeta en la que la ejecutaste:"
   },
   "2da0b6273d0dd9d8": {
     "at": "2026-11-03T16:48:59.633Z",
@@ -34344,6 +34525,17 @@
     "status": "machine",
     "text": "Esquema del Workload de Aggrega"
   },
+  "30c4d39623e96f0d": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "revision": {
+      "from": "3459a3c7a7b2caca",
+      "reviewed": false
+    },
+    "srcHash": "30c4d39623e96f0d",
+    "status": "machine",
+    "text": "Para revisar tu propio borrador, pide al asistente que lo valide primero y te diga en qué se detiene."
+  },
   "30c754e93d667f21": {
     "at": "2026-11-03T19:28:13.588Z",
     "job": "session-0147-20261103192813",
@@ -34765,6 +34957,17 @@
     "srcHash": "317b49391b17db09",
     "status": "machine",
     "text": "Tipos propiedad de la plataforma"
+  },
+  "317edf2c1c1fdbac": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "revision": {
+      "from": "97d2354898ac5d66",
+      "reviewed": false
+    },
+    "srcHash": "317edf2c1c1fdbac",
+    "status": "machine",
+    "text": "Nombrar explícitamente el formato de origen, anulando la detección mediante las firmas de los importadores (por ejemplo langflow, flowise, n8n, mcp, compose, dify, crewai, langgraph, google-adk, agent-framework, cloudformation-schema, terraform-schema, arm-schema, arm o cloudformation)"
   },
   "317f518b1449d64b": {
     "at": "2026-10-22T13:40:41.722Z",
@@ -35451,6 +35654,17 @@
     "srcHash": "329229423bd500b2",
     "status": "machine",
     "text": "Dile al agente tu nombre y hazle una pregunta, reinícialo y pregúntale tu nombre en la misma conversación:"
+  },
+  "329419b5665893a1": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "revision": {
+      "from": "9e18cd56753889fe",
+      "reviewed": false
+    },
+    "srcHash": "329419b5665893a1",
+    "status": "machine",
+    "text": "La entrada de `mailer` en la Release está vacía. El Component declara un `name` obligatorio y el borrador no lo escribe, así que la importación termina informando de que falta, con los borradores escritos. Escríbelo en el Aggregate, tal como lo declara el Component."
   },
   "3296e6fb67bce696": {
     "at": "2026-10-30T05:36:18.193Z",
@@ -38291,6 +38505,17 @@
     "status": "machine",
     "text": "Qué excluir de lo que renderiza la fuente de esta Recipe — para una fuente tomada tal cual que renderiza algo que la Release no debe entregar: un documento que renderiza un chart descargado, como un Secret que contiene una clave que el chart genera de nuevo en cada renderizado, un servicio, un volumen o una configuración que incluye un archivo compose descargado, o un recurso que declara una plantilla de CloudFormation descargada. La mayoría de las Recipes nunca lo necesitan. Cada entrada nombra una unidad que renderiza la fuente por su tipo, su nombre y, cuando la entrada los indica, su namespace y el subchart del que procede, cada uno en el vocabulario del proveedor que renderiza la fuente — para un chart, un documento por su propio `kind` y su `metadata.name`; para un archivo compose, un `service`, un `volume` o un `config` por su clave bajo `services:`, `volumes:` o `configs:`; para una plantilla de CloudFormation, un recurso por su `Type` y su ID lógico. Ese proveedor excluye cada unidad con la que coincide una entrada, y con qué coincide una entrada, y qué rechaza el proveedor a causa de una entrada, es el contrato documentado propio de ese proveedor. Un proveedor que no puede excluir nada rechaza una Recipe que declara esta clave antes de que se renderice nada. Solo se filtra lo que renderiza `source:` — una entrada de `workload:` o de `artifacts:` nunca —, por lo que la clave requiere `source`. Cada valor es una plantilla, evaluada con respecto al contexto con el que se evalúa `valuesMapping`. El `when` de una entrada se evalúa primero, y una entrada cuyo `when` renderiza un valor falsy se descarta. Cada entrada que permanece activa debe excluir algo: una entrada activa que no coincide con nada de lo que renderizó la fuente detiene la compilación, nombrando la entrada. La fuente se sigue renderizando por completo — cada plantilla de un chart se sigue ejecutando, por lo que una plantilla que falla sigue haciendo fallar la compilación — y solo se excluye su salida. Al menos 1 entrada."
   },
+  "36d6e435ee9f7a4b": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "6430894764d664f8",
+      "reviewed": false
+    },
+    "srcHash": "36d6e435ee9f7a4b",
+    "status": "machine",
+    "text": "Un rechazo nombra qué cambiar y dónde, en el documento que cambias."
+  },
   "36d9f26a8df168cf": {
     "at": "2026-10-30T06:38:31.272Z",
     "job": "session-0070-20261030063831",
@@ -38399,6 +38624,13 @@
     "srcHash": "370e739c71298e0d",
     "status": "machine",
     "text": "El compilador resuelve cada referencia a una entidad encontrada durante la compilación mediante una búsqueda en cascada estricta. Los tres niveles — ruta local, workspace y caché, y registro — corresponden a tres flujos de trabajo de autoría que coexisten en un proyecto Aggrega sano: una Release que nombra los archivos que tiene al lado, un equipo que consume un catálogo confirmado en el repositorio más la caché descargada previamente, y un pull que llega al registro en busca de un artefacto aún no descargado. El nivel de workspace y caché y el nivel de registro de la misma cascada evalúan los campos `type` en los Aggregates, los valores de URI en los mapeos del Manifest, las declaraciones `implements` en Recipes y FeatureRecipes, y las referencias `plugin` dentro de los pipelines de Recipe y FeatureRecipe; al nivel de ruta local solo llegan los archivos que nombran una Release y su Manifest."
+  },
+  "370f94322855e9b4": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "370f94322855e9b4",
+    "status": "machine",
+    "text": "Plegado y adjuntos"
   },
   "3712aed4dfab1607": {
     "at": "2026-10-30T04:51:07.986Z",
@@ -39768,6 +40000,13 @@
     "status": "machine",
     "text": "**El DSL semántico & la ontología operativa:** los desarrolladores mapean su arquitectura con un conjunto cerrado de primitivas universales de la nube (por ejemplo, `server`, `worker`, `stateful-server`) en la etiqueta reservada `component.aggrega.ai/type` de Aggrega. Todo el contexto avanzado—como la autonomía de los agentes de IA, las capacidades generativas o el cumplimiento normativo de los datos—se superpone mediante etiquetas estáticas de Duck-Typing, y un catálogo que clasifica los componentes en un eje propio añade una clave de etiqueta propia."
   },
+  "394a6bccd71d0fd8": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "srcHash": "394a6bccd71d0fd8",
+    "status": "machine",
+    "text": "`deploy` crea un change set y lo ejecuta; con `--no-execute-changeset` se detiene tras crear el change set, para que lo leas antes de ejecutar el comando sin la opción. Un nombre de stack que ya existe se actualiza, así que un nombre nuevo crea un stack nuevo, que es lo que es la plantilla compilada: [Leer la plantilla del stack](#read-the-stack-template) explica por qué actualizar el stack que desplegó el origen reemplazaría cada recurso cuyo ID lógico escribe de otro modo la compilación. `--template-body` acepta una plantilla de hasta 51.200 bytes, y `deploy` necesita `--s3-bucket` para una mayor. La función se ejecuta con el rol que nombra la plantilla, así que el stack no crea ningún recurso de IAM y no necesita `--capabilities`; una plantilla que sí cree uno lo necesitaría. Antes de que se despliegue el stack, las dos exportaciones que lee la instancia, `shared-db-subnets` y `shared-db-security-group`, deben existir en la Región a la que va el stack, el rol debe existir y la imagen debe estar en Amazon ECR en esa Región. La página del [proveedor de CloudFormation](../../language-reference/providers/cloudformation.md) expone lo que contiene el stack ensamblado y cómo se construyen sus nombres."
+  },
   "394a86800c77795d": {
     "at": "2026-11-03T04:27:12.724Z",
     "job": "session-0049-20261103042712",
@@ -40479,6 +40718,13 @@
     "status": "machine",
     "text": "AttachCandidatesParams"
   },
+  "3a229e021b191b32": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "3a229e021b191b32",
+    "status": "machine",
+    "text": "`Ref` a un parámetro es ese parámetro, a un recurso el identificador de la instancia de ese recurso, y a un pseudoparámetro como `AWS::AccountId` texto que CloudFormation evalúa cuando se despliega el stack; `AWS::NoValue` omite el miembro o el elemento que lo contiene. Un `Ref` a un parámetro de un tipo de parámetro de Systems Manager al que se da un valor literal es la referencia dinámica que lee ese parámetro."
+  },
   "3a2370ac8047246f": {
     "at": "2026-10-30T07:09:12.317Z",
     "job": "session-0074-20261030070912",
@@ -40548,6 +40794,13 @@
     "srcHash": "3a3babbc820b9bc3",
     "status": "machine",
     "text": "**Compose.** La Feature no está realizada allí: un stack de Compose pone cada servicio de un grupo en una sola red, y la configuración de un servicio no puede sacar a otro servicio de ella, así que una Release que enlaza esta Feature en Compose se detiene por falta de una realización."
+  },
+  "3a3dd29ca619151f": {
+    "at": "2026-11-27T11:10:15.676Z",
+    "job": "session-0001-20261127111015",
+    "srcHash": "3a3dd29ca619151f",
+    "status": "machine",
+    "text": "**CloudFormation** — una plantilla de AWS CloudFormation, incluida una plantilla de AWS SAM, y su archivo de parámetros; cada recurso se redacta como el Component del catálogo con el que coincide su tipo, mediante una tabla que lleva el importador y que se genera a partir de las Recipes `cloudformation` del hub al compilarlo, o como un Component y una Recipe redactados a partir de la plantilla, con una `Release` que lleva lo que declara la plantilla, un `Manifest` para el destino `cloudformation`, el sustrato que creó la plantilla, que se deja al operador, una pila anidada leída como los recursos de su plantilla, y las referencias de un recurso a otro redactadas como las conexiones entre instancias. El importador declara `cloudformation` como su destino predeterminado."
   },
   "3a438dbf8694da46": {
     "at": "2026-11-03T16:48:59.633Z",
@@ -43551,6 +43804,13 @@
     "status": "machine",
     "text": "El `subDirectory:` predeterminado da a cada proveedor una subruta propia, así que dos proveedores llegan a una misma ruta solo donde las declaraciones se escribieron para evaluarse igual: dos límites que comparten un `directory:` y que fijan ambos `subDirectory:` al mismo literal, por ejemplo."
   },
+  "3e8402ccf42043ba": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "3e8402ccf42043ba",
+    "status": "machine",
+    "text": "Un recurso desplegado bajo una condición que el borrador no puede leer como un interruptor se redacta de forma incondicional."
+  },
   "3e871a5dc20fc575": {
     "at": "2026-11-26T02:07:52.537Z",
     "job": "session-0001-20261126020752",
@@ -44279,6 +44539,13 @@
     "status": "machine",
     "text": "Acerca de Aggrega"
   },
+  "3f7c5b967c207d70": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "3f7c5b967c207d70",
+    "status": "machine",
+    "text": "**La Region de un bucket.** Una plantilla nunca indica la Region en la que se despliega su stack, y la Recipe del bucket ata el stack a una, así que `infra.region` también se debe y se responde en el mismo archivo."
+  },
   "3f7cb6b198c21b35": {
     "at": "2026-10-30T20:55:02.570Z",
     "job": "session-0019-20261030205502",
@@ -44490,6 +44757,13 @@
     "srcHash": "3fdd47014f8fa38d",
     "status": "machine",
     "text": "[import-crewai](import-crewai/README.md) (`start`) — Las declaraciones de agentes y tareas de un proyecto CrewAI con la estructura clásica — dos agentes sobre un mismo modelo de OpenAI, una tarea cada uno — convertidas en borradores de archivos Aggrega por `aggrega import`, revisadas y compiladas para Docker Compose."
+  },
+  "3fdfef3523fda2fd": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "3fdfef3523fda2fd",
+    "status": "machine",
+    "text": "Un recurso redactado a partir de la plantilla lee una credencial de otro recurso."
   },
   "3fe1406a8254afd4": {
     "at": "2026-11-03T13:21:01.958Z",
@@ -44767,6 +45041,13 @@
     "status": "machine",
     "text": "Cuando el destino no declara ninguna clave `provides:` no hay alternativas que enumerar, así que el mensaje termina después del tipo de componente — o, en el bloque de una Feature vinculada, después de la FeatureRecipe."
   },
+  "403164e89c278eeb": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "403164e89c278eeb",
+    "status": "machine",
+    "text": "El lector de plantillas rechaza una plantilla, o el analizador por el que se lee un archivo de parámetros lo rechaza, nombrando el archivo y el motivo."
+  },
   "403351924c47e54b": {
     "at": "2026-11-03T13:44:12.861Z",
     "job": "session-0113-20261103134412",
@@ -44927,6 +45208,17 @@
     "srcHash": "406b9120fdbf9031",
     "status": "machine",
     "text": "**Un Plugin que nombra un paso de pipeline y que nada contiene también detiene el pull.** Cada Plugin que nombra la `pipeline` de una Recipe o FeatureRecipe se resuelve con las demás dependencias de la Release —desde un directorio de catálogo, la copia dentro del binario del compilador, la caché de contenido o el registry—, y uno que ninguno de ellos contiene es uno que tampoco podría cargar un build. Así que el pull se detiene antes de escribir nada, nombrando el Plugin y la Recipe o FeatureRecipe cuyo pipeline lo nombra, con la condición que plantea un build cuando llega a ese paso ([A plugin reference is not a Plugin entity (Una referencia a un plugin no es una entidad Plugin)](../errors/fatal-halts.md#a-plugin-reference-is-not-a-plugin-entity)). Eso vale para cada Recipe y FeatureRecipe que vincula el Manifest, incluida una que nada en esta Release vincula, porque cada una se resuelve y se fija tanto si se renderiza como si no. Publica el Plugin, o colócalo en un directorio de catálogo con su `.wasm` compilado al lado, y vuelve a hacer pull."
+  },
+  "40716f828c8b9d9d": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "revision": {
+      "from": "bfc6d04526ee95ac",
+      "reviewed": false
+    },
+    "srcHash": "40716f828c8b9d9d",
+    "status": "machine",
+    "text": "**Las líneas `info`** indican lo que el importador decidió sin preguntar. La primera dice que los borradores son para `cloudformation`. La segunda dice que el conjunto de configuración se esboza a partir de la plantilla, como un Component y una Recipe propios, y que la importación puede, en cambio, esbozar uno a partir de la descripción que da el proveedor del tipo, con `--format cloudformation-schema`, como describe [Despliega un servicio que el catálogo no tiene](resource-schemas.md)."
   },
   "4074bac0e1860843": {
     "at": "2026-10-22T02:44:28.692Z",
@@ -45647,6 +45939,13 @@
     "status": "machine",
     "text": "Las tres unidades de sensibilidad"
   },
+  "41baf25d122da793": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "41baf25d122da793",
+    "status": "machine",
+    "text": "La entrada de la función ejecuta la imagen que nombra el archivo de respuestas, con las variables que entregan sus conexiones, el rol y el tiempo de espera que escribe la plantilla, y los ajustes propios de la Recipe para el resto:"
+  },
   "41bd0706e7ad366c": {
     "at": "2026-11-04T01:50:22.188Z",
     "job": "session-0187-20261104015022",
@@ -46219,6 +46518,17 @@
     "status": "machine",
     "text": "caché semántica"
   },
+  "42a30dfd4ab92f82": {
+    "at": "2026-11-27T11:10:15.676Z",
+    "job": "session-0001-20261127111015",
+    "revision": {
+      "from": "ca2560735aa42e40",
+      "reviewed": false
+    },
+    "srcHash": "42a30dfd4ab92f82",
+    "status": "machine",
+    "text": "**El comando, el editor y el asistente ejecutan una misma importación.** [`aggrega import <file or directory>`](../language-reference/cli/aggrega-import.md) ejecuta una importación desde la terminal; el editor ejecuta la misma operación mediante la solicitud [`aggrega/import`](../language-reference/cli/aggrega-serve.md#what-an-import-response-tells-you) de su sesión, y un asistente de IA mediante la herramienta [`import` expuesta](../language-reference/cli/aggrega-mcp.md#turning-a-foreign-description-into-draft-entities) por `aggrega mcp`. Los tres seleccionan el importador de la misma manera, entre los importadores que contiene el catálogo del espacio de trabajo y los importadores básicos del compilador: el que nombra una vinculación `plugins.importer`, cuando nombra uno que anuncia el formato, y en caso contrario la versión más alta del único importador que lo anuncia; importadores de dos nombres para un mismo formato, sin que ninguno esté vinculado, detienen la importación, que nombra a ambos, como expone [Qué importador convierte una fuente en borradores](../language-reference/cli/configuration.md#which-importer-turns-a-source-into-drafts). Los tres informan de las decisiones de mapeo junto a los borradores. El comando imprime en la salida de error estándar una línea por cada nodo mapeado, que nombra el Component o el borrador elegido para él, si se referencia o se genera como borrador, el nivel de coincidencia y, cuando el importador ha evaluado un candidato, la puntuación del mejor candidato; el editor muestra las mismas líneas, y el resultado de la sesión del editor y la respuesta del asistente incluyen cada decisión completa. Así, un autor ve dónde ha supuesto la importación, en cualquier superficie que la haya ejecutado, sin abrir los borradores. `--format` indica explícitamente el formato de la fuente —por ejemplo `langflow`, `flowise`, `n8n`, `mcp`, `compose`, `dify`, `crewai`, `langgraph`, `google-adk`, `agent-framework`, `arm` o `cloudformation`— en lugar del reconocimiento. El comando deposita las entidades y cualquier archivo de andamiaje que haya producido la importación bajo la raíz del espacio de trabajo, o bajo el directorio que indica `--output-dir`; `--dry-run` hace todo lo que hace el comando salvo escribir, devolviendo los archivos generados como contenido e indicando el archivo al que corresponde cada uno, para que un autor pueda revisar el andamiaje antes de confirmar nada en el árbol de trabajo."
+  },
   "42a5907e52fc083e": {
     "at": "2026-11-04T05:31:23.845Z",
     "job": "session-0204-20261104053123",
@@ -46657,6 +46967,13 @@
     "srcHash": "433ed8912e2901c4",
     "status": "machine",
     "text": "El texto del documento, para una solicitud que pidió que se le mostrara en lugar de escribirlo."
+  },
+  "434011e92c3dd7be": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "434011e92c3dd7be",
+    "status": "machine",
+    "text": "Un stack anidado o una aplicación serverless enlaza una plantilla mediante una URL, mediante una ruta que sale del directorio importado o mediante un valor que calcula la plantilla."
   },
   "4340ecbb711fd11c": {
     "at": "2026-11-04T07:36:18.536Z",
@@ -48066,6 +48383,13 @@
     "status": "machine",
     "text": "**Cómo corregirlo:** corrige el nombre del campo por uno de la lista de permitidos de las plantillas de ruta, o elimina la referencia. La lista de permitidos para `directory:` es `{{ .capability }}`, `{{ .boundary_name }}`, `{{ .parameters.X }}`, `{{ .manifest.recipe_name }}` y `{{ .parent_boundary.* }}`; `subDirectory:` añade `{{ .component_id }}`. Otras superficies (`valuesMapping` de la Recipe, `injectMapping` de la FeatureRecipe, etc.) usan una forma de contexto distinta; las referencias a `.context.*`, `.values`, `.infra` o `.locals` no se exponen deliberadamente a las plantillas de ruta porque la emisión de rutas es una cuestión estructural, no una cuestión de renderizado de valores."
   },
+  "45130302737f6912": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "45130302737f6912",
+    "status": "machine",
+    "text": "Una plantilla de AWS CloudFormation que declara la transformación AWS Serverless Application Model — una función Lambda, un bucket de S3, una instancia de RDS PostgreSQL que lee dos exportaciones de otra pila y un conjunto de configuración de Amazon SES — esbozada en archivos de Aggrega por `aggrega import`: la función, el bucket y la instancia se asignan a Components de la biblioteca estándar, y el conjunto de configuración, que ningún Component del catálogo representa, se esboza a partir de la plantilla. La compilación escribe una plantilla de pila de CloudFormation. Cada Recipe que usa la compilación escribe sus recursos por sí misma, así que el ejemplo se ejecuta sin más red que el catálogo."
+  },
   "4514e0580264c622": {
     "at": "2026-11-03T14:26:19.593Z",
     "job": "session-0116-20261103142619",
@@ -48118,6 +48442,17 @@
     "srcHash": "451d4c0b8d43c229",
     "status": "machine",
     "text": "**Añade el modelo y enlázalo.** Aquí el código del grafo llama a `gpt-4o-mini` de OpenAI, así que el Aggregate gana una instancia de `core/ai-model/openai` que lo sirve, y la conexión `model` del grafo hacia ella."
+  },
+  "4522d6b220b8b912": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "revision": {
+      "from": "d96e373616d61f04",
+      "reviewed": false
+    },
+    "srcHash": "4522d6b220b8b912",
+    "status": "machine",
+    "text": "La compilación escribe un único archivo, `dist/cloudformation/cloudformation-stack.json`: el stack ensamblado, como JSON con funciones intrínsecas en forma larga, con una entrada bajo `Resources` por cada recurso que escribe un componente, nombrada según el id de instancia del componente en palabras con inicial mayúscula:"
   },
   "4523bd1ba57fcec1": {
     "at": "2026-11-12T08:27:11.899Z",
@@ -48424,6 +48759,17 @@
     "srcHash": "4595157a12ccb59a",
     "status": "machine",
     "text": "The build consumes an artifact its publisher has deprecated (La compilación consume un artefacto que su editor ha declarado obsoleto)"
+  },
+  "459946b8b03916f1": {
+    "at": "2026-11-27T12:33:25.624Z",
+    "job": "session-0017-20261127123325",
+    "revision": {
+      "from": "4dbbdc5e1066c698",
+      "reviewed": false
+    },
+    "srcHash": "459946b8b03916f1",
+    "status": "machine",
+    "text": "La ruta, dentro del directorio importado, de la plantilla desde la que parte una importación cuando se le entregan varias, como describen [El importador ARM](#the-arm-importer) y [El importador CloudFormation](#the-cloudformation-importer). Sin él, la importación parte de la única plantilla que ninguna otra enlaza, y dos plantillas que ninguna enlaza la detienen con `source-refused`, nombrando ambos archivos y `root`. Un enlace fuera del directorio importado no se lee y se advierte con `linked-source-not-read`. Lo leen el importador ARM y el importador CloudFormation; un valor que no es texto detiene la importación con `source-refused`."
   },
   "45a0959880dacfb7": {
     "at": "2026-11-04T06:11:41.842Z",
@@ -49323,6 +49669,13 @@
     "srcHash": "46c580a78f785893",
     "status": "machine",
     "text": "La carga útil que se lee aquí es la que la vinculación acaba llevando, no el bloque que escribió un autor. Una hoja que está en un valor que el esquema de la Feature declara como `default` se nombra igual que una en la que un autor escribió ese valor: un valor predeterminado llenado es un dato que lleva la carga útil, y un marcado leído solo del bloque escrito lo dejaría sin nombrar."
+  },
+  "46c7a41e17e71b4a": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "46c7a41e17e71b4a",
+    "status": "machine",
+    "text": "El borrador no crea ningún grupo de registros, y el stack que escribe el build no contiene ninguno: allí donde la Release se despliega, el recurso ya existe, o lo despliegas con la plantilla que importaste."
   },
   "46c92df027f5812d": {
     "at": "2026-11-04T10:33:35.877Z",
@@ -52036,6 +52389,13 @@
     "status": "machine",
     "text": "Un error puede llevar un objeto `data`, y cada clave que contiene nombra una cosa y solo esa. `file` es el documento de origen al que se refiere el fallo — el documento que se valida, la Release cuya carga falló, el documento del espacio de trabajo que declara un nombre que nada resolvió, o el documento al que apunta [un rechazo emitido durante el renderizado](#a-refusal-raised-while-rendering) —, y es aquello dentro de lo cual los `line` y `column` que lo acompañen localizan una posición. Esos dos son a su vez opcionales: un fallo sobre un documento entero lleva solo `file`. `lockfile` es un lockfile. `release` es la Release a la que se refiere el error, escrita como la nombró la solicitud, para que un cliente pueda componer `aggrega pull --release <release>` sin tener que extraerla del mensaje. `unreachable` indica que no se pudo acceder al registro que nombró una solicitud rechazada: la lleva una actualización de índice rechazada que nombra un registro, leída del propio fallo, y un registro que respondió la deja ausente. Cada clave es opcional y está presente solo cuando el daemon tiene ese valor a mano; ninguna sustituye a otra, por lo que aquello a lo que apunta una clave nunca depende del código que la acompaña."
   },
+  "4a70438feb2f278d": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "4a70438feb2f278d",
+    "status": "machine",
+    "text": "Stacks anidados"
+  },
   "4a708227405a43b9": {
     "at": "2026-11-04T13:01:09.618Z",
     "job": "session-0245-20261104130109",
@@ -52569,6 +52929,13 @@
     "status": "machine",
     "text": "`terraform/postgres-rds`, una instancia RDS"
   },
+  "4b3356a862e46499": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "4b3356a862e46499",
+    "status": "machine",
+    "text": "**La imagen de una función.** Un Component del catálogo que ejecuta una función ejecuta una imagen de contenedor. Cuando la plantilla despliega el código de la función como un paquete `.zip`, como hace aquí `CodeUri: ./src`, el borrador no lleva el código. La importación advierte y queda debiendo `infra.image`:"
+  },
   "4b382c42639a2601": {
     "at": "2026-11-03T16:27:44.181Z",
     "job": "session-0129-20261103162744",
@@ -52888,6 +53255,13 @@
     "srcHash": "4bb53decb78ef17c",
     "status": "machine",
     "text": "Es una cuestión distinta de la de un plugin cuyos bytes han cambiado. Aquella rechaza ejecutar un plugin que no es el revisado — una cuestión de identidad. Esta rechaza compilar con un control revisado del todo ausente — una cuestión de presencia. Los remedios difieren en consecuencia: restaurar el artefacto, frente a restaurar la vinculación."
+  },
+  "4bb54da4ee54a876": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "4bb54da4ee54a876",
+    "status": "machine",
+    "text": "El importador `importer/cloudformation` lee las plantillas de AWS CloudFormation que contiene un proyecto, entre ellas las plantillas de AWS Serverless Application Model (SAM), y el archivo de parámetros que acompaña a una de ellas, y redacta lo que necesita una Release de las Recipes de la biblioteca estándar para el destino `cloudformation`: un Aggregate con una instancia por cada recurso que contiene, una Release que lleva lo que la plantilla declara para su pila, un Manifest para el destino `cloudformation` y, para un recurso que ningún Component del catálogo representa, un Component y una Recipe redactados a partir de la plantilla. Se apoya en el núcleo neutral respecto al formato que comparten los importadores de un formato de infraestructura, de modo que una misma fuente da una misma secuencia de bytes sea cual sea el orden en que se escriben sus recursos. [Importar una plantilla de CloudFormation o SAM](../../authoring/import/cloudformation.md) recorre una plantilla desde la importación hasta una pila desplegada."
   },
   "4bb95ce3a719b12c": {
     "at": "2026-10-30T07:09:12.317Z",
@@ -53853,6 +54227,13 @@
     "status": "machine",
     "text": "Usa solo las herramientas de Aggrega y no crees ninguna carpeta por tu cuenta. Si la carpeta del espacio de trabajo aún no contiene una carpeta `extends-wrapper`, llama una vez a la herramienta `draft` con `example` establecido en `extends-wrapper` y sin `dir`: escribe el ejemplo en una nueva carpeta `extends-wrapper`. Después llama a la herramienta `build` con `workspace_root` establecido en `extends-wrapper`, `release` establecido en `release-reviewed.yaml`, `auto_pull` establecido en true y `write` establecido en true. Dime qué archivos escribió la compilación; están en `extends-wrapper/dist/`."
   },
+  "4d6089aaae89bb04": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "4d6089aaae89bb04",
+    "status": "machine",
+    "text": "Se deben dos valores que ninguna plantilla puede contener: la región en la que se coloca el bucket, que la plantilla nunca indica y que la Recipe del bucket no establece por defecto, y la imagen que ejecuta la función. Donde nada puede responder a una pregunta, la importación escribe los valores que debe en `import-answers.yaml`, junto a la plantilla, cada uno con su clave y una respuesta vacía, los enumera y termina con el estado 1. Importar la plantilla sin ese archivo dice, después de las líneas anteriores:"
+  },
   "4d61547bf883be7b": {
     "at": "2026-11-08T10:34:42.436Z",
     "job": "session-0005-20261108103442",
@@ -54447,6 +54828,13 @@
     "srcHash": "4e36473bfaef51ce",
     "status": "machine",
     "text": "**Cómo corregirlo:** primero averigua qué difiere entre dos compilaciones del componente que nombra el mensaje — compílalo dos veces y compara las salidas. Donde la diferencia es un valor que un chart que usas como fuente genera de nuevo en cada renderizado — una contraseña aleatoria, una clave generada, una marca de tiempo en un Secret o una ConfigMap —, el fallo está en la salida de ese chart y no en el proveedor, y puedes eliminarlo tú mismo de una de dos formas. Proporciona el valor, mediante el ajuste que el chart ofrezca para él, desde el `valuesMapping:` de la Recipe, para que el chart deje de generarlo. O bien, donde el documento generado es uno que la Release no debe entregar — un Secret que el operador proporciona por separado, por ejemplo —, déjalo fuera de la compilación con una entrada `omits:` en la Recipe; consulta [Recipe → El campo `omits:`](../entities/recipe.md#the-omits-field--leaving-rendered-documents-out-of-a-source). De lo contrario, el fallo es del proveedor y no de tus documentos, y nada que puedas escribir lo elimina. Infórmalo a quien publique el plugin que sirve ese proveedor, nombrando el componente que identifica el mensaje — las causas habituales son una marca de tiempo, un valor aleatorio o un orden que sigue la iteración de un mapa en lugar del orden que escribió el autor. Hasta que se corrija, el modo de compilación ordinario no se ve afectado, y fijar el plugin a una versión que superó la comprobación es la respuesta práctica."
+  },
+  "4e39456e8481d9be": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "4e39456e8481d9be",
+    "status": "machine",
+    "text": "Qué Component es un recurso"
   },
   "4e3a57f8a3231dbc": {
     "at": "2026-11-03T10:16:19.100Z",
@@ -57810,6 +58198,13 @@
     "status": "machine",
     "text": "Cuántas entradas externas que consume el renderizado se obtuvieron."
   },
+  "52e164e71b2458ba": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "52e164e71b2458ba",
+    "status": "machine",
+    "text": "El entorno, `development`, es un valor predeterminado que la importación escribe porque ninguna plantilla nombra uno. La versión del motor y el almacenamiento de la instancia pasan como ajustes propios del Component, `engine_version` y `storage.size`. Lo que el Component no tiene como ajuste va bajo `infra.overrides` con el nombre de propiedad de la propia plantilla: la clase de instancia, la política de eliminación y las dos exportaciones, que la Release lleva como el texto de forma abreviada `!ImportValue …`. La Recipe escribe cada una como la función intrínseca que nombra, de modo que la plantilla del stack contiene `{\"Fn::ImportValue\": \"shared-db-subnets\"}`, como muestra [Leer la plantilla del stack](#read-the-stack-template). El comentario sobre la instancia enumera la única propiedad que el borrador no coloca, `ManageMasterUserPassword`: la Recipe de PostgreSQL la escribe por sí misma, como `true`, que es lo que declara la plantilla."
+  },
   "52e20e37e0edde99": {
     "at": "2026-11-03T23:48:32.946Z",
     "job": "session-0175-20261103234832",
@@ -58713,6 +59108,13 @@
     "srcHash": "541b2d8a45f75485",
     "status": "machine",
     "text": "**Lint de solapamiento de pilares del esquema (carga del catálogo).** Se emite una advertencia orientativa cuando el `spec.schema` de una Feature declara el mismo nombre de propiedad en ambos pilares, `infra` y `values`. El solapamiento rara vez es intencionado: propiedades con el mismo nombre en distintos pilares confunden la intención de autoría (¿qué pilar se activa cuando una anotación apunta al nombre compartido?) y complican los mensajes de diagnóstico. La advertencia no es bloqueante y no admite exclusión: un autor que pretende el solapamiento lo mantiene junto con la advertencia, y uno que no lo pretende renombra la propiedad en un pilar."
+  },
+  "541bc587f9776a3d": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "541bc587f9776a3d",
+    "status": "machine",
+    "text": "Una plantilla de la que la importación no contiene ninguna, un ajuste `root` que no es texto o que nombra una fuente que no contiene `Resources`, y varias plantillas que ninguna enlaza sin un `root` que nombre una, detienen también la importación con `source-refused`. Cuando se entregan varias plantillas a una importación, esta parte de la que no enlaza ninguna otra, y lee esa plantilla y cada plantilla que enlaza; una plantilla que la raíz no alcanza se nombra entre las fuentes no leídas. El importador lee el ajuste `root`, la ruta, dentro del directorio importado, de la plantilla desde la que se parte. Un proyecto SAM que se ha construido contiene `.aws-sam/build/template.yaml` junto a `template.yaml`, de modo que importar su carpeta nombra ambos y pide `root`."
   },
   "541d72aa69c8cc85": {
     "at": "2026-11-15T02:27:56.103Z",
@@ -61103,6 +61505,13 @@
     "srcHash": "57a92f28d9e4fa86",
     "status": "machine",
     "text": "**Qué nombres se comparan depende de lo que el proveedor hace con la salida de un ensamblado.** Donde el proveedor fusiona esa salida en un único documento — una plantilla de stack, un archivo compose —, los nombres dentro de ese documento se comparan entre sí, y un contribuidor cuya salida se escribe como archivos separados propios queda fuera de él. Sus nombres no coinciden con los de nadie más, así que nada se detiene entre ellos, y nada que pudieras renombrar cambiaría eso. Donde, en cambio, el proveedor escribe la salida de cada contribuidor como archivos propios — un renderizado de chart, un conjunto de manifiestos —, cada contribuidor al ensamblado se compara con todos los demás, porque un nombre en una salida así es único en todo lo que lee esos archivos como conjunto, y no dentro de un solo archivo."
+  },
+  "57b032e4fc6b151f": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "57b032e4fc6b151f",
+    "status": "machine",
+    "text": "Un recurso, un contenedor, un evento, un conector o un hijo plegado que ninguna Recipe toma, o un stack más allá del límite de lo que despliegan los stacks anidados."
   },
   "57b03fc209e78b8e": {
     "at": "2026-11-06T04:04:45.137Z",
@@ -63572,6 +63981,17 @@
     "srcHash": "5b15b0bff9004d72",
     "status": "machine",
     "text": "Redactar un Manifest para esta capacidad del provider — la palabra a la que se vincula el spec.capability de una Recipe, por ejemplo compose o helm —, asignando cada tipo de componente redactado a la única Recipe de esa capacidad que ofrece para él el catálogo del workspace, y hacer que la Release redactada apunte a él. Una capacidad a la que no se vincula ninguna Recipe del catálogo se rechaza antes de que se ejecute el importador. Sin esta opción no se redacta ningún Manifest, salvo que --sync reutiliza el destino que se dio a la importación anterior."
+  },
+  "5b17a5d3307f20fb": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "revision": {
+      "from": "68ecb1d3124654fe",
+      "reviewed": false
+    },
+    "srcHash": "5b17a5d3307f20fb",
+    "status": "machine",
+    "text": "Usa solo las herramientas de Aggrega y no crees ninguna carpeta por tu cuenta. Si la carpeta del Workspace todavía no contiene una carpeta `import-cloudformation`, llama una vez a la herramienta `draft` con `example` establecido en `import-cloudformation` y sin `dir`: escribe el ejemplo en una nueva carpeta `import-cloudformation`. Después llama a la herramienta `import` con `workspace_root` establecido en `import-cloudformation/source` y `source` establecido en `orders`: escribe sus borradores en `import-cloudformation/source` y descarga lo que necesitan. Después llama a la herramienta `build` con `workspace_root` establecido en `import-cloudformation/source`, `release` establecido en `release.yaml`, `auto_pull` establecido en true y `write` establecido en true. Dime qué archivos escribió la compilación; están en `import-cloudformation/source/dist/`."
   },
   "5b1ae9514d1e1aa8": {
     "at": "2026-11-02T19:03:23.148Z",
@@ -70809,6 +71229,17 @@
     "status": "machine",
     "text": "Verificar la conexión"
   },
+  "65b34ea894917a6c": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "revision": {
+      "from": "0df67be8d51fef63",
+      "reviewed": false
+    },
+    "srcHash": "65b34ea894917a6c",
+    "status": "machine",
+    "text": "Con la [extensión de Aggrega para Visual Studio Code](../editor/install.md#installing-the-extension) instalada, abre en VS Code la carpeta `import-cloudformation/source`, donde la importación escribió sus borradores. La carpeta contiene una sola Release, el `release.yaml` generado, así que el editor la selecciona por ti y comprueba los borradores con esa Release mientras los editas, marcando lo que encuentra en el archivo y en el panel Problemas. **Aggrega: Show topology graph**, en la paleta de comandos, dibuja los componentes de la Release y las conexiones entre ellos. **Aggrega: Build**, **Aggrega: Preview build** y **Aggrega: Pull** actúan sobre la misma Release, y cada uno es también un botón del panel **Commands** de la vista **Aggrega** en la barra de actividades; Build escribe sus archivos en el `dist/` de la carpeta. [Usar Aggrega en Visual Studio Code](../editor/README.md) cubre el resto."
+  },
   "65b35a0560177f19": {
     "at": "2026-10-22T23:28:05.653Z",
     "job": "session-0054-20261022232805",
@@ -71503,6 +71934,13 @@
     "status": "machine",
     "text": "Usa los borradores en un Aggregate y en una Release"
   },
+  "66a44b82eae3a70d": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "66a44b82eae3a70d",
+    "status": "machine",
+    "text": "Una referencia entre recursos es una conexión entre instancias, o un puntero. Cuando un recurso lee un atributo que publica la Recipe de otro recurso, el Aggregate dibuja una conexión hacia esa instancia y entrega el valor con el nombre que usó el lector mediante el `inject` de la conexión, de modo que el valor sigue al productor dondequiera que la compilación lo coloque, y no se copia la función intrínseca propia de la plantilla. Un `DependsOn`, y una referencia que ningún `inject` transporta, es una conexión sin entrada; una referencia que el borrador no puede conectar se nombra en un comentario sobre la conexión y se advierte con `reference-not-wired`. Un productor se redacta antes que sus consumidores, y los empates se resuelven por el identificador del recurso."
+  },
   "66a7107f9593ae81": {
     "at": "2026-11-10T14:01:12.681Z",
     "job": "session-0001-20261110140112",
@@ -71718,6 +72156,13 @@
     "srcHash": "66dd8211a8629bfb",
     "status": "machine",
     "text": "llevadas: solo procesan las programaciones de rotación que las solicitan."
+  },
+  "66dd8e6d8be61c34": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "66dd8e6d8be61c34",
+    "status": "machine",
+    "text": "Con `root` fijado en la plantilla padre, la importación lee `app/main.yaml` y las hijas que nombran sus `TemplateURL`, y deja fuera al otro candidato. Nombra cada parte que leyó y cada una que no, en el encabezado del Aggregate:"
   },
   "66e03587d85d0cc0": {
     "at": "2026-11-03T15:26:15.166Z",
@@ -72091,6 +72536,13 @@
     "srcHash": "6776d14f2613d8fa",
     "status": "machine",
     "text": "La versión semántica exacta del archivo de enrutamiento de la Release usado durante la compilación."
+  },
+  "6776d1a149315f5e": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "6776d1a149315f5e",
+    "status": "machine",
+    "text": "Un valor o una expresión que el borrador no escribe, con la clave en la que se escribiría."
   },
   "677a2bc1bddcd994": {
     "at": "2026-10-22T09:46:26.370Z",
@@ -72530,6 +72982,17 @@
     "srcHash": "683230b7af815c2a",
     "status": "machine",
     "text": "**La copia del bloque escrito en el grafo.** El grafo IR conserva el bloque `uses:` de cada componente tal como se escribió, y allí un adjunto de conexión mantiene su `type` y su `description` y ninguno de sus `values`. Los valores aparecen una sola vez, en el adjunto que lleva el consumidor, donde se oculta un valor que la Feature declara sensible."
+  },
+  "683331280ff36b61": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "revision": {
+      "from": "1b4e4cdae3f1d12e",
+      "reviewed": false
+    },
+    "srcHash": "683331280ff36b61",
+    "status": "machine",
+    "text": "**Las líneas `mapped`** indican en qué se convirtió cada recurso. `OrdersDb` es una instancia de `core/datastore/postgres` de la biblioteca estándar, con coincidencia en el nivel alto y referenciada, y el bucket y la función son instancias de `core/storage/s3-object-store` y `core/compute/function` del mismo modo. `Mailer` no coincide con ningún Component, así que es un borrador, sin coincidencia."
   },
   "6833d4a7984a1d9f": {
     "at": "2026-10-22T10:25:30.703Z",
@@ -75404,6 +75867,13 @@
     "status": "machine",
     "text": "El bloque `spec.schema` de un Component o de una Feature lleva los pilares de datos de la entidad, y tres claves son todo lo que admite: `values`, la estructura que el desarrollador rellena por instancia; `infra`, el dimensionamiento físico que proporciona el operador; y `provides`, las claves que la entidad expone a quien la consuma. Esta condición es lo que ocurre cuando el bloque lleva alguna otra clave en su nivel superior."
   },
+  "6c425c9667d7cdbd": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "6c425c9667d7cdbd",
+    "status": "machine",
+    "text": "Redactado a partir de la plantilla"
+  },
   "6c438ea6c7e853a3": {
     "at": "2026-11-04T11:11:27.846Z",
     "job": "session-0235-20261104111127",
@@ -75547,6 +76017,17 @@
     "srcHash": "6c69e6375f7e5cb0",
     "status": "machine",
     "text": "Un documento de catálogo que produjo una generación."
+  },
+  "6c6a46deeafb0c80": {
+    "at": "2026-11-27T11:49:15.264Z",
+    "job": "session-0013-20261127114915",
+    "revision": {
+      "from": "6ecd16f130de5985",
+      "reviewed": false
+    },
+    "srcHash": "6c6a46deeafb0c80",
+    "status": "machine",
+    "text": "Una fuente que coincide con dos de ellas se rechaza nombrando ambos formatos, y se importa nombrando el correcto con `--format`. Los importadores Langflow, Flowise, n8n, LangGraph y de esquemas de recursos leen su fuente mediante el analizador que sirve `parse:json`; el importador MCP, una configuración que enumera sus servidores bajo `servers` mediante el que sirve `parse:jsonc` y cualquier otra fuente mediante el que sirve `parse:json`; los importadores Compose, Dify, Google ADK y Agent Framework, mediante el que sirve `parse:yaml`; y el importador CrewAI, los archivos de un proyecto clásico mediante el que sirve `parse:yaml` y los demás mediante el que sirve `parse:jsonc`: el que sirve el catálogo de tu espacio de trabajo, donde sirve uno, y en otro caso el analizador que el propio compilador incluye para esa sintaxis (consulta [Plugins integrados](embedded-plugins.md)). Así, una importación mediante cualquiera de ellos no necesita ningún analizador en tu catálogo, y no se descarga nada para uno. Un analizador que tu catálogo sí sirve es el que se usa, y el del compilador no interviene. Los importadores Langflow, Flowise, n8n, Dify y Agent Framework no declaran ningún patrón de archivo, así que cada uno lee un único archivo y una importación de un directorio mediante cualquiera de ellos se rechaza; el importador MCP declara los cuatro nombres de archivo de los clientes, así que un directorio se lee a través de las configuraciones de cliente que contiene; el importador Compose declara los ocho nombres de archivo de Compose, así que un directorio se lee a través de los archivos Compose que contiene; el importador CrewAI declara los seis nombres de las declaraciones de un proyecto, así que el directorio de un proyecto se lee a través de sus declaraciones y nada más; el importador LangGraph declara `langgraph.json`, así que el directorio de una aplicación se lee solo a través de su configuración, y nunca se leen ni su código ni un archivo de entorno; el importador Google ADK declara `root_agent.yaml`, así que el directorio de una aplicación se lee solo a través de su configuración raíz — las configuraciones que nombran sus subagentes llegan al importador solo bajo el `with.sources` de su vinculación — y nunca se leen ni su código ni su archivo de entorno; y los importadores de esquemas de recursos declaran `*.json`, y `types.json` para Azure, así que un directorio se lee a través de todos los archivos de ese patrón que contiene, a cualquier profundidad, y ningún otro; el importador ARM declara también `*.json`, y lee cada archivo mediante el analizador que sirve `parse:jsonc`, y un archivo del directorio que no es ni una plantilla ni un archivo de parámetros se nombra entre las fuentes que no leyó; el importador CloudFormation declara `*.yaml`, `*.yml`, `*.template` y `*.json`, y lee cada plantilla mediante el lector de plantillas que incluye y un archivo de parámetros mediante el analizador que sirve `parse:json`, y nombra los demás archivos del directorio entre las fuentes que no leyó. Una firma que no nombra ningún archivo — las de los importadores Langflow, Flowise y n8n, la del importador MCP para una descripción de servidor de registro, la del importador LangGraph para una configuración que nombra su esquema, la del importador Dify y la del importador Agent Framework — se aplica a todo archivo importado por sí solo: una importación que no nombra ningún formato lee un archivo así como JSON, y como YAML, para probar ambos, sea cual sea el importador al que esté destinado, mediante esos mismos analizadores — el compilador incluye ambos, así que no se descarga nada para ninguno de los dos. Un archivo que contiene un comentario o una coma final no se analiza como JSON, así que ninguna firma que lea JSON lo reconoce; las firmas del importador CrewAI para `crew.jsonc`, `agents/<name>.jsonc` y sus variantes `.json`, y la del importador MCP para `.vscode/mcp.json`, leen JSON con comentarios, mediante el analizador que el compilador incluye para esa sintaxis donde tu catálogo no sirve ninguno."
   },
   "6c6dbc4cff8bdb8a": {
     "at": "2026-11-03T16:49:01.800Z",
@@ -76257,6 +76738,13 @@
     "srcHash": "6d76059edcf7a8ff",
     "status": "machine",
     "text": "Esta página explica una sola idea, cómo una credencial llega al componente que la necesita, y no es un espacio de trabajo ejecutable. [Plataforma avanzada — una plataforma Kubernetes con varios límites](advanced-platform/README.md) muestra ambos modelos de entrega en un espacio de trabajo que construyes tú; escríbelo en una carpeta propia con:"
+  },
+  "6d783508b7f93756": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "6d783508b7f93756",
+    "status": "machine",
+    "text": "El texto que es por completo una referencia dinámica es el secreto que lee, donde lee Secrets Manager o un `SecureString` de Systems Manager, y texto que CloudFormation evalúa donde lee un parámetro simple de Systems Manager. Una referencia dinámica nunca se resuelve."
   },
   "6d7a66dd47b49bc9": {
     "at": "2026-11-02T18:47:12.619Z",
@@ -77470,6 +77958,17 @@
     "status": "machine",
     "text": "Con la superposición del pipeline copiada dentro, el mismo comando se detiene:"
   },
+  "6ef9d54e161bcd6a": {
+    "at": "2026-11-27T11:48:59.906Z",
+    "job": "session-0011-20261127114859",
+    "revision": {
+      "from": "6e4e4167444d4e76",
+      "reviewed": false
+    },
+    "srcHash": "6ef9d54e161bcd6a",
+    "status": "machine",
+    "text": "Se basan en el paquete importer del kit de Go, `github.com/aggrega-ai/aggrega-pdk/go/pkg/importer`. Para los importadores Langflow, Flowise y n8n, todo lo que hace un importador sea cual sea su formato — puntuar los Components del catálogo del espacio de trabajo frente a cada nodo, decidir si hacer referencia a uno de ellos o generar uno nuevo como borrador, disponer el borrador, trasladar los valores de credenciales que contiene o escribirlos vacíos según pida un ajuste, escribir los borradores y leer los ajustes descritos más abajo — corresponde a ese paquete, y solo leer el formato, y conocer la plataforma en la que se ejecutan sus flujos, es propio de cada importador. El importador MCP genera como borrador una instancia de un Component por servidor, así que no puntúa nada; comparte con el paquete la lectura de los ajustes que lee, su decisión sobre los valores de credenciales y las convenciones con las que se nombran y describen sus borradores, como describe [El importador MCP](#the-mcp-importer). El importador Compose decide cada servicio con el que encuentra coincidencia como los importadores de flujos deciden un nodo, mediante el mismo paquete, renderiza sus borradores como ellos y comparte el resto como lo hace el importador MCP, como describe [El importador Compose](#the-compose-importer). El importador Dify genera como borrador la instalación de Dify que ensambla la biblioteca estándar, que lleva la aplicación, mediante el borrador de plataforma del mismo paquete en la forma que adopta para una plataforma que es una instalación completa, como describe [El importador Dify](#the-dify-importer). El importador CrewAI genera como borrador una instancia del agente CrewAI de la biblioteca estándar por cada agente que declara un proyecto, conectada al modelo que nombra ese agente, y comparte el resto como lo hace el importador MCP, como describe [El importador CrewAI](#the-crewai-importer). El importador LangGraph genera como borrador una instancia del agente LangGraph de la biblioteca estándar por cada grafo que declara la configuración de una aplicación, conectada al almacén de datos en el que su checkpointer guarda el estado, y comparte el resto como lo hace el importador MCP, como describe [El importador LangGraph](#the-langgraph-importer). El importador Google ADK genera como borrador una instancia del agente ADK de la biblioteca estándar por cada árbol de agentes que declaran las configuraciones de una aplicación, conectada al modelo que nombra el árbol cuando ADK envía sus solicitudes a la API de Gemini, y comparte el resto como lo hace el importador MCP, como describe [El importador Google ADK](#the-google-adk-importer). El importador Agent Framework genera como borrador una instancia del agente Agent Framework de la biblioteca estándar por cada agente declarativo, conectada al modelo OpenAI que nombra ese agente — con cada servidor MCP que nombra escrito en comentarios, ya que el proveedor del modelo llega a él como una herramienta alojada — y comparte el resto como lo hace el importador MCP, como describe [El importador Agent Framework](#the-agent-framework-importer). Los tres importadores de esquemas de recursos leen la descripción que un proveedor hace de un tipo de recurso y no un proyecto, y generan como borrador para él un Component y una Recipe mediante el mismo paquete, como describe [Los importadores de esquemas de recursos](#the-resource-schema-importers). El importador ARM lee las plantillas de un proyecto y no el esquema de un proveedor, y genera como borrador un Aggregate, una Release y un Manifest mediante el núcleo neutral respecto al formato que comparten los importadores de un formato de infraestructura, como describe [El importador ARM](#the-arm-importer). El importador CloudFormation lee las plantillas de un proyecto de la misma forma, mediante el mismo núcleo, como describe [El importador CloudFormation](#the-cloudformation-importer). Cómo funciona el socket importador, y qué recibe, se describe en [El socket importador](plugin-contract.md#the-importer-socket--draft-authoring-output)."
+  },
   "6efc9be8d62beb55": {
     "at": "2026-11-03T23:11:55.145Z",
     "job": "session-0172-20261103231155",
@@ -78144,6 +78643,13 @@
     "srcHash": "6fd4041c1aa6eb75",
     "status": "machine",
     "text": "**Todo ello lo recoges del flujo de errores del proceso, y esa es toda la entrega.** No hay ningún exportador que configurar, ningún archivo que indicar y ninguna configuración que active, desactive o redirija nada de ello: lo que supervisa este proceso — un runtime de contenedores, un gestor de servicios, un enviador de logs — es lo que recoge ese flujo, y donde lo consultas después. Sobre la entrada y la salida estándar el mismo flujo lleva en su lugar prosa legible, porque el cliente que lo lee lanzó el proceso y está en la misma máquina."
+  },
+  "6fd72fe1a4268ff3": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "6fd72fe1a4268ff3",
+    "status": "machine",
+    "text": "**La línea `warn`**, que la salida anterior omite, dice que el código de la función es un paquete `.zip` y no se incorpora: la biblioteca estándar ejecuta una función desde una imagen de contenedor, así que la imagen queda a tu cargo, como muestra [Responde a lo que la importación debe](#answer-what-the-import-owes)."
   },
   "6fd9f3d4ebf5dbf4": {
     "at": "2026-11-03T12:27:44.093Z",
@@ -79585,6 +80091,17 @@
     "status": "machine",
     "text": "A qué llega eso, y a qué no:"
   },
+  "72358fc0b4718ecc": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "d37a24c756ee0c23",
+      "reviewed": false
+    },
+    "srcHash": "72358fc0b4718ecc",
+    "status": "machine",
+    "text": "`manifest.yaml` — la Recipe con la que se realiza cada componente en `cloudformation`:"
+  },
   "723685e9be567dbf": {
     "at": "2026-11-03T15:04:41.802Z",
     "job": "session-0121-20261103150441",
@@ -79832,6 +80349,13 @@
     "status": "machine",
     "text": "En tiempo de ejecución, Terraform aprovisiona la base de datos y guarda la URL en el vault. El contenedor arranca, lee el vault y se conecta sin fallos. El compilador AOT generó las relaciones mediante cadenas de puntero estables sin necesitar nunca la dirección IP literal."
   },
+  "728dbba89e4d7a8d": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "728dbba89e4d7a8d",
+    "status": "machine",
+    "text": "`core/compute/function`"
+  },
   "7296449f3d8412f0": {
     "at": "2026-11-03T10:16:19.100Z",
     "job": "session-0089-20261103101619",
@@ -80056,6 +80580,13 @@
     "srcHash": "72d51f44d67e3d81",
     "status": "machine",
     "text": "El nombre que lee"
+  },
+  "72d7040a72c14698": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "72d7040a72c14698",
+    "status": "machine",
+    "text": "Punteros, parámetros y salidas"
   },
   "72da6358e57c3e57": {
     "at": "2026-11-21T13:32:25.971Z",
@@ -80897,6 +81428,13 @@
     "status": "machine",
     "text": "**`arm` — las mismas tres formas que `terraform`.** `source:` + `valuesMapping:` por sí solos, `artifacts:` por sí solo, o ambos juntos; sin `workload:`."
   },
+  "7402bcff300b40df": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "7402bcff300b40df",
+    "status": "machine",
+    "text": "Donde un valor no está en la Release, rige el valor por defecto de la Recipe: aquí, la retención de copias de seguridad, el tipo de almacenamiento, el puerto y el ajuste de zona única. El stack también incluye una sección `Outputs` con lo que cada recurso publica para los componentes que lo leen, entre ellos la dirección de la instancia."
+  },
   "74033d62b5c06f1c": {
     "at": "2026-10-30T19:34:19.728Z",
     "job": "session-0011-20261030193419",
@@ -81435,6 +81973,13 @@
     "status": "machine",
     "text": "El valor predeterminado del flag cuando el operador no lo pasa, expresado como cadena. Para un flag `bool` o `int` es un valor de ese tipo. Si falta, el flag no declara ningún valor predeterminado."
   },
+  "74c37d257a42e4e5": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "74c37d257a42e4e5",
+    "status": "machine",
+    "text": "Una fila puede contener una condición sobre las propiedades del recurso, que distingue qué Components es un tipo: una instancia de RDS es `core/datastore/postgres`, `mysql`, `mariadb` o `sql-server` según su `Engine`. El tipo y los valores que compara una condición se comparan sin distinguir mayúsculas de minúsculas, de modo que `Engine: POSTGRES` de un recurso de tipo `aws::rds::dbinstance` se mapea como lo hace `postgres`. Cuando la propiedad que lee una condición la fija un parámetro sin valor y sin valor predeterminado, el recurso se decide sin fila y la importación avisa con `discriminator-unresolved`, nombrando las filas que podría tomar y las salidas: dar al valor un valor predeterminado en la plantilla, o mapear el tipo mediante `mapping_overrides`, con clave `cloudformation` y el tipo tal como lo escribe la plantilla. Un recurso cuyo Component generado como borrador tomaría un nombre que el catálogo ya contiene y que esta importación no generó se retiene y se avisa con `component-exists`, nombrando la entrada de `mapping_overrides` que hay que escribir."
+  },
   "74cc2e0ca9ca37f0": {
     "at": "2026-11-26T02:22:48.756Z",
     "job": "session-0004-20261126022248",
@@ -81963,6 +82508,13 @@
     "srcHash": "7553bb70fb57908d",
     "status": "machine",
     "text": "Una llamada de E/S que un guest realmente hace — abrir un archivo, conectarse a un socket — falla en el límite de la llamada. Es el propio modelo de seguridad de WASI basado en capacidades: el sandbox deniega la capacidad en lugar de vigilar el código."
+  },
+  "75540fb39fa7f0cd": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "75540fb39fa7f0cd",
+    "status": "machine",
+    "text": "No se indica ningún `--target`. El importador declara `cloudformation` como su destino predeterminado, porque las Recipes de la biblioteca estándar para AWS CloudFormation se vinculan a él, y la importación esboza un Manifest para ese destino; una importación que indica un destino, con `--target`, esboza para ese en su lugar, y el Manifest asigna cada Component a la Recipe de ese destino. El registro que la importación escribe junto a sus borradores conserva el destino, y `--sync` lo reutiliza."
   },
   "755768d28bf7c511": {
     "at": "2026-11-12T09:22:17.424Z",
@@ -83657,6 +84209,17 @@
     "srcHash": "77b6d16ed6e9705e",
     "status": "machine",
     "text": "`nodeSelector` / `affinity` / `tolerations`"
+  },
+  "77b85a0ca6be88c6": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "revision": {
+      "from": "49a89666d5210f03",
+      "reviewed": false
+    },
+    "srcHash": "77b85a0ca6be88c6",
+    "status": "machine",
+    "text": "[Importar una plantilla de CloudFormation o SAM](../../../authoring/import/cloudformation.md) la recorre paso a paso: el comando, los archivos que escribe y por qué está cada línea, los valores que el borrador te deja a ti, la compilación y la plantilla que escribe. Esta carpeta contiene cada etapa de ese recorrido:"
   },
   "77bb8d88a3f9e596": {
     "at": "2026-11-03T23:11:55.145Z",
@@ -87902,6 +88465,13 @@
     "status": "machine",
     "text": "n8n ya contiene ambas credenciales, así que elimina `credentials.json`:"
   },
+  "7de8ba7c8dcafbd1": {
+    "at": "2026-11-27T11:48:59.906Z",
+    "job": "session-0011-20261127114859",
+    "srcHash": "7de8ba7c8dcafbd1",
+    "status": "machine",
+    "text": "una plantilla de AWS CloudFormation, incluidas las plantillas de AWS SAM, como YAML o JSON, y el archivo de parámetros que la acompaña, con borradores de un Aggregate, una Release, un Manifest para el destino `cloudformation` y el Component y la Recipe redactados como borrador para un recurso que ningún Component del catálogo cubre"
+  },
   "7deadc6e6c0e91ae": {
     "at": "2026-11-04T02:11:10.394Z",
     "job": "session-0189-20261104021110",
@@ -88640,6 +89210,13 @@
     "srcHash": "7f00b6ca3958df32",
     "status": "machine",
     "text": "Una entrada `attachments:` de un contenedor dentro de un bloque `workload:` hace referencia a un slot de vinculación, y la referencia no coincide con los slots que el Component o la Feature declara en su `featuresSchema` — o, para una entrada que nombra una conexión con `connection:`, con los slots que declara el socket de esa conexión. Una entrada `envFrom` que nombra una conexión está sujeta a las mismas reglas de conexión. El hallazgo dice cuál de estas formas tienes."
+  },
+  "7f018923a28f3d2a": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "srcHash": "7f018923a28f3d2a",
+    "status": "machine",
+    "text": "una plantilla escrita en YAML o JSON, con su archivo de parámetros, o un directorio que contiene ambos y las plantillas que nombra"
   },
   "7f02e58ba2c5731c": {
     "at": "2026-11-03T13:44:12.861Z",
@@ -91508,6 +92085,13 @@
     "srcHash": "830ffa10ba773c25",
     "status": "machine",
     "text": "Qué le dice el servidor al modelo cuando se conecta"
+  },
+  "83166a4bdcc6bee9": {
+    "at": "2026-11-27T11:48:26.758Z",
+    "job": "session-0007-20261127114826",
+    "srcHash": "83166a4bdcc6bee9",
+    "status": "machine",
+    "text": "La compilación no escribe ningún archivo de parámetros y no ejecuta nada contra AWS: los comandos son tuyos. Son los de la AWS CLI, y sus opciones son las que describen sus referencias de [`validate-template`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/validate-template.html) y [`deploy`](https://docs.aws.amazon.com/cli/latest/reference/cloudformation/deploy.html). Comprueba la plantilla, obtén una vista previa de lo que crearía el stack y despliégalo después:"
   },
   "831af8137b0578b8": {
     "at": "2026-11-03T04:04:12.316Z",
@@ -94605,6 +95189,13 @@
     "status": "machine",
     "text": "Características intrínsecas e inmutables de la funcionalidad, escritas por el arquitecto de plataforma en el Dominio 2. Se propagan en cascada hasta el contenedor .context.annotations.catalog."
   },
+  "878785b8188a3f4b": {
+    "at": "2026-11-27T11:49:07.789Z",
+    "job": "session-0012-20261127114907",
+    "srcHash": "878785b8188a3f4b",
+    "status": "machine",
+    "text": "**Plantillas de CloudFormation** — una fuente que se analiza como YAML o JSON, se llama `*.yaml`, `*.yml` o `*.template`, o `*.json` o `*.template`, y contiene un texto en `AWSTemplateFormatVersion`, o un objeto en `Resources` y algo en `Transform`, caso que un archivo `.template` no cumple en JSON; o, en un archivo `.json`, un archivo de parámetros: una lista cuyo primer elemento es un objeto con un texto en `ParameterKey`, una lista cuyo primer elemento es un texto, o un objeto con un objeto en `Parameters` y ninguno en `Resources`. Una plantilla sin línea de versión ni `Transform` se importa indicando `--format cloudformation`."
+  },
   "878cc82fb93beb70": {
     "at": "2026-10-30T06:36:56.027Z",
     "job": "session-0069-20261030063656",
@@ -96991,6 +97582,17 @@
     "srcHash": "8afb0b305dab57cc",
     "status": "machine",
     "text": "Estas claves de la matriz de arriba están marcadas como *reservada; ningún proveedor la lee*: `aggrega.ai/project-name`, `aggrega.ai/region`, `aggrega.ai/account-id`, `aggrega.ai/cluster-domain`, `aggrega.ai/ingress-class`, `aggrega.ai/service-mesh`, `aggrega.ai/pod-security-standard`, `aggrega.ai/iam-role`, `aggrega.ai/chart-version`, `aggrega.ai/stack-name`, `aggrega.ai/tf-backend` y `aggrega.ai/azure-management-group` (el grupo de administración de Azure en el que se implementa la plantilla de un límite)."
+  },
+  "8afcd065990cce4f": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "revision": {
+      "from": "404e6e018d52f26e",
+      "reviewed": false
+    },
+    "srcHash": "8afcd065990cce4f",
+    "status": "machine",
+    "text": "**Importar una fuente externa a borradores de archivos de autoría.** `aggrega import <file or directory>` lee una fuente declarativa de definición de agentes —un flow de Langflow o Flowise, un workflow de n8n, o la configuración de un cliente MCP o la descripción de un servidor de un registro MCP—, una aplicación Compose, una aplicación Dify, los agentes que declara un proyecto CrewAI, los grafos que declara la configuración de una aplicación LangGraph, los agentes que declaran las configuraciones de agentes de una aplicación Google ADK, o un agente declarativo de Agent Framework, y genera un primer borrador de YAML `Aggregate` y `Component`, y, a partir de una fuente MCP, Compose, CrewAI, LangGraph, Google ADK o Agent Framework, un borrador de `Release`, para que un autor lo revise y lo termine, de modo que un equipo aproveche lo que ya tiene en lugar de volver a escribirlo a mano. Para cada nodo de un flow, y cada servicio de una aplicación Compose, puntúa los Components del propio catálogo del espacio de trabajo —el de un catálogo empresarial tanto como el de la biblioteca estándar— con un modelo de confianza determinista y sin modelo, y registra la decisión —los candidatos que evaluó, el nivel que asignó y la elección que hizo— como indicaciones revisables, de las que informan el comando, el editor y el asistente; una coincidencia de alta confianza puede escribirse como referencia al catálogo cuando el operador lo habilita, siempre como una sugerencia explícita y reversible que el autor aprueba y no como una reescritura silenciosa. Cada Component que gana un catálogo es un candidato que evalúa la siguiente importación. La inteligencia de mapeo específica de cada formato reside en un plugin importador: los importadores Langflow, Flowise, n8n, MCP, Compose, Dify, CrewAI, LangGraph, Google ADK, Agent Framework, ARM y CloudFormation del compilador sirven esos formatos en cada espacio de trabajo, descargados y verificados en el primer uso, y un catálogo añade un formato al contener un plugin importador que lo anuncia. Una fuente de tipo directorio se lee a través de los patrones de archivo que declara su importador; los importadores Langflow, Flowise, n8n, Dify y Agent Framework no declaran ninguno, y cada uno lee un único archivo exportado o agente declarativo, mientras que el importador MCP lee las configuraciones de cliente que contiene un directorio, el importador Compose sus archivos Compose, fusionados como los fusiona Compose, el importador CrewAI las declaraciones de un proyecto, nunca su programa, el importador LangGraph la configuración de una aplicación, nunca su código ni un archivo de entorno —cuyos nombres solo lee cuando su vinculación le entrega el archivo—, y el importador Google ADK la configuración del agente raíz de una aplicación, nunca su código ni su archivo de entorno, y lee las configuraciones de sus subagentes cuando su vinculación se las entrega; una configuración que ADK declara experimental, cuyos agentes usan un modelo Gemini de forma predeterminada y llegan por su nombre a los modelos de otros proveedores mediante clases propias de ADK, o mediante una cadena de modelo LiteLLM."
   },
   "8affa7bfd0a454a4": {
     "at": "2026-10-30T07:09:12.317Z",
@@ -100175,6 +100777,13 @@
     "srcHash": "8f5dba33518e8e99",
     "status": "machine",
     "text": "El enrutamiento coloca componentes. Cada componente de un submódulo enrutado aterriza en el límite que lo enruta y toma de él `directory`, `subDirectory`, `syncWave` y la cascada de anotaciones — el mismo contexto que recibe un componente nombrado directamente bajo `components:`, incluida la procedencia `aggrega.ai/boundary-path` estampada en los artefactos emitidos. Enrutar un submódulo y direccionar cada uno de sus componentes mediante su ruta con puntos cualificada con un cuerpo vacío producen, por tanto, artefactos idénticos; el enrutamiento es la forma más breve de expresarlo, y la única de expresarlo sin conocer el contenido del submódulo."
+  },
+  "8f601780d7e21325": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "8f601780d7e21325",
+    "status": "machine",
+    "text": "`Fn::GetAtt`, en su forma de lista o de cadena, es una referencia al atributo; `Fn::Sub` y `Fn::Join` con un delimitador literal y una lista literal son texto compuesto cuyas partes son texto literal, parámetros y referencias, y `Fn::FindInMap` con claves literales es el valor que contiene el mapeo."
   },
   "8f633b77afd6a510": {
     "at": "2026-11-14T23:40:14.261Z",
@@ -104359,6 +104968,13 @@
     "status": "machine",
     "text": "Así, una verificación sin conexión pasa por alto una entrada cuya firma un pull conectado sustituiría o borraría —una cuyo firmante se editó a mano, por ejemplo, o una a la que su registry ya no adjunta firma—, y esa línea es lo único que lo indica. Una verificación en una máquina aislada de la red sigue disponible; lo que no te dice es si una ref se ha movido desde entonces, o si una firma omitida se volvería a registrar. Una comprobación que solo lee el código de salida cubre esos casos únicamente cuando la verificación se ejecuta conectada."
   },
+  "9589aff6a9aa1d94": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "9589aff6a9aa1d94",
+    "status": "machine",
+    "text": "La compilación escribe `dist/cloudformation/cloudformation-stack.json`; su despliegue se describe en el recorrido enlazado arriba."
+  },
   "958b1aa30772fc28": {
     "at": "2026-11-02T22:45:48.640Z",
     "job": "session-0015-20261102224548",
@@ -104942,6 +105558,13 @@
     "status": "machine",
     "text": "Cuando la entrada infractora es ella misma una entrada de enrutamiento, lo que aborda es un submódulo y no un único componente, y el mensaje lo dice en lugar de presentar un prefijo de módulo como nombre de componente — aquí al encontrarse con un submódulo anterior enrutado a otro límite:"
   },
+  "965653de41b6b58a": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "965653de41b6b58a",
+    "status": "machine",
+    "text": "Importa `template.yaml` en sí:"
+  },
   "96585ab551d2f9b4": {
     "at": "2026-11-03T09:26:18.087Z",
     "job": "session-0084-20261103092618",
@@ -105369,6 +105992,17 @@
     "srcHash": "96fe0cd1a4b4a1ed",
     "status": "machine",
     "text": "Cada versión de la CLI adjunta su lista de materiales de software y una procedencia de compilación que puedes comprobar con gh attestation verify."
+  },
+  "9700ba8093ff0613": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "revision": {
+      "from": "51190ad037a284a1",
+      "reviewed": false
+    },
+    "srcHash": "9700ba8093ff0613",
+    "status": "machine",
+    "text": "El ajuste `root` nombra la plantilla desde la que empezar, en la entrada del importer de la configuración del espacio de trabajo, mediante un vínculo `plugins.importer`. El valor `uri` nombra el importer por su identidad y la versión del compilador que ejecutas, tal como lo escribe `aggrega plugin add importer` ([Qué importer convierte una fuente en borradores](../../language-reference/cli/configuration.md#which-importer-turns-a-source-into-drafts)):"
   },
   "97017ae641356285": {
     "at": "2026-11-03T11:13:56.542Z",
@@ -108827,6 +109461,13 @@
     "status": "machine",
     "text": "Cada límite de CloudFormation se renderiza en un único stack. Cuando una arista `uses` cruza de un límite a otro, el proveedor `cloudformation` necesita saber dónde reside el stack homólogo para dar forma a la referencia: dos stacks en la misma cuenta y región intercambian valores mediante una exportación y una importación de stack; un homólogo en una cuenta o región distinta necesita una lectura de salidas de stack entre cuentas, opcionalmente bajo un rol asumido. Estas anotaciones llevan ese contexto de ubicación. Cada una se lee en el momento en que el proveedor da forma a dicha referencia, y se resuelve en ese momento mediante la cascada de anotaciones ordinaria — un valor establecido en el componente prevalece sobre un valor establecido en el límite, y un valor que establece la Release prevalece sobre uno que declara el Aggregate. Un valor a nivel de límite es, por tanto, la forma habitual de expresarlas, no la única. Son cadenas de puntero escalares opacas — el proveedor las canaliza hacia la referencia que construye y nunca las resuelve contra el estado real de AWS; la cuenta, la región y el rol los proporciona la Release o se declaran en el Aggregate, y el entorno de ejecución resuelve la lectura física final. Cuando todas las anotaciones están ausentes, el proveedor trata al homólogo como de la misma cuenta y la misma región y no proporciona ningún rol."
   },
+  "9be6385f187d14eb": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "9be6385f187d14eb",
+    "status": "machine",
+    "text": "Un recurso que el importador lee como parte de otro se lee así una vez que sus valores están reducidos, y no es una instancia propia: un hijo que nombra una regla en línea — la definición de tarea de un servicio de Amazon ECS, un grupo de parámetros de ElastiCache, un espacio de nombres de Redshift Serverless — ocupa el lugar de cada referencia que escriben sus padres, y un hijo que nombra un enlace de un padre se lee como parte del único recurso que nombra el enlace. Una definición de tarea mantiene primero su contenedor principal, para la imagen, el entorno y el puerto que lee la Recipe, y cada otro contenedor se notifica con `resource-not-carried`. Un hijo que una fila pliega en la instancia de su padre se escribe en esa instancia y se notifica con `resource-folded`; cuando la fila no traslada nada de él, la importación avisa con `resource-not-carried`. Una asignación de origen de eventos y una suscripción a un tema se leen como dependencias de su función y de su endpoint."
+  },
   "9be87ffe856e575a": {
     "at": "2026-11-03T19:48:11.116Z",
     "job": "session-0150-20261103194811",
@@ -110421,6 +111062,13 @@
     "status": "machine",
     "text": "Destino 2 — Kubernetes (autónomo)"
   },
+  "9e3817491237564c": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "srcHash": "9e3817491237564c",
+    "status": "machine",
+    "text": "[Importar una plantilla de CloudFormation o SAM](cloudformation.md)"
+  },
   "9e3ab3f574994e45": {
     "at": "2026-11-03T17:29:36.700Z",
     "job": "session-0134-20261103172936",
@@ -110669,6 +111317,13 @@
     "srcHash": "9eb61908ae89d5e4",
     "status": "machine",
     "text": "**Cómo corregirlo:** cambia el nombre del componente por uno que el destino acepte, en cada superficie que lo nombra — el Aggregate que lo declara y la Release que lo coloca y lo configura. Donde el mensaje indica una longitud, no la superes. Donde no la indica, lee el motivo del destino: suele ser un carácter que el destino no admite, y con mayor frecuencia una letra mayúscula al inicio del nombre — o, con el destino helm, un dígito en esa posición. Prefiere letras minúsculas y dígitos con guiones entre las palabras; [el capítulo sobre nomenclatura](../02-naming-conventions.md) explica lo que cuesta un nombre con cada tipo de destino. Cambiar el nombre de un componente cambia el nombre que llevan sus recursos, así que en una aplicación ya desplegada trátalo como cualquier otro cambio de nombre de recursos."
+  },
+  "9eb63024421d9611": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "9eb63024421d9611",
+    "status": "machine",
+    "text": "Construye una imagen con el código, súbela a Amazon ECR en la Region en la que se despliega el stack y escribe la dirección de la imagen en `import-answers.yaml`, como muestra [Responder lo que la importación debe](#answer-what-the-import-owes)."
   },
   "9eb74eb346e3edda": {
     "at": "2026-11-04T08:57:20.450Z",
@@ -111437,6 +112092,13 @@
     "status": "machine",
     "text": "Cada plantilla de inicio es una base de datos gestionada en Amazon RDS, escrita una vez como Aggregate y compilada a archivos para una herramienta. La compilación no necesita ninguna cuenta de AWS; planificar o desplegar lo que escribe requiere tu propia cuenta de AWS y tus propias credenciales. Como antes, ejecuta cada una desde la carpeta en la que empezaste."
   },
+  "9fe47c2bde08dd0e": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "9fe47c2bde08dd0e",
+    "status": "machine",
+    "text": "Una plantilla es un archivo YAML o JSON que declara `AWSTemplateFormatVersion` como texto, o que contiene `Resources` junto a un `Transform`, o a la que enlaza por una ruta local una plantilla que lee la importación, de modo que la plantilla de una pila anidada no necesita línea de versión. El importador lee una plantilla como lo hace CloudFormation, mediante el lector de plantillas con el que el proveedor `cloudformation` lee una plantilla basada en fuente: YAML con sus formas abreviadas, o JSON, a la forma larga, de modo que ningún valor de una plantilla procede del analizador de tu catálogo y una importación no necesita ninguno. Un archivo de parámetros se lee mediante el analizador que sirve `parse:json`, el que sirve tu catálogo, cuando sirve uno, y si no el analizador que lleva el compilador, en cualquiera de las formas que la AWS CLI lee de un archivo: una lista de objetos con `ParameterKey` y `ParameterValue`, una lista de texto `Key=Value`, que es un archivo de parámetros solo cuando una de sus claves es un parámetro que declara la plantilla raíz, o un objeto con un objeto `Parameters` que contiene cada valor bajo su nombre. La importación no lee ninguna cuenta de nube y no obtiene nada: un valor que la pila conoce al desplegarse se transporta como el texto que CloudFormation evalúa entonces."
+  },
   "9fe6f0a203bb8937": {
     "at": "2026-11-04T10:33:35.877Z",
     "job": "session-0231-20261104103335",
@@ -111722,6 +112384,13 @@
     "status": "machine",
     "text": "**[adhoc-uses-socket](adhoc-uses-socket/)** — una consola conectada a su base de datos a través del socket que declara su Component, y a un endpoint de modelo a través de un socket que ninguna entidad del catálogo declara. Ambas aristas entregan en el mismo entorno del contenedor por la misma ruta, y la salida renderizada no registra qué socket estaba declarado. La release de control muestra el otro lado de la línea: una clave `inject` que el destino no declara en su `provides` detiene la compilación, sea el socket ad hoc o no."
   },
+  "a038e78cf5bbfe8d": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "a038e78cf5bbfe8d",
+    "status": "machine",
+    "text": "Un recurso que ninguna fila mapea se redacta como lo hace el importador `importer/cloudformation-schema` a partir del esquema del fabricante: un Component bajo el espacio de nombres que nombra `target_namespace`, con las propiedades que la plantilla escribe bajo los nombres propios del fabricante, y una Recipe que escribe un recurso de ese tipo y publica únicamente el identificador del recurso como su clave `id`, el valor que lee un `Ref` en todos los tipos. Dos recursos de un mismo tipo que ninguna fila mapea comparten un Component y una Recipe, redactados una sola vez a partir de todas las propiedades que escribe cualquiera de ellos. La sugerencia de intercambio de los borradores nombra `aggrega import --format cloudformation-schema`, que redacta el Component a partir del esquema. Un borrador es un archivo normal que puedes leer y editar."
+  },
   "a03a1376a1edb79c": {
     "at": "2026-10-22T22:35:51.476Z",
     "job": "session-0052-20261022223551",
@@ -111809,6 +112478,17 @@
     "srcHash": "a04ccc4da85208e0",
     "status": "machine",
     "text": "**Un espacio de trabajo puede pedirlo de forma permanente, y una llamada no puede desactivarlo.** El ajuste `auto_pull` del propio espacio de trabajo activa el mismo paso para cada compilación de ese espacio de trabajo, y `auto_pull` en una llamada se suma a ese ajuste en lugar de reemplazarlo: basta con cualquiera de los dos, y no hay ningún argumento que suprima una resolución que el espacio de trabajo pidió. Es la misma forma en que el ajuste y [`aggrega build --auto-pull`](aggrega-build.md) se combinan en una terminal, de modo que un espacio de trabajo responde igual sea cual sea la superficie por la que llegue una compilación."
+  },
+  "a0521e0330a03cf0": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "85a48d5ad70084f7",
+      "reviewed": false
+    },
+    "srcHash": "a0521e0330a03cf0",
+    "status": "machine",
+    "text": "El Aggregate, la Release y el Manifest se llaman `imported/orders`, por la carpeta que leyó la importación — una plantilla importada como archivo se llama como el archivo, `template` — bajo el namespace que fija el ajuste `target_namespace` del importador, `imported` salvo que fijes otro ([Ajustes](../../language-reference/plugins/core-importers.md#settings))."
   },
   "a05265f63659bcae": {
     "at": "2026-11-17T14:51:17.613Z",
@@ -112961,6 +113641,13 @@
     "srcHash": "a1aeb1a37758d073",
     "status": "machine",
     "text": "*La semántica por provider que sigue describe cómo cada provider integra los artefactos en su salida nativa.*"
+  },
+  "a1b5fc572d4d4157": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "a1b5fc572d4d4157",
+    "status": "machine",
+    "text": "La importación no contiene ninguna plantilla, o una plantilla bajo una transformación o que contiene una llamada o un bucle que CloudFormation evalúa cuando se despliega el stack, o varias plantillas que ninguna enlaza y sin ningún ajuste `root` que nombre una, o un ajuste `root` que no es texto o no nombra ninguna plantilla de las que contiene."
   },
   "a1bbf4638ef7b570": {
     "at": "2026-11-03T10:16:19.100Z",
@@ -116383,6 +117070,13 @@
     "status": "machine",
     "text": "Este ejemplo mínimo compila una única base de datos **MySQL** a partir de `Aggregate` escritos por el desarrollador a dos destinos:"
   },
+  "a666f964e12d262b": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "a666f964e12d262b",
+    "status": "machine",
+    "text": "Una condición sobre un recurso que compara con `true` un parámetro que admite exactamente los valores `true` y `false` se convierte en el `active` de la instancia, leído de ese parámetro. Cualquier otra condición no se traslada: el recurso se genera como borrador sin condición y la importación avisa con `condition-not-carried`, nombrando la condición e indicando que desactivar la instancia a mano obliga a desactivar con ella todas las instancias cuya conexión la alcanza. Un recurso de una plantilla anidada toma, junto a las suyas, las condiciones de los recursos que lo despliegan."
+  },
   "a668022aed26067d": {
     "at": "2026-11-04T10:56:34.629Z",
     "job": "session-0234-20261104105634",
@@ -119023,6 +119717,17 @@
     "srcHash": "aa39e7de6a3ef318",
     "status": "machine",
     "text": "more than one importer recognises the source (source `\"<source>\"`, recognised as `\"<format>\"`, `\"<format>\"`). Pass --format to name the one to read it as (for example --format `<format>` or --format `<format>`) (más de un importer reconoce la fuente (fuente indicada, reconocida como los formatos indicados). Pasa --format para nombrar el formato con el que leerla (por ejemplo --format seguido de uno de los formatos))"
+  },
+  "aa3c73986812fb9e": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "eceea1c058515c80",
+      "reviewed": false
+    },
+    "srcHash": "aa3c73986812fb9e",
+    "status": "machine",
+    "text": "La Release redactada se valida tal como está:"
   },
   "aa4586929341f6f3": {
     "at": "2026-11-03T12:45:16.288Z",
@@ -122940,6 +123645,17 @@
     "status": "machine",
     "text": "La Recipe es pequeña: el mapeo vive en la biblioteca, y la Recipe conserva lo que es suyo — el chart que renderiza y la dirección que publica. Como el mapeo fija el `fullnameOverride` del chart a `.context.rendered_name`, la Recipe puede calcular el nombre del Service del primario en lugar de suponerlo."
   },
+  "af92c3fd7afad44e": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "revision": {
+      "from": "7d4142335f34d1e8",
+      "reviewed": false
+    },
+    "srcHash": "af92c3fd7afad44e",
+    "status": "machine",
+    "text": "El importador declara `cloudformation` como su destino por defecto, de modo que una importación que no nombra ningún destino redacta un Manifest para `cloudformation` donde una Recipe del catálogo se enlaza a él, como describe [Qué añade un destino](#what-a-target-adds). El Manifest mapea cada tipo de componente a la Recipe de su fila, y cada instancia redactada a la Recipe redactada para ella, que existe solo en el destino `cloudformation`; una importación que nombra otro destino deja sin mapear una instancia redactada, y la advertencia la nombra. La plantilla construida es un stack nuevo: CloudFormation identifica un recurso entre actualizaciones por su ID lógico, así que desplegarla como actualización del stack que desplegó el origen reemplaza cada recurso cuyo ID lógico escribe de otro modo la compilación."
+  },
   "af933bbde64b8753": {
     "at": "2026-11-04T08:39:29.762Z",
     "job": "session-0222-20261104083929",
@@ -125728,6 +126444,13 @@
     "status": "machine",
     "text": "**`--list`** — solo identificadores. Un Component enumera su nombre y los nombres de sus sockets uses; una MappingLibrary enumera los nombres de sus asignaciones; un Aggregate enumera los nombres de sus componentes con sus tipos."
   },
+  "b359c4687520e328": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "b359c4687520e328",
+    "status": "machine",
+    "text": "El importador asigna a cada recurso una clase, tal como las enumera [Clases](#classes) para el importador de ARM: plegado en la instancia de otro, sustrato, no trasladado, mapeado, generado como borrador o retenido. Un tipo de recurso que el importador deja al operador, y para el que por tanto no genera nada bajo `substrate-left-to-operator`, es la red en la que se ejecutan los componentes (`AWS::EC2::*` salvo una instancia y una plantilla de lanzamiento, que son hosts), la identidad y el acceso (`AWS::IAM::*`), los hosts y sus grupos, los clústeres y las imágenes (`AWS::EC2::Instance`, `AWS::AutoScaling::*`, `AWS::EKS::*`, `AWS::ImageBuilder::*`), el clúster de Amazon ECS en el que se ejecuta un servicio, los grupos de logs, los grupos de subredes de una base de datos y de una caché, un balanceador de carga y sus listeners, el escalado de un servicio, los permisos de invocación de una función y la zona alojada en la que se escribe un registro. Un grupo de destino, una regla de listener y una alarma no se trasladan, ya que el hub no contiene ninguna Feature que realice ingreso público para Amazon ECS ni una alarma que una importación pueda mapear; el grupo de destino que lee un servicio se notifica con `value-not-carried`. Un parámetro de Systems Manager, un grupo de parámetros de RDS y una API REST se generan como borrador a partir de la plantilla, aunque el catálogo contiene una Recipe cercana a cada uno, ya que ninguna Recipe realiza lo que escribe la plantilla."
+  },
   "b35a0548e4c9efa2": {
     "at": "2026-10-30T04:51:07.986Z",
     "job": "session-0056-20261030045107",
@@ -126138,6 +126861,13 @@
     "srcHash": "b3c1cbdc70529ef0",
     "status": "machine",
     "text": "connection alias is already used by another connection of the same component (`\"<alias>\"`, on component `\"<component>\"`, this connection wired into socket `\"<socket>\"`, with target `\"<target>\"`, written in `\"<file>\"`, at `\"<key path>\"`, the connection already holding the alias wired into socket `\"<socket>\"`, with target `\"<target>\"`, written in `\"<file>\"`, at `\"<key path>\"`). Give one of the two connections an alias of its own: a component reads each connection by its alias, whatever socket it is wired into. A list entry takes its target's name as its alias, so a target listed twice is listed once, or written as two keyed entries under two aliases. (el alias de conexión ya lo usa otra conexión del mismo componente: el alias y el componente indicados, el socket, el destino, el archivo y la ruta de claves de esta conexión, y luego los mismos datos de la conexión que ya ocupa el alias. Da a una de las dos conexiones un alias propio: un componente lee cada conexión por su alias, sea cual sea el socket en el que esté cableada. Una entrada de lista toma como alias el nombre de su destino, así que un destino listado dos veces se lista una sola vez, o se escribe como dos entradas con clave bajo dos alias.)"
+  },
+  "b3c5adb24dbb8af2": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "b3c5adb24dbb8af2",
+    "status": "machine",
+    "text": "Lee `root`, `target_namespace`, `reuse_mode`, `reuse_threshold`, `emit_hints`, `render_mode`, `mapping_overrides` y `empty_credentials`, tal como los describe [Ajustes](#settings), y ningún otro ajuste; `mapping_overrides` se indexa por `cloudformation` y luego por el tipo de recurso. Para este importador, `reuse_mode: hints-only` no referencia ningún Component: en su lugar, cada recurso que mapea una fila se redacta como un Component propio, con la coincidencia fuerte registrada como sugerencia. Con `render_mode: llm`, el registro de decisiones se escribe solo, como `import-decisions.json`, y no se escribe ningún borrador. `layout` y `attach_egress_allowlist` se aplican a una plataforma que un importador redacta y este no redacta ninguna, así que no se lee ninguno de los dos."
   },
   "b3c6e8c730161195": {
     "at": "2026-11-03T23:30:42.700Z",
@@ -128635,6 +129365,17 @@
     "status": "machine",
     "text": "Las dos identidades se unen con `--`. Una sola identidad codificada nunca contiene ese par, así que el nombre unido dice sin ambigüedad dónde termina una identidad y dónde empieza la otra."
   },
+  "b73110bc19c8c44d": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "revision": {
+      "from": "d6fa2952168509f7",
+      "reviewed": false
+    },
+    "srcHash": "b73110bc19c8c44d",
+    "status": "machine",
+    "text": "En un checkout del repositorio de la documentación, `check.sh` vuelve a ejecutar la importación, compara lo que escribe e imprime con `draft/`, compara los bloques que cita el recorrido con estos archivos y valida y compila la Release esbozada. Necesita el catálogo de la biblioteca estándar ([dónde conseguir uno](../../../authoring/import/README.md#how-an-import-runs)) descargado junto a este repositorio, o su directorio indicado en `AGGREGA_CATALOG_DIRS`."
+  },
   "b732ccc930329322": {
     "at": "2026-11-03T17:29:39.514Z",
     "job": "session-0135-20261103172939",
@@ -129499,6 +130240,17 @@
     "status": "machine",
     "text": "**La referencia de un servicio conserva su forma.** La forma corta enumera nombres de modelos (`models: [llm]`); la forma larga asigna a cada modelo `endpoint_var` y `model_var`, los nombres de las variables que reciben la dirección del model runner y el identificador del modelo. Cualquiera de las dos se escribe en la forma y el orden que usó el fragmento, y viaja con su servicio. Cuando la forma larga deja una variable sin nombre, Compose le da nombre al ejecutar el archivo."
   },
+  "b8995202e958005e": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "revision": {
+      "from": "abbd79b31b5b2a1e",
+      "reviewed": false
+    },
+    "srcHash": "b8995202e958005e",
+    "status": "machine",
+    "text": "`aggregate.yaml` — una entrada por recurso, con el nombre de su ID lógico:"
+  },
   "b89e5cd1e7efd11d": {
     "at": "2026-11-12T07:54:52.875Z",
     "job": "session-0003-20261112075452",
@@ -129632,6 +130384,17 @@
     "srcHash": "b8c84a712e95edf7",
     "status": "machine",
     "text": "[`../examples/policy-data-class-route/`](../examples/policy-data-class-route/README.md) — una regla `ir-verdict` sobre rutas, escrita para el motor Rego, el motor CEL y OPA detrás del guest adaptador de referencia, vinculada por compilación mediante un archivo `--config` por motor, con un script que comprueba que los tres llegan al mismo resultado en cada Release."
+  },
+  "b8ca81b7ee8a859d": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "revision": {
+      "from": "0e20f599e0cc826d",
+      "reviewed": false
+    },
+    "srcHash": "b8ca81b7ee8a859d",
+    "status": "machine",
+    "text": "y escribe `release.yaml` con esa única línea cambiada, `size: \"50Gi\"`; los valores que escribiste junto a ella se quedan como están, y las respuestas de `import-answers.yaml`, que `--sync` lee como lo hace una importación, permanecen en la Release. Una parte que la fuente no tocó queda tal como está en el disco, editada o no; donde la fuente cambió una parte que editaste, el comando se detiene, nombra la parte y no escribe nada, para que la concilies a mano. [aggrega import](../../language-reference/cli/aggrega-import.md) describe las reglas y cada indicador por completo."
   },
   "b8d04f1d1b4a05dd": {
     "at": "2026-11-03T05:17:11.041Z",
@@ -130270,6 +131033,13 @@
     "srcHash": "b9be74d6e6ef1f2d",
     "status": "machine",
     "text": "**El problema:** encadenar a mano direcciones IP, cadenas de conexión a bases de datos (DSN) y puertos de red entre microservicios crea arquitecturas frágiles y atadas al entorno. Aunque hoy las organizaciones gestionan estos cambios con capas complejas de sobrescrituras de variables, parches de Kustomize o scripts de despliegue duplicados, mantener esta lógica de traducción manual introduce una fricción operativa considerable y una gran carga cognitiva al promover cargas de trabajo desde un portátil local a una nube de producción."
+  },
+  "b9c2f0ccc7e58726": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "b9c2f0ccc7e58726",
+    "status": "machine",
+    "text": "La plantilla compilada es un stack nuevo, no el stack de origen con una plantilla modificada. CloudFormation identifica un recurso entre actualizaciones por su ID lógico, así que desplegar la plantilla compilada como una actualización del stack que desplegó el origen reemplazaría cada recurso cuyo ID lógico la compilación escribe de forma distinta, y un recurso cuyo tipo cambió, como le ocurrió a la función, también se reemplaza. Los cuatro ID lógicos de aquí conservan los nombres que escribió el origen, lo cual es una propiedad de los nombres de esta plantilla, no una promesa: cuando el nombre de una instancia convertido en palabras difiere del ID que usó el origen, el borrador lo indica en un comentario sobre la instancia. Despliega la plantilla compilada como un stack propio, o previsualiza antes una actualización como un conjunto de cambios."
   },
   "b9c3ec81670751cf": {
     "at": "2026-10-23T00:20:00.768Z",
@@ -133150,6 +133920,13 @@
     "srcHash": "bd97807f789931b2",
     "status": "machine",
     "text": "`binding` tiene tres respuestas, y la tercera no es una variante de la segunda:"
+  },
+  "bd98389b6923fcc1": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "bd98389b6923fcc1",
+    "status": "machine",
+    "text": "**Exports de otro stack.** El grupo de subredes y el grupo de seguridad de la instancia proceden de exports de un stack que la plantilla no contiene. El borrador los lleva como la función intrínseca que los lee, y el stack que los exporta tiene que existir allí donde se despliega este."
   },
   "bd98af282c77529e": {
     "at": "2026-11-03T19:06:07.164Z",
@@ -138431,6 +139208,13 @@
     "status": "machine",
     "text": "Envoltorio de metadatos"
   },
+  "c4dfccfa4dc67f1a": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "srcHash": "c4dfccfa4dc67f1a",
+    "status": "machine",
+    "text": "La importación reconoce una plantilla por su línea `AWSTemplateFormatVersion`, o por un `Transform` junto a sus `Resources`, que es como se reconoce una plantilla SAM que no declara línea de versión, y la lee como YAML con las formas intrínsecas abreviadas, `!Ref`, `!GetAtt`, `!ImportValue` y las demás, o como JSON. Compara cada recurso con los Components del catálogo del espacio de trabajo, que lee como describe [Cómo se ejecuta una importación](README.md#how-an-import-runs), y no lee ninguna cuenta de AWS: un valor que la plantilla calcula mientras se despliega, como un `Fn::ImportValue`, se traslada como la función intrínseca que lo calcula y nunca se consulta."
+  },
   "c4dfe68c20db31de": {
     "at": "2026-11-04T06:11:40.115Z",
     "job": "session-0207-20261104061140",
@@ -139763,6 +140547,13 @@
     "status": "machine",
     "text": "`E0258` está retirado: ya nada lo notifica, y el número nunca se asigna a una condición distinta. La condición que nombraba este número se suprimió, y ninguna compilación la notifica."
   },
+  "c71c70a3d5f9c9a5": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "c71c70a3d5f9c9a5",
+    "status": "machine",
+    "text": "El importador de CloudFormation"
+  },
   "c71de7172d3b699e": {
     "at": "2026-10-22T14:38:40.134Z",
     "job": "session-0042-20261022143840",
@@ -140378,6 +141169,13 @@
     "status": "machine",
     "text": "**Una clave en la ruta de la dirección.** Cuando el servidor lee su clave de la ruta en lugar de la cadena de consulta, la dirección de la herramienta es la dirección sin esa parte de la ruta, y el Secret guarda la dirección completa."
   },
+  "c7d970a9e70fe2f9": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "c7d970a9e70fe2f9",
+    "status": "machine",
+    "text": "Un secreto de Secrets Manager que una instancia mapeada por una fila lee en una ranura de credenciales no es una instancia propia y se adjunta como la Feature que admite esa ranura. Un secreto que genera Secrets Manager es un `core/random-password` en la primera instancia que lo lee, con su clave, su longitud, su puntuación y su nombre, y un `core/referenced-secret` que nombra el secreto de la primera en cada otra; uno que contiene un valor que escribe la plantilla es un `core/referenced-secret` en cada lector, con su `origin` como el nombre del secreto, y su valor nunca se escribe. Un segundo lector cuya Recipe solo acepta `core/random-password` en la ranura detiene la compilación en esa ranura, y la decisión nombra la solución, un `core/random-password` propio. Un lector generado como borrador a partir de la plantilla no es una instancia que mapee una fila: se avisa con `credential-flow`, y la Recipe generada para él lee la propiedad como un secreto."
+  },
   "c7dda195c02b2ef1": {
     "at": "2026-11-04T08:19:27.953Z",
     "job": "session-0219-20261104081927",
@@ -140416,6 +141214,13 @@
     "srcHash": "c7e16920d6597d5b",
     "status": "machine",
     "text": "**[cloudformation-rds-stack](cloudformation-rds-stack/)** — una base de datos gestionada y la aplicación que la lee, ensambladas en plantillas de pila de AWS CloudFormation, con **dos vinculaciones que aportan recursos propios**: una alarma con ámbito de componente sobre la base de datos y un parámetro de configuración compartida válido para todo el límite. Muestra dónde acaban los recursos de una vinculación en una pila ensamblada y cómo se nombran las dos mitades según reglas distintas — el ID lógico de un recurso procede de la Recipe propia de la vinculación, mientras que una salida recibe el nombre del componente anfitrión. La misma intención se construye como una pila y como dos, así que la referencia de la aplicación a la base de datos es una referencia dentro de una misma plantilla en el primer caso y una exportación leída de nuevo por su nombre en el segundo. Una tercera release se detiene: vincula la alarma dos veces a un componente, y la compilación nombra los dos extremos en colisión y cuál de los dos espacios de nombres de la pila alcanzaron."
+  },
+  "c7e85ffe71685bcc": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "c7e85ffe71685bcc",
+    "status": "machine",
+    "text": "Las variables de la función provienen de conexiones: `ORDERS_DB_HOST` lee el `host` de la instancia y `EXPORT_BUCKET` el `bucket` del bucket, cada una mediante un bloque `inject` en la conexión, y el `values.runtime` de la función lleva el `Runtime` de la plantilla. En la Release, la entrada de la función contiene el rol y el tiempo de espera que escribe la plantilla, bajo `infra.overrides`, y las dos respuestas quedan bajo los comentarios que dicen que se dejaron para la Release: `infra.image` y el `infra.region` del bucket."
   },
   "c7e9289c9b933493": {
     "at": "2026-11-04T06:30:18.186Z",
@@ -140695,6 +141500,17 @@
     "status": "machine",
     "text": "`release-negative-name-collision.yaml` con `aggregate-name-collision.yaml` — **se espera que falle.** Dos componentes cuyos ids de instancia se convierten en un solo nombre simbólico."
   },
+  "c83a523f1b64a819": {
+    "at": "2026-11-27T11:10:15.676Z",
+    "job": "session-0001-20261127111015",
+    "revision": {
+      "from": "a8be221e7a6b3cdc",
+      "reviewed": false
+    },
+    "srcHash": "c83a523f1b64a819",
+    "status": "machine",
+    "text": "**Un formato es una capacidad, no una funcionalidad del compilador.** Un importador anuncia los formatos que maneja como capacidades —`import:langflow`, `import:flowise`, `import:n8n`, `import:mcp`, `import:compose`, `import:dify`, `import:crewai`, `import:langgraph`, `import:google-adk`, `import:agent-framework`, `import:arm`, `import:cloudformation`, etc.— y el host resuelve un importador según el formato solicitado, lo ejecuta y recoge las entidades que ha generado como borrador. Es el mismo modelo drop-in, basado en capacidades anunciadas, que sigue el socket de analizadores con `parse:<format>`: el núcleo del compilador no contiene ninguna lista integrada de formatos importables, de modo que admitir uno nuevo consiste en distribuir un plugin de importación que lo anuncie, nunca una nueva versión del núcleo."
+  },
   "c83d4cb3d3e300c7": {
     "at": "2026-10-22T02:44:28.692Z",
     "job": "session-0008-20261022024428",
@@ -140754,6 +141570,24 @@
     "srcHash": "c84da650eb842acb",
     "status": "machine",
     "text": "**Forma del error.** Los errores de validación de esquema en esta capa siguen la forma de la capa 2 — entidad, ruta (clave de la anotación más enrutamiento de la subclave), detalle de la restricción. Las infracciones de la partición lado-contra-pilar y los fallos de enrutamiento ambiguo se atribuyen al documento en el que se escribió el valor de la anotación, de modo que un fallo que lleva un Aggregate abre una cabecera `[DEVELOPER_ERROR]` y uno que lleva una Release abre una cabecera `[OPS_ERROR]`, y ambos nombran la clave de la anotación, el pilar enrutado, el lado de autoría y la ubicación en el código fuente."
+  },
+  "c84dad9c47615ddf": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "c84dad9c47615ddf",
+    "status": "machine",
+    "text": "El ejemplo conserva el archivo con ambos valores respondidos, una dirección de imagen que es un marcador de posición de la imagen que construyes y subes:"
+  },
+  "c84fc33305f1be05": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "revision": {
+      "from": "c998856323fd5b64",
+      "reviewed": false
+    },
+    "srcHash": "c84fc33305f1be05",
+    "status": "machine",
+    "text": "**Valores que el borrador no coloca.** El comentario de cada entrada de la Release enumera las propiedades que el borrador no coloca, de modo que el ajuste de la plantilla queda declarado y no se descarta en silencio. Donde un Component tiene un lugar para una, la escribes tú."
   },
   "c85292f872b6e400": {
     "at": "2026-11-17T13:32:02.402Z",
@@ -145843,6 +146677,17 @@
     "status": "machine",
     "text": "Ejemplo 9: humano en el bucle — puertas de aprobación"
   },
+  "cf0b918a997c99ee": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "revision": {
+      "from": "1543a539f3f0cb35",
+      "reviewed": false
+    },
+    "srcHash": "cf0b918a997c99ee",
+    "status": "machine",
+    "text": "El destino"
+  },
   "cf0dfc584a94475a": {
     "at": "2026-11-04T07:09:47.104Z",
     "job": "session-0214-20261104070947",
@@ -147059,6 +147904,13 @@
     "status": "machine",
     "text": "**El código que `aggrega` imprime en un terminal es el corto, no este.** Un diagnóstico de detención empieza con un encabezado entre corchetes que lleva el código corto de la condición, con la categoría de la ocurrencia al lado cuando la ocurrencia tiene una — `[DEVELOPER_ERROR E0007]`, o `[TRANSLATION_ERROR provider/example:1.0.0/E0007]` cuando un plugin generó la condición y el código está calificado por el plugin que la generó, o `[E0007]` cuando el fallo no tiene ningún ámbito de responsabilidad al que dirigirte — y después la ubicación en el código fuente y el texto del mensaje catalogado en [fatal-halts.md](./fatal-halts.md). El código descriptivo nombra la condición con palabras y es demasiado ancho para esa posición: en las condiciones más largas llenaría un terminal estrecho antes de que empezara el mensaje, y esa es toda la razón de que exista un segundo identificador compacto. Así que el token del que partir cuando solo tienes la salida impresa es el código corto, y se resuelve en [la tabla de todas las condiciones](#every-condition-by-short-code) más abajo en esta página: desde un número que puedes leer por teléfono llegas a la condición, a su accesor y al texto de su mensaje. `aggrega explain <code>` hace esa resolución en el terminal — acepta cualquiera de los dos códigos de la condición e imprime la condición junto con la entrada que documenta la corrección de autoría, y se describe en [aggrega explain](../cli/aggrega-explain.md). Las vistas indexadas por mensaje en [fatal-halts.md](./fatal-halts.md) siguen siendo la manera de partir de la redacción en lugar de un identificador."
   },
+  "d0b790898c32addc": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "d0b790898c32addc",
+    "status": "machine",
+    "text": "Funciones intrínsecas"
+  },
   "d0bac0e3b3e7a228": {
     "at": "2026-11-04T11:53:51.221Z",
     "job": "session-0239-20261104115351",
@@ -147107,6 +147959,13 @@
     "srcHash": "d0bf0d632cf88854",
     "status": "machine",
     "text": "[model-server-caller-allowlist](model-server-caller-allowlist/README.md) (`start`) — Un servidor de modelos que se ejecuta en un clúster responde a quien alcance su dirección."
+  },
+  "d0c0fe6d7cca277f": {
+    "at": "2026-11-27T11:48:51.981Z",
+    "job": "session-0010-20261127114851",
+    "srcHash": "d0c0fe6d7cca277f",
+    "status": "machine",
+    "text": "La Release esbozada se valida y se compila tal como está:"
   },
   "d0c12de9e768d6f9": {
     "at": "2026-11-03T04:59:02.960Z",
@@ -147981,6 +148840,17 @@
     "status": "machine",
     "text": "Los plugins que alcanza el cierre."
   },
+  "d1d9057397e95e97": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "revision": {
+      "from": "c0851b1e7a977569",
+      "reviewed": false
+    },
+    "srcHash": "d1d9057397e95e97",
+    "status": "machine",
+    "text": "El comando lee el destino que guarda el registro, `cloudformation`, y cambia solo lo que escribió la importación. Después de que `AllocatedStorage` de la instancia cambie de `\"20\"` a `\"50\"` en `template.yaml`, la importación dice:"
+  },
   "d1de8b6dad8233ae": {
     "at": "2026-11-11T02:35:48.230Z",
     "job": "session-0002-20261111023548",
@@ -148343,6 +149213,13 @@
     "srcHash": "d257f534df2f9b48",
     "status": "machine",
     "text": "Mensaje emitido. La condición va primero, luego cada referencia: la plantilla en la que está, el recurso que nombra, cómo lo nombra y dónde se sitúa como ruta desde la raíz de la plantilla:"
+  },
+  "d2590dffee2322d5": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "d2590dffee2322d5",
+    "status": "machine",
+    "text": "Una fila de la tabla asigna un tipo de recurso al Component del catálogo que lo representa y a la Recipe de la capacidad `cloudformation` que lo realiza. Las filas se generan a partir de las Recipes del hub para `cloudformation` — el recurso que escribe cada Recipe, el Component que implementa con sus etiquetas y lo que dice el texto de la Recipe sobre dónde va una propiedad, para el propio recurso y para los recursos que se leen como parte de él — y se completan a mano donde el texto de una Recipe no dice nada. Las filas de los tipos serverless de SAM y de un clúster de caché que ejecuta Redis se derivan de las filas de los tipos en que se despliegan. La entidad Plugin del importador nombra, en su descripción, la revisión del hub de la que se leyó su tabla, de modo que una Recipe añadida al hub más tarde la mapea una versión posterior del importador, y un tipo que ninguna fila mapea se genera como borrador a partir de la plantilla, como describe [Generado como borrador a partir de la plantilla](#drafted-from-the-template)."
   },
   "d25aa94afc721fe0": {
     "at": "2026-10-22T22:35:51.476Z",
@@ -151265,6 +152142,13 @@
     "status": "machine",
     "text": "Todo lo que depende del estado de ejecución se expresa como una **cadena puntero determinista** — un nombre DNS estable, una cadena de interpolación de Terraform, una referencia a un recurso de CloudFormation — que proporciona la Ops Recipe. El compilador canaliza el puntero sin resolverlo. El entorno de ejecución (el clúster, el gestor de estado de IaC) resuelve los datos físicos finales."
   },
+  "d6d072bfebd27b26": {
+    "at": "2026-11-27T11:10:44.480Z",
+    "job": "session-0005-20261127111044",
+    "srcHash": "d6d072bfebd27b26",
+    "status": "machine",
+    "text": "Un ID lógico se convierte en el nombre de la instancia en minúsculas con guiones, `OrdersDb` en `orders-db`, y el stack construido vuelve a nombrar el recurso a partir del nombre de la instancia, en palabras con inicial mayúscula, de modo que los dos coinciden aquí. Los valores que el Component toma de la plantilla son `values`: la base de datos `orders` y su usuario `orders_app`. El conjunto de configuración es un Component de un tipo que la importación redactó, `imported/component/aws-ses-configurationset`, con el `name` que le da la plantilla."
+  },
   "d6d08a13a5e819ab": {
     "at": "2026-11-04T06:11:41.842Z",
     "job": "session-0208-20261104061141",
@@ -152340,6 +153224,13 @@
     "srcHash": "d86236ccfa6427cc",
     "status": "machine",
     "text": "**Cómo corregirlo:** emite el archivo desde la entrada `artifacts:` de la Recipe con el nombre que referencia el volumen — los dos se emparejan por ese nombre, así que una discrepancia entre lo que pide el volumen y lo que emite la Recipe es la causa habitual. Donde el contenido debía venir de otro lugar, el volumen es el mecanismo equivocado para ello: un valor que pertenece al entorno va allí en su lugar."
+  },
+  "d862b29ad73fd2a1": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "d862b29ad73fd2a1",
+    "status": "machine",
+    "text": "Una plantilla que CloudFormation despliega de otro modo que como está escrita se rechaza con `source-refused`, nombrando la transformación o la llamada y dónde la escribe la plantilla: `AWS::Include`, `AWS::CodeDeployBlueGreen`, una macro de la cuenta, ya se declare bajo `Transform` o se llame con `Fn::Transform`, y un bucle de las extensiones del lenguaje, una clave que abre `Fn::ForEach`, cuyos elementos solo se conocen cuando CloudFormation lo evalúa. El mensaje apunta a la plantilla procesada que CloudFormation escribe para la pila desplegada, `aws cloudformation get-template --template-stage Processed`, que la importación lee. La transformación de AWS Serverless Application Model, `AWS::LanguageExtensions` donde no escribe ningún bucle, las transformaciones de Secrets Manager y `AWS::ServiceCatalog` se leen tal como está escrita la plantilla."
   },
   "d8630cd777ca8529": {
     "at": "2026-10-22T02:10:02.194Z",
@@ -154442,6 +155333,13 @@
     "status": "machine",
     "text": "En un checkout del repositorio de la documentación, que contiene el script auxiliar de compilación compartido que una copia escrita por `aggrega draft --example` no incluye, `./check.sh` compila las seis Releases y comprueba cada resultado. Imprime una línea por Release y termina con 0 solo cuando cada una ha acabado como describe esta página:"
   },
+  "db60c08142eba313": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "db60c08142eba313",
+    "status": "machine",
+    "text": "`Fn::If` sobre una condición que compara un parámetro con un literal es la rama que selecciona el valor del parámetro, o su valor predeterminado cuando el archivo de parámetros no da ninguno, y la importación avisa con `value-not-carried`, nombrando la rama que omite y el lugar donde la plantilla la escribe."
+  },
   "db669af634b75c7f": {
     "at": "2026-10-22T09:46:26.370Z",
     "job": "session-0029-20261022094626",
@@ -154784,6 +155682,13 @@
     "srcHash": "dbb6d031ba2a3eff",
     "status": "machine",
     "text": "**Un formato es una capacidad, no una funcionalidad del compilador.** Un importador anuncia los formatos que maneja como capacidades —`import:langflow`, `import:flowise`, `import:n8n`, `import:mcp`, `import:compose`, `import:dify`, `import:crewai`, `import:langgraph`, `import:google-adk`, `import:agent-framework`, etc.— y el host resuelve un importador según el formato solicitado, lo ejecuta y recoge las entidades que ha generado como borrador. Es el mismo modelo drop-in, basado en capacidades anunciadas, que sigue el socket de analizadores con `parse:<format>`: el núcleo del compilador no contiene ninguna lista integrada de formatos importables, de modo que admitir uno nuevo consiste en distribuir un plugin de importación que lo anuncie, nunca una nueva versión del núcleo."
+  },
+  "dbba6a7eefedfb87": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "dbba6a7eefedfb87",
+    "status": "machine",
+    "text": "Un proyecto SAM guarda su plantilla en `template.yaml`. Después de `sam build`, el proyecto contiene también `.aws-sam/build/template.yaml`, la plantilla que SAM reescribió para el código que compiló. Importar la carpeta del proyecto lee ambas, y como ninguna nombra a la otra, la importación se detiene y nombra las dos:"
   },
   "dbbd5804ddfe1be1": {
     "at": "2026-10-22T16:24:02.036Z",
@@ -156106,6 +157011,13 @@
     "status": "machine",
     "text": "**Una fuente en `admitted_sources` que nombra tanto un rango de direcciones como pods, o ninguno de los dos.**"
   },
+  "dd6ed332fe2ff9a9": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "dd6ed332fe2ff9a9",
+    "status": "machine",
+    "text": "Un recurso del tipo `AWS::CloudFormation::Stack` cuyo `TemplateURL` es una ruta relativa, y una `AWS::Serverless::Application` cuyo `Location` lo es, despliega una plantilla del directorio importado, y el importador la lee como los recursos de esa plantilla, de modo que el borrador los despliega como una sola pila. Cada uno es un recurso del Aggregate cuyo ID lógico es el del recurso que despliega antes del suyo, de modo que `OrdersDb` de una pila `Database` es la instancia `database-orders-db`; sus parámetros leen los valores que les da el recurso que despliega, y una salida de la plantilla se lee donde están las salidas del recurso que despliega. El propio recurso que despliega no se redacta como ninguna instancia. Un enlace se sigue solo dentro del directorio importado: una plantilla enlazada por una URL, por una ruta que sale del directorio o por un valor que la plantilla calcula, y una aplicación localizada por su ID, no se leen, la importación avisa con `linked-source-not-read` nombrando el recurso y el motivo, y el recurso se redacta como uno propio, transportándose cada salida de la plantilla que lee como el texto que CloudFormation evalúa cuando se despliega la pila. Una plantilla anidada que despliega otras se lee del mismo modo; una que enlaza una plantilla que ya se está desplegando por encima de ella, directamente o a través de otras, no se vuelve a leer, y la importación avisa con `linked-source-not-read`, redactando ese recurso tal como está escrito. Las pilas anidadas de una importación despliegan como máximo 10000 recursos que lee, y una pila que pasa de ese límite se redacta tal como está escrita con `resource-not-carried`."
+  },
   "dd74aedce7fc3918": {
     "at": "2026-11-04T05:50:39.710Z",
     "job": "session-0205-20261104055039",
@@ -156684,6 +157596,13 @@
     "srcHash": "de1412bd91446aa4",
     "status": "machine",
     "text": "Cada destino es una Release, compilada una por ejecución; el pull escribe el lockfile que lee el build. Primero Docker Compose — la sección de cada destino, más abajo, da sus propios comandos:"
+  },
+  "de146f3a44f46e00": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "de146f3a44f46e00",
+    "status": "machine",
+    "text": "Un secreto se adjunta por referencia y nunca se escribe. Un secreto de la plantilla que una instancia mapeada por una fila lee en una ranura de credenciales se convierte en el adjunto ([arriba](#folding-and-attachments)); un lector redactado se advierte con `credential-flow`, y el texto que es por completo una referencia dinámica que lee Secrets Manager o un `SecureString` de Systems Manager se lee como el secreto que nombra. Un literal que la plantilla o el archivo de parámetros contiene para una ranura de credenciales se juzga según el ajuste `empty_credentials` y se nombra en una advertencia que nunca lo muestra. Un parámetro `NoEcho` y el texto que nombra uno nunca se escribe como valor, y la importación advierte con `value-not-carried` ante un valor que contiene uno. El `MasterUserPassword` de una instancia RDS mapeada se nombra entre las propiedades que, según el comentario de la Release, el borrador no coloca, y la contraseña que lee un recurso redactado desde la plantilla sigue siendo un parámetro de tiempo de despliegue de la plantilla de la Recipe redactada, con el comentario nombrándolo, para que lo pases cuando se despliegue la plantilla."
   },
   "de1484b7f0d73144": {
     "at": "2026-11-03T23:48:35.245Z",
@@ -158954,6 +159873,13 @@
     "status": "machine",
     "text": "[Features y políticas](examples/03-features-and-policies.md) — Ejemplos 7 a 10: adjuntar una Feature que enmascara el texto sensible en el gateway de IA, las etiquetas Duck-Typing junto con los selectores semánticos y las restricciones de interoperabilidad, las puertas de aprobación Human-in-the-Loop, las políticas programables — una transformación de etiquetas y un veredicto sobre el grafo."
   },
+  "e0d78cba87f64582": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "e0d78cba87f64582",
+    "status": "machine",
+    "text": "Por eso el directorio que importas es el ancestro común de la plantilla padre y de cada hija que nombran sus `TemplateURL`. Una plantilla a la que el padre llega mediante `../shared/database.yaml` queda junto a la carpeta del padre, así que a la importación se le da la carpeta que contiene ambas. Cada plantilla bajo el directorio se entrega al importer, y la raíz es la que ninguna otra plantilla nombra. Dos plantillas que ninguna otra nombra no tienen una única raíz; la importación se detiene, nombra ambas y el ajuste que elige una:"
+  },
   "e0d8849e7d6651ae": {
     "at": "2026-11-04T00:08:18.382Z",
     "job": "session-0178-20261104000818",
@@ -159526,6 +160452,13 @@
     "srcHash": "e1aa973c38bbfc0c",
     "status": "machine",
     "text": "El Aggregate compartido"
+  },
+  "e1aa9aa90bdd8bce": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "e1aa9aa90bdd8bce",
+    "status": "machine",
+    "text": "Cada función intrínseca, referencia dinámica y condición de una plantilla se reduce a un valor que lee el núcleo:"
   },
   "e1ad9b8ac4fc873b": {
     "at": "2026-11-04T01:07:58.831Z",
@@ -160848,6 +161781,13 @@
     "status": "machine",
     "text": "ConnectionCandidatesParams"
   },
+  "e3704433d6696919": {
+    "at": "2026-11-27T11:10:51.501Z",
+    "job": "session-0006-20261127111051",
+    "srcHash": "e3704433d6696919",
+    "status": "machine",
+    "text": "La plantilla escribió la función como `AWS::Serverless::Function` con 512 MB de memoria, y la entrada contiene `AWS::Lambda::Function` con 128: la Recipe escribe la función, así que `MemorySize`, `Handler` y `CodeUri` de la plantilla, ajustes propios de un paquete, no están en ella, y el comentario de la Release los enumera entre las propiedades que el borrador no coloca. El `Runtime` llega a la función como la variable `FUNCTION_RUNTIME`, el nombre que tiene por defecto el valor `runtime` del Component. El control de versiones del bucket está en la misma situación: el comentario sobre su entrada enumera `Properties.VersioningConfiguration`, y la entrada de debajo contiene los ajustes de acceso público y de propiedad de la Recipe y el nombre, no el control de versiones de la plantilla:"
+  },
   "e3741548f2549c18": {
     "at": "2026-11-03T19:28:15.304Z",
     "job": "session-0148-20261103192815",
@@ -161282,6 +162222,13 @@
     "status": "machine",
     "text": "**Cómo corregirlo:** infórmalo a quien publique el plugin que sirve ese proveedor, nombrando el componente que identifica el mensaje. Lo que debe cumplir un proveedor se expone en el contrato de plugins en [Dejar fuera unidades renderizadas](../plugins/plugin-contract.md#leaving-rendered-units-out)."
   },
+  "e4217fb304c42f2c": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "srcHash": "e4217fb304c42f2c",
+    "status": "machine",
+    "text": "Importar una plantilla de CloudFormation o SAM"
+  },
   "e4246a830cf74474": {
     "at": "2026-11-03T13:44:12.861Z",
     "job": "session-0113-20261103134412",
@@ -161713,6 +162660,13 @@
     "srcHash": "e4bb74c031051b0c",
     "status": "machine",
     "text": "Inspeccionar y gestionar la configuración del espacio de trabajo"
+  },
+  "e4be90ad083364c0": {
+    "at": "2026-11-27T11:10:23.734Z",
+    "job": "session-0002-20261127111023",
+    "srcHash": "e4be90ad083364c0",
+    "status": "machine",
+    "text": "CloudFormation y SAM"
   },
   "e4bea43fb75a1715": {
     "at": "2026-11-03T09:26:16.050Z",
@@ -162894,6 +163848,13 @@
     "status": "machine",
     "text": "**Sin agentes del lado del cliente:** Aggrega es estrictamente un compilador de infraestructura de backend. No puede generar configuraciones para modelos de IA no gestionados que se ejecutan por completo en el navegador Chrome de un usuario final o en un dispositivo móvil perimetral."
   },
+  "e6584fe47aef2837": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "e6584fe47aef2837",
+    "status": "machine",
+    "text": "Un proyecto SAM"
+  },
   "e659851978dff04c": {
     "at": "2026-11-14T10:24:10.503Z",
     "job": "session-0020-20261114102410",
@@ -163516,6 +164477,13 @@
     "srcHash": "e75971d22a6a7712",
     "status": "machine",
     "text": "El cierre de dependencias: `--closure`"
+  },
+  "e762241b9141f20f": {
+    "at": "2026-11-27T11:48:44.120Z",
+    "job": "session-0009-20261127114844",
+    "srcHash": "e762241b9141f20f",
+    "status": "machine",
+    "text": "Un recurso del que el borrador hace un Component recibe el nombre que la importación elige para él a partir de su tipo: `imported/component/aws-ses-configurationset` para el conjunto de configuración. Cuando ya existe un Component con ese nombre en una carpeta de catálogo del espacio de trabajo o en el hub, y esta importación no lo redactó, la importación no lo sobrescribe y no adivina. Retiene el recurso, sin redactarlo ni referenciarlo, y emite una advertencia. Importar el ejemplo por segunda vez en otra carpeta del mismo espacio de trabajo, con `--output-dir second`, después de que la primera importación escribiera el Component en la carpeta `catalog` del espacio de trabajo, muestra:"
   },
   "e76313afe98b51f6": {
     "at": "2026-11-03T07:45:16.882Z",
@@ -166134,6 +167102,13 @@
     "srcHash": "eb607f98824ee02d",
     "status": "machine",
     "text": "plugin `\"<reference>\"` is not on this machine: the binary does not carry its module, no catalog folder holds its Plugin entity and the content cache a pull fetches into does not hold it: plugin artifact not found on this machine (el plugin no está en esta máquina: el binario no lleva su módulo, ninguna carpeta de catálogo contiene su entidad Plugin y la caché de contenido en la que descarga un pull no lo contiene: artefacto de plugin no encontrado en esta máquina)"
+  },
+  "eb630e478319d31e": {
+    "at": "2026-11-27T12:33:25.624Z",
+    "job": "session-0017-20261127123325",
+    "srcHash": "eb630e478319d31e",
+    "status": "machine",
+    "text": "**Lo que lee una plantilla de origen.** Una plantilla en YAML se lee como la lee CloudFormation. Una forma abreviada se lee como la función intrínseca que nombra, también la escrita sobre un mapa, como `!Base64` sobre un mapa `Fn::Sub`, y `!Condition`, `!Transform` y `!GetStackOutput` se leen como `Condition`, `Fn::Transform` y `Fn::GetStackOutput`. Un `\"!Ref X\"` entrecomillado sigue siendo texto. Un alias a un nodo que lleva una forma abreviada se lee como esa forma abreviada. Una fecha sin comillas, como `2010-09-09`, sigue siendo el texto que escribió la plantilla. También se rechaza una forma abreviada referida por alias donde se expandiría más allá de lo que el lector copia. Se rechaza un ancla referida por alias dentro de su propio contenido, y el mensaje nombra el ancla, porque el documento se expandiría sin fin. Una plantilla en JSON se lee tal como está escrita. Cada uno de estos rechazos detiene la compilación, y una importación de la plantilla se detiene con `parse-failed`."
   },
   "eb6458486c77efe1": {
     "at": "2026-11-04T12:17:49.143Z",
@@ -169661,6 +170636,20 @@
     "status": "machine",
     "text": "Compílala dos veces y los dos árboles difieren exactamente en esos tres valores. Una compilación ordinaria renderiza cada componente una vez, así que escribe la clave que se haya generado y no lo nota; la comprobación es lo que hace visible la diferencia. Aplicado, este archivo sustituiría el Secret que creó el operador."
   },
+  "f00ee78746490ad3": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "f00ee78746490ad3",
+    "status": "machine",
+    "text": "Un valor leído de un recurso que es sustrato es un puntero, y ningún `Ref` ni `Fn::GetAtt` puede nombrar un recurso que el stack que escribe la compilación no contiene. La clave de una instancia que lo lee se deja para el [archivo de respuestas](../import-answers.md), con el comentario sobre la clave nombrando el recurso, y la entrada de la Release indica cada clave dejada así. Un valor leído de una exportación de otro stack se transporta como el `Fn::ImportValue` que lo lee."
+  },
+  "f0106fc8c0d41d28": {
+    "at": "2026-11-27T11:10:30.638Z",
+    "job": "session-0003-20261127111030",
+    "srcHash": "f0106fc8c0d41d28",
+    "status": "machine",
+    "text": "`template.yaml` es una plantilla de CloudFormation escrita en YAML, con las formas intrínsecas abreviadas. Declara la transformación SAM y cuatro recursos: una función, escrita como `AWS::Serverless::Function`, cuyo código es un paquete `.zip` en `src`, con el rol con el que se ejecuta; un bucket; una instancia de PostgreSQL en RDS que toma su grupo de subredes y su grupo de seguridad de exportaciones de otra pila; y un conjunto de configuración de Amazon SES. La función lee el nombre del bucket y la dirección de la instancia a través de su entorno:"
+  },
   "f0114aa947c27ee8": {
     "at": "2026-10-17T20:18:43.436Z",
     "job": "8d592c9c4a6c",
@@ -170059,6 +171048,13 @@
     "srcHash": "f07e77f51b0c5f27",
     "status": "machine",
     "text": "`web-server` (referenciado indirectamente a través del componente generado) — **kebab-case**. El nombre de instancia escrito por el usuario en el Aggregate; el desarrollador eligió la forma con guion. Podría ser igualmente `web_server` (snake_case); ambos son válidos según el patrón de nombres de instancia."
+  },
+  "f07f62d5ea08de74": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "f07f62d5ea08de74",
+    "status": "machine",
+    "text": "La clave de una instancia son las palabras de su ID lógico, así que `OrdersDb` es `orders-db`. Cuando el stack que escribe la compilación nombra un recurso de forma distinta a la plantilla —la Recipe `sqs` nombra la cola `Queue` de su instancia `queue` como `QueueQueue`—, el comentario sobre la instancia lo indica, porque actualizar un stack que desplegó la plantilla reemplaza el recurso."
   },
   "f080d1285f0c33f9": {
     "at": "2026-11-08T10:48:22.903Z",
@@ -170902,6 +171898,13 @@
     "status": "machine",
     "text": "Qué detiene el servidor"
   },
+  "f1a926cf7e8635b0": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "f1a926cf7e8635b0",
+    "status": "machine",
+    "text": "Una plantilla bajo la transformación SAM se lee como la lee esa transformación, y cada recurso sin servidor conserva su tipo. Los `Globals` que declara la plantilla se combinan en cada recurso del tipo que nombran, como los combina la transformación, antes de leer ninguno de sus valores, y solo las propiedades que la transformación lee de `Globals`. Un evento de una función sin servidor o de una máquina de estados, y un conector, ya sea un `AWS::Serverless::Connector` o uno escrito bajo los `Connectors` de un recurso, se lee como una dependencia: de la función respecto del recurso cuyos mensajes o registros la invocan, de la API por la que pasa un evento respecto de la función, y del origen de un conector respecto de sus destinos. Cada uno se deja fuera del borrador y se informa con `resource-not-carried`, nombrando lo que SAM escribe para él cuando se despliega la pila, ya que ninguna instancia del borrador lo escribe; un evento que no nombra ninguna API indica que SAM crea una propia. Una función asignada no admite `AutoPublishAlias`, `DeploymentPreference`, `Policies`, `InlineCode` ni `CodeUri`: de cada uno se informa con `value-not-carried`, nombrando lo que SAM escribe para él y el remedio. Toda otra propiedad que escribe un recurso sin servidor, o que toma de `Globals`, se conserva. Una función cuyo código es un paquete `.zip` se redacta sin él, avisando la importación con `value-not-carried` y quedando pendiente la imagen de contenedor que ejecuta la Recipe de la función, como muestra el recorrido paso a paso."
+  },
   "f1b13073cef51572": {
     "at": "2026-10-22T23:28:05.653Z",
     "job": "session-0054-20261022232805",
@@ -171496,6 +172499,13 @@
     "srcHash": "f29f8a4ca09cf633",
     "status": "machine",
     "text": "A component the composition holds is placed in no boundary (Un componente que contiene la composición no está colocado en ningún límite)"
+  },
+  "f2a23b0bc747ee30": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "srcHash": "f2a23b0bc747ee30",
+    "status": "machine",
+    "text": "La importación lee el archivo, escribe ambas respuestas en la Release y continúa con el pull; la ejecución citada arriba es esa ejecución. Una importación posterior y `--sync` leen el mismo archivo, de modo que las respuestas se dan una sola vez. [El archivo de respuestas de la importación](../../language-reference/import-answers.md) lo describe por completo."
   },
   "f2a50a2d8c207d5a": {
     "at": "2026-11-10T00:52:32.955Z",
@@ -174405,6 +175415,13 @@
     "status": "machine",
     "text": "**No hay fracción ni porcentaje, y no es una omisión pendiente de trabajo.** Las operaciones que informan aquí recorren un conjunto cuyo tamaño no se conoce cuando empieza el trabajo — cuántas referencias recorre una resolución, cuántas capas sube una publicación — así que cualquier fracción sería inventada. Dibuja un indicador indeterminado y muestra el último `message`."
   },
+  "f65d547eccfbfc44": {
+    "at": "2026-11-27T12:33:17.986Z",
+    "job": "session-0016-20261127123317",
+    "srcHash": "f65d547eccfbfc44",
+    "status": "machine",
+    "text": "Un parámetro de plantilla que una instancia lee en una clave de `values` es un parámetro del Aggregate, declarado bajo `spec.parameters` con el tipo, la descripción, los valores permitidos, los límites y el valor por defecto literal que le da la plantilla; el valor del archivo de parámetros ocupa el lugar del valor por defecto. Un parámetro que alimenta una clave de `infra` o de `infra.overrides` se escribe en la entrada de la Release como su valor, el del archivo de parámetros o, si no, el valor por defecto literal de la plantilla, o bien la clave se deja para el archivo de respuestas, con el comentario nombrando el parámetro y el motivo. Un parámetro cuyo valor es `NoEcho` nunca se escribe como valor, y su valor por defecto tampoco. Un valor obligatorio de un Component del que la plantilla no da ninguno —el nombre de dominio de un certificado— se convierte en un parámetro de cadena del Aggregate, que queda vacío en la Release; la imagen de contenedor de una función y la región de un bucket, que las Recipes del hub exigen y una plantilla nunca indica, se dejan para el archivo de respuestas. Cada salida de la plantilla raíz se nombra en la cabecera del Aggregate, con la instancia y la clave de `provides` que la transporta, o como no transportada por ninguna; el `Export` de una salida no se exporta."
+  },
   "f6610da9749547f7": {
     "at": "2026-11-21T00:41:15.267Z",
     "job": "session-0001-20261121004115",
@@ -175167,6 +176184,13 @@
     "status": "machine",
     "text": "`catalog`: una entidad resuelta a partir de los directorios de catálogo configurados. `file` está vacío en este listado, y el `name` es la dirección completa. Está vacío porque el listado informa de lo que enumeró la búsqueda en el catálogo, que es una identidad y no un documento, así que la entrada no tiene ninguna ruta que informar; no se trata de una ruta retenida por el lugar en el que está. Pide a `aggrega/entityDefinition` el mismo nombre cuando quieras el documento: esa solicitud resuelve la entidad e informa de su `file` según [la regla anterior](#how-a-reported-path-is-spelled), de modo que un directorio de catálogo fuera de la raíz del workspace se nombra allí por su ruta absoluta. `name` es, de todos modos, la coordenada que usan un Aggregate, una Recipe y la búsqueda en el catálogo."
   },
+  "f74ecabcd29b1328": {
+    "at": "2026-11-27T11:48:35.025Z",
+    "job": "session-0008-20261127114835",
+    "srcHash": "f74ecabcd29b1328",
+    "status": "machine",
+    "text": "Una plantilla puede implementar otra mediante un recurso `AWS::CloudFormation::Stack` cuyo `TemplateURL` nombra un archivo a su lado como ruta relativa. La importación lee las plantillas hijas dentro del directorio importado: parte de una plantilla, la raíz, lee cada plantilla que la raíz nombra y redacta los recursos de todas ellas como un solo Aggregate."
+  },
   "f74fcfbb888da7ff": {
     "at": "2026-11-03T17:29:39.514Z",
     "job": "session-0135-20261103172939",
@@ -175819,6 +176843,13 @@
     "srcHash": "f83bb58fe4dc2752",
     "status": "machine",
     "text": "A continuación, el compilador renderiza la Recipe de `my-agent`. Su canal `.context.uses` lleva los `provides` del nodo Oracle, y el contrato de inyección ya ha resuelto `ORACLE_DSN` a partir de ellos."
+  },
+  "f83f37ecbddde2de": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "f83f37ecbddde2de",
+    "status": "machine",
+    "text": "Pilas anidadas y aplicaciones sin servidor"
   },
   "f842aa7c899e9eb0": {
     "at": "2026-10-22T21:56:12.149Z",
@@ -177004,6 +178035,13 @@
     "srcHash": "f9fbf8bbfa2e4e16",
     "status": "machine",
     "text": "**aceptada pero inerte.** El esquema acepta la superficie — escribir sobre ella pasa la validación —, pero el compilador aún no actúa sobre ella. Escribir una superficie `accepted but inert` produce un build sintácticamente válido sin ningún efecto renderizado para esa superficie; el compilador puede emitir una advertencia que nombra la superficie inerte (el patrón recomendado), o algunas superficies actuales se omiten en silencio sin advertencia. Las entradas por sección de más abajo indican el comportamiento concreto."
+  },
+  "f9ff7bf45d78a128": {
+    "at": "2026-11-27T12:33:10.396Z",
+    "job": "session-0015-20261127123310",
+    "srcHash": "f9ff7bf45d78a128",
+    "status": "machine",
+    "text": "Cualquier otra función — `Fn::ImportValue`, `Fn::Select`, `Fn::Split`, `Fn::GetAZs`, `Fn::Base64`, `Fn::Cidr` — y cualquiera de las anteriores que lea algo que el importador no puede resolver se traslada como texto que CloudFormation evalúa cuando se despliega el stack, escrito en forma abreviada en una sola línea. El texto que una línea no puede contener, como un `Fn::Sub` de varias líneas, y una función sin forma abreviada no se trasladan: la importación avisa con `value-not-carried`. `Fn::GetStackOutput` y un valor que es por completo una forma abreviada que una Recipe que lo colocara leería como la función no se trasladan: la importación avisa con `value-not-carried`, nombrando la clave en la que se habría escrito."
   },
   "fa030f39ee3c3f4f": {
     "at": "2026-11-04T11:35:36.862Z",
@@ -179635,6 +180673,17 @@
     "status": "machine",
     "text": "[Usar Aggrega en Visual Studio Code](editor/README.md) — la extensión de Aggrega para Visual Studio Code: qué necesita, la página de bienvenida, sus paneles y el grafo de topología, y cada ajuste y comando."
   },
+  "fd962b6dfeb4fa8e": {
+    "at": "2026-11-27T11:10:37.459Z",
+    "job": "session-0004-20261127111037",
+    "revision": {
+      "from": "01fd2f3cfe2e7910",
+      "reviewed": false
+    },
+    "srcHash": "fd962b6dfeb4fa8e",
+    "status": "machine",
+    "text": "**El pull** es la importación obteniendo aquello de lo que depende la Release esbozada, como hace [`aggrega pull`](../../language-reference/cli/aggrega-pull.md), en `release.lock`. Las Recipes que nombra el Manifest escriben sus recursos ellas mismas y no obtienen nada de ninguna fuente, así que `source_artifacts` es `0` y el pull no sale del catálogo para nada."
+  },
   "fd9cd417fb9d44e9": {
     "at": "2026-10-22T03:40:32.071Z",
     "job": "session-0010-20261022034032",
@@ -181014,6 +182063,13 @@
     "srcHash": "ff9cd5def1cd28aa",
     "status": "machine",
     "text": "Qué se publica"
+  },
+  "ff9fc5db7b4623e3": {
+    "at": "2026-11-27T12:33:02.632Z",
+    "job": "session-0014-20261127123302",
+    "srcHash": "ff9fc5db7b4623e3",
+    "status": "machine",
+    "text": "Una plantilla que el lector de plantillas rechaza detiene la importación con `parse-failed`, nombrando el archivo y el motivo del propio lector. El lector rechaza un documento que no es YAML ni JSON, una clave duplicada, un ancla a la que se hace alias dentro de su propio contenido, lo que el mensaje nombra, y una forma abreviada con alias que se expande más allá de lo que está dispuesto a copiar. Lee una fecha sin comillas como el texto que escribió la plantilla, un alias a una forma abreviada como esa forma abreviada, y `!Condition`, `!Transform` y `!GetStackOutput` como `Condition`, `Fn::Transform` y `Fn::GetStackOutput`. Una fuente de un directorio que el lector rechaza, que contiene `AWSTemplateFormatVersion` y no es una plantilla desde la que parte la importación ni que esta lee, detiene la importación del mismo modo e indica que se establezca `root`."
   },
   "ffa048e207a7ae38": {
     "at": "2026-10-30T06:38:31.272Z",
