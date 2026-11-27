@@ -6042,6 +6042,17 @@
     "status": "machine",
     "text": "**Warunkowanie na dowolnych danych, które katalog zapisuje we własnych metadanych.** Organizacja, która przechowuje status przeglądu, rezydencję danych lub własność jako adnotacje na swoich encjach Feature, może wymagać ich od każdego dołączenia. Reguła oparta na adnotacji, o której Aggrega nigdy nie słyszała, działa dokładnie tak samo dobrze jak reguła oparta na kluczu, który dostarcza, ponieważ adnotacje docierają w takiej postaci, w jakiej je napisano — co oznacza również, że encja Feature i encja Component są teraz oceniane na tych samych zasadach, każda według metadanych katalogowych deklarowanych przez jej własną encję."
   },
+  "0785ec78a1f14453": {
+    "at": "2026-11-27T14:12:58.516Z",
+    "job": "session-0003-20261127141258",
+    "revision": {
+      "from": "6c6a46deeafb0c80",
+      "reviewed": false
+    },
+    "srcHash": "0785ec78a1f14453",
+    "status": "machine",
+    "text": "Źródło pasujące do dwóch z nich jest odrzucane z podaniem obu formatów i można je zaimportować, wskazując jeden z nich przez `--format`. Importery Langflow, Flowise, n8n, LangGraph i schematów zasobów odczytują swoje źródło przez parser obsługujący `parse:json`; importer MCP konfigurację wymieniającą serwery w `servers` przez parser obsługujący `parse:jsonc`, a każde inne źródło przez parser obsługujący `parse:json`; importery Compose, Dify, Google ADK i Agent Framework przez parser obsługujący `parse:yaml`; a importer CrewAI pliki klasycznego projektu przez parser obsługujący `parse:yaml`, a pozostałe przez parser obsługujący `parse:jsonc`: ten, który udostępnia katalog obszaru roboczego, jeśli go udostępnia, a w przeciwnym razie parser, który kompilator ma wbudowany dla danej składni (zob. [Wbudowane wtyczki](embedded-plugins.md)). Import przez którykolwiek z nich nie wymaga więc parsera w katalogu i nic nie jest w tym celu pobierane. Parser udostępniany przez katalog jest używany, a parser kompilatora nie odgrywa żadnej roli. Importery Langflow, Flowise, n8n, Dify i Agent Framework nie deklarują wzorca pliku, więc każdy odczytuje jeden plik, a import katalogu przez którykolwiek z nich jest odrzucany; importer MCP deklaruje cztery nazwy plików klientów, więc katalog jest odczytywany przez zawarte w nim konfiguracje klientów; importer Compose deklaruje osiem nazw plików Compose, więc katalog jest odczytywany przez zawarte w nim pliki Compose; importer CrewAI deklaruje sześć nazw deklaracji projektu, więc katalog projektu jest odczytywany przez jego deklaracje i nic więcej; importer LangGraph deklaruje `langgraph.json`, więc katalog aplikacji jest odczytywany wyłącznie przez jej konfigurację, a ani jej kod, ani plik środowiskowy nigdy nie są odczytywane; importer Google ADK deklaruje `root_agent.yaml`, więc katalog aplikacji jest odczytywany wyłącznie przez jej konfigurację główną — konfiguracje wskazywane przez jej podagentów docierają do importera tylko przez `with.sources` jego dołączenia — a ani jej kod, ani plik środowiskowy nigdy nie są odczytywane; importery schematów zasobów deklarują `*.json` oraz `types.json` dla Azure, więc katalog jest odczytywany przez każdy plik tego wzorca, który zawiera, na dowolnej głębokości, i żaden inny; importer ARM również deklaruje `*.json`, odczytując każdy plik przez parser obsługujący `parse:jsonc`, a plik katalogu, który nie jest ani szablonem, ani plikiem parametrów, jest wymieniany wśród źródeł, których nie odczytał; importer CloudFormation deklaruje powyższe nazwy szablonów projektu i jego pliku parametrów, więc z katalogu otrzymuje tylko te pliki, na dowolnej głębokości, i żadnych innych, odczytując każdy szablon przez czytnik szablonów, który ma wbudowany, a plik parametrów przez parser obsługujący `parse:json`, i wymienia plik spośród nich, który nie jest ani szablonem, ani plikiem parametrów, wśród źródeł, których nie odczytał. Sygnatura niewskazująca pliku — sygnatury importerów Langflow, Flowise i n8n, sygnatura importera MCP dla opisu serwera z rejestru, sygnatura importera LangGraph dla konfiguracji wskazującej swój schemat, sygnatura importera Dify, importera Agent Framework i importera CloudFormation dla szablonu — dotyczy każdego pliku importowanego osobno: import niepodający formatu odczytuje taki plik jako JSON i jako YAML, aby je wypróbować, niezależnie od tego, dla którego importera jest przeznaczony, przez te same parsery — kompilator ma oba wbudowane, więc dla żadnego nic nie jest pobierane. Plik zawierający komentarz lub końcowy przecinek nie parsuje się jako JSON, więc żadna sygnatura odczytująca JSON go nie rozpoznaje; sygnatury importera CrewAI dla `crew.jsonc`, `agents/<name>.jsonc` i ich wariantów `.json` oraz sygnatura importera MCP dla `.vscode/mcp.json` odczytują JSON z komentarzami przez parser wbudowany w kompilator dla tej składni, jeśli katalog żadnego nie udostępnia."
+  },
   "078645fdf8480e83": {
     "at": "2026-11-22T17:34:51.914Z",
     "job": "session-0002-20261122173451",
@@ -31819,6 +31830,17 @@
     "srcHash": "28fa46bbd5ac7eab",
     "status": "machine",
     "text": "Jedna encja wraz z miejscem, z którego została odczytana. Dokument obszaru roboczego podaje swoją ścieżkę względną wobec obszaru roboczego; encja rozwiązana ze skonfigurowanych katalogów katalogu encji podaje pustą ścieżkę, ponieważ jedyna ścieżka, jaką ma, nic by klientowi nie mówiła. Pochodzenie wskazuje, który z tych dwóch przypadków zachodzi, zamiast pozostawiać pustą ścieżkę do odczytania jako pole, którego nikt nie wypełnił."
+  },
+  "28fefcd538da9e6b": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "04847d1f0d7d0c0a",
+      "reviewed": false
+    },
+    "srcHash": "28fefcd538da9e6b",
+    "status": "machine",
+    "text": "Szablon podrzędny spoza importowanego katalogu lub pod adresem URL, takim jak adres S3, nie jest odczytywany: import nigdy nie otwiera pliku spoza katalogu, który mu podano, i nigdy żadnego nie pobiera. Ostrzega, wskazując zasób, powód i nazwy, pod którymi szablon jest odczytywany, i szkicuje zasób stosu tak, jak jest zapisany, niosąc każde wyjście tego szablonu, które odczytuje szablon, jako tekst, który CloudFormation oblicza podczas wdrażania stosu:"
   },
   "29004b9be38c24db": {
     "at": "2026-10-22T23:26:42.562574+00:00",
@@ -68927,6 +68949,17 @@
     "status": "machine",
     "text": "Adnotacje deklarowane przez autora. Takie samo podejście nieprzezroczystych metadanych jak w przypadku etykiet."
   },
+  "59942b0162fbb39e": {
+    "at": "2026-11-27T14:12:50.588Z",
+    "job": "session-0002-20261127141250",
+    "revision": {
+      "from": "878785b8188a3f4b",
+      "reviewed": false
+    },
+    "srcHash": "59942b0162fbb39e",
+    "status": "machine",
+    "text": "**Szablony CloudFormation** — źródło, które daje się sparsować jako YAML lub JSON i zawiera tekst pod `AWSTemplateFormatVersion`, albo obiekt pod `Resources` i cokolwiek pod `Transform`: pod dowolną nazwą, gdy jest importowane samodzielnie, a w katalogu o nazwie `template.yaml`, `template.yml` lub `template.json`, tak jak AWS SAM nazywa szablon projektu, albo o nazwie kończącej się na `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` lub `.cfn.json`; albo plik parametrów o nazwie `parameters.json` lub `params.json`, albo o nazwie kończącej się na `.parameters.json`, `-parameters.json`, `.params.json` lub `-params.json`, który daje się sparsować jako JSON do listy, której pierwszy wpis jest obiektem z tekstem pod `ParameterKey`. Plik parametrów w postaci tekstu `Key=Value` albo obiektu pod `Parameters` nie jest rozpoznawany samodzielnie, ponieważ pliki JSON innych rodzajów, takie jak pliki danych pakietu JavaScript, także zawierają listę tekstów albo obiekt pod `Parameters`: pod jedną z tych nazw obok szablonu katalog jest rozpoznawany po szablonie, a importer odczytuje plik parametrów. Szablon bez wiersza wersji ani `Transform` importuje się, podając `--format cloudformation`."
+  },
   "5997c0c8216af79e": {
     "at": "2026-10-29T17:38:23.610Z",
     "job": "session-0002-20261029173823",
@@ -73695,6 +73728,17 @@
     "srcHash": "5fccc0fda5850f2b",
     "status": "machine",
     "text": "`aggregate.yaml` — jedna instancja na agenta, każda połączona ze wskazanym przez siebie modelem, z kluczem, który przedstawia, zadeklarowanym na połączeniu, oraz model, a na początku komentarze, które mówią, co zostało odczytane, a co nie:"
+  },
+  "5fd14d7b7bdb6cbf": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "f1a926cf7e8635b0",
+      "reviewed": false
+    },
+    "srcHash": "5fd14d7b7bdb6cbf",
+    "status": "machine",
+    "text": "Szablon pod transformacją SAM jest odczytywany tak, jak odczytuje go ta transformacja, a każdy zasób bezserwerowy zachowuje swój typ. `Globals` zadeklarowane przez szablon są scalane z każdym zasobem typu, który wskazują, tak jak scala je transformacja, zanim odczytana zostanie jakakolwiek jego wartość, i scalane są tylko właściwości, które transformacja odczytuje z `Globals`. Zdarzenie funkcji bezserwerowej lub maszyny stanów oraz konektor, czy to `AWS::Serverless::Connector`, czy zapisany pod `Connectors` zasobu, jest odczytywane jako zależność: funkcji od zasobu, którego komunikaty lub rekordy ją wywołują, API, przez które przechodzi zdarzenie, od funkcji, a źródła konektora od jego miejsc docelowych. Każde z nich jest pomijane w szkicu i zgłaszane z kodem `resource-not-carried`, z nazwą tego, co SAM zapisuje dla niego podczas wdrażania stosu, ponieważ żadna instancja szkicu tego nie zapisuje; zdarzenie niewskazujące żadnego API oznacza, że SAM tworzy własne. Zmapowana funkcja nie przyjmuje `AutoPublishAlias`, `DeploymentPreference`, `Policies`, `InlineCode` i `CodeUri`: każde z nich jest zgłaszane z kodem `value-not-carried`, z nazwą tego, co SAM zapisuje dla niego, i sposobem naprawy. Zmapowana funkcja, która nie zapisuje ani `Role`, ani `Policies`, działa pod rolą wykonawczą, którą SAM zapisuje dla niej, podczas gdy Recipe funkcji przyjmuje istniejącą rolę, więc jest zgłaszana z kodem `value-not-carried` przy funkcji, z nazwą `infra.overrides.Role`, które Release ustawia na ARN roli, pod którą działa funkcja. Każda inna właściwość, którą zapisuje zasób bezserwerowy lub którą przejmuje z `Globals`, jest zachowywana. Funkcja, której kod jest pakietem `.zip`, jest sporządzana bez niego, import ostrzega za pomocą `value-not-carried` i pozostaje dłużny obraz kontenera, który uruchamia Recipe funkcji, jak pokazuje przewodnik krok po kroku."
   },
   "5fd4e32eb59b8212": {
     "at": "2026-10-29T22:01:23.699Z",
@@ -96505,6 +96549,13 @@
     "status": "machine",
     "text": "Autor pluginu."
   },
+  "7d26a091fa57c4f0": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "7d26a091fa57c4f0",
+    "status": "machine",
+    "text": "Każdy tak nazwany szablon pod katalogiem jest przekazywany importerowi, a korzeniem jest ten, którego nie wskazuje żaden inny szablon. Dwa szablony, których nie wskazuje żaden inny, nie mają jednego korzenia; import zatrzymuje się, wskazuje oba oraz ustawienie, które wybiera jeden:"
+  },
   "7d26f45aa2e33e51": {
     "at": "2026-10-22T23:16:12.871393+00:00",
     "job": "msgbatch_0174PpiP5RVuAuV4kmwwcJsK",
@@ -105578,6 +105629,17 @@
     "srcHash": "8928abfe062be847",
     "status": "machine",
     "text": "workspaceconfig: `<path>`: `<field-path>`: `<the schema's own objection>`: file failed schema validation (workspaceconfig: `<path>`: `<field-path>`: `<the schema's own objection>`: plik nie przeszedł walidacji schematu)"
+  },
+  "892a0c56da013ea6": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "dbba6a7eefedfb87",
+      "reviewed": false
+    },
+    "srcHash": "892a0c56da013ea6",
+    "status": "machine",
+    "text": "Projekt SAM przechowuje swój szablon w `template.yaml`, jednej z nazw, pod którymi import odczytuje szablony katalogu, a plik parametrów obok niego jest odczytywany, gdy nazywa się `parameters.json` lub jedną z innych nazw, które wymienia [Stosy zagnieżdżone](#nested-stacks); kod projektu, `samconfig.toml` i każdy inny plik nigdy nie są przekazywane importerowi. Po `sam build` projekt zawiera też `.aws-sam/build/template.yaml`, czyli szablon, który SAM przepisał dla zbudowanego kodu. Import folderu projektu odczytuje oba, a ponieważ żaden nie wskazuje drugiego, import zatrzymuje się i wskazuje oba:"
   },
   "892c62a4f6e85fe8": {
     "at": "2026-10-22T07:44:28.418Z",
@@ -119252,6 +119314,17 @@
     "status": "machine",
     "text": "Ustawienia rygoru poszczególnych reguł."
   },
+  "9aee488588d3da0f": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "9fe47c2bde08dd0e",
+      "reviewed": false
+    },
+    "srcHash": "9aee488588d3da0f",
+    "status": "machine",
+    "text": "Szablon to plik YAML lub JSON, który podaje `AWSTemplateFormatVersion` jako tekst, albo zawiera `Resources` obok `Transform`, albo który szablon odczytywany przez import wiąże lokalną ścieżką, więc szablon stosu zagnieżdżonego nie potrzebuje wiersza wersji. Katalog jest odczytywany przez pliki, które poniżej wskazano jako szablony projektu i jego plik parametrów. Importer odczytuje szablon tak, jak robi to CloudFormation, przez czytnik szablonów, którym dostawca `cloudformation` odczytuje szablon oparty na źródle: YAML z jego skróconymi formami lub JSON, do formy pełnej, więc żadna wartość szablonu nie pochodzi z parsera Twojego katalogu, a import go nie potrzebuje. Plik parametrów jest odczytywany przez parser obsługujący `parse:json`, ten, który obsługuje Twój katalog, jeśli taki obsługuje, a w przeciwnym razie przez parser dołączony do kompilatora, w dowolnej z form, które AWS CLI odczytuje z pliku: lista obiektów zawierających `ParameterKey` i `ParameterValue`, lista tekstu `Key=Value`, która jest plikiem parametrów tylko wtedy, gdy jeden z jej kluczy jest parametrem zadeklarowanym przez szablon główny, albo obiekt zawierający obiekt `Parameters` z każdą wartością pod jej nazwą. Import nie odczytuje żadnego konta w chmurze i niczego nie pobiera: wartość, którą stos poznaje przy wdrożeniu, jest przenoszona jako tekst, który CloudFormation ocenia wtedy."
+  },
   "9aeed85410c77375": {
     "at": "2026-10-22T10:02:42.507672+00:00",
     "job": "msgbatch_016mtxa6okjjwCp6axdX1NDr",
@@ -121210,6 +121283,13 @@
     "srcHash": "9d54a937e68de50b",
     "status": "machine",
     "text": "**Rodzaj jest odczytywany z dokumentu, nigdy nie podaje go wywołujący.** Wywołujący mógłby podać niewłaściwy rodzaj, a wynik zostałby wtedy sprawdzony względem schematu, według którego dokument nie jest napisany — co przepuściłoby dokładnie tę edycję, którą ta kontrola ma odrzucać."
+  },
+  "9d5a6988a0a734ed": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "srcHash": "9d5a6988a0a734ed",
+    "status": "machine",
+    "text": "Sygnatury rozpoznają szablon po `AWSTemplateFormatVersion` zapisanym jako tekst albo po `Resources` i `Transform`, odczytanych jako YAML lub JSON: plik importowany samodzielnie, bez względu na nazwę, oraz plik katalogu o nazwie `template.yaml`, `template.yml` lub `template.json`, czyli nazwach, które AWS SAM nadaje szablonowi projektu, albo o nazwie kończącej się na `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` lub `.cfn.json`. Plik parametrów rozpoznają po liście obiektów `ParameterKey` w pliku JSON o nazwie `parameters.json` lub `params.json` albo o nazwie kończącej się na `.parameters.json`, `-parameters.json`, `.params.json` lub `-params.json`. Plik parametrów z tekstem `Key=Value` lub z obiektem pod `Parameters` nie jest rozpoznawany samodzielnie, ponieważ pliki JSON innego rodzaju również zawierają listę tekstu lub obiekt pod `Parameters`; importer odczytuje go, gdy leży pod jedną z tych nazw obok szablonu, w katalogu, w którym szablon jest rozpoznawany. Szablon bez wiersza wersji i bez `Transform` importuje się, podając `--format cloudformation`."
   },
   "9d5f5289ae015f20": {
     "at": "2026-10-22T11:35:28.524347+00:00",
@@ -145802,6 +145882,17 @@
     "status": "machine",
     "text": "Ścieżka jest sprawdzana w postaci po ewaluacji, więc oceniany jest wynik szablonu, a nie zapisany tekst. Komunikat wskazuje pole, z którego pochodzi błąd — `directory:`, jeśli już sam katalog wychodzi poza katalog główny wyjścia albo nie dołączono do niego podkatalogu, w przeciwnym razie `subDirectory:` — wraz z wartością, do której to pole zostało obliczone, i ścieżką, która z niego powstała."
   },
+  "bc6a4f8bc980b35b": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "dd6ed332fe2ff9a9",
+      "reviewed": false
+    },
+    "srcHash": "bc6a4f8bc980b35b",
+    "status": "machine",
+    "text": "Zasób typu `AWS::CloudFormation::Stack`, którego `TemplateURL` jest ścieżką względną, oraz `AWS::Serverless::Application`, którego `Location` nią jest, wdraża szablon z zaimportowanego katalogu, a importer odczytuje go jako zasoby tego szablonu, więc szkic wdraża je jako jeden stos. Każdy z nich jest zasobem encji Aggregate, którego identyfikator logiczny to identyfikator zasobu wdrażającego przed jego własnym, więc `OrdersDb` ze stosu `Database` to instancja `database-orders-db`; jego parametry odczytują wartości, które nadaje im zasób wdrażający, a wyjście szablonu jest odczytywane tam, gdzie są wyjścia zasobu wdrażającego. Sam zasób wdrażający nie jest sporządzany jako instancja. Dowiązanie jest śledzone tylko wewnątrz zaimportowanego katalogu: szablon powiązany przez URL, przez ścieżkę wychodzącą poza katalog, przez wartość obliczaną przez szablon lub przez ścieżkę niewskazującą żadnego szablonu przekazanego do importu (plik o nazwie innej niż te, pod którymi odczytuje się szablony katalogu, nie należy do nich) oraz aplikacja zlokalizowana przez swój identyfikator nie są odczytywane, import ostrzega za pomocą `linked-source-not-read`, wskazując zasób, powód i nazwy, pod którymi odczytuje się szablon, a zasób jest sporządzany jako samodzielny, przy czym każde wyjście odczytywanego przez niego szablonu jest przenoszone jako tekst, który CloudFormation ocenia podczas wdrażania stosu. Szablon zagnieżdżony, który wdraża kolejne, jest odczytywany w ten sam sposób; szablon wiążący szablon już wdrażany nad nim, bezpośrednio lub przez inne, nie jest odczytywany ponownie, a import ostrzega za pomocą `linked-source-not-read`, sporządzając ten zasób tak, jak jest zapisany. Stosy zagnieżdżone importu wdrażają co najwyżej 10000 zasobów, które odczytuje, a stos ponad tę granicę jest sporządzany tak, jak jest zapisany, z kodem `resource-not-carried`."
+  },
   "bc6febe4890e319d": {
     "at": "2026-10-22T08:35:14.585510+00:00",
     "job": "msgbatch_016LnPG7AyJiWWiftb4hFiWD",
@@ -146094,6 +146185,17 @@
     "srcHash": "bcd3aaefa515d998",
     "status": "machine",
     "text": "Emitowany komunikat. Najpierw warunek, potem wartość i połączenie, którym dotarła:"
+  },
+  "bcd4f87a75a61ed5": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "4dbbdc5e1066c698",
+      "reviewed": false
+    },
+    "srcHash": "bcd4f87a75a61ed5",
+    "status": "machine",
+    "text": "Szablon podrzędny wewnątrz katalogu pod inną nazwą, na przykład `shared/database.yaml`, również nie jest przekazywany importerowi, a ostrzeżenie to mówi: szablon jest połączony ścieżką, która nie wskazuje żadnego szablonu, jaki import posiada. Umieść szablon podrzędny w importowanym katalogu pod jedną z tych nazw, z `TemplateURL`, który go wskazuje, a kolejny import go odczyta."
   },
   "bcd573ba7e040314": {
     "at": "2026-10-22T14:48:33.335041+00:00",
@@ -150908,6 +151010,17 @@
     "srcHash": "c2e06981fc5ea693",
     "status": "machine",
     "text": "Jakiego rodzaju jest to rzecz, aby klient mógł dobrać dla niej ikonę."
+  },
+  "c2e1b557feefc89e": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "66dd8e6d8be61c34",
+      "reviewed": false
+    },
+    "srcHash": "c2e1b557feefc89e",
+    "status": "machine",
+    "text": "Gdy `root` jest ustawiony na szablon nadrzędny, import odczytuje `app/template.yaml` i szablony podrzędne, które wskazuje jego `TemplateURL`, a drugiego kandydata pomija. Wymienia każdą część, którą odczytał, i każdą, której nie odczytał, w nagłówku Aggregate:"
   },
   "c2e531af4304674e": {
     "at": "2026-10-22T22:51:17.853388+00:00",
@@ -176501,6 +176614,17 @@
     "status": "machine",
     "text": "Numer portu usługi i port kontenera, który on wskazuje, to dwie liczby, tak jak `port` i `targetPort` w obiekcie Service Kubernetes: helm zapisuje numer wpisu jako `port` obiektu Service i kieruje do portu kontenera po jego nazwie, a compose publikuje numer wpisu na hoście, kierując go na numer portu kontenera. Gdy obie liczby są równe, compose zapisuje tę liczbę po obu stronach."
   },
+  "e28122e5954b35dd": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "e0d78cba87f64582",
+      "reviewed": false
+    },
+    "srcHash": "e28122e5954b35dd",
+    "status": "machine",
+    "text": "Importowany katalog jest więc wspólnym przodkiem szablonu nadrzędnego i każdego szablonu podrzędnego, który wskazuje jego `TemplateURL`. Szablon, do którego szablon nadrzędny sięga przez `../shared/database.template.yaml`, leży obok folderu szablonu nadrzędnego, więc importowi podaje się folder zawierający oba."
+  },
   "e282873bb2a90d91": {
     "at": "2026-10-22T08:52:36.046409+00:00",
     "job": "msgbatch_01RQPKmPhqEGHToRpY4PpQXJ",
@@ -184414,6 +184538,17 @@
     "status": "machine",
     "text": "po uruchomieniu stosu pobrany model skopiowany pod nazwą modelu, którą wskazuje model OpenAI buildu, w obu uruchomieniach `gpt-4o-mini`: `docker compose -p <name> -f dist/compose/docker-compose.yaml exec local-model ollama cp qwen2.5:0.5b gpt-4o-mini`."
   },
+  "ecd518e139d0bdc5": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "031ce08e89b64bab",
+      "reviewed": false
+    },
+    "srcHash": "ecd518e139d0bdc5",
+    "status": "machine",
+    "text": "Importerowi przekazywane są pliki katalogu wybrane przez te nazwy, na dowolnej głębokości, i żadne inne: plik odpowiedzi importu, konfiguracja innego narzędzia oraz szablon lub plik parametrów o innej nazwie nigdy do niego nie trafiają. Import bez podanego formatu odczytuje, aby rozpoznać katalog, pliki wybrane przez wzorce wszystkich importerów, w tym każdy plik `*.json` dla importerów Azure Resource Manager i schematów zasobów; import z `--format cloudformation` nie przeprowadza rozpoznawania i z plików katalogu odczytuje jako swoje źródło tylko te, które wybierają nazwy. Szablon o innej nazwie importuje się, podając plik, albo odczytuje się go w katalogu po zmianie jego nazwy na jedną z tych nazw, wraz ze wskazującym na niego `TemplateURL` lub `Location`. Plik wybrany przez te nazwy, który nie jest ani szablonem, ani plikiem parametrów, jest wymieniany wśród źródeł nieodczytanych. Gdy katalog zawiera kilka plików parametrów, żaden nie jest odczytywany, a import ostrzega za pomocą `parameter-files-not-read`."
+  },
   "ecd77629f74a8565": {
     "at": "2026-10-29T22:30:55.845Z",
     "job": "session-0028-20261029223055",
@@ -188757,6 +188892,13 @@
     "srcHash": "f2606f90e7ad49aa",
     "status": "machine",
     "text": "**Przez własne strumienie procesu** klient uruchomił serwer na maszynie użytkownika, więc wywołanie odpowiada wpisywaniu polecenia w wierszu poleceń: argument ścieżki może być bezwzględny i może leżeć poza obszarem roboczym, wywołanie może podać własne `workspace_root` i `catalog_dirs`, a narzędzia uruchamiające polecenie `aggrega` w osobnym procesie są oferowane. Tylko ścieżka, którą podaje wywołanie, jest honorowana tak, jak została podana. To, co operacja następnie odczytuje i zapisuje na własny rachunek, podlega tym samym ograniczeniom co w terminalu: listowanie nie czyta przez dowiązanie prowadzące na zewnątrz, odwołanie zapisane w dokumencie nie opuszcza obszaru roboczego, a zapis nie przechodzi przez dowiązany katalog wyjściowy ani katalog pamięci podręcznej. Zawartość obszaru roboczego może wpływać na to, o co prosi asystent, więc na hoście, na którym te narzędzia są jego jedynym dostępem do plików użytkownika, dokument w sklonowanym obszarze roboczym nadal może skłonić go do podania ścieżki poza obszarem roboczym i jej odczytania lub zapisania; [co asystent może zrobić bez pytania o zgodę](aggrega-mcp.md#what-an-assistant-can-do-without-asking-you-first)\n  to miejsce, w którym ustawia się, ile robi on bez polecenia."
+  },
+  "f262f26f2007e8d2": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "f262f26f2007e8d2",
+    "status": "machine",
+    "text": "Import odczytuje katalog za pośrednictwem plików nazwanych tak, jak nazywa się szablony projektu: `template.yaml`, `template.yml` i `template.json`, czyli nazw, które AWS SAM nadaje szablonowi, oraz nazwy kończącej się na `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` lub `.cfn.json`, na dowolnej głębokości; a także za pośrednictwem pliku parametrów o nazwie `parameters.json` lub `params.json` albo o nazwie kończącej się na `.parameters.json`, `-parameters.json`, `.params.json` lub `-params.json`. Żaden inny plik katalogu nie jest przekazywany importerowi, dlatego szablon nadrzędny leży tu w `app/template.yaml`, a podrzędny w `shared/database.template.yaml`. Import, który nie wskazuje formatu, nadal odczytuje pliki, po których inne importery rozpoznają katalog, w tym każdy plik `*.json`; wskazanie `--format cloudformation` pomija to rozpoznawanie. Szablon o innej nazwie importuje się, wskazując plik, co odczytuje wyłącznie ten szablon, albo odczytuje się go razem z jego katalogiem po zmianie nazwy na jedną z tych nazw, przy czym każdy `TemplateURL` go wskazuje."
   },
   "f2633d722bae2767": {
     "at": "2026-10-31T18:42:35.823Z",
@@ -197341,6 +197483,13 @@
     "srcHash": "fcde81874e8c53e8",
     "status": "machine",
     "text": "Instalacja dla asystentów na komputerze, we wszystkich projektach użytkownika:"
+  },
+  "fce2d3e9fddde41c": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "fce2d3e9fddde41c",
+    "status": "machine",
+    "text": "**Rola funkcji.** Funkcja SAM, która nie zapisuje ani `Role`, ani `Policies`, działa pod rolą wykonawczą, którą SAM zapisuje dla niej, podczas gdy Recipe funkcji przyjmuje istniejącą rolę, więc import ostrzega `value-not-carried` przy funkcji, wskazując `infra.overrides.Role`, które ustawia się w encji Release na ARN roli, pod którą funkcja działa."
   },
   "fce463720e7c126a": {
     "at": "2026-10-22T23:05:21.167953+00:00",

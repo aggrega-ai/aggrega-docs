@@ -6048,6 +6048,17 @@
     "status": "machine",
     "text": "**依据你的目录在自身元数据中记录的任何内容设置关卡。** 将评审状态、数据驻留地或归属作为注解记录在其 Feature 实体上的环境，可以要求每个附加项都具备这些注解。以 Aggrega 从未听说过的注解为键的规则，与以其自带键为键的规则效果完全相同，因为注解按原样到达；这也意味着 Feature 和 Component 如今以同等标准接受评判，各自依据其自身实体声明的目录元数据。"
   },
+  "0785ec78a1f14453": {
+    "at": "2026-11-27T14:12:58.516Z",
+    "job": "session-0003-20261127141258",
+    "revision": {
+      "from": "6c6a46deeafb0c80",
+      "reviewed": false
+    },
+    "srcHash": "0785ec78a1f14453",
+    "status": "machine",
+    "text": "与其中两个同时匹配的来源会被拒绝并指出这两种格式，通过 `--format` 指明其中一个即可导入。Langflow、Flowise、n8n、LangGraph 和资源 schema 导入器通过提供 `parse:json` 的解析器读取其来源；MCP 导入器将在 `servers` 下列出其服务器的配置通过提供 `parse:jsonc` 的解析器读取，其他所有来源则通过提供 `parse:json` 的解析器读取；Compose、Dify、Google ADK 和 Agent Framework 导入器通过提供 `parse:yaml` 的解析器读取；CrewAI 导入器将经典项目的文件通过提供 `parse:yaml` 的解析器读取，其他文件通过提供 `parse:jsonc` 的解析器读取：即你的工作区目录所提供的解析器（若有提供），否则为编译器自身针对该语法携带的解析器（参见 [Embedded plugins](embedded-plugins.md)）。因此通过其中任何一个导入都不需要你的目录中有解析器，也不会为此获取任何内容。你的目录确实提供的解析器即为所用的解析器，编译器自带的解析器不起作用。Langflow、Flowise、n8n、Dify 和 Agent Framework 导入器不声明文件模式，因此每个只读取一个文件，通过它们中任何一个导入目录都会被拒绝；MCP 导入器声明了四个客户端文件名，因此目录通过其中包含的客户端配置读取；Compose 导入器声明了八个 Compose 文件名，因此目录通过其中包含的 Compose 文件读取；CrewAI 导入器声明了项目声明的六个名称，因此项目目录仅通过其声明读取，不读取其他任何内容；LangGraph 导入器声明了 `langgraph.json`，因此应用目录仅通过其配置读取，绝不会读取其代码或环境文件；Google ADK 导入器声明了 `root_agent.yaml`，因此应用目录仅通过其根配置读取——其子 agent 所指定的配置只有在其挂载的 `with.sources` 下才会到达导入器——绝不会读取其代码或环境文件；资源 schema 导入器声明了 `*.json`（Azure 则为 `types.json`），因此目录通过其中包含的每个符合该模式的文件读取（任何深度），不读取其他文件；ARM 导入器同样声明 `*.json`，通过提供 `parse:jsonc` 的解析器读取每个文件，目录中既不是模板也不是参数文件的文件，会被列入它未读取的来源；CloudFormation 导入器声明了上述项目模板及其参数文件的名称，因此只会从目录中拿到这些文件（任何深度），不会拿到其他文件，通过其自带的模板读取器读取每个模板，通过提供 `parse:json` 的解析器读取参数文件，并将其中既不是模板也不是参数文件的文件列入它未读取的来源。不指定文件的签名——Langflow、Flowise 和 n8n 导入器的签名、MCP 导入器针对注册表服务器描述的签名、LangGraph 导入器针对指明其 schema 的配置的签名、Dify 导入器的签名、Agent Framework 导入器的签名，以及 CloudFormation 导入器针对模板的签名——适用于每个单独导入的文件：未指明格式的导入会将此类文件分别按 JSON 和 YAML 读取以进行尝试，无论它面向哪个导入器，都通过上述相同的解析器——编译器两者都携带，因此两者都无需获取任何内容。包含注释或尾随逗号的文件无法解析为 JSON，因此任何读取 JSON 的签名都不会识别它；CrewAI 导入器针对 `crew.jsonc`、`agents/<name>.jsonc` 及其 `.json` 写法的签名，以及 MCP 导入器针对 `.vscode/mcp.json` 的签名，读取带注释的 JSON，在你的目录未提供解析器时通过编译器针对该语法携带的解析器读取。"
+  },
   "078645fdf8480e83": {
     "at": "2026-11-22T17:34:54.336Z",
     "job": "session-0003-20261122173454",
@@ -31931,6 +31942,17 @@
     "srcHash": "28fa46bbd5ac7eab",
     "status": "machine",
     "text": "一个实体，附带它的读取来源。工作区文档报告其相对于工作区的路径；从已配置的目录（catalog）目录中解析出的实体报告空路径，因为它仅有的路径对客户端没有意义。origin 说明属于这两者中的哪一种，而不是让空路径被理解为无人填写的字段。"
+  },
+  "28fefcd538da9e6b": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "04847d1f0d7d0c0a",
+      "reviewed": false
+    },
+    "srcHash": "28fefcd538da9e6b",
+    "status": "machine",
+    "text": "位于被导入目录之外、或位于 S3 地址之类 URL 的子模板不会被读取：导入从不打开所给目录之外的文件，也从不获取文件。它会发出警告，指明资源、原因以及读取模板所用的名字，并按原样将该栈资源起草出来，把模板所读取的、该模板的每个输出，都作为在栈部署时由 CloudFormation 求值的文本携带过来："
   },
   "29004b9be38c24db": {
     "at": "2026-10-22T04:43:27.484470+00:00",
@@ -69215,6 +69237,17 @@
     "status": "machine",
     "text": "作者声明的注解。与标签一样，作为不透明元数据处理。"
   },
+  "59942b0162fbb39e": {
+    "at": "2026-11-27T14:12:50.588Z",
+    "job": "session-0002-20261127141250",
+    "revision": {
+      "from": "878785b8188a3f4b",
+      "reviewed": false
+    },
+    "srcHash": "59942b0162fbb39e",
+    "status": "machine",
+    "text": "**CloudFormation 模板** — 能解析为 YAML 或 JSON，并且在 `AWSTemplateFormatVersion` 处带有文本，或在 `Resources` 处带有对象且在 `Transform` 处带有内容的来源：单独导入时可使用任意名称；在目录中，则名为 `template.yaml`、`template.yml` 或 `template.json`（AWS SAM 即以此命名项目的模板），或名称以 `.template`、`.template.yaml`、`.template.yml`、`.template.json`、`.cfn.yaml`、`.cfn.yml` 或 `.cfn.json` 结尾；或者是名为 `parameters.json` 或 `params.json`，或名称以 `.parameters.json`、`-parameters.json`、`.params.json` 或 `-params.json` 结尾的参数文件，其内容能解析为 JSON 列表，且列表首项是在 `ParameterKey` 处带有文本的对象。由 `Key=Value` 文本或在 `Parameters` 处带有对象的内容构成的参数文件，单独时不会被识别，因为其他类型的 JSON 文件，例如 JavaScript 包的数据文件，同样包含文本列表或在 `Parameters` 处带有对象的内容：在模板旁以这些名称之一出现时，目录由模板识别，导入器会读取该参数文件。既没有版本行也没有 `Transform` 的模板，需通过 `--format cloudformation` 指定格式来导入。"
+  },
   "5997c0c8216af79e": {
     "at": "2026-10-29T17:38:23.610Z",
     "job": "session-0002-20261029173823",
@@ -73997,6 +74030,17 @@
     "srcHash": "5fccc0fda5850f2b",
     "status": "machine",
     "text": "`aggregate.yaml`——每个智能体一个实例，各自连接到其指定的模型，并在连接上声明其出示的密钥，另有该模型本身，开头的注释说明了读取了什么、未读取什么："
+  },
+  "5fd14d7b7bdb6cbf": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "f1a926cf7e8635b0",
+      "reviewed": false
+    },
+    "srcHash": "5fd14d7b7bdb6cbf",
+    "status": "machine",
+    "text": "SAM 转换下的模板按该转换的读取方式读取，每个无服务器资源保持其类型。模板所声明的 `Globals` 会在读取其任何值之前，按转换合并它们的方式合并到其所指明类型的每个资源中，且只合并转换从 `Globals` 读取的属性。无服务器函数或状态机的事件，以及连接器（无论是 `AWS::Serverless::Connector` 还是写在资源 `Connectors` 下的连接器），都被读作依赖：函数依赖于其消息或记录调用它的资源，事件所经过的 API 依赖于函数，连接器的源依赖于它的目标。每一项都被排除在草稿之外，并在 `resource-not-carried` 下报告，指明堆栈部署时 SAM 为它写出的内容，因为草稿中没有任何实例会写出该内容；未指明 API 的事件表示 SAM 会自行创建一个。已映射的函数不接受 `AutoPublishAlias`、`DeploymentPreference`、`Policies`、`InlineCode` 和 `CodeUri`：每一项都会以 `value-not-carried` 报告，指明 SAM 为它写出的内容以及修复办法。未写出 `Role` 也未写出 `Policies` 的已映射函数，会在 SAM 为它写出的执行角色下运行，而该函数的 Recipe 接受的是现有角色，因此会在该函数处以 `value-not-carried` 报告，并指明 `infra.overrides.Role`，Release 会把它设为该函数所运行角色的 ARN。无服务器资源所写的或从 `Globals` 获取的其他所有属性都会保留。代码为 `.zip` 包的函数会在不含该包的情况下被起草，导入给出 `value-not-carried` 警告，并仍欠着函数的 Recipe 所运行的容器镜像，正如演练所展示的那样。"
   },
   "5fd4e32eb59b8212": {
     "at": "2026-10-29T22:01:23.699Z",
@@ -96912,6 +96956,13 @@
     "status": "machine",
     "text": "插件的作者。"
   },
+  "7d26a091fa57c4f0": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "7d26a091fa57c4f0",
+    "status": "machine",
+    "text": "目录下每个按此命名的模板都会交给 importer，根是没有其他模板指明的那一个。如果有两个模板都没有被其他模板指明，就没有唯一的根，导入会停止，并指明这两个模板，以及用于选定其一的设置："
+  },
   "7d26f45aa2e33e51": {
     "at": "2026-10-22T03:53:00.119047+00:00",
     "job": "msgbatch_013WHPBfgnxTj5isCEqnpB8T",
@@ -106021,6 +106072,17 @@
     "srcHash": "8928abfe062be847",
     "status": "machine",
     "text": "workspaceconfig: `<path>`: `<field-path>`: `<the schema's own objection>`: file failed schema validation（文件未通过 schema 校验）"
+  },
+  "892a0c56da013ea6": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "dbba6a7eefedfb87",
+      "reviewed": false
+    },
+    "srcHash": "892a0c56da013ea6",
+    "status": "machine",
+    "text": "SAM 项目把模板保存在 `template.yaml`，这是导入读取目录模板时使用的名字之一；旁边的参数文件在名为 `parameters.json` 或[嵌套栈](#nested-stacks)列出的其他名字时会被读取；项目的代码、`samconfig.toml` 和其他所有文件都不会交给 importer。运行 `sam build` 之后，项目中还会有 `.aws-sam/build/template.yaml`，这是 SAM 针对其构建的代码重写的模板。导入项目文件夹会同时读取两者，而由于两者都没有指明对方，导入会停止并指明这两个模板："
   },
   "892c62a4f6e85fe8": {
     "at": "2026-10-22T01:33:54.654983+00:00",
@@ -119751,6 +119813,17 @@
     "status": "machine",
     "text": "按规则设置的严格程度调节项。"
   },
+  "9aee488588d3da0f": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "9fe47c2bde08dd0e",
+      "reviewed": false
+    },
+    "srcHash": "9aee488588d3da0f",
+    "status": "machine",
+    "text": "模板是一个 YAML 或 JSON 文件，它以文本形式声明 `AWSTemplateFormatVersion`，或在 `Transform` 旁包含 `Resources`，或被导入所读取的某个模板通过本地路径链接，因此嵌套堆栈的模板不需要版本行。目录通过下文所述作为项目模板及其参数文件的名称所指明的文件读取。导入器读取模板的方式与 CloudFormation 相同，经由 `cloudformation` 提供方读取基于来源的模板时所用的模板读取器：将带简写形式的 YAML 或 JSON 转为完整形式，因此模板的任何值都不来自你的目录的解析器，导入也不需要解析器。参数文件通过提供 `parse:json` 的解析器读取，即你的目录所提供的那一个（若它提供的话），否则使用编译器自带的解析器，可采用 AWS CLI 从文件读取的任一形式：包含 `ParameterKey` 和 `ParameterValue` 的对象列表、`Key=Value` 文本列表（仅当其中某个键是根模板所声明的参数时，它才是参数文件），或包含一个 `Parameters` 对象、按名称存放各值的对象。导入不读取任何云账户，也不获取任何内容：堆栈在部署时才得知的值，会按 CloudFormation 届时求值的文本原样携带。"
+  },
   "9aeed85410c77375": {
     "at": "2026-10-22T02:30:34.989739+00:00",
     "job": "msgbatch_01BHgKyqG71NKP39yT1pobDo",
@@ -121723,6 +121796,13 @@
     "srcHash": "9d54a937e68de50b",
     "status": "machine",
     "text": "**类型从文档中读取，从不由调用方提供。** 由调用方指定类型可能会指定错误的类型，结果就会按文档并未遵循的 schema 进行检查——这恰恰会放行本检查所要拒绝的编辑。"
+  },
+  "9d5a6988a0a734ed": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "srcHash": "9d5a6988a0a734ed",
+    "status": "machine",
+    "text": "签名通过以文本形式书写的 `AWSTemplateFormatVersion`，或通过 `Resources` 和 `Transform` 识别模板，并按 YAML 或 JSON 读取：单独导入的文件，不论其名称；目录中名为 `template.yaml`、`template.yml` 或 `template.json` 的文件（这是 AWS SAM 给项目模板起的名称）；以及名称以 `.template`、`.template.yaml`、`.template.yml`、`.template.json`、`.cfn.yaml`、`.cfn.yml` 或 `.cfn.json` 结尾的文件。签名通过名为 `parameters.json` 或 `params.json`、或名称以 `.parameters.json`、`-parameters.json`、`.params.json` 或 `-params.json` 结尾的 JSON 文件中的 `ParameterKey` 对象列表识别参数文件。由 `Key=Value` 文本或 `Parameters` 处的对象构成的参数文件不会被单独识别，因为其他种类的 JSON 文件同样会包含文本列表或 `Parameters` 处的对象；当它以这些名称之一位于模板旁边、且处于该模板被识别的目录中时，导入器才会读取它。既没有版本行也没有 `Transform` 的模板，通过指定 `--format cloudformation` 来导入。"
   },
   "9d5f5289ae015f20": {
     "at": "2026-10-22T02:36:32.846651+00:00",
@@ -146465,6 +146545,17 @@
     "status": "machine",
     "text": "路径按求值后的结果检查，因此判断的是模板的结果，而不是书写的文本。消息会指出问题来源的字段——当目录本身已离开输出根目录，或其上未拼接任何子目录时为 `directory:`，否则为 `subDirectory:`——并给出该字段求值得到的值及其生成的路径。"
   },
+  "bc6a4f8bc980b35b": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "dd6ed332fe2ff9a9",
+      "reviewed": false
+    },
+    "srcHash": "bc6a4f8bc980b35b",
+    "status": "machine",
+    "text": "类型为 `AWS::CloudFormation::Stack` 且 `TemplateURL` 为相对路径的资源，以及 `Location` 为相对路径的 `AWS::Serverless::Application`，会部署所导入目录中的一个模板，导入器把它读作该模板的资源，因此草稿将它们作为一个堆栈部署。每个这样的资源都是 Aggregate 的资源，其逻辑 ID 是部署它的资源的 ID 加上它自己的 ID，因此堆栈 `Database` 的 `OrdersDb` 就是实例 `database-orders-db`；它的参数读取部署它的资源提供的值，模板的输出则在部署它的资源的输出所在之处读取。部署它的资源本身不会被起草为实例。链接只在所导入的目录内跟随：通过 URL、通过离开该目录的路径、通过模板计算出的值，或通过未指向导入所得任何模板的路径（名称不同于目录中模板被读取时所用名称的文件不在其列）链接的模板，以及通过 ID 定位的应用，不会被读取，导入会给出 `linked-source-not-read` 警告并指明资源、原因以及读取模板所用的名称，该资源会被起草为独立的资源，它所读取模板的每个输出，都按 CloudFormation 在堆栈部署时求值的文本携带。部署其他模板的嵌套模板按同样方式读取；链接了上层已在部署的模板（无论直接还是经由其他模板）的模板不会被再次读取，导入会给出 `linked-source-not-read` 警告，并按所写内容起草该资源。一次导入的嵌套堆栈最多部署其所读取的 10000 个资源，超出该上限的堆栈会在 `resource-not-carried` 下按所写内容起草。"
+  },
   "bc6febe4890e319d": {
     "at": "2026-10-22T01:39:34.791258+00:00",
     "job": "msgbatch_01NzZHjUiYAJW3BfQRFzEVzQ",
@@ -146757,6 +146848,17 @@
     "srcHash": "bcd3aaefa515d998",
     "status": "machine",
     "text": "发出的消息。先是条件，然后是该值及其到达所经的连接："
+  },
+  "bcd4f87a75a61ed5": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "4dbbdc5e1066c698",
+      "reviewed": false
+    },
+    "srcHash": "bcd4f87a75a61ed5",
+    "status": "machine",
+    "text": "目录内但名字不同的子模板，例如 `shared/database.yaml`，同样不会交给 importer，警告也会这样说明：该模板是通过一个没有指明导入所持有的任何模板的路径链接的。请把子模板以这些名字之一放进被导入的目录，并让 `TemplateURL` 指明它，下一次导入就会读取它。"
   },
   "bcd573ba7e040314": {
     "at": "2026-10-22T03:06:36.769432+00:00",
@@ -151615,6 +151717,17 @@
     "srcHash": "c2e06981fc5ea693",
     "status": "machine",
     "text": "它属于哪类内容，以便客户端为其选择图标。"
+  },
+  "c2e1b557feefc89e": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "66dd8e6d8be61c34",
+      "reviewed": false
+    },
+    "srcHash": "c2e1b557feefc89e",
+    "status": "machine",
+    "text": "当 `root` 设置为父模板时，导入会读取 `app/template.yaml` 以及其 `TemplateURL` 所指明的子模板，并把另一个候选排除在外。它会在 Aggregate 的头部指明它读取了的每个部分和没有读取的每个部分："
   },
   "c2e531af4304674e": {
     "at": "2026-10-22T03:24:54.319294+00:00",
@@ -177316,6 +177429,17 @@
     "status": "machine",
     "text": "服务端口的编号与它所指明的容器端口是两个数字，正如 Kubernetes Service 的 `port` 和 `targetPort` 一样：helm 将条目的编号写为 Service 的 `port`，并按名称指向容器端口；compose 则将条目的编号发布在主机上，映射到容器端口的编号。两个数字相等时，compose 在两侧都写该数字。"
   },
+  "e28122e5954b35dd": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "e0d78cba87f64582",
+      "reviewed": false
+    },
+    "srcHash": "e28122e5954b35dd",
+    "status": "machine",
+    "text": "因此，你导入的目录是父模板以及其 `TemplateURL` 所指明的每个子模板的共同祖先。父模板通过 `../shared/database.template.yaml` 到达的模板位于父模板文件夹旁边，所以导入时要给出同时包含二者的文件夹。"
+  },
   "e282873bb2a90d91": {
     "at": "2026-10-22T01:50:22.319444+00:00",
     "job": "msgbatch_01VwQyd4vfmNKqBKVTg2vP5W",
@@ -185247,6 +185371,17 @@
     "status": "machine",
     "text": "堆栈运行后，将拉取的模型复制为构建中 OpenAI 模型所指定的模型名称，两次运行中均为 `gpt-4o-mini`：`docker compose -p <name> -f dist/compose/docker-compose.yaml exec local-model ollama cp qwen2.5:0.5b gpt-4o-mini`。"
   },
+  "ecd518e139d0bdc5": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "031ce08e89b64bab",
+      "reviewed": false
+    },
+    "srcHash": "ecd518e139d0bdc5",
+    "status": "machine",
+    "text": "这些名称所选中的目录文件，在任意深度，会交给导入器，其他文件则不会：导入的答案文件、其他工具的配置，以及名称不同的模板或参数文件，都不会到达导入器。未指定格式的导入，为识别目录，会读取所有导入器的模式所选中的文件，其中包括 Azure Resource Manager 和资源 schema 导入器所用的每个 `*.json` 文件；指定了 `--format cloudformation` 的导入不执行识别，在目录的文件中仅读取这些名称所选中的文件作为来源。名称不同的模板，通过指定该文件来导入，或在重命名为这些名称之一后在目录中读取，指向它的 `TemplateURL` 或 `Location` 也随之改动。这些名称所选中、但既不是模板也不是参数文件的文件，会在未读取的来源中被指明。当目录包含多个参数文件时，一个也不读取，导入会给出 `parameter-files-not-read` 警告。"
+  },
   "ecd77629f74a8565": {
     "at": "2026-10-29T22:30:55.845Z",
     "job": "session-0028-20261029223055",
@@ -189616,6 +189751,13 @@
     "srcHash": "f2606f90e7ad49aa",
     "status": "machine",
     "text": "**通过进程自身的流**，客户端在你的机器上启动服务器，因此一次调用就相当于你在命令行上输入：路径参数可以是绝对路径，可以位于工作区之外，调用可以指定自己的 `workspace_root` 和 `catalog_dirs`，并且会提供在独立进程中运行 `aggrega`\n  命令的工具。只有调用所指定的路径会按指定的方式得到遵从。该操作随后自行读取和写入的内容，则按终端上的方式受到约束：列举不会经由指向外部的链接读取，文档写入的引用不会离开工作区，写入也不会经过被链接的输出目录或缓存目录。工作区内容可能引导助手请求什么，因此在这些工具是助手访问你文件的唯一途径的主机上，你克隆的工作区中的某个文档仍可能引导助手指定工作区之外的路径，并使其被读取或写入；在[助手无需先询问你即可执行的操作](aggrega-mcp.md#what-an-assistant-can-do-without-asking-you-first)\n  中，你可以设置它在未经提示时能做多少事。"
+  },
+  "f262f26f2007e8d2": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "f262f26f2007e8d2",
+    "status": "machine",
+    "text": "导入通过以下文件读取目录：按项目模板的命名方式命名的文件，即 `template.yaml`、`template.yml` 和 `template.json`（AWS SAM 给模板起的名字），以及任意深度下以 `.template`、`.template.yaml`、`.template.yml`、`.template.json`、`.cfn.yaml`、`.cfn.yml` 或 `.cfn.json` 结尾的名字；还有名为 `parameters.json` 或 `params.json`，或名字以 `.parameters.json`、`-parameters.json`、`.params.json` 或 `-params.json` 结尾的参数文件。目录中的其他文件都不会交给 importer，所以这里的父模板位于 `app/template.yaml`，子模板位于 `shared/database.template.yaml`。没有指定格式的导入，仍会读取其他 importer 用来识别目录的文件，其中包括每个 `*.json` 文件；指定 `--format cloudformation` 会跳过这种识别。名字不同的模板，可以通过指定文件来导入，这样只读取该模板；或者把它重命名为上述名字之一，并让每个 `TemplateURL` 指明它，之后连同其目录一起读取。"
   },
   "f2633d722bae2767": {
     "at": "2026-11-01T00:51:57.735Z",
@@ -198246,6 +198388,13 @@
     "srcHash": "fcde81874e8c53e8",
     "status": "machine",
     "text": "为你机器上的助手，在你的每个项目中安装它："
+  },
+  "fce2d3e9fddde41c": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "fce2d3e9fddde41c",
+    "status": "machine",
+    "text": "**函数的角色。** 既不写 `Role` 也不写 `Policies` 的 SAM 函数，会在 SAM 为其编写的执行角色下运行，而该函数的 Recipe 采用已有角色，所以导入会在该函数处发出 `value-not-carried` 警告，指明 `infra.overrides.Role`，你在 Release 中把它设置为函数所运行的角色的 ARN。"
   },
   "fce463720e7c126a": {
     "at": "2026-10-22T23:05:21.167953+00:00",

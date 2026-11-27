@@ -5513,6 +5513,17 @@
     "status": "machine",
     "text": "**Conditionner sur tout ce que votre catalogue enregistre dans ses propres métadonnées.** Un parc qui conserve le statut de revue, la résidence des données ou la propriété sous forme d’annotations sur ses entités Feature peut les exiger de chaque rattachement. Une règle fondée sur une annotation dont Aggrega n’a jamais entendu parler fonctionne exactement aussi bien qu’une règle fondée sur une clé qu’il fournit, car les annotations arrivent telles qu’elles ont été écrites — ce qui signifie aussi qu’une Feature et un Component sont désormais jugés sur le même pied, chacun d’après les métadonnées de catalogue que déclare sa propre entité."
   },
+  "0785ec78a1f14453": {
+    "at": "2026-11-27T14:12:58.516Z",
+    "job": "session-0003-20261127141258",
+    "revision": {
+      "from": "6c6a46deeafb0c80",
+      "reviewed": false
+    },
+    "srcHash": "0785ec78a1f14453",
+    "status": "machine",
+    "text": "Une source qui correspond à deux d’entre eux est refusée en nommant les deux formats, et s’importe en nommant celui voulu avec `--format`. Les importeurs Langflow, Flowise, n8n, LangGraph et de schémas de ressources lisent leur source par l’analyseur qui sert `parse:json`, l’importeur MCP une configuration listant ses serveurs sous `servers` par celui qui sert `parse:jsonc` et toute autre source par celui qui sert `parse:json`, les importeurs Compose, Dify, Google ADK et Agent Framework par celui qui sert `parse:yaml`, et l’importeur CrewAI les fichiers d’un projet classique par celui qui sert `parse:yaml` et les autres par celui qui sert `parse:jsonc` : celui que sert le catalogue de votre espace de travail, lorsqu’il en sert un, et sinon l’analyseur que le compilateur embarque lui-même pour cette syntaxe (voir [Les plugins embarqués](embedded-plugins.md)). Une importation par l’un quelconque d’entre eux n’a donc besoin d’aucun analyseur dans votre catalogue, et rien n’est récupéré pour cela. Un analyseur que votre catalogue sert est celui qui est utilisé, et celui du compilateur ne joue aucun rôle. Les importeurs Langflow, Flowise, n8n, Dify et Agent Framework ne déclarent aucun motif de fichier ; chacun lit donc un seul fichier et l’importation d’un répertoire par l’un d’eux est refusée ; l’importeur MCP déclare les quatre noms de fichiers de client, de sorte qu’un répertoire est lu par les configurations de client qu’il contient ; l’importeur Compose déclare les huit noms de fichiers Compose, de sorte qu’un répertoire est lu par les fichiers Compose qu’il contient ; l’importeur CrewAI déclare les six noms des déclarations d’un projet, de sorte que le répertoire d’un projet est lu par ses déclarations et rien d’autre ; l’importeur LangGraph déclare `langgraph.json`, de sorte que le répertoire d’une application est lu par sa seule configuration, et que ni son code ni un fichier d’environnement n’est jamais lu ; et l’importeur Google ADK déclare `root_agent.yaml`, de sorte que le répertoire d’une application est lu par sa seule configuration racine — les configurations que nomment ses sous-agents n’atteignant l’importeur que sous les `with.sources` de son rattachement — et que ni son code ni son fichier d’environnement n’est jamais lu ; et les importeurs de schémas de ressources déclarent `*.json`, et `types.json` pour Azure, de sorte qu’un répertoire est lu par chaque fichier de ce motif qu’il contient, à toute profondeur, et aucun autre ; l’importeur ARM déclare lui aussi `*.json`, en lisant chaque fichier par l’analyseur qui sert `parse:jsonc`, et un fichier du répertoire qui n’est ni un modèle ni un fichier de paramètres est nommé parmi les sources qu’il n’a pas lues ; l’importeur CloudFormation déclare les noms ci-dessus des modèles d’un projet et de son fichier de paramètres, de sorte qu’il ne reçoit d’un répertoire que ces fichiers, à toute profondeur, et aucun autre, en lisant chaque modèle par le lecteur de modèles qu’il embarque et un fichier de paramètres par l’analyseur qui sert `parse:json`, et nomme un fichier parmi eux qui n’est ni un modèle ni un fichier de paramètres parmi les sources qu’il n’a pas lues. Une signature ne nommant aucun fichier — celle des importeurs Langflow, Flowise et n8n, celle de l’importeur MCP pour une description de serveur de registre, celle de l’importeur LangGraph pour une configuration nommant son schéma, celle de l’importeur Dify, celle de l’importeur Agent Framework et celle de l’importeur CloudFormation pour un modèle — s’applique à chaque fichier importé seul : une importation ne nommant aucun format lit un tel fichier comme du JSON, puis comme du YAML, pour les essayer, quel que soit l’importeur auquel il est destiné, par ces mêmes analyseurs — le compilateur embarque les deux, de sorte que rien n’est récupéré pour l’un ou l’autre. Un fichier contenant un commentaire ou une virgule finale ne s’analyse pas comme du JSON ; aucune signature lisant du JSON ne le reconnaît donc ; les signatures de l’importeur CrewAI pour `crew.jsonc`, `agents/<name>.jsonc` et leurs graphies en `.json`, et celle de l’importeur MCP pour `.vscode/mcp.json`, lisent du JSON avec commentaires, par l’analyseur que le compilateur embarque pour cette syntaxe lorsque votre catalogue n’en sert aucun."
+  },
   "078645fdf8480e83": {
     "at": "2026-11-22T17:34:49.610Z",
     "job": "session-0001-20261122173449",
@@ -28952,6 +28963,17 @@
     "srcHash": "28fa46bbd5ac7eab",
     "status": "machine",
     "text": "Une entité, avec l’endroit d’où elle a été lue. Un document de l’espace de travail signale son chemin relatif à l’espace de travail ; une entité résolue depuis les répertoires de catalogue configurés signale un chemin vide, car le seul chemin qu’elle possède ne signifierait rien pour un client. L’origine indique lequel des deux cas s’applique, plutôt que de laisser un chemin vide être lu comme un champ que personne n’a rempli."
+  },
+  "28fefcd538da9e6b": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "04847d1f0d7d0c0a",
+      "reviewed": false
+    },
+    "srcHash": "28fefcd538da9e6b",
+    "status": "machine",
+    "text": "Un enfant situé hors du répertoire importé, ou à une URL comme une adresse S3, n’est pas lu : l’import n’ouvre jamais un fichier hors du répertoire qui lui a été donné et n’en récupère jamais. Il émet un avertissement qui nomme la ressource, le motif et les noms sous lesquels un template est lu, et rédige la ressource de stack telle qu’écrite, en portant chaque sortie de ce template que le template lit sous la forme du texte que CloudFormation évalue lors du déploiement du stack :"
   },
   "29004b9be38c24db": {
     "at": "2026-11-03T20:08:31.409Z",
@@ -62972,6 +62994,17 @@
     "status": "machine",
     "text": "Annotations déclarées par l’auteur. Même posture de métadonnées opaques que les labels."
   },
+  "59942b0162fbb39e": {
+    "at": "2026-11-27T14:12:50.588Z",
+    "job": "session-0002-20261127141250",
+    "revision": {
+      "from": "878785b8188a3f4b",
+      "reviewed": false
+    },
+    "srcHash": "59942b0162fbb39e",
+    "status": "machine",
+    "text": "**Modèles CloudFormation** — une source qui s’analyse comme du YAML ou du JSON et contient un texte à `AWSTemplateFormatVersion`, ou un objet à `Resources` et quelque chose à `Transform` : sous n’importe quel nom lorsqu’elle est importée seule et, dans un répertoire, nommée `template.yaml`, `template.yml` ou `template.json`, comme AWS SAM nomme le modèle d’un projet, ou portant un nom qui se termine par `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` ou `.cfn.json` ; ou un fichier de paramètres nommé `parameters.json` ou `params.json`, ou portant un nom qui se termine par `.parameters.json`, `-parameters.json`, `.params.json` ou `-params.json`, qui s’analyse comme du JSON en une liste dont la première entrée est un objet avec un texte à `ParameterKey`. Un fichier de paramètres en texte `Key=Value` ou en objet à `Parameters` n’est pas reconnu seul, car des fichiers JSON d’autres natures, comme les fichiers de données d’un paquet JavaScript, contiennent aussi une liste de textes ou un objet à `Parameters` : sous l’un de ces noms à côté d’un modèle, un répertoire est reconnu par le modèle et l’importeur lit le fichier de paramètres. Un modèle sans ligne de version ni `Transform` s’importe en nommant `--format cloudformation`."
+  },
   "5997c0c8216af79e": {
     "at": "2026-10-30T04:51:07.986Z",
     "job": "session-0056-20261030045107",
@@ -67242,6 +67275,17 @@
     "srcHash": "5fccc0fda5850f2b",
     "status": "machine",
     "text": "`aggregate.yaml` — une instance par agent, chacune reliée au modèle qu’elle nomme, la clé qu’elle présente étant déclarée sur la connexion, et le modèle, avec en tête des commentaires qui indiquent ce qui a été lu et ce qui ne l’a pas été :"
+  },
+  "5fd14d7b7bdb6cbf": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "f1a926cf7e8635b0",
+      "reviewed": false
+    },
+    "srcHash": "5fd14d7b7bdb6cbf",
+    "status": "machine",
+    "text": "Un template sous la transformation SAM est lu comme cette transformation le lit, chaque ressource serverless conservant son type. Les `Globals` que le template déclare sont fusionnés dans chaque ressource du type qu’ils nomment, comme la transformation les fusionne, avant qu’aucune de ses valeurs soit lue, et seules le sont les propriétés que la transformation lit dans `Globals`. Un événement d’une fonction serverless ou d’une machine d’états, et un connecteur, qu’il s’agisse d’un `AWS::Serverless::Connector` ou d’un connecteur écrit sous les `Connectors` d’une ressource, est lu comme une dépendance : de la fonction envers la ressource dont les messages ou les enregistrements l’invoquent, de l’API par laquelle passe un événement envers la fonction, de la source d’un connecteur envers ses destinations. Chacun est laissé hors du brouillon et signalé sous `resource-not-carried`, en nommant ce que SAM écrit pour lui au déploiement de la pile, puisqu’aucune instance du brouillon ne l’écrit ; un événement qui ne nomme aucune API indique que SAM en crée une propre. Une fonction associée ne reprend pas `AutoPublishAlias`, `DeploymentPreference`, `Policies`, `InlineCode` ni `CodeUri` : chacun est signalé `value-not-carried`, en nommant ce que SAM écrit pour lui et le remède. Une fonction associée qui n’écrit ni `Role` ni `Policies` s’exécute sous un rôle d’exécution que SAM écrit pour elle, alors que la Recipe de la fonction prend un rôle existant ; elle est donc signalée `value-not-carried` au niveau de la fonction, en nommant `infra.overrides.Role`, que la Release fixe à l’ARN du rôle sous lequel la fonction s’exécute. Toute autre propriété qu’une ressource serverless écrit, ou prend dans `Globals`, est conservée. Une fonction dont le code est un paquet `.zip` est rédigée sans lui, l’import avertissant avec `value-not-carried` et restant redevable de l’image de conteneur que la Recipe de la fonction exécute, comme le montre le pas-à-pas."
   },
   "5fd4e32eb59b8212": {
     "at": "2026-10-30T09:04:49.650Z",
@@ -87955,6 +87999,13 @@
     "status": "machine",
     "text": "L’auteur du plugin."
   },
+  "7d26a091fa57c4f0": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "7d26a091fa57c4f0",
+    "status": "machine",
+    "text": "Chaque template ainsi nommé sous le répertoire est remis à l’importer, et la racine est celui qu’aucun autre template ne nomme. Deux templates qu’aucun autre ne nomme n’ont pas de racine unique ; l’import s’arrête, nomme les deux et le paramètre qui en choisit un :"
+  },
   "7d26f45aa2e33e51": {
     "at": "2026-11-03T15:47:38.665Z",
     "job": "session-0124-20261103154738",
@@ -96312,6 +96363,17 @@
     "srcHash": "892832a19aa85445",
     "status": "machine",
     "text": "Ce que fait le garde"
+  },
+  "892a0c56da013ea6": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "dbba6a7eefedfb87",
+      "reviewed": false
+    },
+    "srcHash": "892a0c56da013ea6",
+    "status": "machine",
+    "text": "Un projet SAM conserve son template dans `template.yaml`, l’un des noms sous lesquels l’import lit les templates d’un répertoire, et un fichier de paramètres à côté est lu lorsqu’il s’appelle `parameters.json` ou l’un des autres noms que liste [Stacks imbriqués](#nested-stacks) ; le code du projet, `samconfig.toml` et tout autre fichier ne sont jamais remis à l’importer. Après `sam build`, le projet contient aussi `.aws-sam/build/template.yaml`, le template que SAM a réécrit pour le code qu’il a construit. Importer le dossier du projet lit les deux, et comme aucun ne nomme l’autre, l’import s’arrête et nomme les deux :"
   },
   "892c62a4f6e85fe8": {
     "at": "2026-10-22T07:44:28.418Z",
@@ -108823,6 +108885,17 @@
     "status": "machine",
     "text": "Réglages de rigueur par règle."
   },
+  "9aee488588d3da0f": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "9fe47c2bde08dd0e",
+      "reviewed": false
+    },
+    "srcHash": "9aee488588d3da0f",
+    "status": "machine",
+    "text": "Un template est un fichier YAML ou JSON qui indique `AWSTemplateFormatVersion` comme texte, ou qui contient `Resources` à côté d’un `Transform`, ou qu’un template lu par l’import relie par un chemin local, de sorte que le template d’une pile imbriquée n’a pas besoin de ligne de version. Un répertoire est lu à travers les fichiers que nomment plus bas les templates d’un projet et son fichier de paramètres. L’importeur lit un template comme le fait CloudFormation, par le lecteur de templates avec lequel le fournisseur `cloudformation` lit un template à base de source : du YAML avec ses formes courtes, ou du JSON, vers la forme longue, de sorte qu’aucune valeur d’un template ne vient de l’analyseur de votre catalogue et qu’un import n’en a pas besoin. Un fichier de paramètres est lu par l’analyseur qui sert `parse:json`, celui que sert votre catalogue, là où il en sert un, et sinon par l’analyseur que porte le compilateur, sous l’une des formes que l’AWS CLI lit dans un fichier : une liste d’objets contenant `ParameterKey` et `ParameterValue`, une liste de texte `Key=Value`, qui n’est un fichier de paramètres que si l’une de ses clés est un paramètre que déclare le template racine, ou un objet contenant un objet `Parameters` de chaque valeur sous son nom. L’import ne lit aucun compte cloud et ne récupère rien : une valeur que la pile apprend à son déploiement est reprise comme le texte que CloudFormation évalue alors."
+  },
   "9aeed85410c77375": {
     "at": "2026-10-30T19:08:02.729Z",
     "job": "session-0008-20261030190802",
@@ -110573,6 +110646,13 @@
     "srcHash": "9d54a937e68de50b",
     "status": "machine",
     "text": "**Le type est lu dans le document, jamais fourni par l’appelant.** Un appelant nommant le type pourrait nommer le mauvais, et le résultat serait alors vérifié par rapport à un schéma selon lequel le document n’est pas écrit — ce qui admettrait exactement la modification que cette vérification existe pour refuser."
+  },
+  "9d5a6988a0a734ed": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "srcHash": "9d5a6988a0a734ed",
+    "status": "machine",
+    "text": "Les signatures reconnaissent un template à `AWSTemplateFormatVersion` écrit comme texte, ou à `Resources` et `Transform`, lus comme du YAML ou du JSON : un fichier importé seul, quel que soit son nom, et un fichier d’un répertoire nommé `template.yaml`, `template.yml` ou `template.json`, les noms qu’AWS SAM donne au template d’un projet, ou dont le nom se termine par `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` ou `.cfn.json`. Elles reconnaissent un fichier de paramètres à une liste d’objets `ParameterKey` dans un fichier JSON nommé `parameters.json` ou `params.json`, ou dont le nom se termine par `.parameters.json`, `-parameters.json`, `.params.json` ou `-params.json`. Un fichier de paramètres en texte `Key=Value` ou en objet à `Parameters` n’est pas reconnu seul, car des fichiers JSON d’autres sortes contiennent aussi une liste de texte ou un objet à `Parameters` ; l’importeur le lit lorsqu’il porte l’un de ces noms à côté d’un template, dans un répertoire où le template est reconnu. Un template sans ligne de version ni `Transform` s’importe en indiquant `--format cloudformation`."
   },
   "9d5f5289ae015f20": {
     "at": "2026-10-30T21:44:40.955Z",
@@ -133173,6 +133253,17 @@
     "status": "machine",
     "text": "Le chemin est vérifié tel qu’il a été évalué, de sorte que c’est le résultat d’un template qui est jugé, et non le texte écrit. Le message nomme le champ d’où vient la faute — `directory:` lorsque le répertoire seul sort déjà de la racine de sortie ou lorsqu’aucun sous-répertoire n’y est joint, `subDirectory:` sinon — ainsi que la valeur à laquelle ce champ s’est évalué et le chemin qu’il a produit."
   },
+  "bc6a4f8bc980b35b": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "dd6ed332fe2ff9a9",
+      "reviewed": false
+    },
+    "srcHash": "bc6a4f8bc980b35b",
+    "status": "machine",
+    "text": "Une ressource du type `AWS::CloudFormation::Stack` dont le `TemplateURL` est un chemin relatif, et une `AWS::Serverless::Application` dont le `Location` en est un, déploie un template du répertoire importé, et l’importeur le lit comme les ressources de ce template, de sorte que le brouillon les déploie comme une seule pile. Chacune est une ressource de l’Aggregate dont l’ID logique est celui de la ressource qui déploie, avant le sien, de sorte que `OrdersDb` d’une pile `Database` est l’instance `database-orders-db` ; ses paramètres lisent les valeurs que la ressource qui déploie leur donne, et une sortie du template est lue là où se trouvent les sorties de la ressource qui déploie. La ressource qui déploie n’est elle-même rédigée comme aucune instance. Un lien n’est suivi qu’à l’intérieur du répertoire importé : un template relié par une URL, par un chemin qui sort du répertoire, par une valeur que le template calcule ou par un chemin qui ne désigne aucun template remis à l’import (un fichier nommé autrement que les noms sous lesquels les templates d’un répertoire sont lus n’en fait pas partie), et une application repérée par son ID, ne sont pas lus, l’import avertit avec `linked-source-not-read` en nommant la ressource, la raison et les noms sous lesquels un template est lu, et la ressource est rédigée comme une ressource à part, chaque sortie du template qu’elle lit étant reprise comme le texte que CloudFormation évalue lorsque la pile se déploie. Un template imbriqué qui en déploie d’autres est lu de la même manière ; un template qui relie un template déjà en cours de déploiement au-dessus de lui, directement ou par d’autres, n’est pas relu, et l’import avertit avec `linked-source-not-read`, en rédigeant cette ressource telle qu’elle est écrite. Les piles imbriquées d’un import déploient au plus 10000 ressources qu’il lit, et une pile au-delà de cette limite est rédigée telle qu’elle est écrite sous `resource-not-carried`."
+  },
   "bc6febe4890e319d": {
     "at": "2026-10-22T09:04:04.145Z",
     "job": "session-0027-20261022090404",
@@ -133454,6 +133545,17 @@
     "srcHash": "bcd3aaefa515d998",
     "status": "machine",
     "text": "Message émis. La condition vient en tête, puis la valeur et la connexion par laquelle elle est arrivée :"
+  },
+  "bcd4f87a75a61ed5": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "4dbbdc5e1066c698",
+      "reviewed": false
+    },
+    "srcHash": "bcd4f87a75a61ed5",
+    "status": "machine",
+    "text": "Un enfant situé dans le répertoire sous un autre nom, `shared/database.yaml` par exemple, n’est pas non plus remis à l’importer, et l’avertissement le dit : le template est lié par un chemin qui ne nomme aucun template que l’import détient. Placez l’enfant dans le répertoire importé sous l’un de ces noms, avec le `TemplateURL` qui le nomme, et l’import suivant le lit."
   },
   "bcd573ba7e040314": {
     "at": "2026-11-03T06:09:04.816Z",
@@ -137907,6 +138009,17 @@
     "srcHash": "c2e06981fc5ea693",
     "status": "machine",
     "text": "Le genre d’élément dont il s’agit, afin qu’un client puisse lui choisir une icône."
+  },
+  "c2e1b557feefc89e": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "66dd8e6d8be61c34",
+      "reviewed": false
+    },
+    "srcHash": "c2e1b557feefc89e",
+    "status": "machine",
+    "text": "Avec `root` défini sur le parent, l’import lit `app/template.yaml` et les enfants que nomment ses `TemplateURL`, et laisse de côté l’autre candidat. Il nomme chaque partie qu’il a lue et chacune qu’il n’a pas lue, dans l’en-tête de l’Aggregate :"
   },
   "c2e59be4630f928d": {
     "at": "2026-11-04T01:50:23.893Z",
@@ -161212,6 +161325,17 @@
     "status": "machine",
     "text": "Le numéro d’un port de service et le port de conteneur qu’il nomme sont deux numéros, comme le sont `port` et `targetPort` d’un Service Kubernetes : helm écrit le numéro de l’entrée comme `port` du Service et cible le port de conteneur par son nom, et compose publie le numéro de l’entrée sur l’hôte vers le numéro du port de conteneur. Lorsque les deux numéros sont égaux, compose écrit ce numéro des deux côtés."
   },
+  "e28122e5954b35dd": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "e0d78cba87f64582",
+      "reviewed": false
+    },
+    "srcHash": "e28122e5954b35dd",
+    "status": "machine",
+    "text": "Le répertoire que vous importez est donc l’ancêtre commun du parent et de chaque enfant que nomment ses `TemplateURL`. Un template que le parent atteint par `../shared/database.template.yaml` se trouve à côté du dossier du parent ; l’import reçoit donc le dossier qui contient les deux."
+  },
   "e282873bb2a90d91": {
     "at": "2026-10-22T11:56:03.972Z",
     "job": "session-0034-20261022115603",
@@ -168428,6 +168552,17 @@
     "status": "machine",
     "text": "une fois la pile lancée, le modèle téléchargé copié sous le nom de modèle que désigne le modèle OpenAI du build, `gpt-4o-mini` dans les deux exécutions : `docker compose -p <name> -f dist/compose/docker-compose.yaml exec local-model ollama cp qwen2.5:0.5b gpt-4o-mini`."
   },
+  "ecd518e139d0bdc5": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "031ce08e89b64bab",
+      "reviewed": false
+    },
+    "srcHash": "ecd518e139d0bdc5",
+    "status": "machine",
+    "text": "L’importeur reçoit les fichiers d’un répertoire que ces noms sélectionnent, à toute profondeur, et aucun autre : le fichier de réponses d’un import, la configuration d’un autre outil et un template ou un fichier de paramètres nommé autrement ne lui parviennent jamais. Un import qui n’indique aucun format lit, pour reconnaître le répertoire, les fichiers que sélectionnent les motifs de tous les importeurs, dont chaque fichier `*.json` pour les importeurs d’Azure Resource Manager et de schémas de ressources ; un import qui indique `--format cloudformation` n’exécute aucune reconnaissance et lit, parmi les fichiers du répertoire, comme source, ceux-là seuls que sélectionnent les noms. Un template d’un autre nom s’importe en indiquant le fichier, ou se lit dans un répertoire une fois renommé sous l’un de ces noms, avec le `TemplateURL` ou le `Location` qui le désigne. Un fichier que ces noms sélectionnent et qui n’est ni un template ni un fichier de paramètres est nommé parmi les sources non lues. Lorsqu’un répertoire contient plusieurs fichiers de paramètres, aucun n’est lu et l’import avertit avec `parameter-files-not-read`."
+  },
   "ecd77629f74a8565": {
     "at": "2026-11-02T23:50:30.937Z",
     "job": "session-0021-20261102235030",
@@ -172471,6 +172606,13 @@
     "srcHash": "f2606f90e7ad49aa",
     "status": "machine",
     "text": "**Via les flux propres du processus**, le client a lancé le serveur sur votre machine, de sorte qu’un appel équivaut à une saisie de votre part sur la ligne de commande : un argument de chemin peut être absolu et se trouver hors de l’espace de travail, un appel peut nommer ses propres `workspace_root` et `catalog_dirs`, et les outils qui exécutent une commande `aggrega` dans un processus séparé sont proposés. Seul le chemin qu’un appel nomme est honoré tel qu’il est nommé. Ce que l’opération lit et écrit ensuite pour son propre compte est traité comme dans un terminal : une liste ne lit pas à travers un lien menant à l’extérieur, une référence qu’écrit un document ne quitte pas l’espace de travail, et une écriture ne passe pas par un répertoire de sortie ou de cache lié. Le contenu de l’espace de travail peut orienter ce que demande un assistant ; ainsi, sur un hôte où ces outils sont son seul accès à vos fichiers, un document d’un espace de travail que vous avez cloné peut tout de même l’amener à nommer un chemin hors de l’espace de travail et à le faire lire ou écrire ; [ce qu’un assistant peut faire sans vous demander d’abord](aggrega-mcp.md#what-an-assistant-can-do-without-asking-you-first) est l’endroit où vous réglez ce qu’il fait de sa propre initiative."
+  },
+  "f262f26f2007e8d2": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "f262f26f2007e8d2",
+    "status": "machine",
+    "text": "L’import lit un répertoire à travers les fichiers nommés comme le sont les templates d’un projet : `template.yaml`, `template.yml` et `template.json`, les noms qu’AWS SAM donne à un template, et un nom se terminant par `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` ou `.cfn.json`, à n’importe quelle profondeur ; et à travers un fichier de paramètres nommé `parameters.json` ou `params.json`, ou dont le nom se termine par `.parameters.json`, `-parameters.json`, `.params.json` ou `-params.json`. Aucun autre fichier du répertoire n’est remis à l’importer, de sorte que le parent se trouve ici à `app/template.yaml` et l’enfant à `shared/database.template.yaml`. Un import qui ne nomme aucun format lit quand même les fichiers par lesquels les autres importers reconnaissent un répertoire, dont chaque fichier `*.json` ; nommer `--format cloudformation` saute cette reconnaissance. Un template d’un autre nom s’importe en nommant le fichier, ce qui lit ce template seul, ou se lit avec son répertoire une fois renommé sous l’un de ces noms, chaque `TemplateURL` le nommant."
   },
   "f2633d722bae2767": {
     "at": "2026-11-04T06:30:18.186Z",
@@ -180420,6 +180562,13 @@
     "srcHash": "fcde81874e8c53e8",
     "status": "machine",
     "text": "Installez-la pour les assistants de votre machine, dans tous vos projets :"
+  },
+  "fce2d3e9fddde41c": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "fce2d3e9fddde41c",
+    "status": "machine",
+    "text": "**Le rôle d’une fonction.** Une fonction SAM qui n’écrit ni `Role` ni `Policies` s’exécute sous un rôle d’exécution que SAM écrit pour elle, alors que la Recipe de la fonction prend un rôle existant ; l’import émet donc l’avertissement `value-not-carried` sur la fonction, en nommant `infra.overrides.Role`, que vous définissez dans la Release sur l’ARN du rôle sous lequel la fonction s’exécute."
   },
   "fce463720e7c126a": {
     "at": "2026-11-03T13:44:11.193Z",

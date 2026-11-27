@@ -4983,6 +4983,17 @@
     "status": "machine",
     "text": "指名自己目錄資料夾的工作區——`workspace.catalog_dirs` 所列的目錄、位於工作區根目錄的 `catalog` 資料夾，或 `AGGREGA_CATALOG_DIRS` 所指名的目錄——會先讀取那些資料夾，再讀取其後的已發布快照：資料夾所持有的實體會取代相同身分的已發布實體被讀取，其他每個已發布實體仍保持可見。無法讀取快照時，針對資料夾的匯入只針對它們匯入，並由警告說明原因。標準程式庫目錄本身的檔案，是 `aggrega-hub` 存放庫中的 `aggrega-catalog` 資料夾，<https://github.com/aggrega-ai/aggrega-hub>，供想要以資料夾形式取得它們的工作區使用。`--upgrade` 會擷取登錄庫發布的最新快照，並從此之後針對它進行匯入；在 `--offline` 下，若未指名任何資料夾的匯入必須擷取快照，就會停下來並指出該執行什麼。"
   },
+  "0785ec78a1f14453": {
+    "at": "2026-11-27T14:12:58.516Z",
+    "job": "session-0003-20261127141258",
+    "revision": {
+      "from": "6c6a46deeafb0c80",
+      "reviewed": false
+    },
+    "srcHash": "0785ec78a1f14453",
+    "status": "machine",
+    "text": "符合其中兩者的來源會被拒絕並指名兩種格式，要以 `--format` 指定其中一種匯入。Langflow、Flowise、n8n、LangGraph 與資源結構描述匯入器，透過服務 `parse:json` 的解析器讀取其來源；MCP 匯入器對於在 `servers` 之下列出伺服器的設定，透過服務 `parse:jsonc` 的解析器，其他每個來源則透過服務 `parse:json` 的解析器；Compose、Dify、Google ADK 與 Agent Framework 匯入器透過服務 `parse:yaml` 的解析器；CrewAI 匯入器對經典專案的檔案透過服務 `parse:yaml` 的解析器，其他則透過服務 `parse:jsonc` 的解析器：即你的工作區目錄所提供的那一個（若它提供的話），否則是編譯器自己為該語法所攜帶的解析器（見[內嵌外掛程式](embedded-plugins.md)）。所以透過其中任何一個的匯入，都不需要你的目錄中有任何解析器，也不會為它取得任何東西。你的目錄確實提供的解析器就是被使用的那個，編譯器自己的不起任何作用。Langflow、Flowise、n8n、Dify 與 Agent Framework 匯入器不宣告檔案模式，所以每個只讀取一個檔案，透過其中任何一個匯入目錄都會被拒絕；MCP 匯入器宣告四個用戶端檔案名稱，所以目錄是透過它所持有的用戶端設定來讀取；Compose 匯入器宣告八個 Compose 檔案名稱，所以目錄是透過它所持有的 Compose 檔案來讀取；CrewAI 匯入器宣告專案宣告的六個名稱，所以專案的目錄是透過其宣告來讀取，且僅此而已；LangGraph 匯入器宣告 `langgraph.json`，所以應用程式的目錄只透過其設定來讀取，既不會讀取其程式碼，也不會讀取環境檔案；而 Google ADK 匯入器宣告 `root_agent.yaml`，所以應用程式的目錄只透過其根設定來讀取——其子代理程式所指名的設定只在其附加項目的 `with.sources` 之下才會到達匯入器——既不會讀取其程式碼，也不會讀取其環境檔案；而資源結構描述匯入器宣告 `*.json`，Azure 則為 `types.json`，所以目錄是透過它所持有、符合該模式的每個檔案來讀取，任何深度皆然，且僅此而已；ARM 匯入器同樣宣告 `*.json`，透過服務 `parse:jsonc` 的解析器讀取每個檔案，目錄中既不是範本也不是參數檔案的檔案，會被列入它未讀取的來源；CloudFormation 匯入器宣告上述專案範本及其參數檔案的名稱，所以只會從目錄取得這些檔案，任何深度皆然，不會取得其他檔案，透過它自帶的範本讀取器讀取每個範本，並透過服務 `parse:json` 的解析器讀取參數檔案，其中既不是範本也不是參數檔案的檔案，則會被列入它未讀取的來源。不指名檔案的特徵——Langflow、Flowise 與 n8n 匯入器的、MCP 匯入器對登錄庫伺服器描述的、LangGraph 匯入器對指名其結構描述的設定的、Dify 匯入器的、Agent Framework 匯入器的與 CloudFormation 匯入器對範本的——適用於單獨匯入的每個檔案：未指名格式的匯入會把這樣的檔案讀成 JSON，並讀成 YAML，以嘗試兩者，無論它要給哪個匯入器，都透過同樣那些解析器——編譯器兩者都攜帶，所以兩者都不需要取得任何東西。含有註解或尾端逗號的檔案無法解析為 JSON，所以任何讀取 JSON 的特徵都不會辨識它；CrewAI 匯入器對 `crew.jsonc`、`agents/<name>.jsonc` 及其 `.json` 寫法的特徵，以及 MCP 匯入器對 `.vscode/mcp.json` 的特徵，會讀取含註解的 JSON，在你的目錄沒有提供解析器之處，透過編譯器為該語法所攜帶的解析器。"
+  },
   "078645fdf8480e83": {
     "at": "2026-11-22T17:34:54.336Z",
     "job": "session-0003-20261122173454",
@@ -26397,6 +26408,17 @@
     "srcHash": "28fa46bbd5ac7eab",
     "status": "machine",
     "text": "一個實體，附上它的讀取來源。工作區文件會回報其相對於工作區的路徑；從所設定的目錄資料夾解析出的實體會回報空路徑，因為它僅有的路徑對用戶端毫無意義。origin 會說明是這兩者中的哪一種，而不是讓空路徑被解讀成沒有人填寫的欄位。"
+  },
+  "28fefcd538da9e6b": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "04847d1f0d7d0c0a",
+      "reviewed": false
+    },
+    "srcHash": "28fefcd538da9e6b",
+    "status": "machine",
+    "text": "位於被匯入目錄之外、或位於 S3 位址之類 URL 的子範本不會被讀取：匯入從不開啟所給目錄之外的檔案，也從不取得檔案。它會發出警告，指明資源、原因以及讀取範本所用的名稱，並按原樣將該堆疊資源草擬出來，把範本所讀取的、該範本的每個輸出，都作為在堆疊部署時由 CloudFormation 求值的文字攜帶過來："
   },
   "29004b9be38c24db": {
     "at": "2026-11-19T08:20:57.425Z",
@@ -57636,6 +57658,17 @@
     "status": "machine",
     "text": "作者宣告的註記。與標籤相同，採不透明中介資料的立場。"
   },
+  "59942b0162fbb39e": {
+    "at": "2026-11-27T14:12:50.588Z",
+    "job": "session-0002-20261127141250",
+    "revision": {
+      "from": "878785b8188a3f4b",
+      "reviewed": false
+    },
+    "srcHash": "59942b0162fbb39e",
+    "status": "machine",
+    "text": "**CloudFormation 範本** — 可解析為 YAML 或 JSON，且在 `AWSTemplateFormatVersion` 處帶有文字，或在 `Resources` 處帶有物件且在 `Transform` 處帶有內容的來源：單獨匯入時可使用任意名稱；在目錄中，則名為 `template.yaml`、`template.yml` 或 `template.json`（AWS SAM 即以此命名專案的範本），或名稱以 `.template`、`.template.yaml`、`.template.yml`、`.template.json`、`.cfn.yaml`、`.cfn.yml` 或 `.cfn.json` 結尾；或者是名為 `parameters.json` 或 `params.json`，或名稱以 `.parameters.json`、`-parameters.json`、`.params.json` 或 `-params.json` 結尾的參數檔案，其內容可解析為 JSON 清單，且清單首個項目是在 `ParameterKey` 處帶有文字的物件。由 `Key=Value` 文字或在 `Parameters` 處帶有物件的內容構成的參數檔案，單獨時不會被辨識，因為其他類型的 JSON 檔案，例如 JavaScript 套件的資料檔案，同樣包含文字清單或在 `Parameters` 處帶有物件的內容：在範本旁以這些名稱之一出現時，目錄會由範本辨識，匯入器會讀取該參數檔案。既沒有版本行也沒有 `Transform` 的範本，需透過 `--format cloudformation` 指定格式來匯入。"
+  },
   "5997c0c8216af79e": {
     "at": "2026-11-18T11:27:19.320Z",
     "job": "session-0003-20261118112719",
@@ -61543,6 +61576,17 @@
     "srcHash": "5fccc0fda5850f2b",
     "status": "machine",
     "text": "`aggregate.yaml` — 每個代理程式一個實例，各自連到它所指名的模型，並在連線上宣告它所呈現的金鑰，以及模型，開頭的註解說明讀取了什麼、沒讀取什麼："
+  },
+  "5fd14d7b7bdb6cbf": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "f1a926cf7e8635b0",
+      "reviewed": false
+    },
+    "srcHash": "5fd14d7b7bdb6cbf",
+    "status": "machine",
+    "text": "SAM 轉換下的範本按該轉換的讀取方式讀取，每個無伺服器資源保持其類型。範本所宣告的 `Globals` 會在讀取其任何值之前，按轉換合併它們的方式合併到其所指明類型的每個資源中，且只合併轉換從 `Globals` 讀取的屬性。無伺服器函式或狀態機的事件，以及連接器（無論是 `AWS::Serverless::Connector` 還是寫在資源 `Connectors` 下的連接器），都被讀作相依性：函式相依於其訊息或記錄呼叫它的資源，事件所經過的 API 相依於函式，連接器的來源相依於它的目標。每一項都被排除在草稿之外，並在 `resource-not-carried` 下回報，指明堆疊部署時 SAM 為它寫出的內容，因為草稿中沒有任何實例會寫出該內容；未指明 API 的事件表示 SAM 會自行建立一個。已對應的函式不接受 `AutoPublishAlias`、`DeploymentPreference`、`Policies`、`InlineCode` 和 `CodeUri`：每一項都會以 `value-not-carried` 回報，指明 SAM 為它寫出的內容以及修正辦法。未寫出 `Role` 也未寫出 `Policies` 的已對應函式，會在 SAM 為它寫出的執行角色下執行，而該函式的 Recipe 接受的是現有角色，因此會在該函式處以 `value-not-carried` 回報，並指明 `infra.overrides.Role`，Release 會把它設為該函式所執行角色的 ARN。無伺服器資源所寫的或從 `Globals` 取得的其他所有屬性都會保留。程式碼為 `.zip` 套件的函式會在不含該套件的情況下被草擬，匯入給出 `value-not-carried` 警告，並仍欠著函式的 Recipe 所執行的映像檔，正如逐步說明所展示的那樣。"
   },
   "5fd4e32eb59b8212": {
     "at": "2026-11-18T17:22:53.980Z",
@@ -80525,6 +80569,13 @@
     "status": "machine",
     "text": "外掛程式的作者。"
   },
+  "7d26a091fa57c4f0": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "7d26a091fa57c4f0",
+    "status": "machine",
+    "text": "目錄下每個依此命名的範本都會交給 importer，根是沒有其他範本指明的那一個。如果有兩個範本都沒有被其他範本指明，就沒有唯一的根，匯入會停止，並指明這兩個範本，以及用於選定其一的設定："
+  },
   "7d26f45aa2e33e51": {
     "at": "2026-11-19T04:45:51.548Z",
     "job": "session-0075-20261119044551",
@@ -88046,6 +88097,17 @@
     "srcHash": "892832a19aa85445",
     "status": "machine",
     "text": "防護做什麼"
+  },
+  "892a0c56da013ea6": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "dbba6a7eefedfb87",
+      "reviewed": false
+    },
+    "srcHash": "892a0c56da013ea6",
+    "status": "machine",
+    "text": "SAM 專案把範本保存在 `template.yaml`，這是匯入讀取目錄範本時使用的名稱之一；旁邊的參數檔在名為 `parameters.json` 或[巢狀堆疊](#nested-stacks)列出的其他名稱時會被讀取；專案的程式碼、`samconfig.toml` 和其他所有檔案都不會交給 importer。執行 `sam build` 之後，專案中還會有 `.aws-sam/build/template.yaml`，這是 SAM 針對其建置的程式碼重寫的範本。匯入專案資料夾會同時讀取兩者，而由於兩者都沒有指明對方，匯入會停止並指明這兩個範本："
   },
   "892c62a4f6e85fe8": {
     "at": "2026-11-18T12:29:00.520Z",
@@ -99524,6 +99586,17 @@
     "status": "machine",
     "text": "各規則的嚴格度設定。"
   },
+  "9aee488588d3da0f": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "9fe47c2bde08dd0e",
+      "reviewed": false
+    },
+    "srcHash": "9aee488588d3da0f",
+    "status": "machine",
+    "text": "範本是一個 YAML 或 JSON 檔案，它以文字形式宣告 `AWSTemplateFormatVersion`，或在 `Transform` 旁包含 `Resources`，或被匯入所讀取的某個範本透過本機路徑連結，因此巢狀堆疊的範本不需要版本行。目錄會透過下文中作為專案範本及其參數檔所指明的名稱所對應的檔案讀取。匯入器讀取範本的方式與 CloudFormation 相同，經由 `cloudformation` 提供者讀取來源式範本時所用的範本讀取器：將帶有簡寫形式的 YAML 或 JSON 轉為完整形式，因此範本的任何值都不來自你的目錄的解析器，匯入也不需要解析器。參數檔會透過提供 `parse:json` 的解析器讀取，也就是你的目錄所提供的那一個（若它有提供的話），否則使用編譯器內建的解析器，可採用 AWS CLI 從檔案讀取的任一形式：包含 `ParameterKey` 和 `ParameterValue` 的物件清單、`Key=Value` 文字清單（僅當其中某個鍵是根範本所宣告的參數時，它才是參數檔），或包含一個 `Parameters` 物件、依名稱存放各值的物件。匯入不會讀取任何雲端帳戶，也不會擷取任何內容：堆疊在部署時才得知的值，會以 CloudFormation 屆時評估的文字原樣攜帶。"
+  },
   "9aeed85410c77375": {
     "at": "2026-11-18T17:28:02.111Z",
     "job": "session-0038-20261118172802",
@@ -101143,6 +101216,13 @@
     "srcHash": "9d54a937e68de50b",
     "status": "machine",
     "text": "**種類是從文件中讀出的，絕不由呼叫端提供。** 由呼叫端指名種類可能會指名錯誤，結果就會依文件並非為其而寫的結構描述來檢查，這正好會放行此檢查所要拒絕的編輯。"
+  },
+  "9d5a6988a0a734ed": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "srcHash": "9d5a6988a0a734ed",
+    "status": "machine",
+    "text": "特徵會透過以文字形式撰寫的 `AWSTemplateFormatVersion`，或透過 `Resources` 和 `Transform` 辨識範本，並以 YAML 或 JSON 讀取：單獨匯入的檔案，不論其名稱；目錄中名為 `template.yaml`、`template.yml` 或 `template.json` 的檔案（這是 AWS SAM 為專案範本所取的名稱）；以及名稱以 `.template`、`.template.yaml`、`.template.yml`、`.template.json`、`.cfn.yaml`、`.cfn.yml` 或 `.cfn.json` 結尾的檔案。特徵透過名為 `parameters.json` 或 `params.json`、或名稱以 `.parameters.json`、`-parameters.json`、`.params.json` 或 `-params.json` 結尾的 JSON 檔案中的 `ParameterKey` 物件清單辨識參數檔。由 `Key=Value` 文字或 `Parameters` 處的物件構成的參數檔不會被單獨辨識，因為其他種類的 JSON 檔案同樣會包含文字清單或 `Parameters` 處的物件；當它以這些名稱之一位於範本旁邊、且處於該範本被辨識的目錄中時，匯入器才會讀取它。既沒有版本行也沒有 `Transform` 的範本，透過指定 `--format cloudformation` 來匯入。"
   },
   "9d5f5289ae015f20": {
     "at": "2026-11-18T17:53:16.128Z",
@@ -121808,6 +121888,17 @@
     "status": "machine",
     "text": "路徑是照它被求值時的樣子檢查的，所以被判斷的是範本的結果，而不是寫下的文字。訊息會指名錯誤所來自的欄位——當單是目錄就已離開輸出根目錄、或沒有子目錄接合其上時是 `directory:`，否則是 `subDirectory:`——連同該欄位求值得到的值，以及它所產生的路徑。"
   },
+  "bc6a4f8bc980b35b": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "dd6ed332fe2ff9a9",
+      "reviewed": false
+    },
+    "srcHash": "bc6a4f8bc980b35b",
+    "status": "machine",
+    "text": "類型為 `AWS::CloudFormation::Stack` 且 `TemplateURL` 為相對路徑的資源，以及 `Location` 為相對路徑的 `AWS::Serverless::Application`，會部署所匯入目錄中的一個範本，匯入器把它讀作該範本的資源，因此草稿會將它們作為一個堆疊部署。每個這樣的資源都是 Aggregate 的資源，其邏輯 ID 是部署它的資源的 ID 加上它自己的 ID，因此堆疊 `Database` 的 `OrdersDb` 就是實例 `database-orders-db`；它的參數讀取部署它的資源提供的值，範本的輸出則在部署它的資源的輸出所在之處讀取。部署它的資源本身不會被草擬為實例。連結只在所匯入的目錄內跟隨：透過 URL、透過離開該目錄的路徑、透過範本計算出的值，或透過未指向匯入所得任何範本的路徑（名稱不同於目錄中範本被讀取時所用名稱的檔案不在其列）連結的範本，以及透過 ID 定位的應用程式，不會被讀取，匯入會給出 `linked-source-not-read` 警告並指明資源、原因以及讀取範本所用的名稱，該資源會被草擬為獨立的資源，它所讀取範本的每個輸出，都以 CloudFormation 在堆疊部署時評估的文字攜帶。部署其他範本的巢狀範本按同樣方式讀取；連結了上層已在部署的範本（無論直接還是經由其他範本）的範本不會被再次讀取，匯入會給出 `linked-source-not-read` 警告，並按所寫內容草擬該資源。一次匯入的巢狀堆疊最多部署其所讀取的 10000 個資源，超出該上限的堆疊會在 `resource-not-carried` 下按所寫內容草擬。"
+  },
   "bc6febe4890e319d": {
     "at": "2026-11-18T13:48:20.770Z",
     "job": "session-0016-20261118134820",
@@ -122071,6 +122162,17 @@
     "srcHash": "bcd3aaefa515d998",
     "status": "machine",
     "text": "發出的訊息，以條件開頭，接著是值與它所經由抵達的連線："
+  },
+  "bcd4f87a75a61ed5": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "4dbbdc5e1066c698",
+      "reviewed": false
+    },
+    "srcHash": "bcd4f87a75a61ed5",
+    "status": "machine",
+    "text": "目錄內但名稱不同的子範本，例如 `shared/database.yaml`，同樣不會交給 importer，警告也會這樣說明：該範本是透過一個沒有指明匯入所持有的任何範本的路徑連結的。請把子範本以這些名稱之一放進被匯入的目錄，並讓 `TemplateURL` 指明它，下一次匯入就會讀取它。"
   },
   "bcd573ba7e040314": {
     "at": "2026-11-19T01:03:08.499Z",
@@ -126161,6 +126263,17 @@
     "srcHash": "c2e06981fc5ea693",
     "status": "machine",
     "text": "它是哪一類東西，讓用戶端能為它選擇圖示。"
+  },
+  "c2e1b557feefc89e": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "66dd8e6d8be61c34",
+      "reviewed": false
+    },
+    "srcHash": "c2e1b557feefc89e",
+    "status": "machine",
+    "text": "當 `root` 設定為父範本時，匯入會讀取 `app/template.yaml` 以及其 `TemplateURL` 所指明的子範本，並把另一個候選排除在外。它會在 Aggregate 的標頭中指明它讀取了的每個部分和沒有讀取的每個部分："
   },
   "c2e59be4630f928d": {
     "at": "2026-11-19T09:43:54.120Z",
@@ -147741,6 +147854,17 @@
     "status": "machine",
     "text": "服務連接埠的編號與它所指名的容器連接埠是兩個數字，如同 Kubernetes Service 的 `port` 與 `targetPort`：helm 將項目的編號寫為 Service 的 `port`，並以名稱指向容器連接埠，而 compose 將項目的編號發布在主機上，對應到容器連接埠的編號。兩個編號相等時，compose 在兩側都寫該編號。"
   },
+  "e28122e5954b35dd": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "e0d78cba87f64582",
+      "reviewed": false
+    },
+    "srcHash": "e28122e5954b35dd",
+    "status": "machine",
+    "text": "因此，你匯入的目錄是父範本以及其 `TemplateURL` 所指明的每個子範本的共同祖先。父範本透過 `../shared/database.template.yaml` 到達的範本位於父範本資料夾旁邊，所以匯入時要給出同時包含兩者的資料夾。"
+  },
   "e2842b2d4229c865": {
     "at": "2026-11-19T04:04:26.043Z",
     "job": "session-0069-20261119040426",
@@ -154295,6 +154419,17 @@
     "status": "machine",
     "text": "在 Windows 上，請見下方的 [Windows 預先建置的二進位檔](#the-windows-prebuilt-binary)；在 macOS 上，請見 [macOS 預先建置的二進位檔](#the-macos-prebuilt-binary)。"
   },
+  "ecd518e139d0bdc5": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "031ce08e89b64bab",
+      "reviewed": false
+    },
+    "srcHash": "ecd518e139d0bdc5",
+    "status": "machine",
+    "text": "這些名稱所選中的目錄檔案，在任意深度，會交給匯入器，其他檔案則不會：匯入的答案檔、其他工具的設定，以及名稱不同的範本或參數檔，都不會到達匯入器。未指定格式的匯入，為辨識目錄，會讀取所有匯入器的模式所選中的檔案，其中包括 Azure Resource Manager 和資源結構描述匯入器所用的每個 `*.json` 檔案；指定了 `--format cloudformation` 的匯入不執行辨識，在目錄的檔案中僅讀取這些名稱所選中的檔案作為來源。名稱不同的範本，透過指定該檔案來匯入，或在重新命名為這些名稱之一後在目錄中讀取，指向它的 `TemplateURL` 或 `Location` 也隨之更動。這些名稱所選中、但既不是範本也不是參數檔的檔案，會在未讀取的來源中被指明。當目錄包含多個參數檔時，一個也不讀取，匯入會給出 `parameter-files-not-read` 警告。"
+  },
   "ecd77629f74a8565": {
     "at": "2026-11-18T18:17:18.645Z",
     "job": "session-0047-20261118181718",
@@ -157984,6 +158119,13 @@
     "srcHash": "f2606f90e7ad49aa",
     "status": "machine",
     "text": "**透過處理程序自身的串流**，用戶端是在你的機器上啟動伺服器的，因此一次呼叫就等同於你在命令列上輸入：路徑引數可以是絕對路徑，也可以位於工作區之外，呼叫可以指名自己的 `workspace_root` 與 `catalog_dirs`，並且會提供在獨立處理程序中執行 `aggrega` 命令的工具。只有呼叫所指名的路徑依其所指名的方式採用。操作隨後自行讀取與寫入的內容，則與在終端機上一樣受到限制：列出時不會透過通往外部的連結讀取，文件所寫的參照不會離開工作區，寫入也不會經過連結的輸出目錄或快取目錄。工作區的內容可以左右助理所要求的事，因此在這些工具是它觸及你檔案的唯一途徑的主機上，你複製來的工作區中的文件，仍可能引導它指名工作區之外的路徑，並使其被讀取或寫入；[助理不先詢問你就能做的事](aggrega-mcp.md#what-an-assistant-can-do-without-asking-you-first)則是你設定它在未經提示時可以做多少的地方。"
+  },
+  "f262f26f2007e8d2": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "f262f26f2007e8d2",
+    "status": "machine",
+    "text": "匯入透過以下檔案讀取目錄：依專案範本的命名方式命名的檔案，即 `template.yaml`、`template.yml` 和 `template.json`（AWS SAM 給範本取的名稱），以及任意深度下以 `.template`、`.template.yaml`、`.template.yml`、`.template.json`、`.cfn.yaml`、`.cfn.yml` 或 `.cfn.json` 結尾的名稱；還有名為 `parameters.json` 或 `params.json`，或名稱以 `.parameters.json`、`-parameters.json`、`.params.json` 或 `-params.json` 結尾的參數檔。目錄中的其他檔案都不會交給 importer，所以這裡的父範本位於 `app/template.yaml`，子範本位於 `shared/database.template.yaml`。沒有指定格式的匯入，仍會讀取其他 importer 用來辨識目錄的檔案，其中包括每個 `*.json` 檔案；指定 `--format cloudformation` 會跳過這種辨識。名稱不同的範本，可以透過指定檔案來匯入，這樣只讀取該範本；或者把它重新命名為上述名稱之一，並讓每個 `TemplateURL` 指明它，之後連同其目錄一起讀取。"
   },
   "f2633d722bae2767": {
     "at": "2026-11-19T11:16:27.564Z",
@@ -165319,6 +165461,13 @@
     "srcHash": "fcdc15e1ad818826",
     "status": "machine",
     "text": "匯入看得到工作區目錄的 Components，看不到其中的任何 Aggregates，因此它不會檢查目錄是否持有 `core/dify`，而項目上方的註解也這樣說明。目錄沒有持有 `core/ai-agent/dify`——`core/dify` 所執行的 API 伺服器——時，匯入會以 `platform-not-in-catalog` 警告，並照樣草擬該項目。"
+  },
+  "fce2d3e9fddde41c": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "fce2d3e9fddde41c",
+    "status": "machine",
+    "text": "**函式的角色。** 既不寫 `Role` 也不寫 `Policies` 的 SAM 函式，會在 SAM 為其撰寫的執行角色下執行，而該函式的 Recipe 採用既有角色，所以匯入會在該函式處發出 `value-not-carried` 警告，指明 `infra.overrides.Role`，你在 Release 中把它設定為函式所執行的角色的 ARN。"
   },
   "fce463720e7c126a": {
     "at": "2026-11-19T04:17:55.611Z",

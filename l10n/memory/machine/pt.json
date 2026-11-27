@@ -5591,6 +5591,17 @@
     "status": "machine",
     "text": "**Condicionar a qualquer coisa que o catálogo registe nos seus próprios metadados.** Um património que mantenha o estado de revisão, a residência dos dados ou a propriedade como anotações nas suas entidades Feature pode exigi-las a todos os anexos. Uma regra baseada numa anotação de que o Aggrega nunca ouviu falar funciona exatamente tão bem como uma baseada numa chave que ele distribui, porque as anotações chegam tal como foram escritas — o que também significa que uma Feature e um Component são agora julgados em pé de igualdade, cada um pelos metadados de catálogo que a sua própria entidade declara."
   },
+  "0785ec78a1f14453": {
+    "at": "2026-11-27T14:12:58.516Z",
+    "job": "session-0003-20261127141258",
+    "revision": {
+      "from": "6c6a46deeafb0c80",
+      "reviewed": false
+    },
+    "srcHash": "0785ec78a1f14453",
+    "status": "machine",
+    "text": "Uma origem que corresponda a duas delas é recusada indicando ambos os formatos, e é importada indicando o correto com `--format`. Os importadores Langflow, Flowise, n8n, LangGraph e de esquemas de recursos leem a sua origem através do analisador que serve `parse:json`; o importador MCP, uma configuração que lista os seus servidores em `servers` através daquele que serve `parse:jsonc` e qualquer outra origem através daquele que serve `parse:json`; os importadores Compose, Dify, Google ADK e Agent Framework, através daquele que serve `parse:yaml`; e o importador CrewAI, os ficheiros de um projeto clássico através daquele que serve `parse:yaml` e os restantes através daquele que serve `parse:jsonc`: aquele que o catálogo do espaço de trabalho serve, onde sirva um, e caso contrário o analisador que o próprio compilador inclui para essa sintaxe (ver [Plugins integrados](embedded-plugins.md)). Assim, uma importação através de qualquer um deles não precisa de nenhum analisador no catálogo, e nada é obtido para um. Um analisador que o catálogo efetivamente sirva é o utilizado, e o do compilador não tem qualquer papel. Os importadores Langflow, Flowise, n8n, Dify e Agent Framework não declaram nenhum padrão de ficheiro, pelo que cada um lê um único ficheiro, e uma importação de um diretório através de qualquer um deles é recusada; o importador MCP declara os quatro nomes de ficheiro dos clientes, pelo que um diretório é lido através das configurações de cliente que contém; o importador Compose declara os oito nomes de ficheiro do Compose, pelo que um diretório é lido através dos ficheiros Compose que contém; o importador CrewAI declara os seis nomes das declarações de um projeto, pelo que o diretório de um projeto é lido através das suas declarações e de nada mais; o importador LangGraph declara `langgraph.json`, pelo que o diretório de uma aplicação é lido apenas através da sua configuração, e nunca são lidos nem o seu código nem um ficheiro de ambiente; o importador Google ADK declara `root_agent.yaml`, pelo que o diretório de uma aplicação é lido apenas através da sua configuração raiz — as configurações que os seus subagentes indicam chegam ao importador apenas no `with.sources` do seu anexo — e nunca são lidos nem o seu código nem o seu ficheiro de ambiente; os importadores de esquemas de recursos declaram `*.json`, e `types.json` para o Azure, pelo que um diretório é lido através de todos os ficheiros desse padrão que contém, a qualquer profundidade, e de mais nenhum; o importador ARM declara também `*.json`, lendo cada ficheiro através do analisador que serve `parse:jsonc`, e um ficheiro do diretório que não seja nem um modelo nem um ficheiro de parâmetros é indicado entre as origens que não leu; e o importador CloudFormation declara os nomes acima dos modelos de um projeto e do seu ficheiro de parâmetros, pelo que de um diretório recebe apenas esses ficheiros, a qualquer profundidade, e mais nenhum, lendo cada modelo através do leitor de modelos que inclui e um ficheiro de parâmetros através do analisador que serve `parse:json`, e indica um ficheiro entre eles que não seja nem um modelo nem um ficheiro de parâmetros entre as origens que não leu. Uma assinatura que não indica nenhum ficheiro — as dos importadores Langflow, Flowise e n8n, a do importador MCP para uma descrição de servidor de registo, a do importador LangGraph para uma configuração que indica o seu esquema, a do importador Dify, a do importador Agent Framework e a do importador CloudFormation para um modelo — aplica-se a qualquer ficheiro importado isoladamente: uma importação que não indica nenhum formato lê um ficheiro desses como JSON, e como YAML, para experimentar ambos, seja qual for o importador a que se destina, através desses mesmos analisadores — o compilador inclui ambos, pelo que nada é obtido para nenhum deles. Um ficheiro que contenha um comentário ou uma vírgula final não é analisado como JSON, pelo que nenhuma assinatura que leia JSON o reconhece; as assinaturas do importador CrewAI para `crew.jsonc`, `agents/<name>.jsonc` e as respetivas variantes `.json`, e a do importador MCP para `.vscode/mcp.json`, leem JSON com comentários, através do analisador que o compilador inclui para essa sintaxe onde o catálogo não sirva nenhum."
+  },
   "078645fdf8480e83": {
     "at": "2026-11-22T17:34:49.610Z",
     "job": "session-0001-20261122173449",
@@ -29301,6 +29312,17 @@
     "srcHash": "28fa46bbd5ac7eab",
     "status": "machine",
     "text": "Uma entidade, com o local de onde foi lida. Um documento do espaço de trabalho reporta o seu caminho relativo ao espaço de trabalho; uma entidade resolvida a partir dos diretórios de catálogo configurados reporta um caminho vazio, porque o único caminho que tem nada significaria para um cliente. A origem diz qual dos dois casos é, em vez de deixar que um caminho vazio seja lido como um campo que ninguém preencheu."
+  },
+  "28fefcd538da9e6b": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "04847d1f0d7d0c0a",
+      "reviewed": false
+    },
+    "srcHash": "28fefcd538da9e6b",
+    "status": "machine",
+    "text": "Um filho fora do diretório importado, ou num URL como um endereço S3, não é lido: a importação nunca abre um ficheiro fora do diretório que lhe foi dado e nunca obtém nenhum. Emite um aviso, nomeando o recurso, o motivo e os nomes sob os quais um template é lido, e esboça o recurso de stack tal como está escrito, transportando cada saída desse template que o template lê como o texto que o CloudFormation avalia quando o stack é implementado:"
   },
   "29004b9be38c24db": {
     "at": "2026-11-03T20:08:31.409Z",
@@ -63604,6 +63626,17 @@
     "status": "machine",
     "text": "Anotações declaradas pelo autor. A mesma postura de metadados opacos das etiquetas."
   },
+  "59942b0162fbb39e": {
+    "at": "2026-11-27T14:12:50.588Z",
+    "job": "session-0002-20261127141250",
+    "revision": {
+      "from": "878785b8188a3f4b",
+      "reviewed": false
+    },
+    "srcHash": "59942b0162fbb39e",
+    "status": "machine",
+    "text": "**Modelos CloudFormation** — uma fonte que é analisada como YAML ou JSON e contém um texto em `AWSTemplateFormatVersion`, ou um objeto em `Resources` e algo em `Transform`: com qualquer nome quando é importada isoladamente e, num diretório, com o nome `template.yaml`, `template.yml` ou `template.json`, como o AWS SAM nomeia o modelo de um projeto, ou com um nome que termina em `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` ou `.cfn.json`; ou um ficheiro de parâmetros com o nome `parameters.json` ou `params.json`, ou com um nome que termina em `.parameters.json`, `-parameters.json`, `.params.json` ou `-params.json`, que é analisado como JSON numa lista cuja primeira entrada é um objeto com um texto em `ParameterKey`. Um ficheiro de parâmetros de texto `Key=Value` ou de um objeto em `Parameters` não é reconhecido isoladamente, uma vez que ficheiros JSON de outros tipos, como os ficheiros de dados de um pacote JavaScript, também contêm uma lista de textos ou um objeto em `Parameters`: com um desses nomes ao lado de um modelo, um diretório é reconhecido pelo modelo e o importador lê o ficheiro de parâmetros. Um modelo sem linha de versão nem `Transform` é importado indicando `--format cloudformation`."
+  },
   "5997c0c8216af79e": {
     "at": "2026-10-30T04:51:07.986Z",
     "job": "session-0056-20261030045107",
@@ -67946,6 +67979,17 @@
     "srcHash": "5fccc0fda5850f2b",
     "status": "machine",
     "text": "`aggregate.yaml` — uma instância por agente, cada uma ligada ao modelo que nomeia, com a chave que apresenta declarada na ligação, e o modelo, abrindo com comentários que indicam o que foi lido e o que não foi:"
+  },
+  "5fd14d7b7bdb6cbf": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "f1a926cf7e8635b0",
+      "reviewed": false
+    },
+    "srcHash": "5fd14d7b7bdb6cbf",
+    "status": "machine",
+    "text": "Um modelo sob a transformação SAM é lido como essa transformação o lê, mantendo cada recurso sem servidor o seu tipo. Os `Globals` que o modelo declara são fundidos em cada recurso do tipo que nomeiam, como a transformação os funde, antes de qualquer dos seus valores ser lido, e só o são as propriedades que a transformação lê de `Globals`. Um evento de uma função sem servidor ou de uma máquina de estados, e um conector, seja um `AWS::Serverless::Connector` ou um escrito sob os `Connectors` de um recurso, é lido como uma dependência: da função relativamente ao recurso cujas mensagens ou registos a invocam, da API por onde passa um evento relativamente à função, e da origem de um conector relativamente aos seus destinos. Cada um é deixado fora do rascunho e comunicado sob `resource-not-carried`, nomeando o que o SAM escreve para ele quando a pilha é implementada, uma vez que nenhuma instância do rascunho o escreve; um evento que não nomeia nenhuma API indica que o SAM cria uma própria. Uma função mapeada não aceita `AutoPublishAlias`, `DeploymentPreference`, `Policies`, `InlineCode` e `CodeUri`: cada um é comunicado como `value-not-carried`, nomeando o que o SAM escreve para ele e a correção. Uma função mapeada que não escreve nem `Role` nem `Policies` é executada sob um papel de execução que o SAM escreve para ela, ao passo que a Recipe da função aceita um papel existente, pelo que é comunicada como `value-not-carried` na função, nomeando `infra.overrides.Role`, que a Release define como o ARN do papel sob o qual a função é executada. Qualquer outra propriedade que um recurso sem servidor escreve, ou obtém de `Globals`, é mantida. Uma função cujo código é um pacote `.zip` é elaborada sem ele, avisando a importação com `value-not-carried` e ficando a dever a imagem de contentor que a Recipe da função executa, como o passo a passo mostra."
   },
   "5fd4e32eb59b8212": {
     "at": "2026-10-30T09:04:49.650Z",
@@ -88898,6 +88942,13 @@
     "status": "machine",
     "text": "O autor do plugin."
   },
+  "7d26a091fa57c4f0": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "7d26a091fa57c4f0",
+    "status": "machine",
+    "text": "Cada template assim nomeado abaixo do diretório é entregue ao importador, e a raiz é aquele que nenhum outro template nomeia. Dois templates que nenhum outro nomeia não têm uma raiz única; a importação para, nomeia ambos e a definição que escolhe um:"
+  },
   "7d26f45aa2e33e51": {
     "at": "2026-11-03T15:47:38.665Z",
     "job": "session-0124-20261103154738",
@@ -97344,6 +97395,17 @@
     "srcHash": "892832a19aa85445",
     "status": "machine",
     "text": "O que a guarda faz"
+  },
+  "892a0c56da013ea6": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "dbba6a7eefedfb87",
+      "reviewed": false
+    },
+    "srcHash": "892a0c56da013ea6",
+    "status": "machine",
+    "text": "Um projeto SAM mantém o seu template em `template.yaml`, um dos nomes sob os quais a importação lê os templates de um diretório, e um ficheiro de parâmetros ao lado é lido quando se chama `parameters.json` ou um dos outros nomes que [Stacks aninhados](#nested-stacks) lista; o código do projeto, `samconfig.toml` e qualquer outro ficheiro nunca são entregues ao importador. Depois de `sam build`, o projeto contém também `.aws-sam/build/template.yaml`, o template que o SAM reescreveu para o código que compilou. Importar a pasta do projeto lê ambos e, como nenhum nomeia o outro, a importação para e nomeia ambos:"
   },
   "892c62a4f6e85fe8": {
     "at": "2026-10-22T17:00:43.822Z",
@@ -109964,6 +110026,17 @@
     "status": "machine",
     "text": "Ajustes de rigor por regra."
   },
+  "9aee488588d3da0f": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "9fe47c2bde08dd0e",
+      "reviewed": false
+    },
+    "srcHash": "9aee488588d3da0f",
+    "status": "machine",
+    "text": "Um modelo é um ficheiro YAML ou JSON que declara `AWSTemplateFormatVersion` como texto, ou contém `Resources` ao lado de um `Transform`, ou que um modelo lido pela importação liga através de um caminho local, pelo que o modelo de uma pilha aninhada não necessita de linha de versão. Um diretório é lido através dos ficheiros que são nomeados mais abaixo como modelos de um projeto e o seu ficheiro de parâmetros. O importador lê um modelo como o CloudFormation o faz, através do leitor de modelos com que o fornecedor `cloudformation` lê um modelo baseado em fonte: YAML com as suas formas curtas, ou JSON, para a forma longa, pelo que nenhum valor de um modelo provém do analisador do seu catálogo e uma importação não necessita de nenhum. Um ficheiro de parâmetros é lido através do analisador que serve `parse:json`, o que o seu catálogo serve, onde serve um, e caso contrário o analisador que o compilador transporta, em qualquer das formas que a AWS CLI lê de um ficheiro: uma lista de objetos que contêm `ParameterKey` e `ParameterValue`, uma lista de texto `Key=Value`, que só é um ficheiro de parâmetros quando uma das suas chaves é um parâmetro que o modelo raiz declara, ou um objeto que contém um objeto `Parameters` com cada valor sob o seu nome. A importação não lê nenhuma conta de nuvem e não obtém nada: um valor que a pilha só conhece quando é implementada é transportado como o texto que o CloudFormation avalia nessa altura."
+  },
   "9aeed85410c77375": {
     "at": "2026-10-23T01:53:07.004Z",
     "job": "session-0059-20261023015307",
@@ -111739,6 +111812,13 @@
     "srcHash": "9d54a937e68de50b",
     "status": "machine",
     "text": "**O tipo é lido do documento, nunca fornecido por quem chama.** Um chamador que indicasse o tipo poderia indicar o errado, e o resultado seria então verificado em relação a um esquema segundo o qual o documento não está escrito — o que admitiria exatamente a edição que esta verificação existe para recusar."
+  },
+  "9d5a6988a0a734ed": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "srcHash": "9d5a6988a0a734ed",
+    "status": "machine",
+    "text": "As assinaturas reconhecem um modelo por `AWSTemplateFormatVersion` escrito como texto, ou por `Resources` e `Transform`, lidos como YAML ou JSON: um ficheiro importado isoladamente, qualquer que seja o seu nome, e um ficheiro de um diretório chamado `template.yaml`, `template.yml` ou `template.json`, os nomes que o AWS SAM dá ao modelo de um projeto, ou com um nome terminado em `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` ou `.cfn.json`. Reconhecem um ficheiro de parâmetros por uma lista de objetos `ParameterKey` num ficheiro JSON chamado `parameters.json` ou `params.json`, ou com um nome terminado em `.parameters.json`, `-parameters.json`, `.params.json` ou `-params.json`. Um ficheiro de parâmetros de texto `Key=Value` ou de um objeto em `Parameters` não é reconhecido isoladamente, pois ficheiros JSON de outros tipos também contêm uma lista de texto ou um objeto em `Parameters`; o importador lê-o quando se encontra sob um desses nomes ao lado de um modelo, num diretório em que o modelo é reconhecido. Um modelo sem linha de versão nem `Transform` é importado indicando `--format cloudformation`."
   },
   "9d5f5289ae015f20": {
     "at": "2026-10-23T02:44:41.029Z",
@@ -134611,6 +134691,17 @@
     "status": "machine",
     "text": "O caminho é verificado tal como foi avaliado, pelo que é o resultado de um template que é julgado, e não o texto escrito. A mensagem nomeia o campo de onde vem a falha — `directory:` onde o diretório sozinho já sai da raiz de saída ou onde nenhum subdiretório lhe é unido, e `subDirectory:` nos restantes casos — juntamente com o valor para o qual esse campo foi avaliado e o caminho que produziu."
   },
+  "bc6a4f8bc980b35b": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "dd6ed332fe2ff9a9",
+      "reviewed": false
+    },
+    "srcHash": "bc6a4f8bc980b35b",
+    "status": "machine",
+    "text": "Um recurso do tipo `AWS::CloudFormation::Stack` cujo `TemplateURL` é um caminho relativo, e uma `AWS::Serverless::Application` cujo `Location` o é, implementa um modelo do diretório importado, e o importador lê-o como os recursos desse modelo, pelo que o rascunho os implementa como uma só pilha. Cada um é um recurso do Aggregate cujo ID lógico é o do recurso que implementa antes do seu próprio, pelo que `OrdersDb` de uma pilha `Database` é a instância `database-orders-db`; os seus parâmetros leem os valores que o recurso que implementa lhes dá, e uma saída do modelo é lida onde estão as saídas do recurso que implementa. O próprio recurso que implementa não é elaborado como instância. Uma ligação só é seguida dentro do diretório importado: um modelo ligado por um URL, por um caminho que sai do diretório, por um valor que o modelo calcula ou por um caminho que não nomeia nenhum modelo entregue à importação (um ficheiro com nome diferente daqueles com que os modelos de um diretório são lidos não conta entre eles), e uma aplicação localizada pelo seu ID, não são lidos, a importação avisa com `linked-source-not-read` nomeando o recurso, o motivo e os nomes com que um modelo é lido, e o recurso é elaborado como um recurso à parte, sendo cada saída do modelo que lê transportada como o texto que o CloudFormation avalia quando a pilha é implementada. Um modelo aninhado que implementa outros é lido da mesma forma; um que liga um modelo já a ser implementado acima dele, diretamente ou através de outros, não é lido de novo, e a importação avisa com `linked-source-not-read`, elaborando esse recurso tal como está escrito. As pilhas aninhadas de uma importação implementam no máximo 10000 recursos que ela lê, e uma pilha para além desse limite é elaborada tal como está escrita sob `resource-not-carried`."
+  },
   "bc6febe4890e319d": {
     "at": "2026-10-22T17:52:18.428Z",
     "job": "session-0049-20261022175218",
@@ -134892,6 +134983,17 @@
     "srcHash": "bcd3aaefa515d998",
     "status": "machine",
     "text": "Mensagem emitida. A condição vem primeiro, depois o valor e a conexão pela qual chegou:"
+  },
+  "bcd4f87a75a61ed5": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "4dbbdc5e1066c698",
+      "reviewed": false
+    },
+    "srcHash": "bcd4f87a75a61ed5",
+    "status": "machine",
+    "text": "Um filho dentro do diretório com outro nome, por exemplo `shared/database.yaml`, também não é entregue ao importador, e o aviso di-lo: o template está ligado por um caminho que não nomeia nenhum template que a importação detém. Coloque o filho dentro do diretório importado com um desses nomes, com o `TemplateURL` a nomeá-lo, e a importação seguinte lê-o."
   },
   "bcd573ba7e040314": {
     "at": "2026-11-03T06:09:04.816Z",
@@ -139388,6 +139490,17 @@
     "srcHash": "c2e06981fc5ea693",
     "status": "machine",
     "text": "Que tipo de elemento é, para que um cliente lhe possa escolher um ícone."
+  },
+  "c2e1b557feefc89e": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "66dd8e6d8be61c34",
+      "reviewed": false
+    },
+    "srcHash": "c2e1b557feefc89e",
+    "status": "machine",
+    "text": "Com `root` definido como o pai, a importação lê `app/template.yaml` e os filhos que os seus `TemplateURL` nomeiam, e deixa de fora o outro candidato. Nomeia cada parte que leu e cada uma que não leu, no cabeçalho do Aggregate:"
   },
   "c2e59be4630f928d": {
     "at": "2026-11-04T01:50:23.893Z",
@@ -162995,6 +163108,17 @@
     "status": "machine",
     "text": "O número de uma porta de serviço e a porta de contentor que ela indica são dois números, tal como o `port` e o `targetPort` de um Service Kubernetes: o helm escreve o número da entrada como o `port` do Service e aponta para a porta de contentor pelo seu nome, e o compose publica o número da entrada no host sobre o número da porta de contentor. Quando os dois números são iguais, o compose escreve esse número em ambos os lados."
   },
+  "e28122e5954b35dd": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "e0d78cba87f64582",
+      "reviewed": false
+    },
+    "srcHash": "e28122e5954b35dd",
+    "status": "machine",
+    "text": "O diretório que se importa é, por isso, o antepassado comum do pai e de cada filho que os seus `TemplateURL` nomeiam. Um template a que o pai chega por `../shared/database.template.yaml` fica ao lado da pasta do pai, pelo que à importação é dada a pasta que contém ambos."
+  },
   "e282873bb2a90d91": {
     "at": "2026-10-22T22:12:52.746Z",
     "job": "session-0051-20261022221252",
@@ -170292,6 +170416,17 @@
     "status": "machine",
     "text": "depois de a stack estar em execução, o modelo descarregado copiado com o nome de modelo indicado pelo modelo OpenAI do build, `gpt-4o-mini` em ambas as execuções: `docker compose -p <name> -f dist/compose/docker-compose.yaml exec local-model ollama cp qwen2.5:0.5b gpt-4o-mini`."
   },
+  "ecd518e139d0bdc5": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "031ce08e89b64bab",
+      "reviewed": false
+    },
+    "srcHash": "ecd518e139d0bdc5",
+    "status": "machine",
+    "text": "Ao importador são entregues os ficheiros de um diretório que esses nomes selecionam, a qualquer profundidade, e nenhum outro: o ficheiro de respostas de uma importação, a configuração de outra ferramenta e um modelo ou ficheiro de parâmetros com outro nome nunca chegam até ele. Uma importação que não indica formato lê, para reconhecer o diretório, os ficheiros que os padrões de todos os importadores selecionam, incluindo cada ficheiro `*.json` para os importadores de Azure Resource Manager e de esquemas de recursos; uma que indica `--format cloudformation` não executa qualquer reconhecimento e, dos ficheiros do diretório, lê como fonte apenas os que os nomes selecionam. Um modelo com outro nome é importado indicando o ficheiro, ou é lido num diretório depois de renomeado para um desses nomes, juntamente com o `TemplateURL` ou o `Location` que o referencia. Um ficheiro que esses nomes selecionam e que não é nem modelo nem ficheiro de parâmetros é nomeado entre as fontes não lidas. Quando um diretório contém vários ficheiros de parâmetros, nenhum é lido e a importação avisa com `parameter-files-not-read`."
+  },
   "ecd77629f74a8565": {
     "at": "2026-11-02T23:50:30.937Z",
     "job": "session-0021-20261102235030",
@@ -174374,6 +174509,13 @@
     "srcHash": "f2606f90e7ad49aa",
     "status": "machine",
     "text": "**Através dos próprios fluxos do processo**, o cliente lançou o servidor na sua máquina, pelo que uma chamada é o utilizador a escrever na linha de comandos: um argumento de caminho pode ser absoluto e pode estar fora do espaço de trabalho, uma chamada pode nomear o seu próprio `workspace_root` e os seus próprios `catalog_dirs`, e as ferramentas que executam um comando `aggrega` num processo separado são oferecidas. Só o caminho que uma chamada nomeia é respeitado tal como nomeado. O que a operação depois lê e escreve por conta própria é retido tal como num terminal: uma listagem não lê através de uma ligação que conduz para fora, uma referência que um documento escreve não sai do espaço de trabalho, e uma escrita não passa por um diretório de saída ou de cache ligado. O conteúdo do espaço de trabalho pode orientar o que um assistente pede, pelo que, num anfitrião em que estas ferramentas são o seu único acesso aos seus ficheiros, um documento num espaço de trabalho que clonou pode ainda assim levá-lo a nomear um caminho fora do espaço de trabalho e a lê-lo ou escrevê-lo; [o que um assistente pode fazer sem lhe perguntar primeiro](aggrega-mcp.md#what-an-assistant-can-do-without-asking-you-first) é onde define quanto faz sem ser solicitado."
+  },
+  "f262f26f2007e8d2": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "f262f26f2007e8d2",
+    "status": "machine",
+    "text": "A importação lê um diretório através dos ficheiros nomeados como se nomeiam os templates de um projeto: `template.yaml`, `template.yml` e `template.json`, os nomes que o AWS SAM dá a um template, e um nome terminado em `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` ou `.cfn.json`, a qualquer profundidade; e através de um ficheiro de parâmetros chamado `parameters.json` ou `params.json`, ou com um nome terminado em `.parameters.json`, `-parameters.json`, `.params.json` ou `-params.json`. Nenhum outro ficheiro do diretório é entregue ao importador, pelo que o pai aqui está em `app/template.yaml` e o filho em `shared/database.template.yaml`. Uma importação que não indica nenhum formato continua a ler os ficheiros pelos quais os outros importadores reconhecem um diretório, entre eles cada ficheiro `*.json`; indicar `--format cloudformation` ignora esse reconhecimento. Um template com outro nome importa-se indicando o ficheiro, o que lê apenas esse template, ou lê-se com o seu diretório depois de renomeado para um desses nomes, com cada `TemplateURL` a nomeá-lo."
   },
   "f2633d722bae2767": {
     "at": "2026-11-04T06:30:18.186Z",
@@ -182395,6 +182537,13 @@
     "srcHash": "fcde81874e8c53e8",
     "status": "machine",
     "text": "Instale-a para os assistentes do computador, em todos os projetos:"
+  },
+  "fce2d3e9fddde41c": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "fce2d3e9fddde41c",
+    "status": "machine",
+    "text": "**O papel de uma função.** Uma função SAM que não escreve nem `Role` nem `Policies` é executada com um papel de execução que o SAM escreve para ela, enquanto a Recipe da função recebe um papel existente, pelo que a importação avisa `value-not-carried` na função, nomeando `infra.overrides.Role`, que se define na Release com o ARN do papel com que a função é executada."
   },
   "fce463720e7c126a": {
     "at": "2026-11-03T13:44:11.193Z",

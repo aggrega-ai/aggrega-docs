@@ -6048,6 +6048,17 @@
     "status": "machine",
     "text": "**카탈로그가 자체 메타데이터에 기록하는 무엇이든 기준으로 제한.** 검토 상태, 데이터 상주 위치, 소유권을 Feature 엔터티의 어노테이션으로 관리하는 환경은 모든 첨부에 이를 요구할 수 있습니다. Aggrega가 전혀 모르는 어노테이션을 키로 하는 규칙도 Aggrega가 제공하는 키를 기준으로 한 규칙과 똑같이 동작합니다. 어노테이션이 작성된 그대로 도착하기 때문입니다. 이는 또한 이제 Feature와 Component가 각자의 엔터티가 선언한 카탈로그 메타데이터에 따라 같은 기준으로 판단된다는 뜻입니다."
   },
+  "0785ec78a1f14453": {
+    "at": "2026-11-27T14:12:58.516Z",
+    "job": "session-0003-20261127141258",
+    "revision": {
+      "from": "6c6a46deeafb0c80",
+      "reviewed": false
+    },
+    "srcHash": "0785ec78a1f14453",
+    "status": "machine",
+    "text": "이 중 두 가지와 일치하는 소스는 두 형식을 모두 지명하며 거부되고, `--format`으로 그중 하나를 지정하면 가져올 수 있습니다. Langflow, Flowise, n8n, LangGraph 및 리소스 스키마 임포터는 소스를 `parse:json`을 제공하는 파서로 읽고, MCP 임포터는 서버를 `servers` 아래에 나열하는 구성을 `parse:jsonc`를 제공하는 파서로, 그 밖의 모든 소스를 `parse:json`을 제공하는 파서로 읽으며, Compose, Dify, Google ADK, Agent Framework 임포터는 `parse:yaml`을 제공하는 파서로 읽고, CrewAI 임포터는 클래식 프로젝트의 파일을 `parse:yaml`을 제공하는 파서로, 그 밖의 파일을 `parse:jsonc`를 제공하는 파서로 읽습니다. 이 파서는 작업 공간의 카탈로그가 제공하는 경우 그 파서이고, 그렇지 않으면 컴파일러 자체가 해당 구문용으로 내장한 파서입니다([Embedded plugins](embedded-plugins.md) 참조). 따라서 이들 중 어느 것을 통한 가져오기든 카탈로그에 파서가 필요하지 않으며, 파서를 위해 아무것도 가져오지 않습니다. 카탈로그가 파서를 제공하면 그 파서가 사용되고, 컴파일러의 파서는 관여하지 않습니다. Langflow, Flowise, n8n, Dify, Agent Framework 임포터는 파일 패턴을 선언하지 않으므로 각각 하나의 파일을 읽으며, 이들 중 어느 것을 통한 디렉터리 가져오기는 거부됩니다. MCP 임포터는 네 가지 클라이언트 파일 이름을 선언하므로 디렉터리는 그 안에 있는 클라이언트 구성을 통해 읽힙니다. Compose 임포터는 여덟 가지 Compose 파일 이름을 선언하므로 디렉터리는 그 안에 있는 Compose 파일을 통해 읽힙니다. CrewAI 임포터는 프로젝트 선언의 여섯 가지 이름을 선언하므로 프로젝트 디렉터리는 그 선언만을 통해 읽히고 그 밖의 것은 읽히지 않습니다. LangGraph 임포터는 `langgraph.json`을 선언하므로 애플리케이션 디렉터리는 그 구성만을 통해 읽히며, 코드나 환경 파일은 절대 읽히지 않습니다. Google ADK 임포터는 `root_agent.yaml`을 선언하므로 애플리케이션 디렉터리는 그 루트 구성만을 통해 읽히며 — 하위 에이전트가 지정하는 구성은 첨부의 `with.sources`를 통해서만 임포터에 전달됩니다 — 코드나 환경 파일은 절대 읽히지 않습니다. 리소스 스키마 임포터는 `*.json`을, Azure의 경우 `types.json`을 선언하므로 디렉터리는 그 패턴에 해당하는 파일을 어느 깊이에 있든 모두 통해 읽히고 그 밖의 파일은 읽히지 않습니다. ARM 임포터도 `*.json`을 선언하고 각 파일을 `parse:jsonc`를 제공하는 파서로 읽으며, 디렉터리의 파일 중 템플릿도 파라미터 파일도 아닌 것은 읽지 않은 소스로 이름이 나열됩니다. CloudFormation 임포터는 위에 나온 프로젝트의 템플릿과 파라미터 파일의 이름을 선언하므로 디렉터리에서는 그 파일만 어느 깊이에 있든 전달받고 그 밖의 파일은 전달받지 않으며, 각 템플릿을 자체 내장한 템플릿 리더로, 파라미터 파일을 `parse:json`을 제공하는 파서로 읽고, 그중 템플릿도 파라미터 파일도 아닌 파일은 읽지 않은 소스로 이름이 나열됩니다. 파일을 지정하지 않는 시그니처 — Langflow, Flowise, n8n 임포터의 시그니처, 레지스트리 서버 설명에 대한 MCP 임포터의 시그니처, 스키마를 지정하는 구성에 대한 LangGraph 임포터의 시그니처, Dify 임포터의 시그니처, Agent Framework 임포터의 시그니처, 템플릿에 대한 CloudFormation 임포터의 시그니처 — 는 단독으로 가져오는 모든 파일에 적용됩니다. 형식을 지정하지 않은 가져오기는 그러한 파일을 어떤 임포터를 위한 것이든 시험 삼아 JSON으로, 그리고 YAML로 같은 파서를 통해 읽습니다 — 컴파일러가 둘 다 내장하므로 어느 쪽을 위해서도 아무것도 가져오지 않습니다. 주석이나 후행 쉼표가 있는 파일은 JSON으로 파싱되지 않으므로 JSON을 읽는 어떤 시그니처도 이를 인식하지 않습니다. CrewAI 임포터의 `crew.jsonc`, `agents/<name>.jsonc` 및 그 `.json` 표기에 대한 시그니처와 MCP 임포터의 `.vscode/mcp.json`에 대한 시그니처는 주석이 있는 JSON을 읽으며, 카탈로그가 파서를 제공하지 않는 경우 컴파일러가 해당 구문용으로 내장한 파서를 통해 읽습니다."
+  },
   "078645fdf8480e83": {
     "at": "2026-11-22T17:34:55.301Z",
     "job": "session-0004-20261122173455",
@@ -31867,6 +31878,17 @@
     "srcHash": "28fa46bbd5ac7eab",
     "status": "machine",
     "text": "하나의 엔터티와 그것을 읽어 온 위치입니다. 워크스페이스 문서는 워크스페이스 상대 경로를 보고하고, 구성된 카탈로그 디렉터리에서 해석된 엔터티는 빈 경로를 보고합니다. 그 엔터티가 가진 유일한 경로는 클라이언트에게 아무 의미가 없기 때문입니다. 출처는 둘 중 어느 쪽인지를 알려 주므로, 빈 경로가 아무도 채우지 않은 필드로 읽히지 않습니다."
+  },
+  "28fefcd538da9e6b": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "04847d1f0d7d0c0a",
+      "reviewed": false
+    },
+    "srcHash": "28fefcd538da9e6b",
+    "status": "machine",
+    "text": "가져온 디렉터리 밖에 있거나 S3 주소 같은 URL에 있는 하위 템플릿은 읽지 않습니다. 가져오기는 지정된 디렉터리 밖의 파일을 절대 열지 않으며 가져오지도 않습니다. 리소스, 이유, 템플릿을 읽는 이름을 지목하여 경고하고, 스택 리소스를 작성된 그대로 초안으로 작성하며, 템플릿이 읽는 그 템플릿의 각 출력을 스택이 배포될 때 CloudFormation이 평가하는 텍스트로 담습니다:"
   },
   "29004b9be38c24db": {
     "at": "2026-10-22T04:43:27.484470+00:00",
@@ -69049,6 +69071,17 @@
     "status": "machine",
     "text": "작성자가 선언한 어노테이션입니다. 레이블과 마찬가지로 불투명한 메타데이터로 취급됩니다."
   },
+  "59942b0162fbb39e": {
+    "at": "2026-11-27T14:12:50.588Z",
+    "job": "session-0002-20261127141250",
+    "revision": {
+      "from": "878785b8188a3f4b",
+      "reviewed": false
+    },
+    "srcHash": "59942b0162fbb39e",
+    "status": "machine",
+    "text": "**CloudFormation 템플릿** — YAML 또는 JSON으로 파싱되며 `AWSTemplateFormatVersion`에 텍스트가 있거나, `Resources`에 객체가 있고 `Transform`에 무언가가 있는 소스입니다. 단독으로 가져올 때는 이름을 가리지 않고, 디렉터리에서는 AWS SAM이 프로젝트의 템플릿에 붙이는 이름인 `template.yaml`, `template.yml`, `template.json`, 또는 `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml`, `.cfn.json`으로 끝나는 이름이어야 합니다. 또는 이름이 `parameters.json` 또는 `params.json`이거나 `.parameters.json`, `-parameters.json`, `.params.json`, `-params.json`으로 끝나는 파라미터 파일로서, JSON으로 파싱했을 때 첫 번째 항목이 `ParameterKey`에 텍스트를 가진 객체인 목록이 되는 것입니다. `Key=Value` 텍스트로 된 파라미터 파일이나 `Parameters`에 객체가 있는 파라미터 파일은 단독으로는 인식되지 않습니다. JavaScript 패키지의 데이터 파일처럼 다른 종류의 JSON 파일도 텍스트 목록이나 `Parameters`에 객체를 담고 있기 때문입니다. 이러한 이름 중 하나로 템플릿 옆에 있으면 디렉터리는 템플릿으로 인식되고 임포터가 파라미터 파일을 읽습니다. 버전 줄도 `Transform`도 없는 템플릿은 `--format cloudformation`을 지정하여 가져옵니다."
+  },
   "5997c0c8216af79e": {
     "at": "2026-10-29T17:38:23.610Z",
     "job": "session-0002-20261029173823",
@@ -73813,6 +73846,17 @@
     "srcHash": "5fccc0fda5850f2b",
     "status": "machine",
     "text": "`aggregate.yaml` — 에이전트마다 인스턴스 하나(각각 지정한 모델에 연결되며, 제시하는 키가 연결에 선언됨)와 그 모델이 있으며, 무엇을 읽었고 무엇을 읽지 않았는지 알려 주는 주석으로 시작합니다:"
+  },
+  "5fd14d7b7bdb6cbf": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "f1a926cf7e8635b0",
+      "reviewed": false
+    },
+    "srcHash": "5fd14d7b7bdb6cbf",
+    "status": "machine",
+    "text": "SAM 변환 아래의 템플릿은 그 변환이 읽는 방식 그대로 읽으며, 각 서버리스 리소스는 자신의 유형을 유지합니다. 템플릿이 선언하는 `Globals`는 그것이 지정하는 유형의 각 리소스에, 변환이 병합하는 방식 그대로, 그 값을 읽기 전에 병합되며, 병합되는 것은 변환이 `Globals`에서 읽는 속성뿐입니다. 서버리스 함수 또는 상태 머신의 이벤트와 커넥터(`AWS::Serverless::Connector`이든 리소스의 `Connectors` 아래에 쓴 것이든)는 의존 관계로 읽습니다. 즉 함수는 자신을 호출하는 메시지나 레코드의 리소스에 의존하고, 이벤트가 거쳐 가는 API는 함수에 의존하며, 커넥터의 소스는 그 대상에 의존합니다. 각각은 초안에서 제외되고 `resource-not-carried`로 보고되며, 스택이 배포될 때 SAM이 그것을 위해 쓰는 것이 언급됩니다. 초안의 어떤 인스턴스도 그것을 쓰지 않기 때문입니다. API를 지정하지 않은 이벤트는 SAM이 자체 API를 만든다는 뜻입니다. 매핑된 함수는 `AutoPublishAlias`, `DeploymentPreference`, `Policies`, `InlineCode`, `CodeUri`를 받지 않습니다. 각각은 `value-not-carried`로 보고되며, SAM이 그것을 위해 쓰는 것과 해결 방법이 언급됩니다. `Role`도 `Policies`도 쓰지 않는 매핑된 함수는 SAM이 그 함수를 위해 쓰는 실행 역할 아래에서 실행되지만, 함수의 Recipe는 기존 역할을 받으므로, 함수에서 `value-not-carried`로 보고되며 `infra.overrides.Role`이 언급됩니다. Release는 이를 함수가 실행되는 역할의 ARN으로 설정합니다. 서버리스 리소스가 쓰거나 `Globals`에서 가져오는 그 밖의 모든 속성은 유지됩니다. 코드가 `.zip` 패키지인 함수는 그것 없이 초안 작성되며, 가져오기는 `value-not-carried` 경고를 내고 함수의 Recipe가 실행하는 컨테이너 이미지를 아직 채워야 할 몫으로 남깁니다. 이는 연습 과정이 보여 주는 대로입니다."
   },
   "5fd4e32eb59b8212": {
     "at": "2026-10-29T22:01:23.699Z",
@@ -96678,6 +96722,13 @@
     "status": "machine",
     "text": "플러그인의 작성자입니다."
   },
+  "7d26a091fa57c4f0": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "7d26a091fa57c4f0",
+    "status": "machine",
+    "text": "디렉터리 아래에서 이렇게 이름이 붙은 모든 템플릿이 importer에 전달되며, 루트는 다른 어떤 템플릿도 지정하지 않는 템플릿입니다. 다른 어떤 템플릿도 지정하지 않는 템플릿이 둘이면 루트가 하나로 정해지지 않으므로, 가져오기는 멈추고 둘을 모두, 그리고 하나를 고르는 설정을 알려 줍니다:"
+  },
   "7d26f45aa2e33e51": {
     "at": "2026-10-22T03:53:00.119047+00:00",
     "job": "msgbatch_013WHPBfgnxTj5isCEqnpB8T",
@@ -105769,6 +105820,17 @@
     "srcHash": "8928abfe062be847",
     "status": "machine",
     "text": "workspaceconfig: `<path>`: `<field-path>`: `<the schema's own objection>`: file failed schema validation (파일이 스키마 검증에 실패했습니다)"
+  },
+  "892a0c56da013ea6": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "dbba6a7eefedfb87",
+      "reviewed": false
+    },
+    "srcHash": "892a0c56da013ea6",
+    "status": "machine",
+    "text": "SAM 프로젝트는 템플릿을 `template.yaml`에 보관합니다. 이는 가져오기가 디렉터리의 템플릿을 읽는 이름 중 하나입니다. 그 옆의 매개변수 파일은 이름이 `parameters.json`이거나 [중첩 스택](#nested-stacks)이 나열하는 다른 이름 중 하나일 때 읽습니다. 프로젝트의 코드, `samconfig.toml`, 그 밖의 모든 파일은 importer에 전달되지 않습니다. `sam build` 이후에는 프로젝트에 `.aws-sam/build/template.yaml`도 있으며, 이는 SAM이 빌드한 코드에 맞게 다시 쓴 템플릿입니다. 프로젝트 폴더를 가져오면 둘을 모두 읽고, 어느 쪽도 다른 쪽을 지정하지 않으므로 가져오기는 멈추고 둘을 모두 알려 줍니다:"
   },
   "892c62a4f6e85fe8": {
     "at": "2026-10-22T01:33:54.654983+00:00",
@@ -119463,6 +119525,17 @@
     "status": "machine",
     "text": "규칙별 엄격도 조절 항목입니다."
   },
+  "9aee488588d3da0f": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "9fe47c2bde08dd0e",
+      "reviewed": false
+    },
+    "srcHash": "9aee488588d3da0f",
+    "status": "machine",
+    "text": "템플릿은 `AWSTemplateFormatVersion`을 텍스트로 기술하거나, `Transform`과 함께 `Resources`를 담고 있거나, 가져오기가 읽는 템플릿이 로컬 경로로 연결하는 YAML 또는 JSON 파일입니다. 따라서 중첩 스택의 템플릿에는 버전 줄이 필요하지 않습니다. 디렉터리는 아래에서 프로젝트의 템플릿과 매개변수 파일로 지정하는 이름의 파일을 통해 읽습니다. 임포터는 CloudFormation이 읽는 방식 그대로 템플릿을 읽습니다. `cloudformation` 프로바이더가 소스 기반 템플릿을 읽을 때 쓰는 템플릿 리더를 거쳐, 줄임 형식이 있는 YAML 또는 JSON을 긴 형식으로 변환하므로, 템플릿의 어떤 값도 카탈로그의 파서에서 나오지 않으며 가져오기에는 파서가 필요하지 않습니다. 매개변수 파일은 `parse:json`을 제공하는 파서(카탈로그가 제공하는 것이 있으면 그것, 없으면 컴파일러가 가진 파서)를 거쳐, AWS CLI가 파일에서 읽는 형식 중 어느 것으로든 읽습니다. 형식은 `ParameterKey`와 `ParameterValue`를 담은 객체 목록, `Key=Value` 텍스트 목록(키 중 하나가 루트 템플릿이 선언한 매개변수일 때만 매개변수 파일입니다), 또는 각 값을 이름별로 담은 `Parameters` 객체를 가진 객체입니다. 가져오기는 클라우드 계정을 읽지 않으며 아무것도 가져오지 않습니다. 스택이 배포될 때 비로소 알게 되는 값은 그때 CloudFormation이 평가하는 텍스트로 전달됩니다."
+  },
   "9aeed85410c77375": {
     "at": "2026-10-22T02:36:32.846651+00:00",
     "job": "msgbatch_01FfT6U4CN67izAFuMsFbtGF",
@@ -121427,6 +121500,13 @@
     "srcHash": "9d54a937e68de50b",
     "status": "machine",
     "text": "**종류는 문서에서 읽으며, 호출자가 제공하지 않습니다.** 호출자가 종류를 지정하면 잘못된 종류를 지정할 수 있고, 그러면 결과는 문서가 따르지 않는 스키마로 검사됩니다. 이는 이 검사가 거부하기 위해 존재하는 바로 그 편집을 허용하게 됩니다."
+  },
+  "9d5a6988a0a734ed": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "srcHash": "9d5a6988a0a734ed",
+    "status": "machine",
+    "text": "시그니처는 텍스트로 쓴 `AWSTemplateFormatVersion` 또는 `Resources`와 `Transform`으로 템플릿을 인식하며, YAML 또는 JSON으로 읽습니다. 대상은 이름과 관계없이 단독으로 가져온 파일, AWS SAM이 프로젝트의 템플릿에 붙이는 이름인 `template.yaml`, `template.yml` 또는 `template.json`이라는 이름의 디렉터리 파일, 그리고 이름이 `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` 또는 `.cfn.json`으로 끝나는 파일입니다. 매개변수 파일은 이름이 `parameters.json` 또는 `params.json`이거나 `.parameters.json`, `-parameters.json`, `.params.json` 또는 `-params.json`으로 끝나는 JSON 파일에서 `ParameterKey` 객체의 목록으로 인식합니다. `Key=Value` 텍스트나 `Parameters`의 객체로 된 매개변수 파일은 단독으로는 인식되지 않습니다. 다른 종류의 JSON 파일도 텍스트 목록이나 `Parameters`의 객체를 가지기 때문입니다. 임포터는 이 파일이 템플릿 옆에서 위 이름 중 하나로 놓여 있을 때, 템플릿이 인식되는 디렉터리에서 읽습니다. 버전 줄도 `Transform`도 없는 템플릿은 `--format cloudformation`을 지정하여 가져옵니다."
   },
   "9d5f5289ae015f20": {
     "at": "2026-10-22T02:36:32.846651+00:00",
@@ -146093,6 +146173,17 @@
     "status": "machine",
     "text": "경로는 평가된 그대로 검사되므로, 작성된 텍스트가 아니라 템플릿의 결과가 판정됩니다. 메시지는 오류의 원인이 된 필드를 지목합니다. 디렉터리만으로 이미 출력 루트를 벗어나거나 하위 디렉터리가 결합되지 않는 경우에는 `directory:`, 그 외에는 `subDirectory:`이며, 해당 필드가 평가된 값과 그로 인해 생성된 경로를 함께 표시합니다."
   },
+  "bc6a4f8bc980b35b": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "dd6ed332fe2ff9a9",
+      "reviewed": false
+    },
+    "srcHash": "bc6a4f8bc980b35b",
+    "status": "machine",
+    "text": "`TemplateURL`이 상대 경로인 `AWS::CloudFormation::Stack` 유형의 리소스와 `Location`이 상대 경로인 `AWS::Serverless::Application`은 가져온 디렉터리의 템플릿을 배포하며, 임포터는 이를 해당 템플릿의 리소스로 읽으므로 초안은 그 리소스들을 하나의 스택으로 배포합니다. 각각은 Aggregate의 리소스이며, 그 논리 ID는 배포하는 리소스의 논리 ID 뒤에 자신의 논리 ID가 오는 형태입니다. 예를 들어 스택 `Database`의 `OrdersDb`는 인스턴스 `database-orders-db`입니다. 그 매개변수는 배포하는 리소스가 주는 값을 읽고, 템플릿의 출력은 배포하는 리소스의 출력이 있는 곳에서 읽습니다. 배포하는 리소스 자체는 인스턴스로 초안 작성되지 않습니다. 링크는 가져온 디렉터리 안에서만 따라갑니다. URL, 디렉터리를 벗어나는 경로, 템플릿이 계산하는 값, 또는 가져오기에 전달된 어떤 템플릿도 가리키지 않는 경로(디렉터리의 템플릿을 읽는 이름과 다른 이름의 파일은 여기에 포함되지 않습니다)로 연결된 템플릿과 ID로 위치를 찾는 애플리케이션은 읽지 않으며, 가져오기는 리소스, 사유, 템플릿을 읽는 이름을 밝히며 `linked-source-not-read` 경고를 내고, 그 리소스는 독립된 리소스로 초안 작성되며, 읽는 템플릿의 각 출력은 스택이 배포될 때 CloudFormation이 평가하는 텍스트로 전달됩니다. 다른 템플릿을 배포하는 중첩 템플릿도 같은 방식으로 읽습니다. 자신보다 위에서 이미 배포 중인 템플릿을 직접 또는 다른 템플릿을 거쳐 연결하는 템플릿은 다시 읽지 않으며, 가져오기는 `linked-source-not-read` 경고를 내고 그 리소스를 쓰여 있는 그대로 초안으로 작성합니다. 가져오기의 중첩 스택이 배포하는 리소스 중 읽는 것은 최대 10000개이며, 그 한도를 넘는 스택은 `resource-not-carried`로 쓰여 있는 그대로 초안 작성됩니다."
+  },
   "bc6febe4890e319d": {
     "at": "2026-10-22T01:39:34.791258+00:00",
     "job": "msgbatch_01NzZHjUiYAJW3BfQRFzEVzQ",
@@ -146385,6 +146476,17 @@
     "srcHash": "bcd3aaefa515d998",
     "status": "machine",
     "text": "출력되는 메시지. 조건이 먼저 나오고, 이어서 값과 그 값이 전달된 연결이 나옵니다:"
+  },
+  "bcd4f87a75a61ed5": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "4dbbdc5e1066c698",
+      "reviewed": false
+    },
+    "srcHash": "bcd4f87a75a61ed5",
+    "status": "machine",
+    "text": "디렉터리 안에 있지만 다른 이름인 하위 템플릿, 예를 들어 `shared/database.yaml`도 importer에 전달되지 않으며, 경고도 그렇게 알립니다. 그 템플릿은 가져오기가 가진 어떤 템플릿도 지정하지 않는 경로로 연결되어 있습니다. 하위 템플릿을 가져오는 디렉터리 안에 이 이름 중 하나로 두고, 그것을 지정하는 `TemplateURL`을 설정하면 다음 가져오기가 읽습니다."
   },
   "bcd573ba7e040314": {
     "at": "2026-10-22T03:06:36.769432+00:00",
@@ -151223,6 +151325,17 @@
     "srcHash": "c2e06981fc5ea693",
     "status": "machine",
     "text": "항목의 종류로, 클라이언트가 아이콘을 선택할 수 있게 합니다."
+  },
+  "c2e1b557feefc89e": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "66dd8e6d8be61c34",
+      "reviewed": false
+    },
+    "srcHash": "c2e1b557feefc89e",
+    "status": "machine",
+    "text": "`root`를 부모로 설정하면 가져오기는 `app/template.yaml`과 그 `TemplateURL`이 지정하는 하위 템플릿을 읽고, 다른 후보는 제외합니다. 읽은 각 부분과 읽지 않은 각 부분을 Aggregate의 헤더에 알려 줍니다:"
   },
   "c2e531af4304674e": {
     "at": "2026-10-22T03:24:54.319294+00:00",
@@ -176858,6 +176971,17 @@
     "status": "machine",
     "text": "서비스 포트의 번호와 그것이 지정하는 컨테이너 포트는 Kubernetes Service의 `port`와 `targetPort`처럼 서로 다른 두 숫자입니다. helm은 항목의 번호를 Service의 `port`로 쓰고 컨테이너 포트를 이름으로 대상 지정하며, compose는 항목의 번호를 호스트에 게시하여 컨테이너 포트의 번호로 연결합니다. 두 숫자가 같으면 compose는 양쪽에 그 숫자를 씁니다."
   },
+  "e28122e5954b35dd": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "e0d78cba87f64582",
+      "reviewed": false
+    },
+    "srcHash": "e28122e5954b35dd",
+    "status": "machine",
+    "text": "따라서 가져오는 디렉터리는 부모와, 부모의 `TemplateURL`이 지정하는 모든 하위 템플릿의 공통 상위 디렉터리입니다. 부모가 `../shared/database.template.yaml`로 가리키는 템플릿은 부모의 폴더 옆에 있으므로, 가져오기에는 둘을 모두 담은 폴더를 지정합니다."
+  },
   "e282873bb2a90d91": {
     "at": "2026-10-22T01:50:22.319444+00:00",
     "job": "msgbatch_01VwQyd4vfmNKqBKVTg2vP5W",
@@ -184779,6 +184903,17 @@
     "status": "machine",
     "text": "스택이 실행된 후, 가져온 모델을 빌드의 OpenAI 모델이 지정하는 모델 이름(두 실행 모두 `gpt-4o-mini`)으로 복사하는 명령: `docker compose -p <name> -f dist/compose/docker-compose.yaml exec local-model ollama cp qwen2.5:0.5b gpt-4o-mini`."
   },
+  "ecd518e139d0bdc5": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "031ce08e89b64bab",
+      "reviewed": false
+    },
+    "srcHash": "ecd518e139d0bdc5",
+    "status": "machine",
+    "text": "임포터에는 이 이름이 선택하는 디렉터리의 파일이 어떤 깊이에서든 전달되며, 그 밖의 파일은 전달되지 않습니다. 가져오기의 답변 파일, 다른 도구의 구성, 다른 이름의 템플릿이나 매개변수 파일은 임포터에 닿지 않습니다. 형식을 지정하지 않은 가져오기는 디렉터리를 인식하기 위해 모든 임포터의 패턴이 선택하는 파일을 읽으며, 여기에는 Azure Resource Manager 및 리소스 스키마 임포터를 위한 모든 `*.json` 파일이 포함됩니다. `--format cloudformation`을 지정한 가져오기는 인식을 수행하지 않으며, 디렉터리의 파일 중 소스로는 이 이름이 선택하는 것만 읽습니다. 다른 이름의 템플릿은 파일을 지정하여 가져오거나, 이 이름 중 하나로 이름을 바꾼 뒤 디렉터리에서 읽습니다. 이때 그 템플릿을 가리키는 `TemplateURL` 또는 `Location`도 함께 바꿉니다. 이 이름이 선택하지만 템플릿도 매개변수 파일도 아닌 파일은 읽지 않은 소스로 이름이 언급됩니다. 디렉터리에 매개변수 파일이 여러 개 있으면 어느 것도 읽지 않으며, 가져오기는 `parameter-files-not-read` 경고를 냅니다."
+  },
   "ecd77629f74a8565": {
     "at": "2026-10-29T22:30:55.845Z",
     "job": "session-0028-20261029223055",
@@ -189134,6 +189269,13 @@
     "srcHash": "f2606f90e7ad49aa",
     "status": "machine",
     "text": "**프로세스 자체의 스트림을 통하는 경우**, 클라이언트가 사용자의 컴퓨터에서 서버를 실행한 것이므로 호출은\n  사용자가 명령줄에 입력하는 것과 같습니다. 경로 인수는 절대 경로일 수 있고 워크스페이스 밖에 있을 수 있으며,\n  호출은 자체 `workspace_root`와 `catalog_dirs`를 지정할 수 있고, 별도 프로세스에서 `aggrega`\n  명령을 실행하는 도구도 제공됩니다. 지정한 그대로 존중되는 것은 호출이 지정한 경로뿐입니다. 그 뒤 작업이\n  스스로 읽고 쓰는 것은 터미널에서와 똑같이 제한됩니다. 목록 조회는 밖으로 나가는 링크를 따라 읽지 않고,\n  문서가 작성한 참조는 워크스페이스를 벗어나지 않으며, 쓰기는 링크된 출력 디렉터리나 캐시 디렉터리를 거치지 않습니다.\n  워크스페이스 내용은 어시스턴트가 요청하는 것을 유도할 수 있으므로, 이 도구가 사용자 파일에 접근하는 유일한 수단인\n  호스트에서도 클론한 워크스페이스의 문서가 어시스턴트로 하여금 워크스페이스 밖의 경로를 지정해 읽거나 쓰게 만들 수 있습니다.\n  [사용자에게 먼저 묻지 않고 어시스턴트가 할 수 있는 일](aggrega-mcp.md#what-an-assistant-can-do-without-asking-you-first)에서\n  어시스턴트가 요청 없이 어디까지 할지 설정합니다."
+  },
+  "f262f26f2007e8d2": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "f262f26f2007e8d2",
+    "status": "machine",
+    "text": "가져오기는 프로젝트의 템플릿에 붙는 이름의 파일을 통해 디렉터리를 읽습니다. 대상은 AWS SAM이 템플릿에 붙이는 이름인 `template.yaml`, `template.yml`, `template.json`, 그리고 임의의 깊이에서 `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml`, `.cfn.json` 중 하나로 끝나는 이름입니다. 또한 `parameters.json` 또는 `params.json`이라는 이름의 매개변수 파일, 혹은 `.parameters.json`, `-parameters.json`, `.params.json`, `-params.json` 중 하나로 끝나는 이름의 매개변수 파일도 읽습니다. 디렉터리의 다른 파일은 importer에 전달되지 않으므로, 여기서 부모는 `app/template.yaml`에, 자식은 `shared/database.template.yaml`에 있습니다. 형식을 지정하지 않은 가져오기도 다른 importer가 디렉터리를 인식하는 데 쓰는 파일을 읽으며, 그 안에는 모든 `*.json` 파일이 포함됩니다. `--format cloudformation`을 지정하면 그 인식은 건너뜁니다. 다른 이름의 템플릿은 파일을 지정해 가져오며, 이 경우 그 템플릿만 읽습니다. 또는 이 이름 중 하나로 이름을 바꾼 뒤, 각 `TemplateURL`이 그 이름을 지정한 상태로 디렉터리와 함께 읽습니다."
   },
   "f2633d722bae2767": {
     "at": "2026-11-01T00:51:57.735Z",
@@ -197738,6 +197880,13 @@
     "srcHash": "fcde81874e8c53e8",
     "status": "machine",
     "text": "컴퓨터에 있는 어시스턴트를 위해 모든 프로젝트에 설치합니다:"
+  },
+  "fce2d3e9fddde41c": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "fce2d3e9fddde41c",
+    "status": "machine",
+    "text": "**함수의 역할.** `Role`도 `Policies`도 쓰지 않는 SAM 함수는 SAM이 그 함수를 위해 작성하는 실행 역할로 실행되는 반면, 함수의 Recipe는 기존 역할을 받으므로, 가져오기는 함수에서 `value-not-carried`를 경고하고 `infra.overrides.Role`을 지목합니다. 이를 Release에서 함수가 실행되는 역할의 ARN으로 설정합니다."
   },
   "fce463720e7c126a": {
     "at": "2026-10-22T23:05:21.167953+00:00",

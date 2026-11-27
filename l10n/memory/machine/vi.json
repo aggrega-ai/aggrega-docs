@@ -6042,6 +6042,17 @@
     "status": "machine",
     "text": "**Đặt cổng kiểm soát dựa trên bất cứ thứ gì danh mục của bạn ghi trong siêu dữ liệu riêng của nó.** Một tổ chức lưu trạng thái xem xét, nơi lưu trú dữ liệu hoặc quyền sở hữu dưới dạng chú thích trên các thực thể Feature của mình có thể yêu cầu chúng ở mọi phần gắn. Một quy tắc dựa trên một chú thích mà Aggrega chưa từng biết đến hoạt động tốt y như một quy tắc dựa trên một khóa mà nó cung cấp, vì các chú thích đến nơi đúng như đã viết — điều đó cũng có nghĩa là một Feature và một Component giờ đây được phán xét trên cùng một nền tảng, mỗi cái theo siêu dữ liệu danh mục mà chính thực thể của nó khai báo."
   },
+  "0785ec78a1f14453": {
+    "at": "2026-11-27T14:12:58.516Z",
+    "job": "session-0003-20261127141258",
+    "revision": {
+      "from": "6c6a46deeafb0c80",
+      "reviewed": false
+    },
+    "srcHash": "0785ec78a1f14453",
+    "status": "machine",
+    "text": "Một nguồn khớp với hai trong số chúng sẽ bị từ chối, nêu tên cả hai định dạng, và được nhập bằng cách nêu tên một định dạng với `--format`. Các trình nhập Langflow, Flowise, n8n, LangGraph và schema tài nguyên đọc nguồn của chúng qua parser phục vụ `parse:json`, trình nhập MCP đọc một cấu hình liệt kê các máy chủ của nó dưới `servers` qua parser phục vụ `parse:jsonc` và mọi nguồn khác qua parser phục vụ `parse:json`, các trình nhập Compose, Dify, Google ADK và Agent Framework qua parser phục vụ `parse:yaml`, và trình nhập CrewAI đọc các tệp của một dự án cổ điển qua parser phục vụ `parse:yaml` và các tệp còn lại qua parser phục vụ `parse:jsonc`: đó là parser mà catalog của workspace của bạn phục vụ, nếu nó phục vụ một parser, và nếu không thì là parser mà chính trình biên dịch mang theo cho cú pháp đó (xem [Plugin nhúng sẵn](embedded-plugins.md)). Vì vậy một lần nhập qua bất kỳ trình nhập nào trong số đó không cần parser nào trong catalog của bạn, và không có gì được tải về cho nó. Một parser mà catalog của bạn có phục vụ là parser được dùng, và parser của trình biên dịch không tham gia. Các trình nhập Langflow, Flowise, n8n, Dify và Agent Framework không khai báo mẫu tệp nào, nên mỗi trình đọc một tệp và việc nhập một thư mục qua bất kỳ trình nào trong số đó đều bị từ chối; trình nhập MCP khai báo bốn tên tệp của client, nên một thư mục được đọc qua các cấu hình client mà nó chứa; trình nhập Compose khai báo tám tên tệp Compose, nên một thư mục được đọc qua các tệp Compose mà nó chứa; trình nhập CrewAI khai báo sáu tên khai báo của một dự án, nên thư mục của một dự án được đọc qua các khai báo của nó và không gì khác; trình nhập LangGraph khai báo `langgraph.json`, nên thư mục của một ứng dụng được đọc chỉ qua cấu hình của nó, và cả mã lẫn tệp môi trường của nó đều không bao giờ được đọc; trình nhập Google ADK khai báo `root_agent.yaml`, nên thư mục của một ứng dụng được đọc chỉ qua cấu hình gốc của nó — các cấu hình mà các sub-agent của nó nêu tên chỉ đến được trình nhập dưới `with.sources` của phần đính kèm của nó — và cả mã lẫn tệp môi trường của nó đều không bao giờ được đọc; các trình nhập schema tài nguyên khai báo `*.json`, và `types.json` cho Azure, nên một thư mục được đọc qua mọi tệp theo mẫu đó mà nó chứa, ở mọi độ sâu, và không tệp nào khác; trình nhập ARM cũng khai báo `*.json`, đọc từng tệp qua parser phục vụ `parse:jsonc`, và một tệp của thư mục không phải template cũng không phải tệp tham số được nêu trong số các nguồn mà nó không đọc; trình nhập CloudFormation khai báo các tên nêu trên của template của một dự án và tệp tham số của nó, nên từ một thư mục nó chỉ được giao những tệp đó, ở mọi độ sâu, và không tệp nào khác, đọc từng template qua trình đọc template mà nó mang theo và một tệp tham số qua parser phục vụ `parse:json`, và nêu tên một tệp trong số đó không phải template cũng không phải tệp tham số trong số các nguồn mà nó không đọc. Một chữ ký không nêu tên tệp nào — của các trình nhập Langflow, Flowise và n8n, của trình nhập MCP cho một mô tả máy chủ registry, của trình nhập LangGraph cho một cấu hình nêu schema của nó, của trình nhập Dify, của trình nhập Agent Framework và của trình nhập CloudFormation cho một template — áp dụng cho mọi tệp được nhập riêng lẻ: một lần nhập không nêu định dạng sẽ đọc một tệp như vậy dưới dạng JSON, và dưới dạng YAML, để thử chúng, bất kể nó dành cho trình nhập nào, qua chính các parser đó — trình biên dịch mang theo cả hai, nên không có gì được tải về cho parser nào. Một tệp chứa chú thích hoặc dấu phẩy thừa ở cuối không phân tích được thành JSON, nên không chữ ký nào đọc JSON nhận ra nó; các chữ ký của trình nhập CrewAI cho `crew.jsonc`, `agents/<name>.jsonc` và các cách viết `.json` của chúng, cùng chữ ký của trình nhập MCP cho `.vscode/mcp.json`, đọc JSON có chú thích, qua parser mà trình biên dịch mang theo cho cú pháp đó khi catalog của bạn không phục vụ parser nào."
+  },
   "078645fdf8480e83": {
     "at": "2026-11-22T17:34:51.914Z",
     "job": "session-0002-20261122173451",
@@ -31839,6 +31850,17 @@
     "srcHash": "28fa46bbd5ac7eab",
     "status": "machine",
     "text": "Một thực thể, cùng với nơi nó được đọc ra. Một tài liệu trong workspace báo cáo đường dẫn tương đối so với workspace; một thực thể được phân giải từ các thư mục catalog đã cấu hình báo cáo một đường dẫn rỗng, vì đường dẫn duy nhất nó có sẽ không có ý nghĩa gì với client. Nguồn gốc cho biết đó là trường hợp nào trong hai trường hợp, thay vì để một đường dẫn rỗng bị hiểu là một trường không ai điền."
+  },
+  "28fefcd538da9e6b": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "04847d1f0d7d0c0a",
+      "reviewed": false
+    },
+    "srcHash": "28fefcd538da9e6b",
+    "status": "machine",
+    "text": "Một template con nằm ngoài thư mục được nhập, hoặc ở một URL như địa chỉ S3, không được đọc: lần nhập không bao giờ mở một tệp nằm ngoài thư mục được giao và không bao giờ tải về tệp nào. Nó đưa ra cảnh báo, nêu tên resource, lý do và các tên mà một template được đọc theo, và soạn nháp resource stack như đã viết, mang mỗi đầu ra của template đó mà template đọc dưới dạng văn bản mà CloudFormation đánh giá khi stack được triển khai:"
   },
   "29004b9be38c24db": {
     "at": "2026-10-22T23:26:42.562574+00:00",
@@ -68955,6 +68977,17 @@
     "status": "machine",
     "text": "Các chú thích do tác giả khai báo. Cùng lập trường siêu dữ liệu không trong suốt như nhãn."
   },
+  "59942b0162fbb39e": {
+    "at": "2026-11-27T14:12:50.588Z",
+    "job": "session-0002-20261127141250",
+    "revision": {
+      "from": "878785b8188a3f4b",
+      "reviewed": false
+    },
+    "srcHash": "59942b0162fbb39e",
+    "status": "machine",
+    "text": "**Mẫu CloudFormation** — một nguồn được phân tích dưới dạng YAML hoặc JSON và mang một văn bản tại `AWSTemplateFormatVersion`, hoặc một đối tượng tại `Resources` và một giá trị nào đó tại `Transform`: dưới tên bất kỳ khi được nhập riêng lẻ, và, trong một thư mục, có tên `template.yaml`, `template.yml` hoặc `template.json`, như AWS SAM đặt tên mẫu của một dự án, hoặc có tên kết thúc bằng `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` hoặc `.cfn.json`; hoặc một tệp tham số có tên `parameters.json` hoặc `params.json`, hoặc có tên kết thúc bằng `.parameters.json`, `-parameters.json`, `.params.json` hoặc `-params.json`, được phân tích dưới dạng JSON thành một danh sách có mục đầu tiên là một đối tượng có văn bản tại `ParameterKey`. Một tệp tham số gồm văn bản `Key=Value` hoặc gồm một đối tượng tại `Parameters` không được nhận ra riêng lẻ, vì các tệp JSON thuộc loại khác, như tệp dữ liệu của một gói JavaScript, cũng chứa một danh sách văn bản hoặc một đối tượng tại `Parameters`: dưới một trong các tên đó bên cạnh một mẫu, một thư mục được nhận ra qua mẫu và trình nhập đọc tệp tham số. Một mẫu không có dòng phiên bản lẫn `Transform` được nhập bằng cách nêu `--format cloudformation`."
+  },
   "5997c0c8216af79e": {
     "at": "2026-10-29T17:38:23.610Z",
     "job": "session-0002-20261029173823",
@@ -73723,6 +73756,17 @@
     "srcHash": "5fccc0fda5850f2b",
     "status": "machine",
     "text": "`aggregate.yaml` — một thể hiện cho mỗi agent, mỗi thể hiện được nối với mô hình mà nó nêu tên, với khóa mà nó xuất trình được khai báo trên kết nối, và chính mô hình đó, mở đầu bằng các chú thích cho biết những gì đã được đọc và những gì không:"
+  },
+  "5fd14d7b7bdb6cbf": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "f1a926cf7e8635b0",
+      "reviewed": false
+    },
+    "srcHash": "5fd14d7b7bdb6cbf",
+    "status": "machine",
+    "text": "Một mẫu dưới phép biến đổi SAM được đọc như phép biến đổi đó đọc, mỗi tài nguyên serverless giữ nguyên kiểu của nó. Các `Globals` mà mẫu khai báo được gộp vào mỗi tài nguyên thuộc kiểu mà chúng nêu, như phép biến đổi gộp chúng, trước khi bất kỳ giá trị nào của nó được đọc, và chỉ các thuộc tính mà phép biến đổi đọc từ `Globals` mới được gộp. Một sự kiện của hàm serverless hoặc máy trạng thái, và một trình kết nối, dù là `AWS::Serverless::Connector` hay một trình kết nối được viết dưới `Connectors` của một tài nguyên, được đọc như một phụ thuộc: của hàm vào tài nguyên có thông điệp hoặc bản ghi gọi nó, của API mà một sự kiện đi qua vào hàm, của nguồn của một trình kết nối vào các đích của nó. Mỗi cái bị bỏ khỏi bản nháp và được báo cáo dưới `resource-not-carried`, nêu tên những gì SAM viết cho nó khi ngăn xếp được triển khai, vì không thể hiện nào của bản nháp viết điều đó; một sự kiện không nêu API cho biết SAM tạo một API của riêng nó. Một hàm đã ánh xạ không nhận `AutoPublishAlias`, `DeploymentPreference`, `Policies`, `InlineCode` và `CodeUri`: mỗi cái được báo cáo là `value-not-carried`, nêu tên những gì SAM viết cho nó và cách khắc phục. Một hàm đã ánh xạ không viết `Role` lẫn `Policies` chạy dưới một vai trò thực thi mà SAM viết cho nó, trong khi Recipe của hàm nhận một vai trò có sẵn, nên nó được báo cáo là `value-not-carried` tại hàm, nêu tên `infra.overrides.Role`, mà Release đặt thành ARN của vai trò mà hàm chạy dưới đó. Mọi thuộc tính khác mà một tài nguyên serverless viết, hoặc lấy từ `Globals`, được giữ lại. Một hàm có mã là gói `.zip` được soạn nháp mà không có nó, quá trình nhập cảnh báo `value-not-carried` và còn nợ ảnh container mà Recipe của hàm chạy, như phần hướng dẫn từng bước cho thấy."
   },
   "5fd4e32eb59b8212": {
     "at": "2026-10-29T22:01:23.699Z",
@@ -96531,6 +96575,13 @@
     "status": "machine",
     "text": "Tác giả của plugin."
   },
+  "7d26a091fa57c4f0": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "7d26a091fa57c4f0",
+    "status": "machine",
+    "text": "Mọi template được đặt tên như vậy bên dưới thư mục đều được chuyển cho importer, và gốc là template không có template nào khác nêu tên. Hai template không có template nào khác nêu tên thì không có một gốc duy nhất; lần nhập dừng lại, nêu tên cả hai và cài đặt chọn ra một:"
+  },
   "7d26f45aa2e33e51": {
     "at": "2026-10-22T23:16:12.871393+00:00",
     "job": "msgbatch_0174PpiP5RVuAuV4kmwwcJsK",
@@ -105614,6 +105665,17 @@
     "srcHash": "8928abfe062be847",
     "status": "machine",
     "text": "workspaceconfig: `<path>`: `<field-path>`: `<the schema's own objection>`: file failed schema validation (workspaceconfig: `<path>`: `<field-path>`: `<the schema's own objection>`: tệp không vượt qua kiểm tra schema)"
+  },
+  "892a0c56da013ea6": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "dbba6a7eefedfb87",
+      "reviewed": false
+    },
+    "srcHash": "892a0c56da013ea6",
+    "status": "machine",
+    "text": "Một dự án SAM giữ template của nó tại `template.yaml`, một trong các tên mà lần nhập dùng để đọc template của một thư mục, và một tệp tham số bên cạnh được đọc khi nó tên là `parameters.json` hoặc một trong các tên khác mà [Stack lồng nhau](#nested-stacks) liệt kê; mã của dự án, `samconfig.toml` và mọi tệp khác không bao giờ được chuyển cho importer. Sau `sam build`, dự án còn chứa `.aws-sam/build/template.yaml`, template mà SAM đã viết lại cho mã nó đã build. Nhập thư mục dự án sẽ đọc cả hai, và vì không cái nào nêu tên cái kia, lần nhập dừng lại và nêu tên cả hai:"
   },
   "892c62a4f6e85fe8": {
     "at": "2026-10-22T07:44:28.418Z",
@@ -119294,6 +119356,17 @@
     "status": "machine",
     "text": "Các thiết lập mức độ nghiêm ngặt theo từng quy tắc."
   },
+  "9aee488588d3da0f": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "9fe47c2bde08dd0e",
+      "reviewed": false
+    },
+    "srcHash": "9aee488588d3da0f",
+    "status": "machine",
+    "text": "Mẫu là một tệp YAML hoặc JSON khai báo `AWSTemplateFormatVersion` dưới dạng văn bản, hoặc chứa `Resources` cạnh một `Transform`, hoặc được một mẫu mà quá trình nhập đọc liên kết bằng một đường dẫn cục bộ, nên mẫu của một ngăn xếp lồng nhau không cần dòng phiên bản. Một thư mục được đọc qua các tệp được nêu tên ở dưới là mẫu của một dự án và tệp tham số của nó. Trình nhập đọc mẫu như CloudFormation đọc, thông qua trình đọc mẫu mà nhà cung cấp `cloudformation` dùng để đọc một mẫu dựa trên nguồn: YAML với các dạng viết tắt của nó, hoặc JSON, được chuyển sang dạng dài, nên không giá trị nào của mẫu đến từ trình phân tích cú pháp của danh mục của bạn và quá trình nhập không cần trình nào. Tệp tham số được đọc qua trình phân tích cú pháp phục vụ `parse:json`, tức trình mà danh mục của bạn phục vụ nếu có, và nếu không thì trình phân tích cú pháp mà trình biên dịch mang theo, ở bất kỳ dạng nào mà AWS CLI đọc từ một tệp: một danh sách các đối tượng chứa `ParameterKey` và `ParameterValue`, một danh sách văn bản `Key=Value`, chỉ là tệp tham số khi một khóa của nó là tham số mà mẫu gốc khai báo, hoặc một đối tượng chứa một đối tượng `Parameters` gồm từng giá trị theo tên của nó. Quá trình nhập không đọc tài khoản đám mây nào và không lấy gì cả: giá trị mà ngăn xếp biết khi triển khai được mang theo dưới dạng văn bản mà CloudFormation đánh giá vào lúc đó."
+  },
   "9aeed85410c77375": {
     "at": "2026-10-22T11:01:14.074299+00:00",
     "job": "msgbatch_01WmWeB2utBJXh4eG9wKjueC",
@@ -121252,6 +121325,13 @@
     "srcHash": "9d54a937e68de50b",
     "status": "machine",
     "text": "**Loại được đọc từ tài liệu, không bao giờ do bên gọi cung cấp.** Bên gọi nêu loại có thể nêu sai, và khi đó kết quả sẽ được kiểm tra theo một schema mà tài liệu không được viết theo — điều này sẽ chấp nhận đúng chỉnh sửa mà bước kiểm tra này tồn tại để từ chối."
+  },
+  "9d5a6988a0a734ed": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "srcHash": "9d5a6988a0a734ed",
+    "status": "machine",
+    "text": "Các chữ ký nhận ra một mẫu qua `AWSTemplateFormatVersion` được viết dưới dạng văn bản, hoặc qua `Resources` và `Transform`, được đọc như YAML hoặc JSON: một tệp được nhập riêng lẻ dù tên là gì, và một tệp của thư mục có tên `template.yaml`, `template.yml` hoặc `template.json`, là những tên AWS SAM đặt cho mẫu của một dự án, hoặc có tên kết thúc bằng `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` hoặc `.cfn.json`. Các chữ ký nhận ra tệp tham số qua một danh sách các đối tượng `ParameterKey` trong một tệp JSON có tên `parameters.json` hoặc `params.json`, hoặc có tên kết thúc bằng `.parameters.json`, `-parameters.json`, `.params.json` hoặc `-params.json`. Một tệp tham số gồm văn bản `Key=Value` hoặc một đối tượng tại `Parameters` không được tự nhận ra, vì các tệp JSON thuộc loại khác cũng chứa một danh sách văn bản hoặc một đối tượng tại `Parameters`; trình nhập đọc nó khi nó nằm dưới một trong những tên đó bên cạnh một mẫu, trong thư mục mà mẫu được nhận ra. Một mẫu không có dòng phiên bản lẫn `Transform` được nhập bằng cách nêu `--format cloudformation`."
   },
   "9d5f5289ae015f20": {
     "at": "2026-10-22T11:35:28.524347+00:00",
@@ -145868,6 +145948,17 @@
     "status": "machine",
     "text": "Đường dẫn được kiểm tra theo kết quả đánh giá, nên kết quả của template được xét chứ không phải văn bản được viết. Thông báo nêu tên trường gây ra lỗi — `directory:` khi riêng thư mục đó đã rời khỏi thư mục gốc đầu ra hoặc khi không có thư mục con nào được ghép vào, còn lại là `subDirectory:` — cùng với giá trị mà trường đó được đánh giá thành và đường dẫn nó tạo ra."
   },
+  "bc6a4f8bc980b35b": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "dd6ed332fe2ff9a9",
+      "reviewed": false
+    },
+    "srcHash": "bc6a4f8bc980b35b",
+    "status": "machine",
+    "text": "Một tài nguyên kiểu `AWS::CloudFormation::Stack` có `TemplateURL` là đường dẫn tương đối, và một `AWS::Serverless::Application` có `Location` là đường dẫn tương đối, triển khai một mẫu của thư mục được nhập, và trình nhập đọc nó như các tài nguyên của mẫu đó, nên bản nháp triển khai chúng thành một ngăn xếp. Mỗi tài nguyên là một tài nguyên của Aggregate có ID logic là ID của tài nguyên triển khai đứng trước ID của chính nó, nên `OrdersDb` của một ngăn xếp `Database` là thể hiện `database-orders-db`; các tham số của nó đọc những giá trị mà tài nguyên triển khai cung cấp, và một đầu ra của mẫu được đọc ở nơi các đầu ra của tài nguyên triển khai nằm. Bản thân tài nguyên triển khai không được soạn nháp thành thể hiện nào. Một liên kết chỉ được theo bên trong thư mục được nhập: một mẫu được liên kết bằng URL, bằng đường dẫn đi ra khỏi thư mục, bằng giá trị mà mẫu tính toán, hoặc bằng đường dẫn không nêu mẫu nào được giao cho quá trình nhập (một tệp có tên khác với các tên dùng để đọc mẫu của một thư mục thì không nằm trong số đó), và một ứng dụng được định vị bằng ID của nó, không được đọc, quá trình nhập cảnh báo `linked-source-not-read` nêu tên tài nguyên, lý do và các tên dùng để đọc một mẫu, và tài nguyên được soạn nháp như một tài nguyên riêng, mỗi đầu ra của mẫu mà nó đọc được mang theo dưới dạng văn bản mà CloudFormation đánh giá khi ngăn xếp được triển khai. Một mẫu lồng nhau triển khai các mẫu khác được đọc theo cách tương tự; một mẫu liên kết tới một mẫu đang được triển khai phía trên nó, trực tiếp hoặc qua các mẫu khác, không được đọc lại, và quá trình nhập cảnh báo `linked-source-not-read`, soạn nháp tài nguyên đó như được viết. Các ngăn xếp lồng nhau của một lần nhập triển khai tối đa 10000 tài nguyên mà nó đọc, và một ngăn xếp vượt quá giới hạn đó được soạn nháp như được viết dưới `resource-not-carried`."
+  },
   "bc6febe4890e319d": {
     "at": "2026-10-22T09:04:04.145Z",
     "job": "session-0027-20261022090404",
@@ -146160,6 +146251,17 @@
     "srcHash": "bcd3aaefa515d998",
     "status": "machine",
     "text": "Thông báo được phát ra. Điều kiện đứng đầu, sau đó là giá trị và kết nối mà nó đến qua:"
+  },
+  "bcd4f87a75a61ed5": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "4dbbdc5e1066c698",
+      "reviewed": false
+    },
+    "srcHash": "bcd4f87a75a61ed5",
+    "status": "machine",
+    "text": "Một template con nằm trong thư mục nhưng dưới tên khác, chẳng hạn `shared/database.yaml`, cũng không được chuyển cho importer, và cảnh báo nói rõ điều đó: template được liên kết bằng một đường dẫn không nêu tên template nào mà lần nhập đang giữ. Hãy đặt template con vào trong thư mục được nhập dưới một trong các tên đó, với `TemplateURL` nêu tên nó, và lần nhập kế tiếp sẽ đọc nó."
   },
   "bcd573ba7e040314": {
     "at": "2026-10-22T13:49:57.993635+00:00",
@@ -150992,6 +151094,17 @@
     "srcHash": "c2e06981fc5ea693",
     "status": "machine",
     "text": "Nó thuộc loại gì, để client có thể chọn biểu tượng cho nó."
+  },
+  "c2e1b557feefc89e": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "66dd8e6d8be61c34",
+      "reviewed": false
+    },
+    "srcHash": "c2e1b557feefc89e",
+    "status": "machine",
+    "text": "Khi `root` được đặt là template cha, lần nhập đọc `app/template.yaml` và các template con mà `TemplateURL` của nó nêu tên, và bỏ ứng viên còn lại ra ngoài. Nó nêu tên từng phần đã đọc và từng phần chưa đọc, trong phần đầu của Aggregate:"
   },
   "c2e531af4304674e": {
     "at": "2026-10-22T22:51:17.853388+00:00",
@@ -176593,6 +176706,17 @@
     "status": "machine",
     "text": "Số của một cổng service và cổng container mà nó nêu tên là hai số khác nhau, giống như `port` và `targetPort` của một Kubernetes Service: helm ghi số của mục làm `port` của Service và nhắm tới cổng container theo tên của nó, còn compose publish số của mục trên host vào số của cổng container. Khi hai số bằng nhau, compose ghi số đó ở cả hai bên."
   },
+  "e28122e5954b35dd": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "e0d78cba87f64582",
+      "reviewed": false
+    },
+    "srcHash": "e28122e5954b35dd",
+    "status": "machine",
+    "text": "Vì vậy, thư mục bạn nhập là tổ tiên chung của template cha và của mọi template con mà các `TemplateURL` của nó nêu tên. Một template mà template cha tới được bằng `../shared/database.template.yaml` nằm cạnh thư mục của template cha, nên lần nhập được giao thư mục chứa cả hai."
+  },
   "e282873bb2a90d91": {
     "at": "2026-10-22T10:27:55.857345+00:00",
     "job": "msgbatch_01St5AJWD4JFUsFvC38dR1rN",
@@ -184518,6 +184642,17 @@
     "status": "machine",
     "text": "sau khi stack chạy, mô hình đã kéo về được sao chép dưới tên mô hình mà mô hình OpenAI của bản build chỉ định, `gpt-4o-mini` trong cả hai lần chạy: `docker compose -p <name> -f dist/compose/docker-compose.yaml exec local-model ollama cp qwen2.5:0.5b gpt-4o-mini`."
   },
+  "ecd518e139d0bdc5": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "031ce08e89b64bab",
+      "reviewed": false
+    },
+    "srcHash": "ecd518e139d0bdc5",
+    "status": "machine",
+    "text": "Trình nhập được giao các tệp của một thư mục mà những tên đó chọn, ở mọi độ sâu, và không tệp nào khác: tệp câu trả lời của một lần nhập, cấu hình của công cụ khác, và một mẫu hay tệp tham số có tên khác không bao giờ đến được nó. Một lần nhập không nêu định dạng sẽ đọc, để nhận ra thư mục, các tệp mà mẫu tên của mọi trình nhập chọn, trong đó có mọi tệp `*.json` dành cho các trình nhập Azure Resource Manager và lược đồ tài nguyên; lần nhập nêu `--format cloudformation` không chạy bước nhận ra nào, và trong các tệp của thư mục chỉ đọc, làm nguồn của nó, những tệp mà các tên đó chọn. Một mẫu có tên khác được nhập bằng cách nêu tên tệp, hoặc được đọc trong một thư mục sau khi đổi tên thành một trong những tên đó, cùng với `TemplateURL` hoặc `Location` trỏ tới nó. Một tệp mà các tên đó chọn nhưng không phải mẫu cũng không phải tệp tham số được nêu trong số các nguồn không được đọc. Khi một thư mục chứa nhiều tệp tham số, không tệp nào được đọc và quá trình nhập cảnh báo `parameter-files-not-read`."
+  },
   "ecd77629f74a8565": {
     "at": "2026-10-29T22:30:55.845Z",
     "job": "session-0028-20261029223055",
@@ -188867,6 +189002,13 @@
     "srcHash": "f2606f90e7ad49aa",
     "status": "machine",
     "text": "**Qua các luồng riêng của tiến trình**, máy khách đã khởi chạy máy chủ trên máy của bạn, nên một lệnh gọi tương đương với việc bạn gõ trên dòng lệnh: một đối số đường dẫn có thể là tuyệt đối và có thể nằm ngoài workspace, một lệnh gọi có thể chỉ định `workspace_root` và `catalog_dirs` riêng của nó, và các công cụ chạy một lệnh `aggrega`\n  trong một tiến trình riêng được cung cấp. Chỉ đường dẫn mà lệnh gọi chỉ định mới được tôn trọng đúng như đã chỉ định. Những gì thao tác sau đó tự đọc và ghi được giới hạn như khi ở terminal: một thao tác liệt kê không đọc xuyên qua một liên kết dẫn ra ngoài, một tham chiếu mà tài liệu viết không rời khỏi workspace, và một thao tác ghi không đi qua một thư mục đầu ra hoặc thư mục cache được liên kết. Nội dung workspace có thể điều hướng những gì trợ lý yêu cầu, nên trên một máy chủ nơi các công cụ này là cách duy nhất để nó tiếp cận các tệp của bạn, một tài liệu trong workspace bạn đã clone vẫn có thể dẫn nó chỉ định một đường dẫn ngoài workspace và khiến đường dẫn đó được đọc hoặc ghi; [những gì trợ lý có thể làm mà không hỏi bạn trước](aggrega-mcp.md#what-an-assistant-can-do-without-asking-you-first)\n  là nơi bạn thiết lập mức độ nó được tự làm mà không cần nhắc."
+  },
+  "f262f26f2007e8d2": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "f262f26f2007e8d2",
+    "status": "machine",
+    "text": "Lần nhập đọc một thư mục thông qua các tệp được đặt tên như cách đặt tên template của một dự án: `template.yaml`, `template.yml` và `template.json`, những tên AWS SAM đặt cho một template, và một tên kết thúc bằng `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` hoặc `.cfn.json`, ở bất kỳ độ sâu nào; và thông qua một tệp tham số tên `parameters.json` hoặc `params.json`, hoặc có tên kết thúc bằng `.parameters.json`, `-parameters.json`, `.params.json` hoặc `-params.json`. Không tệp nào khác của thư mục được chuyển cho importer, nên ở đây template cha nằm tại `app/template.yaml` và template con tại `shared/database.template.yaml`. Một lần nhập không nêu định dạng nào vẫn đọc các tệp mà những importer khác dùng để nhận ra một thư mục, trong đó có mọi tệp `*.json`; việc nêu `--format cloudformation` bỏ qua cách nhận ra đó. Một template có tên khác được nhập bằng cách nêu tên tệp, khi đó chỉ template ấy được đọc, hoặc được đọc cùng thư mục của nó sau khi đổi tên thành một trong các tên đó, với mỗi `TemplateURL` nêu tên nó."
   },
   "f2633d722bae2767": {
     "at": "2026-10-31T18:42:35.823Z",
@@ -197463,6 +197605,13 @@
     "srcHash": "fcde81874e8c53e8",
     "status": "machine",
     "text": "Cài đặt kỹ năng cho các trợ lý trên máy của bạn, trong mọi dự án của bạn:"
+  },
+  "fce2d3e9fddde41c": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "fce2d3e9fddde41c",
+    "status": "machine",
+    "text": "**Vai trò của một hàm.** Một hàm SAM không ghi `Role` cũng không ghi `Policies` chạy dưới một vai trò thực thi do SAM ghi cho nó, trong khi Recipe của hàm lấy một vai trò đã có, nên lần nhập cảnh báo `value-not-carried` tại hàm, nêu tên `infra.overrides.Role`, mà bạn đặt trong Release thành ARN của vai trò mà hàm chạy dưới."
   },
   "fce463720e7c126a": {
     "at": "2026-10-22T23:05:21.167953+00:00",

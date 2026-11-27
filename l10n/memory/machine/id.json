@@ -6044,6 +6044,17 @@
     "status": "machine",
     "text": "**Terapkan gerbang pada apa pun yang dicatat katalog Anda dalam metadatanya sendiri.** Organisasi yang menyimpan status tinjauan, residensi data, atau kepemilikan sebagai anotasi pada entitas Feature-nya dapat mewajibkannya pada setiap lampiran. Aturan yang berbasis anotasi yang belum pernah dikenal Aggrega bekerja sama baiknya dengan aturan yang berbasis kunci yang disertakannya, karena anotasi tiba sebagaimana ditulis — yang juga berarti bahwa sebuah Feature dan sebuah Component kini dinilai dengan pijakan yang sama, masing-masing berdasarkan metadata katalog yang dideklarasikan entitasnya sendiri."
   },
+  "0785ec78a1f14453": {
+    "at": "2026-11-27T14:12:58.516Z",
+    "job": "session-0003-20261127141258",
+    "revision": {
+      "from": "6c6a46deeafb0c80",
+      "reviewed": false
+    },
+    "srcHash": "0785ec78a1f14453",
+    "status": "machine",
+    "text": "Sumber yang cocok dengan dua di antaranya ditolak dengan menyebutkan kedua format, dan diimpor dengan menyebutkan salah satunya melalui `--format`. Importer Langflow, Flowise, n8n, LangGraph, dan resource-schema membaca sumbernya melalui parser yang melayani `parse:json`, importer MCP membaca konfigurasi yang mencantumkan servernya di bawah `servers` melalui parser yang melayani `parse:jsonc` dan setiap sumber lain melalui parser yang melayani `parse:json`, importer Compose, Dify, Google ADK, dan Agent Framework melalui parser yang melayani `parse:yaml`, dan importer CrewAI membaca berkas proyek klasik melalui parser yang melayani `parse:yaml` dan berkas lainnya melalui parser yang melayani `parse:jsonc`: yaitu parser yang dilayani katalog workspace Anda, jika katalog melayani satu, dan jika tidak, parser yang dibawa compiler sendiri untuk sintaks tersebut (lihat [Plugin tertanam](embedded-plugins.md)). Jadi impor melalui salah satunya tidak memerlukan parser di katalog Anda, dan tidak ada yang diambil untuk itu. Parser yang memang dilayani katalog Anda adalah yang digunakan, dan parser milik compiler tidak berperan. Importer Langflow, Flowise, n8n, Dify, dan Agent Framework tidak mendeklarasikan pola berkas, sehingga masing-masing membaca satu berkas dan impor direktori melalui salah satunya ditolak; importer MCP mendeklarasikan empat nama berkas klien, sehingga direktori dibaca melalui konfigurasi klien yang dimuatnya; importer Compose mendeklarasikan delapan nama berkas Compose, sehingga direktori dibaca melalui berkas Compose yang dimuatnya; importer CrewAI mendeklarasikan enam nama deklarasi sebuah proyek, sehingga direktori proyek dibaca melalui deklarasinya dan tidak yang lain; importer LangGraph mendeklarasikan `langgraph.json`, sehingga direktori aplikasi dibaca melalui konfigurasinya saja, dan baik kode maupun berkas environment tidak pernah dibaca; importer Google ADK mendeklarasikan `root_agent.yaml`, sehingga direktori aplikasi dibaca melalui konfigurasi root-nya saja — konfigurasi yang disebutkan sub-agen-nya hanya sampai ke importer di bawah `with.sources` pada lampirannya — dan baik kode maupun berkas environment-nya tidak pernah dibaca; importer resource-schema mendeklarasikan `*.json`, serta `types.json` untuk Azure, sehingga direktori dibaca melalui setiap berkas dengan pola tersebut yang dimuatnya, pada kedalaman berapa pun, dan tidak yang lain; importer ARM juga mendeklarasikan `*.json`, membaca setiap berkas melalui parser yang melayani `parse:jsonc`, dan berkas direktori yang bukan templat maupun berkas parameter disebutkan di antara sumber yang tidak dibacanya; importer CloudFormation mendeklarasikan nama-nama di atas untuk templat sebuah proyek dan berkas parameternya, sehingga dari sebuah direktori ia hanya diberi berkas-berkas itu, pada kedalaman berapa pun, dan tidak yang lain, membaca setiap templat melalui pembaca templat yang dibawanya dan berkas parameter melalui parser yang melayani `parse:json`, serta menyebutkan berkas di antaranya yang bukan templat maupun berkas parameter di antara sumber yang tidak dibacanya. Signature yang tidak menyebutkan berkas — milik importer Langflow, Flowise, dan n8n, milik importer MCP untuk deskripsi server registry, milik importer LangGraph untuk konfigurasi yang menyebutkan skemanya, milik importer Dify, milik importer Agent Framework, dan milik importer CloudFormation untuk templat — berlaku untuk setiap berkas yang diimpor sendirian: impor yang tidak menyebutkan format membaca berkas semacam itu sebagai JSON, dan sebagai YAML, untuk mencobanya, apa pun importer yang dituju, melalui parser yang sama — compiler membawa keduanya, sehingga tidak ada yang diambil untuk keduanya. Berkas yang memuat komentar atau koma di akhir tidak terurai sebagai JSON, sehingga tidak ada signature pembaca JSON yang mengenalinya; signature importer CrewAI untuk `crew.jsonc`, `agents/<name>.jsonc` dan ejaan `.json`-nya, serta signature importer MCP untuk `.vscode/mcp.json`, membaca JSON dengan komentar, melalui parser yang dibawa compiler untuk sintaks tersebut jika katalog Anda tidak melayani satu pun."
+  },
   "078645fdf8480e83": {
     "at": "2026-11-22T17:34:51.914Z",
     "job": "session-0002-20261122173451",
@@ -31879,6 +31890,17 @@
     "srcHash": "28fa46bbd5ac7eab",
     "status": "machine",
     "text": "Satu entitas, beserta tempat entitas itu dibaca. Dokumen workspace melaporkan path relatif terhadap workspace; entitas yang di-resolve dari direktori katalog yang dikonfigurasi melaporkan path kosong, karena satu-satunya path yang dimilikinya tidak bermakna bagi klien. Origin menyatakan yang mana di antara keduanya, alih-alih membiarkan path kosong dibaca sebagai field yang tidak diisi siapa pun."
+  },
+  "28fefcd538da9e6b": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "04847d1f0d7d0c0a",
+      "reviewed": false
+    },
+    "srcHash": "28fefcd538da9e6b",
+    "status": "machine",
+    "text": "Anak di luar direktori yang diimpor, atau di sebuah URL seperti alamat S3, tidak dibaca: impor tidak pernah membuka file di luar direktori yang diberikan kepadanya dan tidak pernah mengambil satu pun. Impor memberi peringatan, menyebut resource, alasan, dan nama-nama tempat sebuah template dibaca, dan mendrafkan resource stack apa adanya, membawa setiap output template tersebut yang dibaca template sebagai teks yang dievaluasi CloudFormation saat stack di-deploy:"
   },
   "29004b9be38c24db": {
     "at": "2026-10-23T08:19:00.586906+00:00",
@@ -69043,6 +69065,17 @@
     "status": "machine",
     "text": "Anotasi yang dideklarasikan oleh penulis. Pendekatan metadata buram yang sama seperti label."
   },
+  "59942b0162fbb39e": {
+    "at": "2026-11-27T14:12:50.588Z",
+    "job": "session-0002-20261127141250",
+    "revision": {
+      "from": "878785b8188a3f4b",
+      "reviewed": false
+    },
+    "srcHash": "59942b0162fbb39e",
+    "status": "machine",
+    "text": "**Template CloudFormation** — sumber yang diurai sebagai YAML atau JSON dan memuat teks pada `AWSTemplateFormatVersion`, atau objek pada `Resources` dan sesuatu pada `Transform`: dengan nama apa pun ketika diimpor sendiri, dan, dalam direktori, bernama `template.yaml`, `template.yml` atau `template.json`, seperti AWS SAM menamai template sebuah proyek, atau dengan nama yang berakhiran `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` atau `.cfn.json`; atau berkas parameter bernama `parameters.json` atau `params.json`, atau dengan nama yang berakhiran `.parameters.json`, `-parameters.json`, `.params.json` atau `-params.json`, yang diurai sebagai JSON menjadi daftar yang entri pertamanya adalah objek dengan teks pada `ParameterKey`. Berkas parameter berupa teks `Key=Value` atau objek pada `Parameters` tidak dikenali sendiri, karena berkas JSON jenis lain, seperti berkas data paket JavaScript, juga memuat daftar teks atau objek pada `Parameters`: dengan salah satu nama itu di samping template, direktori dikenali melalui template dan importer membaca berkas parameter. Template tanpa baris versi maupun `Transform` diimpor dengan menyebutkan `--format cloudformation`."
+  },
   "5997c0c8216af79e": {
     "at": "2026-10-29T17:38:23.610Z",
     "job": "session-0002-20261029173823",
@@ -73811,6 +73844,17 @@
     "srcHash": "5fccc0fda5850f2b",
     "status": "machine",
     "text": "`aggregate.yaml` — satu instans per agen, masing-masing terhubung ke model yang disebutnya, dengan kunci yang disajikannya dideklarasikan pada koneksi, dan model itu sendiri, diawali dengan komentar yang menyatakan apa yang dibaca dan apa yang tidak:"
+  },
+  "5fd14d7b7bdb6cbf": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "f1a926cf7e8635b0",
+      "reviewed": false
+    },
+    "srcHash": "5fd14d7b7bdb6cbf",
+    "status": "machine",
+    "text": "Templat di bawah transform SAM dibaca sebagaimana transform itu membacanya, dengan setiap sumber daya serverless mempertahankan tipenya. `Globals` yang dideklarasikan templat digabungkan ke setiap sumber daya bertipe yang disebutnya, seperti transform menggabungkannya, sebelum nilai apa pun dibaca, dan hanya properti yang dibaca transform dari `Globals` yang digabungkan. Event dari fungsi serverless atau state machine, dan konektor, baik `AWS::Serverless::Connector` maupun yang ditulis di bawah `Connectors` sebuah sumber daya, dibaca sebagai dependensi: fungsi pada sumber daya yang pesan atau recordnya memanggilnya, API yang dilalui sebuah event pada fungsi, dan sumber konektor pada tujuannya. Masing-masing dikeluarkan dari draf dan dilaporkan dengan `resource-not-carried`, dengan menyebut apa yang ditulis SAM untuknya saat stack dideploy, karena tidak ada instans draf yang menulisnya; event yang tidak menyebut API menyatakan bahwa SAM membuat API sendiri. Fungsi yang dipetakan tidak menerima `AutoPublishAlias`, `DeploymentPreference`, `Policies`, `InlineCode` dan `CodeUri`: masing-masing dilaporkan `value-not-carried`, dengan menyebut apa yang ditulis SAM untuknya dan perbaikannya. Fungsi yang dipetakan dan tidak menulis `Role` maupun `Policies` berjalan di bawah peran eksekusi yang ditulis SAM untuknya, sementara Recipe fungsi memakai peran yang sudah ada, sehingga dilaporkan `value-not-carried` pada fungsi, dengan menyebut `infra.overrides.Role`, yang diatur Release ke ARN peran tempat fungsi berjalan. Setiap properti lain yang ditulis sumber daya serverless, atau diambilnya dari `Globals`, dipertahankan. Fungsi yang kodenya berupa paket `.zip` didrafkan tanpa paket itu, dengan impor memberi peringatan `value-not-carried` dan masih berutang image kontainer yang dijalankan Recipe fungsi, seperti yang ditunjukkan panduan langkah demi langkah."
   },
   "5fd4e32eb59b8212": {
     "at": "2026-10-29T22:01:23.699Z",
@@ -96693,6 +96737,13 @@
     "status": "machine",
     "text": "Pembuat plugin."
   },
+  "7d26a091fa57c4f0": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "7d26a091fa57c4f0",
+    "status": "machine",
+    "text": "Setiap template yang dinamai demikian di bawah direktori diserahkan ke importer, dan root adalah template yang tidak disebut template lain mana pun. Dua template yang tidak disebut template lain tidak memiliki satu root; impor berhenti, menyebut keduanya, dan pengaturan yang memilih salah satu:"
+  },
   "7d26f45aa2e33e51": {
     "at": "2026-10-23T08:18:59.335953+00:00",
     "job": "msgbatch_01EKdV7ig6aK2QwC1Z8ktVoJ",
@@ -105792,6 +105843,17 @@
     "srcHash": "8928abfe062be847",
     "status": "machine",
     "text": "workspaceconfig: `<path>`: `<field-path>`: `<the schema's own objection>`: file failed schema validation (berkas gagal validasi skema)"
+  },
+  "892a0c56da013ea6": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "dbba6a7eefedfb87",
+      "reviewed": false
+    },
+    "srcHash": "892a0c56da013ea6",
+    "status": "machine",
+    "text": "Proyek SAM menyimpan template-nya di `template.yaml`, salah satu nama tempat impor membaca template sebuah direktori, dan file parameter di sebelahnya dibaca bila bernama `parameters.json` atau salah satu nama lain yang didaftar [Stack bersarang](#nested-stacks); kode proyek, `samconfig.toml`, dan setiap file lain tidak pernah diserahkan ke importer. Setelah `sam build`, proyek juga memuat `.aws-sam/build/template.yaml`, template yang ditulis ulang SAM untuk kode yang dibangunnya. Mengimpor folder proyek membaca keduanya, dan karena tidak ada yang menyebut yang lain, impor berhenti dan menyebut keduanya:"
   },
   "892c62a4f6e85fe8": {
     "at": "2026-10-22T07:44:28.418Z",
@@ -119470,6 +119532,17 @@
     "status": "machine",
     "text": "Pengaturan tingkat keketatan per aturan."
   },
+  "9aee488588d3da0f": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "9fe47c2bde08dd0e",
+      "reviewed": false
+    },
+    "srcHash": "9aee488588d3da0f",
+    "status": "machine",
+    "text": "Templat adalah berkas YAML atau JSON yang menyatakan `AWSTemplateFormatVersion` sebagai teks, atau memuat `Resources` di samping `Transform`, atau yang ditautkan melalui path lokal oleh sebuah templat yang dibaca impor, sehingga templat stack bersarang tidak memerlukan baris versi. Direktori dibaca melalui berkas yang dinamai di bawah ini sebagai templat sebuah proyek dan berkas parameternya. Importer membaca templat seperti CloudFormation membacanya, melalui pembaca templat yang dipakai provider `cloudformation` untuk membaca templat berbasis sumber: YAML dengan bentuk singkatnya, atau JSON, menjadi bentuk panjang, sehingga tidak ada nilai templat yang berasal dari parser katalog Anda dan impor tidak membutuhkannya. Berkas parameter dibaca melalui parser yang melayani `parse:json`, yaitu parser yang dilayani katalog Anda bila katalog melayani satu, dan jika tidak, parser yang dibawa kompiler, dalam salah satu bentuk yang dibaca AWS CLI dari sebuah berkas: daftar objek yang memuat `ParameterKey` dan `ParameterValue`, daftar teks `Key=Value`, yang merupakan berkas parameter hanya jika salah satu kuncinya adalah parameter yang dideklarasikan templat akar, atau objek yang memuat objek `Parameters` berisi setiap nilai menurut namanya. Impor tidak membaca akun cloud mana pun dan tidak mengambil apa pun: nilai yang baru diketahui stack saat dideploy dibawa sebagai teks yang dievaluasi CloudFormation pada saat itu."
+  },
   "9aeed85410c77375": {
     "at": "2026-10-23T06:14:07.765401+00:00",
     "job": "msgbatch_015cRR9ESj4yMdkeo5rD8Tmo",
@@ -121428,6 +121501,13 @@
     "srcHash": "9d54a937e68de50b",
     "status": "machine",
     "text": "**Jenisnya dibaca dari dokumen, tidak pernah diberikan oleh pemanggil.** Pemanggil yang menyebutkan jenisnya bisa menyebutkan jenis yang salah, dan hasilnya kemudian akan diperiksa terhadap skema yang bukan skema dokumen tersebut — yang justru akan meloloskan suntingan yang hendak ditolak oleh pemeriksaan ini."
+  },
+  "9d5a6988a0a734ed": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "srcHash": "9d5a6988a0a734ed",
+    "status": "machine",
+    "text": "Signature mengenali templat lewat `AWSTemplateFormatVersion` yang ditulis sebagai teks, atau lewat `Resources` dan `Transform`, yang dibaca sebagai YAML atau JSON: berkas yang diimpor sendiri apa pun namanya, dan berkas dalam direktori yang bernama `template.yaml`, `template.yml` atau `template.json`, nama yang diberikan AWS SAM pada templat sebuah proyek, atau dengan nama yang berakhiran `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` atau `.cfn.json`. Signature mengenali berkas parameter lewat daftar objek `ParameterKey` dalam berkas JSON bernama `parameters.json` atau `params.json`, atau dengan nama berakhiran `.parameters.json`, `-parameters.json`, `.params.json` atau `-params.json`. Berkas parameter berupa teks `Key=Value` atau objek pada `Parameters` tidak dikenali sendiri, karena berkas JSON jenis lain juga memuat daftar teks atau objek pada `Parameters`; importer membacanya bila berkas itu berada di bawah salah satu nama tersebut di samping sebuah templat, dalam direktori yang templatnya dikenali. Templat yang tidak memiliki baris versi maupun `Transform` diimpor dengan menyebut `--format cloudformation`."
   },
   "9d5f5289ae015f20": {
     "at": "2026-10-23T06:14:07.765401+00:00",
@@ -146074,6 +146154,17 @@
     "status": "machine",
     "text": "Path diperiksa sebagaimana hasil evaluasinya, sehingga yang dinilai adalah hasil template, bukan teks yang ditulis. Pesan tersebut menyebutkan field asal kesalahan — `directory:` jika direktori itu sendiri sudah keluar dari root keluaran atau jika tidak ada sub-direktori yang digabungkan padanya, `subDirectory:` dalam kasus lain — beserta nilai hasil evaluasi field tersebut dan path yang dihasilkannya."
   },
+  "bc6a4f8bc980b35b": {
+    "at": "2026-11-27T14:13:14.854Z",
+    "job": "session-0005-20261127141314",
+    "revision": {
+      "from": "dd6ed332fe2ff9a9",
+      "reviewed": false
+    },
+    "srcHash": "bc6a4f8bc980b35b",
+    "status": "machine",
+    "text": "Sumber daya bertipe `AWS::CloudFormation::Stack` yang `TemplateURL`-nya berupa path relatif, dan `AWS::Serverless::Application` yang `Location`-nya demikian, men-deploy sebuah templat dari direktori yang diimpor, dan importer membacanya sebagai sumber daya templat itu, sehingga draf men-deploy-nya sebagai satu stack. Masing-masing adalah sumber daya Aggregate yang ID logisnya adalah ID sumber daya yang men-deploy diikuti ID-nya sendiri, sehingga `OrdersDb` dari stack `Database` adalah instans `database-orders-db`; parameternya membaca nilai yang diberikan sumber daya yang men-deploy, dan output templat dibaca di tempat output sumber daya yang men-deploy berada. Sumber daya yang men-deploy itu sendiri tidak didrafkan sebagai instans. Tautan hanya diikuti di dalam direktori yang diimpor: templat yang ditautkan lewat URL, lewat path yang keluar dari direktori, lewat nilai yang dihitung templat, atau lewat path yang tidak menyebut templat mana pun yang diserahkan ke impor (file dengan nama selain nama yang dipakai untuk membaca templat sebuah direktori tidak termasuk di dalamnya), dan aplikasi yang ditemukan lewat ID-nya, tidak dibaca, impor memberi peringatan `linked-source-not-read` dengan menyebut sumber daya, alasannya, dan nama yang dipakai untuk membaca sebuah templat, dan sumber daya didrafkan sebagai sumber daya tersendiri, dengan setiap output templat yang dibacanya dibawa sebagai teks yang dievaluasi CloudFormation saat stack dideploy. Templat bersarang yang men-deploy templat lain dibaca dengan cara yang sama; templat yang menautkan templat yang sudah sedang dideploy di atasnya, langsung atau melalui yang lain, tidak dibaca lagi, dan impor memberi peringatan `linked-source-not-read`, mendrafkan sumber daya itu sebagaimana tertulis. Stack bersarang sebuah impor men-deploy paling banyak 10000 sumber daya yang dibacanya, dan stack yang melewati batas itu didrafkan sebagaimana tertulis dengan `resource-not-carried`."
+  },
   "bc6febe4890e319d": {
     "at": "2026-10-22T09:04:04.145Z",
     "job": "session-0027-20261022090404",
@@ -146366,6 +146457,17 @@
     "srcHash": "bcd3aaefa515d998",
     "status": "machine",
     "text": "Pesan yang dikeluarkan. Kondisi berada di awal, lalu nilai dan koneksi tempat nilai itu datang:"
+  },
+  "bcd4f87a75a61ed5": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "4dbbdc5e1066c698",
+      "reviewed": false
+    },
+    "srcHash": "bcd4f87a75a61ed5",
+    "status": "machine",
+    "text": "Anak di dalam direktori dengan nama lain, misalnya `shared/database.yaml`, juga tidak diserahkan ke importer, dan peringatan menyatakannya: template tertaut melalui path yang tidak menyebut template mana pun yang dimiliki impor. Tempatkan anak di dalam direktori yang diimpor dengan salah satu nama tersebut, dengan `TemplateURL` yang menyebutnya, dan impor berikutnya membacanya."
   },
   "bcd573ba7e040314": {
     "at": "2026-10-23T06:14:11.003127+00:00",
@@ -151192,6 +151294,17 @@
     "srcHash": "c2e06981fc5ea693",
     "status": "machine",
     "text": "Jenis hal tersebut, sehingga klien dapat memilih ikon untuknya."
+  },
+  "c2e1b557feefc89e": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "66dd8e6d8be61c34",
+      "reviewed": false
+    },
+    "srcHash": "c2e1b557feefc89e",
+    "status": "machine",
+    "text": "Dengan `root` diatur ke induk, impor membaca `app/template.yaml` dan anak-anak yang disebut `TemplateURL`-nya, dan menyisihkan kandidat lain. Impor menyebut setiap bagian yang dibaca dan setiap bagian yang tidak, di header Aggregate:"
   },
   "c2e531af4304674e": {
     "at": "2026-10-23T08:18:59.335953+00:00",
@@ -176807,6 +176920,17 @@
     "status": "machine",
     "text": "Nomor port layanan dan port kontainer yang disebutnya adalah dua angka, seperti `port` dan `targetPort` pada Service Kubernetes: helm menulis nomor entri sebagai `port` Service dan menargetkan port kontainer berdasarkan namanya, sedangkan compose memublikasikan nomor entri pada host ke nomor port kontainer. Jika kedua angka sama, compose menulis angka tersebut di kedua sisi."
   },
+  "e28122e5954b35dd": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "revision": {
+      "from": "e0d78cba87f64582",
+      "reviewed": false
+    },
+    "srcHash": "e28122e5954b35dd",
+    "status": "machine",
+    "text": "Karena itu, direktori yang Anda impor adalah leluhur bersama dari template induk dan setiap anak yang disebut `TemplateURL`-nya. Template yang dijangkau induk melalui `../shared/database.template.yaml` berada di sebelah folder induk, sehingga impor diberi folder yang memuat keduanya."
+  },
   "e282873bb2a90d91": {
     "at": "2026-10-22T11:56:03.972Z",
     "job": "session-0034-20261022115603",
@@ -184754,6 +184878,17 @@
     "status": "machine",
     "text": "setelah stack berjalan, model yang ditarik disalin dengan nama model yang disebutkan oleh model OpenAI milik build, `gpt-4o-mini` pada kedua eksekusi: `docker compose -p <name> -f dist/compose/docker-compose.yaml exec local-model ollama cp qwen2.5:0.5b gpt-4o-mini`."
   },
+  "ecd518e139d0bdc5": {
+    "at": "2026-11-27T14:13:06.759Z",
+    "job": "session-0004-20261127141306",
+    "revision": {
+      "from": "031ce08e89b64bab",
+      "reviewed": false
+    },
+    "srcHash": "ecd518e139d0bdc5",
+    "status": "machine",
+    "text": "Importer diberi berkas-berkas direktori yang dipilih nama-nama tersebut, pada kedalaman berapa pun, dan tidak ada yang lain: berkas jawaban sebuah impor, konfigurasi alat lain, serta templat atau berkas parameter yang bernama lain tidak pernah sampai kepadanya. Impor yang tidak menyebut format membaca, untuk mengenali direktori, berkas yang dipilih pola semua importer, termasuk setiap berkas `*.json` untuk importer Azure Resource Manager dan skema sumber daya; impor yang menyebut `--format cloudformation` tidak menjalankan pengenalan, dan dari berkas direktori hanya membaca, sebagai sumbernya, yang dipilih nama-nama tersebut. Templat dengan nama lain diimpor dengan menyebut berkasnya, atau dibaca dalam direktori setelah diganti namanya menjadi salah satu nama itu, beserta `TemplateURL` atau `Location` yang menunjuk kepadanya. Berkas yang dipilih nama-nama tersebut dan bukan templat maupun berkas parameter disebut di antara sumber yang tidak dibaca. Jika sebuah direktori memuat beberapa berkas parameter, tidak ada yang dibaca dan impor memberi peringatan `parameter-files-not-read`."
+  },
   "ecd77629f74a8565": {
     "at": "2026-10-29T22:30:55.845Z",
     "job": "session-0028-20261029223055",
@@ -189109,6 +189244,13 @@
     "srcHash": "f2606f90e7ad49aa",
     "status": "machine",
     "text": "**Melalui stream milik proses itu sendiri**, klien meluncurkan server di mesin Anda, sehingga sebuah panggilan sama dengan Anda mengetik di baris perintah: argumen path boleh absolut dan boleh berada di luar workspace, sebuah panggilan boleh menyebutkan `workspace_root` dan `catalog_dirs` miliknya sendiri, dan alat yang menjalankan perintah `aggrega` dalam proses terpisah ditawarkan. Hanya path yang disebutkan oleh panggilan yang dihormati sebagaimana disebutkan. Apa yang kemudian dibaca dan ditulis operasi atas inisiatifnya sendiri dibatasi seperti di terminal: sebuah listing tidak membaca melalui link yang mengarah ke luar, referensi yang ditulis sebuah dokumen tidak meninggalkan workspace, dan penulisan tidak melewati direktori output atau cache yang berupa link. Konten workspace dapat mengarahkan apa yang diminta asisten, sehingga pada host tempat alat-alat ini adalah satu-satunya jangkauan asisten ke berkas Anda, sebuah dokumen dalam workspace yang Anda clone tetap dapat menuntunnya untuk menyebutkan path di luar workspace dan membuatnya dibaca atau ditulis; [apa yang dapat dilakukan asisten tanpa bertanya kepada Anda terlebih dahulu](aggrega-mcp.md#what-an-assistant-can-do-without-asking-you-first) adalah tempat Anda mengatur seberapa banyak yang dilakukannya tanpa diminta."
+  },
+  "f262f26f2007e8d2": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "f262f26f2007e8d2",
+    "status": "machine",
+    "text": "Impor membaca sebuah direktori melalui file yang bernama seperti nama template sebuah proyek: `template.yaml`, `template.yml`, dan `template.json`, nama yang diberikan AWS SAM kepada template, serta nama yang berakhiran `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml`, atau `.cfn.json`, pada kedalaman berapa pun; dan melalui file parameter bernama `parameters.json` atau `params.json`, atau yang namanya berakhiran `.parameters.json`, `-parameters.json`, `.params.json`, atau `-params.json`. Tidak ada file lain dalam direktori yang diserahkan ke importer, sehingga induk di sini berada di `app/template.yaml` dan anak di `shared/database.template.yaml`. Impor yang tidak menyebut format tetap membaca file yang digunakan importer lain untuk mengenali sebuah direktori, termasuk setiap file `*.json`; menyebut `--format cloudformation` melewati pengenalan itu. Template dengan nama lain diimpor dengan menyebut filenya, yang membaca template itu saja, atau dibaca bersama direktorinya setelah diganti namanya menjadi salah satu nama tersebut, dengan setiap `TemplateURL` yang menyebutnya."
   },
   "f2633d722bae2767": {
     "at": "2026-10-31T18:42:35.823Z",
@@ -197705,6 +197847,13 @@
     "srcHash": "fcde81874e8c53e8",
     "status": "machine",
     "text": "Instal untuk asisten di mesin Anda, di setiap proyek Anda:"
+  },
+  "fce2d3e9fddde41c": {
+    "at": "2026-11-27T14:12:42.196Z",
+    "job": "session-0001-20261127141242",
+    "srcHash": "fce2d3e9fddde41c",
+    "status": "machine",
+    "text": "**Peran sebuah fungsi.** Fungsi SAM yang tidak menulis `Role` maupun `Policies` berjalan di bawah execution role yang ditulis SAM untuknya, sedangkan Recipe fungsi tersebut menerima role yang sudah ada, sehingga impor memberi peringatan `value-not-carried` pada fungsi tersebut, menyebut `infra.overrides.Role`, yang Anda atur di Release ke ARN role tempat fungsi berjalan."
   },
   "fce463720e7c126a": {
     "at": "2026-10-23T08:18:59.335953+00:00",
