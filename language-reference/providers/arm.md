@@ -176,7 +176,7 @@ az acr login --name <name> --expose-token --output tsv --query accessToken \
 
 ## The `arm` Recipes in the catalog
 
-Each `arm` Recipe in the table that names a module wraps one of Microsoft's Azure Verified Modules at a pinned version, each fetched at the digest or commit `entity.lock` records, and each binds `enableTelemetry: false`. A Recipe that authors its template writes the resources itself, one that names a fragment declares no resource, and a FeatureRecipe renders nothing or writes into the template of the Recipe it attaches to. A Recipe reads the Release's `infra.overrides` for the operator's own resources, and halts by name on a value it cannot realize.
+Each `arm` Recipe in the table that names a module wraps one of Microsoft's Azure Verified Modules at a pinned version, each fetched at the digest or commit `entity.lock` records, and each binds `enableTelemetry: false`. A Recipe that authors its template writes the resources itself, one that names a fragment declares no resource, and a FeatureRecipe renders nothing or writes into the template of the Recipe it attaches to. A Recipe that reads the Release's `infra.overrides` takes the operator's own resources from it, and each Recipe halts by name on a value it cannot realize.
 
 | Recipe | Implements | What it wraps or authors | Notable refusals |
 | --- | --- | --- | --- |
