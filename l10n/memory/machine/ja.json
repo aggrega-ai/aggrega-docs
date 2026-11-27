@@ -2849,6 +2849,17 @@
     "status": "machine",
     "text": "オフラインの鍵付き署名に使用する、保持している ECDSA P-256 秘密鍵 PEM のパスです。省略した場合は、キーレス署名が使用されます。"
   },
+  "0366827bbf9e2e58": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "9bdcf4121f384128",
+      "reviewed": false
+    },
+    "srcHash": "0366827bbf9e2e58",
+    "status": "machine",
+    "text": "**`aggrega import` — 利用可能。** 外部の宣言的なエージェント定義またはインフラストラクチャのソース（Langflow、Flowise、n8n、Azure Resource Manager テンプレート、AWS CloudFormation テンプレート）を、Aggregate と Component のオーサリングファイルのドラフトに変換し、ノードごとに決定的で信頼度スコア付きのカタログ再利用の判断を記録します。フォーマット固有のマッピングは、ワークスペースがソースフォーマットに対して解決するインポータープラグインが提供します。これはカタログが保持するもの、またはコンパイラの各リリースとともにビルド・公開される、コンパイラの[コアインポーター](plugins/core-importers.md)のいずれかです。コアインポーターには Azure Resource Manager インポーターと CloudFormation インポーターが含まれ、インポートでターゲットが指定されていない場合、それぞれがデフォルトとして宣言しているターゲット用の Manifest をドラフトします。バイナリはそれらの Plugin エンティティを含みますがモジュールは含まないため、それらはすべてのワークスペースで各フォーマットを扱えます。マシンが保持していないものを必要とする最初のインポートで、ワークスペースのデフォルトレジストリから取得して検証し、以降のすべてのインポートのためにコンテンツキャッシュに保持します。ソースは、ワークスペースのカタログがその構文に対して提供するパーサー、またはカタログが何も提供しない場合はコンパイラが含むパーサーで解析されるため、カタログにパーサーがないワークスペースでもいずれかを通じてインポートできます。"
+  },
   "036b6df5f4e71152": {
     "at": "2026-10-22T04:05:10.557953+00:00",
     "job": "msgbatch_01Pqt8yvyetbk47g1hoiAyit",
@@ -22796,6 +22807,17 @@
     "status": "machine",
     "text": "`--agent` は上の表にある識別子のみを受け付けます。各識別子は、オープンなスキル用コマンドラインツールが同じアシスタントに使う識別子です。それ以外の識別子は名前を示して拒否され、既知の識別子の一覧が表示されます。一覧にないアシスタントでも Aggrega を使用できます。[MCP サーバーの接続](../../ai-assistants/mcp-server.md)の説明に従って MCP サーバーに接続すれば、スキルが示すのと同じツールとリファレンス資料にアクセスできます。"
   },
+  "1d7e9e18f3911c04": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "34395d45e7006fb2",
+      "reviewed": false
+    },
+    "srcHash": "1d7e9e18f3911c04",
+    "status": "machine",
+    "text": "ターゲットを指定しないインポートは、インポーターからターゲットを取得します。インポーターは、下書きの既定のターゲットを、自己記述の `default_target` として宣言でき、それは Plugin エンティティに `spec.importer.defaultTarget` として記録されます。ターゲットを指定せず、`--sync` が読む記録にもターゲットがないインポートは、カタログの Recipe がバインドされている場合にその既定のターゲットに向けて下書きし、情報診断がそのことと、ターゲットを指定したインポートはそのターゲットに向けて下書きすることを伝えます。既定のターゲットにバインドされる Recipe がない場合、インポートは Manifest を下書きせず、診断が理由を伝えます。インポートが下書きされるターゲットは、次の順で最初のものです。指定されたもの、記録に示されたもの、インポーターが宣言する既定、なし。既定は、指定されたターゲットが受け入れられるのと同じ検査の下で取られるため、Recipe がバインドされないターゲットは、指定された場合は `import-target-unbound` で拒否され、既定の場合は拒否されず報告されます。ARM インポーターは `arm` を、CloudFormation インポーターは `cloudformation` を宣言します。インポーターの読み込みは、インポーターが自ら報告するもの以外の既定を記録する Plugin エンティティを、`wasm-contract-mismatch` の下で `importer.defaultTarget` を示して拒否します。何も記録しないエンティティは主張をしないため、比較されません。"
+  },
   "1d7eea51da6a961e": {
     "at": "2026-10-22T04:31:59.273856+00:00",
     "job": "msgbatch_01V4iinZ1EB2Yt7N23KCFLbG",
@@ -39036,6 +39058,17 @@
     "srcHash": "3272544686919944",
     "status": "machine",
     "text": "**柱全体を指す参照は、その配下のすべてのキーを読まれたものとして数えます。** `{{ .infra.port }}` は `port` を読まれたものとし、柱の他のキーは警告の対象のまま残します。``{{ optional .infra `port` 8080 }}`` は `.infra` マップ全体を関数に渡すため、収集される参照は配下のキーではなく柱を指し、その柱のすべてのキーが読まれたものとして数えられ、柱は何も報告しません。柱を `range` で反復する場合や、`index` で `uses` エントリの 1 つに到達する場合も同様です。キーごとのカバレッジを求める Recipe 作成者は、キーごとの参照を書きます。"
+  },
+  "32730a1c72487d93": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "01e16c06308f7ddb",
+      "reviewed": false
+    },
+    "srcHash": "32730a1c72487d93",
+    "status": "machine",
+    "text": "外部のインフラストラクチャまたはエージェント定義のソース（Langflow、Flowise、n8n、MCP 設定、Compose アプリケーション、Dify アプリケーション、CrewAI プロジェクトで宣言されたエージェント、LangGraph アプリケーションの設定、Google ADK アプリケーションのエージェント設定、Agent Framework の宣言型エージェント、Azure Resource Manager テンプレート、AWS CloudFormation テンプレート）を Aggrega のドラフト作成ファイルに変換し、扱える形式を `import:<format>` ケイパビリティとして公開します。"
   },
   "3276729b41fcc9f1": {
     "at": "2026-10-22T01:50:22.319444+00:00",
@@ -79940,6 +79973,13 @@
     "status": "machine",
     "text": "「ゼロポート」という名前はこの慣例の正式な歴史的呼称であり、この原則はレガシーアプリケーションがハードコードするあらゆる物理インフラの制約に一般化されます。以下のスキーマでは、例を明示的にインフラ漏出の軸に保ち、values と infra のどちらに置くか自体が議論となるフィールドを挙げないよう、実例として `tcp_keepalive_seconds`（アプリケーションがソケット層で期待するカーネル/ネットワークのタイミング）を使用します。"
   },
+  "67c4685035b41d84": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "srcHash": "67c4685035b41d84",
+    "status": "machine",
+    "text": "| `importer/cloudformation` | なし：テンプレートは固有の名前を持ちません |"
+  },
   "67cc088b0a1bcd9c": {
     "at": "2026-10-22T08:15:42.630087+00:00",
     "job": "msgbatch_01LUbCfEJyTdJEKDU86sBZQP",
@@ -87300,6 +87340,17 @@
     "srcHash": "7116fa2884a3e09f",
     "status": "machine",
     "text": "指定されたメカニズムの後に、その型が許可するメカニズムが続くため、メッセージには記述された内容と型が許可する内容の両方が含まれます。許可リストをまったく宣言していない型では、指定されたメカニズムの後に何も続きません。"
+  },
+  "7118d63eca8ed65a": {
+    "at": "2026-11-27T17:42:04.467Z",
+    "job": "session-0002-20261127174204",
+    "revision": {
+      "from": "1f776d195881ff57",
+      "reviewed": false
+    },
+    "srcHash": "7118d63eca8ed65a",
+    "status": "machine",
+    "text": "コンパイラのコアインポーターと Go キットの `import` サンプルは、このようにシグネチャを宣言しています。Langflow インポーターはソースを JSON として読み、`data.nodes` に配列を求めます。Flowise インポーターは `nodes` と `edges` に配列を、`data.nodes` には何もないことを求めます。n8n インポーターは `nodes` に配列、`connections` にオブジェクト、`edges` と `data.nodes` には何もないことを求めます。MCP インポーターはクライアント設定ごとに、そのファイルを示すシグネチャを 1 つずつ宣言します。`.mcp.json`、`claude_desktop_config.json`、`.cursor/mcp.json` は JSON として読まれ `mcpServers` にオブジェクトを求め、`.vscode/mcp.json` は Visual Studio Code が読むのと同様にコメント付き JSON として読まれ `servers` にオブジェクトを求めます。さらに、ファイルを示さず、`https://static.modelcontextprotocol.io/schemas/` で始まる `$schema` 文字列を求めるシグネチャを 1 つ宣言します。Compose インポーターはソースを YAML として読み、Compose がデフォルトで読むファイル(`compose.yaml`、`compose.yml`、`docker-compose.yml`、`docker-compose.yaml` とその 4 つのオーバーライドファイル)を示し、`services` にオブジェクトを求めます。Dify インポーターはソースを YAML として読み、ファイルを示さず、`kind` に文字列 `app` を、`app.mode` と `version` に何らかの値を求めます。CrewAI インポーターは、ツリーに何も求めない YAML として読む `config/agents.yaml` と `config/tasks.yaml`、`agents` にリストを求めるコメント付き JSON として読む `crew.jsonc` と `crew.json`、`role` に何らかの値を求めるコメント付き JSON として読む `agents/*.jsonc` と `agents/*.json` を示します。そのため、これらのうち 2 つが同じソースに一致することはなく、フォーマットを指定せずに単独でインポートされたファイルは JSON としてだけでなく YAML としても読まれます。LangGraph インポーターは、`graphs` にオブジェクトを求める JSON として読む `langgraph.json` を示し、ファイルを示さず `graphs` にオブジェクトを、`$schema` に文字列 `https://langgra.ph/schema.json` を求めるシグネチャを 1 つ宣言し、環境ファイルは示しません。認識処理はいずれかのインポーターのパターンが選択するすべてのファイルを読むため、環境ファイルを示すパターンがあると、フォーマットを指定せずにインポートされるすべてのディレクトリの環境ファイルが開かれてしまうからです。Google ADK インポーターは、`name` と `instruction` に何らかの値があるか、`agent_class` に文字列があり `name` に何らかの値がある YAML として読む `root_agent.yaml` を示し、それ以外のファイルは示しません。サブエージェントの設定ファイルはどのような名前でもよく、すべての YAML ファイルを示すパターンがあると、フォーマットを指定せずにインポートされるすべてのディレクトリの YAML ファイルがそれぞれ開かれてしまうからです。Agent Framework インポーターはソースを YAML として読み、ファイルを示さず、`kind` に文字列 `Prompt` を、`model` にオブジェクトを求めます。ARM インポーターはソースをコメント付き JSON として読み、`*.json` を示し、どちらも `https://schema.management.azure.com/schemas/` で始まる `$schema` 文字列を求めるシグネチャを 2 つ宣言します。1 つはテンプレート用で `resources` に何らかの値を、もう 1 つはパラメーターファイル用で `parameters` にオブジェクトを求めます。CloudFormation インポーターはソースを YAML または JSON として読み、`AWSTemplateFormatVersion` に文字列を求めるか、`Resources` にオブジェクトを、`Transform` に何らかの値を求めるシグネチャを宣言します。そのうち 1 組はファイルを示さないため、単独でインポートされたテンプレートはどのような名前でも認識されます。もう 1 組は、ディレクトリがテンプレートを置くファイル名(`template.yaml`、`template.yml`、`template.json`、および `.template`、`.template.yaml`、`.template.yml`、`.template.json`、`.cfn.yaml`、`.cfn.yml`、`.cfn.json` で終わる名前)を示します。さらにパラメーターファイル用に、`parameters.json`、`params.json`、および `.parameters.json`、`-parameters.json`、`.params.json`、`-params.json` で終わる名前を示し、最初のエントリに文字列 `ParameterKey` を持つリストを求めるシグネチャを宣言します。Go キットの `import` サンプルはソースを YAML として読み、`kind` に文字列 `DemoSource` を求めます。Go では次のとおりです。"
   },
   "711e2d9589c1b821": {
     "at": "2026-10-30T01:14:26.544Z",
@@ -132359,6 +132410,17 @@
     "status": "machine",
     "text": "キーが書かれた 2 か所の両方が報告されます。2 回書かれたキーは、通常は 2 つの異なるキーにするつもりだった 2 つの編集であり、どちらを変更すべきか判断するには作成者が両方を必要とするためです。"
   },
+  "ab67c58acd12c38c": {
+    "at": "2026-11-27T17:42:11.551Z",
+    "job": "session-0003-20261127174211",
+    "revision": {
+      "from": "f3a934a2e3516e54",
+      "reviewed": false
+    },
+    "srcHash": "ab67c58acd12c38c",
+    "status": "machine",
+    "text": "**`aggrega import`。** インポータープラグインは、Langflow、Flowise、n8n、Dify、CrewAI、LangGraph、Google ADK、Microsoft Agent Framework、MCP、Docker Compose のプロジェクトと、Azure Resource Manager および AWS CloudFormation のテンプレートから Aggrega ファイルの下書きを作成し、各マッピングをカタログに照らしてスコア付けします。`--sync` は下書きをソースと同期させ続けます。"
+  },
   "ab6b9c86ae134225": {
     "at": "2026-10-22T03:06:36.769432+00:00",
     "job": "msgbatch_01LMJ2pDqXu3quNM1ykbvTtk",
@@ -149844,6 +149906,17 @@
     "srcHash": "c11ce081acf2e763",
     "status": "machine",
     "text": "ネストされた論理的な boundary です（例: クラスタ内の namespace）。キー: 1 文字以上の英字、数字、アンダースコア、またはハイフン。ドットは使用できません。パターン: `^[a-zA-Z0-9_-]+$`。"
+  },
+  "c121e44e520fef80": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "bfe6bc28affc738e",
+      "reviewed": false
+    },
+    "srcHash": "c121e44e520fef80",
+    "status": "machine",
+    "text": "[core-importers](plugins/core-importers.md) — Langflow、Flowise、n8n から Compose、MCP、エージェントフレームワーク、リソーススキーマのインポーター、Azure Resource Manager テンプレート、AWS CloudFormation テンプレートまで、コンパイラのインポーター：それぞれが読み取るものとドラフトするもの、インポートがドラフトの対象とするターゲット、その設定、コンパイラの各リリースでの公開。"
   },
   "c122c4c67da0ff69": {
     "at": "2026-11-13T18:50:20.840Z",

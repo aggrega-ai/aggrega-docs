@@ -2855,6 +2855,17 @@
     "status": "machine",
     "text": "用于离线密钥签名的已持有 ECDSA P-256 私钥 PEM 文件路径。省略时使用无密钥签名。"
   },
+  "0366827bbf9e2e58": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "9bdcf4121f384128",
+      "reviewed": false
+    },
+    "srcHash": "0366827bbf9e2e58",
+    "status": "machine",
+    "text": "**`aggrega import` — 可用。** 将外部声明式智能体定义或基础设施源（Langflow、Flowise、n8n、Azure Resource Manager 模板、AWS CloudFormation 模板）转换为 Aggregate 和 Component 的草稿编写文件，并为每个节点记录一个确定性的、带置信度评分的目录复用决策。特定于格式的映射由工作区为该源格式解析的导入器插件提供——可以是其目录中包含的插件，也可以是编译器的[核心导入器](plugins/core-importers.md)之一，这些导入器随每个编译器版本一同构建和发布。它们包括 Azure Resource Manager 导入器和 CloudFormation 导入器，当某次导入没有指定目标时，它们各自会为其声明为默认的目标起草一个 Manifest。二进制文件包含它们的 Plugin 实体，但不包含其模块，因此它们在每个工作区中都能处理各自的格式：当某次导入首次需要本机尚未持有的导入器时，会从工作区的默认注册表获取它，对其进行校验，并保存在内容缓存中供之后的每次导入使用。源文件通过工作区目录为其语法提供的解析器进行解析；若目录未提供解析器，则通过编译器自带的解析器进行解析，因此目录中不含解析器的工作区也能通过其中任一方式完成导入。"
+  },
   "036b6df5f4e71152": {
     "at": "2026-10-22T04:05:10.557953+00:00",
     "job": "msgbatch_01Pqt8yvyetbk47g1hoiAyit",
@@ -22892,6 +22903,17 @@
     "status": "machine",
     "text": "`--agent` 只接受上表中的标识符，每个标识符都是开放的 skills 命令行工具对同一助手使用的标识符。任何其他标识符都会按名称被拒绝，并附上它认识的标识符列表。未列出的助手仍然可以使用 Aggrega：按照[连接 MCP 服务器](../../ai-assistants/mcp-server.md)中的描述将其连接到 MCP 服务器，它就能访问 skill 所指向的相同工具和参考资料。"
   },
+  "1d7e9e18f3911c04": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "34395d45e7006fb2",
+      "reviewed": false
+    },
+    "srcHash": "1d7e9e18f3911c04",
+    "status": "machine",
+    "text": "未指明目标的导入从导入器取得目标。导入器可以声明其草稿默认使用的目标，即其自述中的 `default_target`，记录在其 Plugin 实体上为 `spec.importer.defaultTarget`。未指明目标、且 `--sync` 所读取的记录中也没有目标的导入，在目录中有 Recipe 绑定到该默认目标时，为该默认目标起草，并由一条信息诊断说明这一点，同时说明指明了目标的导入会为该目标起草。没有 Recipe 绑定到默认目标时，导入不起草 Manifest，并由一条诊断说明原因。导入所起草的目标取下列中的第一个：它指明的目标、其记录指明的目标、导入器声明的默认目标、无。默认目标按指明的目标被接受时所用的同一检验来采用，因此没有 Recipe 绑定的目标在被指明时会以 `import-target-unbound` 拒绝，而在作为默认目标时则只报告、不拒绝。ARM 导入器声明 `arm`，CloudFormation 导入器声明 `cloudformation`。加载导入器时，如果某个 Plugin 实体记录的默认目标与导入器自身报告的不同，会以 `wasm-contract-mismatch` 拒绝并指明 `importer.defaultTarget`；没有记录默认目标的实体不作任何声明，也不参与比较。"
+  },
   "1d7eea51da6a961e": {
     "at": "2026-10-22T04:31:59.273856+00:00",
     "job": "msgbatch_01V4iinZ1EB2Yt7N23KCFLbG",
@@ -39178,6 +39200,17 @@
     "srcHash": "3272544686919944",
     "status": "machine",
     "text": "**指向整个支柱的引用会将其下的每个键都计为已读取。** `{{ .infra.port }}` 将 `port` 标记为已读取，该支柱的其他键仍可能触发警告。``{{ optional .infra `port` 8080 }}`` 将整个 `.infra` 映射交给一个函数，因此收集到的引用指向该支柱而非其下的某个键，该支柱中的每个键都计为已读取，该支柱不会产生任何警告。对支柱进行 `range` 遍历，以及通过 `index` 访问某个 `uses` 条目，情况相同。希望按键覆盖的 Recipe 作者应编写按键的引用。"
+  },
+  "32730a1c72487d93": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "01e16c06308f7ddb",
+      "reviewed": false
+    },
+    "srcHash": "32730a1c72487d93",
+    "status": "machine",
+    "text": "将外部基础设施或智能体定义源（Langflow、Flowise、n8n、MCP 配置、Compose 应用、Dify 应用、CrewAI 项目中声明的智能体、LangGraph 应用的配置、Google ADK 应用的智能体配置、Agent Framework 声明式智能体、Azure Resource Manager 模板、AWS CloudFormation 模板）转换为 Aggrega 编写文件草稿，并以 `import:<format>` 能力声明其可处理的格式。"
   },
   "3276729b41fcc9f1": {
     "at": "2026-10-22T01:50:22.319444+00:00",
@@ -80250,6 +80283,13 @@
     "status": "machine",
     "text": "“零端口”这个名称是该约定沿用至今的规范称呼；该原则可推广到遗留应用硬编码的任何物理基础设施约束。下面的 schema 以 `tcp_keepalive_seconds` 作为示例——这是应用在套接字层期望的一项内核/网络计时参数——以使示例明确处于基础设施泄漏这一维度，而不涉及本身就存在 values 与 infra 归属争议的字段。"
   },
+  "67c4685035b41d84": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "srcHash": "67c4685035b41d84",
+    "status": "machine",
+    "text": "| `importer/cloudformation` | 无：模板自身不带名称 |"
+  },
   "67cc088b0a1bcd9c": {
     "at": "2026-10-22T08:15:42.630087+00:00",
     "job": "msgbatch_01LUbCfEJyTdJEKDU86sBZQP",
@@ -87654,6 +87694,17 @@
     "srcHash": "7116fa2884a3e09f",
     "status": "machine",
     "text": "该类型允许的机制跟在被指定的机制之后，因此消息同时包含所写的内容和该类型所允许的内容。完全没有声明允许列表的类型只报告被指定的机制，其后不跟任何内容。"
+  },
+  "7118d63eca8ed65a": {
+    "at": "2026-11-27T17:42:04.467Z",
+    "job": "session-0002-20261127174204",
+    "revision": {
+      "from": "1f776d195881ff57",
+      "reviewed": false
+    },
+    "srcHash": "7118d63eca8ed65a",
+    "status": "machine",
+    "text": "编译器的核心导入器和 Go kit 的 `import` 示例都以这种方式声明各自的签名。Langflow 导入器将源读作 JSON，并要求 `data.nodes` 处为数组；Flowise 导入器要求 `nodes` 和 `edges` 处为数组，且 `data.nodes` 处不存在任何内容；n8n 导入器要求 `nodes` 处为数组、`connections` 处为对象，且 `edges` 和 `data.nodes` 处不存在任何内容；MCP 导入器为每种客户端配置声明一个签名并指定其文件——`.mcp.json`、`claude_desktop_config.json` 和 `.cursor/mcp.json` 读作 JSON，要求 `mcpServers` 处为对象；`.vscode/mcp.json` 按 Visual Studio Code 的读取方式读作带注释的 JSON，要求 `servers` 处为对象——另有一个不指定文件的签名，要求 `$schema` 字符串以 `https://static.modelcontextprotocol.io/schemas/` 开头；Compose 导入器将源读作 YAML，指定 Compose 默认读取的文件——`compose.yaml`、`compose.yml`、`docker-compose.yml`、`docker-compose.yaml` 及其四个覆盖文件——并要求 `services` 处为对象；Dify 导入器将源读作 YAML，不指定文件，要求 `kind` 处为字符串 `app`，且 `app.mode` 和 `version` 处存在内容；CrewAI 导入器指定 `config/agents.yaml` 和 `config/tasks.yaml`，读作 YAML 且对树没有任何要求，指定 `crew.jsonc` 和 `crew.json`，读作带注释的 JSON 且要求 `agents` 处为列表，并指定 `agents/*.jsonc` 和 `agents/*.json`，读作带注释的 JSON 且要求 `role` 处存在内容，因此其中任意两个都不会匹配同一个源，而单独导入且未指定格式的文件既会被读作 YAML，也会被读作 JSON；LangGraph 导入器指定 `langgraph.json`，读作 JSON 且要求 `graphs` 处为对象，声明一个不指定文件的签名，要求 `graphs` 处为对象且 `$schema` 处为字符串 `https://langgra.ph/schema.json`，并且不指定任何环境文件，因为识别会读取任一导入器的模式所选中的每个文件，若某个模式指定了环境文件，就会打开每个未指定格式导入的目录中的环境文件；Google ADK 导入器指定 `root_agent.yaml`，读作 YAML，要求 `name` 和 `instruction` 处存在内容，或 `agent_class` 处为字符串且 `name` 处存在内容，并且不指定其他文件，因为子代理的配置可以任意命名，而指定所有 YAML 文件的模式会打开每个未指定格式导入的目录中的每一个 YAML 文件；Agent Framework 导入器将源读作 YAML，不指定文件，要求 `kind` 处为字符串 `Prompt` 且 `model` 处为对象；ARM 导入器将源读作带注释的 JSON，指定 `*.json`，并声明两个签名，二者都要求 `$schema` 字符串以 `https://schema.management.azure.com/schemas/` 开头，其中一个用于模板，要求 `resources` 处存在内容，另一个用于参数文件，要求 `parameters` 处为对象；CloudFormation 导入器将源读作 YAML 或 JSON，并声明若干签名，要求 `AWSTemplateFormatVersion` 处为字符串，或 `Resources` 处为对象且 `Transform` 处存在内容，其中一对不指定文件，因此单独导入的模板无论叫什么名称都能被识别，另一对指定目录存放其模板所用的文件——`template.yaml`、`template.yml`、`template.json`，以及以 `.template`、`.template.yaml`、`.template.yml`、`.template.json`、`.cfn.yaml`、`.cfn.yml` 或 `.cfn.json` 结尾的名称——另有一个用于参数文件的签名，指定 `parameters.json`、`params.json`，以及以 `.parameters.json`、`-parameters.json`、`.params.json` 或 `-params.json` 结尾的名称，并要求第一个条目带有 `ParameterKey` 字符串的列表；Go kit 的 `import` 示例将源读作 YAML，并要求 `kind` 处为字符串 `DemoSource`。在 Go 中："
   },
   "711e2d9589c1b821": {
     "at": "2026-10-30T01:14:26.544Z",
@@ -132847,6 +132898,17 @@
     "status": "machine",
     "text": "该键被写入的两个位置都会被报告，因为一个键被写两次通常是两处本应是两个不同键的编辑——作者需要看到两处才能判断该改哪一个。"
   },
+  "ab67c58acd12c38c": {
+    "at": "2026-11-27T17:42:11.551Z",
+    "job": "session-0003-20261127174211",
+    "revision": {
+      "from": "f3a934a2e3516e54",
+      "reviewed": false
+    },
+    "srcHash": "ab67c58acd12c38c",
+    "status": "machine",
+    "text": "**`aggrega import`。** 导入器插件从 Langflow、Flowise、n8n、Dify、CrewAI、LangGraph、Google ADK、Microsoft Agent Framework、MCP 和 Docker Compose 项目以及 Azure Resource Manager 和 AWS CloudFormation 模板中起草 Aggrega 文件，并根据目录为每个映射评分；`--sync` 让草稿与其来源保持同步。"
+  },
   "ab6b9c86ae134225": {
     "at": "2026-10-22T03:06:36.769432+00:00",
     "job": "msgbatch_01LMJ2pDqXu3quNM1ykbvTtk",
@@ -150418,6 +150480,17 @@
     "srcHash": "c11ce081acf2e763",
     "status": "machine",
     "text": "嵌套的逻辑边界（例如集群内的命名空间）。键：一个或多个字母、数字、下划线或连字符。不允许使用点。模式：`^[a-zA-Z0-9_-]+$`。"
+  },
+  "c121e44e520fef80": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "bfe6bc28affc738e",
+      "reviewed": false
+    },
+    "srcHash": "c121e44e520fef80",
+    "status": "machine",
+    "text": "[core-importers](plugins/core-importers.md) — 编译器的导入器，从 Langflow、Flowise 和 n8n 到 Compose、MCP、各智能体框架、资源 schema 导入器、Azure Resource Manager 模板以及 AWS CloudFormation 模板：各自读取和起草的内容、导入所针对起草的目标、它们的设置，以及它们随每个编译器版本的发布。"
   },
   "c122c4c67da0ff69": {
     "at": "2026-11-13T18:50:20.840Z",

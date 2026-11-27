@@ -2291,6 +2291,17 @@
     "status": "machine",
     "text": "用於離線金鑰簽署、所持有的 ECDSA P-256 私密金鑰 PEM 的路徑。省略時使用無金鑰簽署。"
   },
+  "0366827bbf9e2e58": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "9bdcf4121f384128",
+      "reviewed": false
+    },
+    "srcHash": "0366827bbf9e2e58",
+    "status": "machine",
+    "text": "**`aggrega import`——可用。**將外部宣告式的代理程式定義或基礎架構來源（Langflow、Flowise、n8n、Azure Resource Manager 範本、AWS CloudFormation 範本）轉換為 Aggregate 與 Component 撰寫檔案草稿，並為每個節點記錄一個確定性的、帶信賴度評分的目錄重用決定。特定格式的對應由工作區針對來源格式解析出的匯入器外掛程式提供——可以是其目錄持有的外掛程式，也可以是編譯器的[核心匯入器](plugins/core-importers.md)之一，它們隨每個編譯器發行版本建置並發布。它們包括 Azure Resource Manager 匯入器與 CloudFormation 匯入器，當某次匯入沒有指定目標時，它們各自會為其宣告為預設的目標草擬一個 Manifest。二進位檔內含它們的 Plugin 實體，但不含它們的模組，因此它們在每個工作區中都能提供其格式：第一次需要某個機器上尚未持有的匯入器時，會從工作區的預設登錄庫擷取它、加以驗證，並保存在內容快取中供之後的每次匯入使用。來源會透過工作區目錄為其語法提供的剖析器來剖析，若目錄未提供，則透過編譯器內建的剖析器，因此目錄未持有任何剖析器的工作區也能透過兩者之一進行匯入。"
+  },
   "036b6df5f4e71152": {
     "at": "2026-11-19T08:04:12.886Z",
     "job": "session-0081-20261119080412",
@@ -19007,6 +19018,17 @@
     "status": "machine",
     "text": "`--agent` 只接受上表中的識別碼，每一個都是開放技能命令列工具為同一個助理所使用的識別碼。任何其他識別碼都會依名稱被拒絕，並附上它所認識的識別碼清單。未列出的助理仍可使用 Aggrega：依[連接 MCP 伺服器](../../ai-assistants/mcp-server.md)所述把它連線到 MCP 伺服器，它就能取得技能所指向的同樣工具與參考資料。"
   },
+  "1d7e9e18f3911c04": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "34395d45e7006fb2",
+      "reviewed": false
+    },
+    "srcHash": "1d7e9e18f3911c04",
+    "status": "machine",
+    "text": "未指明目標的匯入從匯入器取得目標。匯入器可以宣告其草稿預設使用的目標，即其自述中的 `default_target`，記錄在其 Plugin 實體上為 `spec.importer.defaultTarget`。未指明目標、且 `--sync` 所讀取的記錄中也沒有目標的匯入，在目錄中有 Recipe 繫結到該預設目標時，為該預設目標草擬，並由一則資訊診斷說明這一點，同時說明指明了目標的匯入會為該目標草擬。沒有 Recipe 繫結到預設目標時，匯入不草擬 Manifest，並由一則診斷說明原因。匯入所草擬的目標取下列中的第一個：它指明的目標、其記錄指明的目標、匯入器宣告的預設目標、無。預設目標依指明的目標被接受時所用的同一檢驗來採用，因此沒有 Recipe 繫結的目標在被指明時會以 `import-target-unbound` 拒絕，而在作為預設目標時則只回報、不拒絕。ARM 匯入器宣告 `arm`，CloudFormation 匯入器宣告 `cloudformation`。載入匯入器時，如果某個 Plugin 實體記錄的預設目標與匯入器自身回報的不同，會以 `wasm-contract-mismatch` 拒絕並指明 `importer.defaultTarget`；沒有記錄預設目標的實體不作任何宣稱，也不參與比較。"
+  },
   "1d7eeea24551fcce": {
     "at": "2026-11-18T17:59:53.471Z",
     "job": "session-0042-20261118175953",
@@ -32550,6 +32572,17 @@
     "srcHash": "3272544686919944",
     "status": "machine",
     "text": "**指名整個支柱的參照，會把其下每個鍵都算作已讀取。** `{{ .infra.port }}` 標記 `port` 為已讀取，並讓該支柱的其他鍵仍可能被警告。``{{ optional .infra `port` 8080 }}`` 把整個 `.infra` 對應表交給函式，所以蒐集到的參照指名的是支柱而不是其下的某個鍵，該支柱中的每個鍵都算作已讀取，而該支柱不會引發任何東西。對支柱使用 `range`，以及透過 `index` 觸及某個 `uses` 項目，也是同樣的情況。想要逐鍵涵蓋的 Recipe 作者，就撰寫逐鍵的參照。"
+  },
+  "32730a1c72487d93": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "01e16c06308f7ddb",
+      "reviewed": false
+    },
+    "srcHash": "32730a1c72487d93",
+    "status": "machine",
+    "text": "將外來的基礎架構或代理程式定義來源（Langflow、Flowise、n8n、MCP 設定、Compose 應用程式、Dify 應用程式、CrewAI 專案所宣告的代理程式、LangGraph 應用程式的設定、Google ADK 應用程式的代理程式設定、Agent Framework 宣告式代理程式、Azure Resource Manager 範本、AWS CloudFormation 範本）轉換為 Aggrega 撰寫檔案的草稿，並以 `import:<format>` 能力公告其所處理的格式。"
   },
   "3276729b41fcc9f1": {
     "at": "2026-11-18T15:49:09.302Z",
@@ -66632,6 +66665,13 @@
     "status": "machine",
     "text": "使用者設定檔中的 `mcp.json`，或單一工作區使用 `.vscode/mcp.json`"
   },
+  "67c4685035b41d84": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "srcHash": "67c4685035b41d84",
+    "status": "machine",
+    "text": "| `importer/cloudformation` | 無：範本本身不帶名稱 |"
+  },
   "67cc088b0a1bcd9c": {
     "at": "2026-11-19T12:04:42.579Z",
     "job": "session-0104-20261119120442",
@@ -72755,6 +72795,17 @@
     "srcHash": "7116fa2884a3e09f",
     "status": "machine",
     "text": "該型別確實允許的機制會接在被指定的那一個之後，所以訊息同時帶有所撰寫的內容與該型別所允許的內容。完全未宣告允許清單的型別，只會回報被指定的機制，其後什麼也沒有。"
+  },
+  "7118d63eca8ed65a": {
+    "at": "2026-11-27T17:42:04.467Z",
+    "job": "session-0002-20261127174204",
+    "revision": {
+      "from": "1f776d195881ff57",
+      "reviewed": false
+    },
+    "srcHash": "7118d63eca8ed65a",
+    "status": "machine",
+    "text": "編譯器的核心匯入器與 Go 套件的 `import` 範例都以這種方式宣告其特徵。Langflow 匯入器把來源讀為 JSON，並要求 `data.nodes` 處有一個陣列；Flowise 匯入器要求 `nodes` 與 `edges` 處有陣列，且 `data.nodes` 處什麼都沒有；n8n 匯入器要求 `nodes` 處有一個陣列、`connections` 處有一個物件，且 `edges` 或 `data.nodes` 處什麼都沒有；MCP 匯入器為每個用戶端設定宣告一個特徵，指名其檔案——`.mcp.json`、`claude_desktop_config.json` 與 `.cursor/mcp.json`，讀為 JSON，並要求 `mcpServers` 處有一個物件，以及 `.vscode/mcp.json`，讀為帶註解的 JSON（如同 Visual Studio Code 讀取它的方式），並要求 `servers` 處有一個物件——另有一個不指名檔案的特徵，要求 `$schema` 字串以 `https://static.modelcontextprotocol.io/schemas/` 開頭；Compose 匯入器把來源讀為 YAML，指名 Compose 預設讀取的檔案——`compose.yaml`、`compose.yml`、`docker-compose.yml`、`docker-compose.yaml` 以及它們的四個覆寫檔案——並要求 `services` 處有一個物件；Dify 匯入器把來源讀為 YAML，不指名任何檔案，並要求 `kind` 處為字串 `app`，且 `app.mode` 與 `version` 處有東西；CrewAI 匯入器指名 `config/agents.yaml` 與 `config/tasks.yaml`，讀為 YAML 且不對樹要求任何東西，指名 `crew.jsonc` 與 `crew.json`，讀為帶註解的 JSON，並要求 `agents` 處有一個清單，以及指名 `agents/*.jsonc` 與 `agents/*.json`，讀為帶註解的 JSON，並要求 `role` 處有東西，所以它們之中沒有任何兩個會符合同一個來源，而單獨匯入且未指名格式的檔案，除了 JSON 之外也會被讀為 YAML；LangGraph 匯入器指名 `langgraph.json`，讀為 JSON，並要求 `graphs` 處有一個物件，另宣告一個不指名檔案的特徵，要求 `graphs` 處有一個物件，且 `$schema` 處為字串 `https://langgra.ph/schema.json`，並且不指名任何環境檔案，因為辨識會讀取任何匯入器的模式所選取的每個檔案，所以指名環境檔案的模式，會在未指名格式而匯入的每個目錄中，打開所有環境檔案；Google ADK 匯入器指名 `root_agent.yaml`，讀為 YAML，並要求 `name` 與 `instruction` 處有東西，或 `agent_class` 處有字串且 `name` 處有東西，並且不指名其他檔案，因為子代理程式的設定可以叫任何名稱，而指名每個 YAML 檔案的模式，會在未指名格式而匯入的每個目錄中，打開其中每一個；Agent Framework 匯入器把來源讀為 YAML，不指名任何檔案，並要求 `kind` 處為字串 `Prompt`，且 `model` 處有一個物件；ARM 匯入器把來源讀為帶註解的 JSON，指名 `*.json`，並宣告兩個特徵，兩者都要求 `$schema` 字串以 `https://schema.management.azure.com/schemas/` 開頭，其中一個用於範本，要求 `resources` 處有東西，另一個用於參數檔案，要求 `parameters` 處有一個物件；CloudFormation 匯入器把來源讀為 YAML 或 JSON，並宣告數個特徵，要求 `AWSTemplateFormatVersion` 處為字串，或 `Resources` 處有一個物件且 `Transform` 處有東西，其中一對不指名檔案，所以單獨匯入的範本無論叫什麼名稱都能被辨識，另一對指名目錄存放其範本所用的檔案——`template.yaml`、`template.yml`、`template.json`，以及以 `.template`、`.template.yaml`、`.template.yml`、`.template.json`、`.cfn.yaml`、`.cfn.yml` 或 `.cfn.json` 結尾的名稱——另有一個用於參數檔案的特徵，指名 `parameters.json`、`params.json`，以及以 `.parameters.json`、`-parameters.json`、`.params.json` 或 `-params.json` 結尾的名稱，並要求第一個項目帶有 `ParameterKey` 字串的清單；Go 套件的 `import` 範例把來源讀為 YAML，並要求 `kind` 處為字串 `DemoSource`。以 Go 為例："
   },
   "711e2d9589c1b821": {
     "at": "2026-11-19T09:43:54.120Z",
@@ -110339,6 +110390,17 @@
     "status": "machine",
     "text": "鍵被寫下的兩個位置都會被回報，因為同一個鍵寫了兩次，通常是兩次本意為不同鍵的編輯，而作者需要兩個位置才能判斷該改哪一個。"
   },
+  "ab67c58acd12c38c": {
+    "at": "2026-11-27T17:42:11.551Z",
+    "job": "session-0003-20261127174211",
+    "revision": {
+      "from": "f3a934a2e3516e54",
+      "reviewed": false
+    },
+    "srcHash": "ab67c58acd12c38c",
+    "status": "machine",
+    "text": "**`aggrega import`。** 匯入器外掛程式從 Langflow、Flowise、n8n、Dify、CrewAI、LangGraph、Google ADK、Microsoft Agent Framework、MCP 與 Docker Compose 專案，以及 Azure Resource Manager 與 AWS CloudFormation 範本草擬 Aggrega 檔案，並依目錄為每個對應評分；`--sync` 讓草稿與其來源保持同步。"
+  },
   "ab6b9c86ae134225": {
     "at": "2026-11-19T03:03:07.852Z",
     "job": "session-0062-20261119030307",
@@ -125238,6 +125300,17 @@
     "srcHash": "c11ce081acf2e763",
     "status": "machine",
     "text": "巢狀的邏輯邊界（例如叢集內的命名空間）。鍵：一個或多個字母、數字、底線或連字號。不允許點。模式：`^[a-zA-Z0-9_-]+$`。"
+  },
+  "c121e44e520fef80": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "bfe6bc28affc738e",
+      "reviewed": false
+    },
+    "srcHash": "c121e44e520fef80",
+    "status": "machine",
+    "text": "[core-importers](plugins/core-importers.md)——編譯器的匯入器，從 Langflow、Flowise 與 n8n 到 Compose、MCP、代理程式框架、資源結構描述匯入器、Azure Resource Manager 範本以及 AWS CloudFormation 範本：各自讀取與草擬的內容、匯入所草擬的目標、它們的設定，以及隨每個編譯器發行版本發布的方式。"
   },
   "c122c4c67da0ff69": {
     "at": "2026-11-19T12:35:51.867Z",

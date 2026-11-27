@@ -2849,6 +2849,17 @@
     "status": "machine",
     "text": "Đường dẫn tới tệp PEM khóa riêng ECDSA P-256 đang giữ để ký có khóa ngoại tuyến. Khi bỏ qua, phương thức ký không cần khóa sẽ được sử dụng."
   },
+  "0366827bbf9e2e58": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "9bdcf4121f384128",
+      "reviewed": false
+    },
+    "srcHash": "0366827bbf9e2e58",
+    "status": "machine",
+    "text": "**`aggrega import` — đã có.** Chuyển một nguồn định nghĩa agent hoặc hạ tầng khai báo từ bên ngoài (Langflow, Flowise, n8n, các template Azure Resource Manager, các template AWS CloudFormation) thành các tệp soạn thảo Aggregate và Component dạng nháp, với một quyết định tái sử dụng catalog tất định có chấm điểm độ tin cậy được ghi lại cho từng node. Ánh xạ đặc thù theo định dạng được cung cấp bởi một plugin importer mà workspace phân giải cho định dạng nguồn — một plugin mà catalog của workspace chứa, hoặc một trong các [importer lõi](plugins/core-importers.md) của trình biên dịch, được build và xuất bản cùng mỗi bản phát hành trình biên dịch. Chúng gồm các importer Azure Resource Manager và CloudFormation, mỗi importer này soạn nháp một Manifest cho đích mà nó khai báo là mặc định khi một lần nhập không nêu đích nào. Tệp nhị phân mang các thực thể Plugin của chúng nhưng không mang module của chúng, nên chúng phục vụ định dạng của mình trong mọi workspace: lần import đầu tiên cần đến một importer mà máy chưa có sẽ tải nó từ registry mặc định của workspace, xác minh nó và giữ nó trong bộ đệm nội dung cho mọi lần import sau. Một nguồn được phân tích qua parser mà catalog của workspace cung cấp cho cú pháp của nó, hoặc, khi catalog không cung cấp parser nào, qua parser mà trình biên dịch mang theo, nên một workspace có catalog không chứa parser nào vẫn import được qua một trong hai."
+  },
   "036b6df5f4e71152": {
     "at": "2026-10-22T23:16:14.159554+00:00",
     "job": "msgbatch_01KLr16G9MNxkfeMa3YGcHeY",
@@ -22802,6 +22813,17 @@
     "status": "machine",
     "text": "`--agent` chỉ nhận các định danh trong bảng ở trên, mỗi định danh là định danh mà công cụ dòng lệnh skill mở dùng cho cùng trợ lý đó. Mọi định danh khác đều bị từ chối theo tên, kèm danh sách các định danh mà lệnh biết. Một trợ lý không được liệt kê vẫn có thể dùng Aggrega: hãy kết nối nó với máy chủ MCP như trang [Kết nối máy chủ MCP](../../ai-assistants/mcp-server.md) mô tả, và nó sẽ tiếp cận cùng các công cụ và tài liệu tham khảo mà skill trỏ tới."
   },
+  "1d7e9e18f3911c04": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "34395d45e7006fb2",
+      "reviewed": false
+    },
+    "srcHash": "1d7e9e18f3911c04",
+    "status": "machine",
+    "text": "Một lần nhập không nêu target thì lấy một target từ trình nhập. Một trình nhập có thể khai báo target mà các bản nháp của nó mặc định hướng tới, dưới dạng `default_target` trong phần tự mô tả của nó, được ghi trên thực thể Plugin của nó là `spec.importer.defaultTarget`. Một lần nhập không nêu target, không có target nào trong bản ghi mà `--sync` đọc, soạn thảo cho target mặc định đó khi một Recipe của catalog gắn với nó, và một chẩn đoán thông tin cho biết điều này, và cho biết rằng một lần nhập nêu target thì soạn thảo cho target đó. Khi không Recipe nào gắn với target mặc định, lần nhập không soạn thảo Manifest, và một chẩn đoán cho biết lý do. Target mà một lần nhập được soạn thảo cho là cái đầu tiên trong các cái sau: cái mà nó nêu, cái mà bản ghi của nó nêu, mặc định mà trình nhập khai báo, không có. Một mặc định được chấp nhận theo cùng phép thử mà một target được nêu được chấp nhận, nên một target mà không Recipe nào gắn vào bị từ chối với `import-target-unbound` khi nó được nêu, và được báo cáo, không bị từ chối, khi nó là mặc định. Trình nhập ARM khai báo `arm`, và trình nhập CloudFormation khai báo `cloudformation`. Việc nạp một trình nhập từ chối, với `wasm-contract-mismatch` và nêu tên `importer.defaultTarget`, một thực thể Plugin ghi một mặc định khác với cái mà trình nhập tự báo cáo; một thực thể không ghi gì thì không đưa ra tuyên bố nào và không được so sánh."
+  },
   "1d7eea51da6a961e": {
     "at": "2026-10-22T23:26:42.562574+00:00",
     "job": "msgbatch_01Gwcz9eKAWPkMYYYxx6Quyc",
@@ -39043,6 +39065,17 @@
     "srcHash": "3272544686919944",
     "status": "machine",
     "text": "**Một tham chiếu chỉ định cả một trụ cột tính mọi khóa bên dưới nó là đã được đọc.** `{{ .infra.port }}` đánh dấu `port` là đã đọc và để các khóa khác của trụ cột vẫn có thể bị cảnh báo. ``{{ optional .infra `port` 8080 }}`` chuyển toàn bộ bản đồ `.infra` cho một hàm, nên tham chiếu được thu thập chỉ định trụ cột thay vì một khóa bên dưới nó, mọi khóa trong trụ cột đó được tính là đã đọc, và trụ cột không đưa ra cảnh báo nào. Điều tương tự áp dụng khi dùng `range` trên một trụ cột và khi truy cập một mục `uses` qua `index`. Tác giả Recipe muốn có độ bao phủ theo từng khóa thì viết tham chiếu theo từng khóa."
+  },
+  "32730a1c72487d93": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "01e16c06308f7ddb",
+      "reviewed": false
+    },
+    "srcHash": "32730a1c72487d93",
+    "status": "machine",
+    "text": "Chuyển một nguồn hạ tầng hoặc định nghĩa agent bên ngoài (Langflow, Flowise, n8n, một cấu hình MCP, một ứng dụng Compose, một ứng dụng Dify, các agent được khai báo của một dự án CrewAI, cấu hình của một ứng dụng LangGraph, các cấu hình agent của một ứng dụng Google ADK, một agent khai báo của Agent Framework, một template Azure Resource Manager, một template AWS CloudFormation) thành các tệp soạn thảo Aggrega dạng bản nháp, đồng thời công bố các định dạng mà nó xử lý dưới dạng capability `import:<format>`."
   },
   "3276729b41fcc9f1": {
     "at": "2026-10-22T10:27:55.857345+00:00",
@@ -79951,6 +79984,13 @@
     "status": "machine",
     "text": "Tên “Zero-Port” là cách gọi lịch sử chuẩn tắc cho quy ước này; nguyên tắc này khái quát hóa cho bất kỳ ràng buộc hạ tầng vật lý nào mà một ứng dụng cũ mã hóa cứng. Lược đồ dưới đây dùng `tcp_keepalive_seconds` làm ví dụ minh họa — một thông số thời gian của kernel/mạng mà ứng dụng mong đợi ở tầng socket — để giữ ví dụ một cách tường minh trên trục rò rỉ infra mà không nêu tên một trường có vị trí giữa values và infra tự nó còn đang được tranh luận."
   },
+  "67c4685035b41d84": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "srcHash": "67c4685035b41d84",
+    "status": "machine",
+    "text": "| `importer/cloudformation` | không có: một template không mang tên riêng |"
+  },
   "67cc088b0a1bcd9c": {
     "at": "2026-10-23T00:02:44.489841+00:00",
     "job": "msgbatch_017Co8FT9U2dpLww3D8gVXkh",
@@ -87301,6 +87341,17 @@
     "srcHash": "7116fa2884a3e09f",
     "status": "machine",
     "text": "Các cơ chế mà kiểu đó cho phép đứng sau cơ chế đã được chỉ định, nên thông báo mang cả những gì đã viết lẫn những gì kiểu đó cho phép. Một kiểu không khai báo danh sách cho phép nào sẽ báo cáo cơ chế được chỉ định mà không có gì phía sau."
+  },
+  "7118d63eca8ed65a": {
+    "at": "2026-11-27T17:42:04.467Z",
+    "job": "session-0002-20261127174204",
+    "revision": {
+      "from": "1f776d195881ff57",
+      "reviewed": false
+    },
+    "srcHash": "7118d63eca8ed65a",
+    "status": "machine",
+    "text": "Các core importer của trình biên dịch và ví dụ `import` của bộ kit Go khai báo chữ ký của chúng theo cách này. Importer Langflow đọc nguồn dưới dạng JSON và yêu cầu một mảng tại `data.nodes`; importer Flowise yêu cầu các mảng tại `nodes` và `edges` và không có gì tại `data.nodes`; importer n8n yêu cầu một mảng tại `nodes`, một đối tượng tại `connections` và không có gì tại `edges` hay `data.nodes`; importer MCP khai báo một chữ ký cho mỗi cấu hình client, nêu tên tệp của nó — `.mcp.json`, `claude_desktop_config.json` và `.cursor/mcp.json`, được đọc dưới dạng JSON với một đối tượng tại `mcpServers`, và `.vscode/mcp.json`, được đọc dưới dạng JSON có chú thích, như Visual Studio Code đọc nó, với một đối tượng tại `servers` — và một chữ ký không nêu tệp nào, yêu cầu một chuỗi `$schema` bắt đầu bằng `https://static.modelcontextprotocol.io/schemas/`; importer Compose đọc nguồn dưới dạng YAML, nêu tên các tệp mà Compose đọc theo mặc định — `compose.yaml`, `compose.yml`, `docker-compose.yml`, `docker-compose.yaml` và bốn tệp override của chúng — và yêu cầu một đối tượng tại `services`; importer Dify đọc nguồn dưới dạng YAML, không nêu tệp nào, và yêu cầu chuỗi `app` tại `kind` cùng một giá trị nào đó tại `app.mode` và tại `version`; importer CrewAI nêu tên `config/agents.yaml` và `config/tasks.yaml`, được đọc dưới dạng YAML mà không yêu cầu gì ở cây, `crew.jsonc` và `crew.json`, được đọc dưới dạng JSON có chú thích với một danh sách tại `agents`, và `agents/*.jsonc` cùng `agents/*.json`, được đọc dưới dạng JSON có chú thích với một giá trị nào đó tại `role`, nhờ vậy không có hai chữ ký nào khớp cùng một nguồn, và một tệp được nhập riêng lẻ mà không nêu định dạng sẽ được đọc cả dưới dạng YAML lẫn JSON; importer LangGraph nêu tên `langgraph.json`, được đọc dưới dạng JSON với một đối tượng tại `graphs`, khai báo một chữ ký không nêu tệp nào, yêu cầu một đối tượng tại `graphs` và chuỗi `https://langgra.ph/schema.json` tại `$schema`, và không nêu tệp môi trường nào, vì việc nhận diện đọc mọi tệp mà các mẫu của bất kỳ importer nào chọn, nên một mẫu nêu tên tệp môi trường sẽ mở các tệp môi trường của mọi thư mục được nhập mà không nêu định dạng; importer Google ADK nêu tên `root_agent.yaml`, được đọc dưới dạng YAML với một giá trị nào đó tại `name` và tại `instruction`, hoặc một chuỗi tại `agent_class` và một giá trị nào đó tại `name`, và không nêu tệp nào khác, vì cấu hình của một sub-agent có thể mang bất kỳ tên nào và một mẫu nêu mọi tệp YAML sẽ mở từng tệp của mọi thư mục được nhập mà không nêu định dạng; importer Agent Framework đọc nguồn dưới dạng YAML, không nêu tệp nào, và yêu cầu chuỗi `Prompt` tại `kind` cùng một đối tượng tại `model`; importer ARM đọc nguồn dưới dạng JSON có chú thích, nêu tên `*.json`, và khai báo hai chữ ký, mỗi chữ ký yêu cầu một chuỗi `$schema` bắt đầu bằng `https://schema.management.azure.com/schemas/` và, một chữ ký cho một mẫu, yêu cầu một giá trị nào đó tại `resources`, chữ ký kia cho một tệp tham số, yêu cầu một đối tượng tại `parameters`; importer CloudFormation đọc nguồn dưới dạng YAML hoặc JSON và khai báo các chữ ký yêu cầu một chuỗi tại `AWSTemplateFormatVersion`, hoặc một đối tượng tại `Resources` và một giá trị nào đó tại `Transform`, một cặp không nêu tệp nào, nhờ vậy một mẫu được nhập riêng lẻ được nhận diện dưới bất kỳ tên nào, và một cặp nêu tên các tệp mà một thư mục giữ mẫu của nó — `template.yaml`, `template.yml`, `template.json` và các tên kết thúc bằng `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` hoặc `.cfn.json` — và, cho một tệp tham số, một chữ ký nêu tên `parameters.json`, `params.json` và các tên kết thúc bằng `.parameters.json`, `-parameters.json`, `.params.json` hoặc `-params.json`, yêu cầu một danh sách có mục đầu tiên chứa chuỗi `ParameterKey`; ví dụ `import` của bộ kit Go đọc nguồn dưới dạng YAML và yêu cầu chuỗi `DemoSource` tại `kind`. Trong Go:"
   },
   "711e2d9589c1b821": {
     "at": "2026-10-30T01:14:26.544Z",
@@ -132312,6 +132363,17 @@
     "status": "machine",
     "text": "Cả hai nơi khóa được viết đều được báo cáo, vì một khóa được viết hai lần thường là hai lần chỉnh sửa vốn định là hai khóa khác nhau — và tác giả cần cả hai để biết nên thay đổi cái nào."
   },
+  "ab67c58acd12c38c": {
+    "at": "2026-11-27T17:42:11.551Z",
+    "job": "session-0003-20261127174211",
+    "revision": {
+      "from": "f3a934a2e3516e54",
+      "reviewed": false
+    },
+    "srcHash": "ab67c58acd12c38c",
+    "status": "machine",
+    "text": "**`aggrega import`.** Các plugin trình nhập soạn bản nháp các tệp Aggrega từ các dự án Langflow, Flowise, n8n, Dify, CrewAI, LangGraph, Google ADK, Microsoft Agent Framework, MCP và Docker Compose cũng như từ các mẫu Azure Resource Manager và AWS CloudFormation, chấm điểm từng ánh xạ dựa trên danh mục; `--sync` giữ các bản nháp đồng bộ với nguồn của chúng."
+  },
   "ab6b9c86ae134225": {
     "at": "2026-10-22T21:48:24.698354+00:00",
     "job": "msgbatch_01QwJupw38VKZLFFnvvqQAaX",
@@ -149797,6 +149859,17 @@
     "srcHash": "c11ce081acf2e763",
     "status": "machine",
     "text": "Các boundary logic lồng nhau (ví dụ: các namespace trong một cluster). Khóa: một hoặc nhiều chữ cái, chữ số, dấu gạch dưới hoặc dấu gạch nối. Không cho phép dấu chấm. Mẫu: `^[a-zA-Z0-9_-]+$`."
+  },
+  "c121e44e520fef80": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "bfe6bc28affc738e",
+      "reviewed": false
+    },
+    "srcHash": "c121e44e520fef80",
+    "status": "machine",
+    "text": "[core-importers](plugins/core-importers.md) — các importer của trình biên dịch, từ Langflow, Flowise và n8n đến Compose, MCP, các framework agent, các importer schema resource, các template Azure Resource Manager và các template AWS CloudFormation: mỗi importer đọc gì và soạn nháp gì, đích mà một lần nhập soạn nháp cho, các thiết lập của chúng, và việc chúng được phát hành cùng mỗi bản phát hành của trình biên dịch."
   },
   "c122c4c67da0ff69": {
     "at": "2026-11-13T18:50:20.840Z",

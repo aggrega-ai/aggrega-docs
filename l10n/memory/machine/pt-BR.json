@@ -2551,6 +2551,17 @@
     "status": "machine",
     "text": "Caminho para um PEM de chave privada ECDSA P-256 em seu poder, para assinatura offline com chave. Quando omitido, a assinatura sem chave é usada."
   },
+  "0366827bbf9e2e58": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "9bdcf4121f384128",
+      "reviewed": false
+    },
+    "srcHash": "0366827bbf9e2e58",
+    "status": "machine",
+    "text": "**`aggrega import` — disponível.** Transforma uma origem externa e declarativa de definição de agentes ou de infraestrutura (Langflow, Flowise, n8n, templates do Azure Resource Manager, templates do AWS CloudFormation) em rascunhos de arquivos de autoria de Aggregate e Component, com uma decisão determinística de reutilização do catálogo, pontuada por confiança, registrada para cada nó. O mapeamento específico do formato é fornecido por um plugin importador que o workspace resolve para o formato de origem — um que o catálogo dele contém, ou um dos [importadores principais](plugins/core-importers.md) do compilador, compilados e publicados com cada release do compilador. Entre eles estão os importadores do Azure Resource Manager e do CloudFormation, que rascunham cada um um Manifest para o alvo que declaram como padrão quando uma importação não indica nenhum. O binário traz as entidades Plugin deles, mas não os módulos, de modo que eles atendem aos seus formatos em todos os workspaces: a primeira importação que precisa de um que a máquina não tem o busca no registry padrão do workspace, o verifica e o mantém no cache de conteúdo para todas as importações seguintes. Uma origem é analisada pelo parser que o catálogo do workspace fornece para a sintaxe dela ou, quando o catálogo não fornece nenhum, pelo que o compilador traz, de modo que um workspace cujo catálogo não contém nenhum parser importa por meio de um ou de outro."
+  },
   "036b6df5f4e71152": {
     "at": "2026-11-03T16:07:28.924Z",
     "job": "session-0126-20261103160728",
@@ -20726,6 +20737,17 @@
     "status": "machine",
     "text": "`--agent` aceita apenas os identificadores da tabela acima, cada um sendo o identificador que a ferramenta de linha de comando aberta para skills usa para o mesmo assistente. Qualquer outro identificador é recusado pelo nome, com a lista dos que ele conhece. Um assistente que não está listado ainda pode usar o Aggrega: conecte-o ao servidor MCP como descreve [Conectar o servidor MCP](../../ai-assistants/mcp-server.md), e ele alcança as mesmas ferramentas e o mesmo material de referência para os quais a skill aponta."
   },
+  "1d7e9e18f3911c04": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "34395d45e7006fb2",
+      "reviewed": false
+    },
+    "srcHash": "1d7e9e18f3911c04",
+    "status": "machine",
+    "text": "Uma importação que não nomeia destino toma um do importador. Um importador pode declarar o destino para o qual os seus rascunhos são gerados por padrão, como `default_target` na sua autodescrição, registrado na sua entidade Plugin como `spec.importer.defaultTarget`. Uma importação que não nomeia destino, sem nenhum no registro que um `--sync` lê, rascunha para esse padrão quando uma Recipe do catálogo se liga a ele, e um diagnóstico informativo diz isso, e diz que uma importação que nomeia um destino rascunha para esse. Quando nenhuma Recipe se liga ao padrão, a importação não rascunha nenhum Manifest, e um diagnóstico diz por quê. O destino para o qual uma importação é rascunhada é o primeiro destes: o que ela nomeia, o que o seu registro nomeia, o padrão declarado do importador, nenhum. Um padrão é aceito sob o mesmo teste pelo qual um destino nomeado é aceito, de modo que um destino a que nenhuma Recipe se liga é recusado com `import-target-unbound` onde é nomeado, e relatado, não recusado, onde é o padrão. O importador ARM declara `arm`, e o importador CloudFormation declara `cloudformation`. O carregamento de um importador recusa, sob `wasm-contract-mismatch` e nomeando `importer.defaultTarget`, uma entidade Plugin que registra um padrão diferente do que o importador relata de si mesmo; uma entidade que não registra nenhum não faz afirmação e não é comparada."
+  },
   "1d7eea51da6a961e": {
     "at": "2026-11-03T19:28:15.304Z",
     "job": "session-0148-20261103192815",
@@ -35607,6 +35629,17 @@
     "srcHash": "3272544686919944",
     "status": "machine",
     "text": "**Uma referência que nomeia um pilar inteiro conta como lida cada chave abaixo dele.** `{{ .infra.port }}` marca `port` como lida e deixa as outras chaves do pilar sujeitas a um aviso. ``{{ optional .infra `port` 8080 }}`` entrega o mapa `.infra` inteiro a uma função, então a referência coletada nomeia o pilar em vez de uma chave abaixo dele, cada chave desse pilar conta como lida e o pilar não gera nada. O mesmo vale para percorrer um pilar com `range` e para alcançar uma entrada de `uses` por meio de `index`. Um autor de Recipe que quer cobertura por chave escreve referências por chave."
+  },
+  "32730a1c72487d93": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "01e16c06308f7ddb",
+      "reviewed": false
+    },
+    "srcHash": "32730a1c72487d93",
+    "status": "machine",
+    "text": "Transforma uma fonte externa de infraestrutura ou de definição de agentes (Langflow, Flowise, n8n, uma configuração MCP, uma aplicação Compose, uma aplicação Dify, os agentes declarados de um projeto CrewAI, a configuração de uma aplicação LangGraph, as configurações de agentes de uma aplicação Google ADK, um agente declarativo do Agent Framework, um template do Azure Resource Manager, um template do AWS CloudFormation) em rascunhos de arquivos de autoria do Aggrega, anunciando os formatos que trata como capabilities `import:<format>`."
   },
   "3276729b41fcc9f1": {
     "at": "2026-10-22T11:56:03.972Z",
@@ -72805,6 +72838,13 @@
     "status": "machine",
     "text": "O nome “Zero-Port” é a designação histórica canônica dessa convenção; o princípio se generaliza para qualquer restrição de infraestrutura física que uma aplicação legada codifica de forma fixa. O schema abaixo usa `tcp_keepalive_seconds` como exemplo prático — um tempo de kernel/rede que a aplicação espera na camada de sockets — para manter o exemplo explicitamente no eixo do vazamento de infra, sem nomear um campo cujo posicionamento entre values e infra seja ele próprio debatido."
   },
+  "67c4685035b41d84": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "srcHash": "67c4685035b41d84",
+    "status": "machine",
+    "text": "| `importer/cloudformation` | nenhum: um template não traz nome próprio |"
+  },
   "67cc088b0a1bcd9c": {
     "at": "2026-11-04T11:35:34.654Z",
     "job": "session-0237-20261104113534",
@@ -79534,6 +79574,17 @@
     "srcHash": "7116fa2884a3e09f",
     "status": "machine",
     "text": "Os mecanismos que o tipo de fato permite vêm depois do que foi ditado, de modo que a mensagem traz tanto o que foi escrito quanto o que o tipo permite. Um tipo que não declara nenhuma lista de permissões relata o mecanismo ditado sem nada depois dele."
+  },
+  "7118d63eca8ed65a": {
+    "at": "2026-11-27T17:42:04.467Z",
+    "job": "session-0002-20261127174204",
+    "revision": {
+      "from": "1f776d195881ff57",
+      "reviewed": false
+    },
+    "srcHash": "7118d63eca8ed65a",
+    "status": "machine",
+    "text": "Os importadores core do compilador e o exemplo `import` do kit Go declaram as suas dessa forma. O importador Langflow lê uma fonte como JSON e pede um array em `data.nodes`; o importador Flowise pede arrays em `nodes` e `edges` e nada em `data.nodes`; o importador n8n pede um array em `nodes`, um objeto em `connections` e nada em `edges` nem em `data.nodes`; o importador MCP declara uma assinatura por configuração de cliente, nomeando seu arquivo — `.mcp.json`, `claude_desktop_config.json` e `.cursor/mcp.json`, lidos como JSON com um objeto em `mcpServers`, e `.vscode/mcp.json`, lido como JSON com comentários, como o Visual Studio Code o lê, com um objeto em `servers` — e uma que não nomeia nenhum arquivo e pede uma string `$schema` que comece com `https://static.modelcontextprotocol.io/schemas/`; o importador Compose lê uma fonte como YAML, nomeia os arquivos que o Compose lê por padrão — `compose.yaml`, `compose.yml`, `docker-compose.yml`, `docker-compose.yaml` e seus quatro arquivos de sobrescrita — e pede um objeto em `services`; o importador Dify lê uma fonte como YAML, não nomeia nenhum arquivo e pede a string `app` em `kind` e algo em `app.mode` e em `version`; o importador CrewAI nomeia `config/agents.yaml` e `config/tasks.yaml`, lidos como YAML sem nada pedido à árvore, `crew.jsonc` e `crew.json`, lidos como JSON com comentários com uma lista em `agents`, e `agents/*.jsonc` e `agents/*.json`, lidos como JSON com comentários com algo em `role`, de modo que nenhum par deles corresponde a uma mesma fonte, e um arquivo importado sozinho sem nenhum formato nomeado é lido como YAML além de como JSON; o importador LangGraph nomeia `langgraph.json`, lido como JSON com um objeto em `graphs`, declara uma assinatura que não nomeia nenhum arquivo e pede um objeto em `graphs` e a string `https://langgra.ph/schema.json` em `$schema`, e não nomeia nenhum arquivo de ambiente, já que o reconhecimento lê todo arquivo que os padrões de qualquer importador selecionam, de modo que um padrão que nomeasse um abriria os arquivos de ambiente de cada diretório importado sem nomear nenhum formato; o importador Google ADK nomeia `root_agent.yaml`, lido como YAML com algo em `name` e em `instruction`, ou uma string em `agent_class` e algo em `name`, e não nomeia nenhum outro arquivo, já que a configuração de um subagente pode ter qualquer nome e um padrão que nomeasse todo arquivo YAML abriria cada um deles em cada diretório importado sem nomear nenhum formato; o importador Agent Framework lê uma fonte como YAML, não nomeia nenhum arquivo e pede a string `Prompt` em `kind` e um objeto em `model`; o importador ARM lê uma fonte como JSON com comentários, nomeia `*.json` e declara duas assinaturas que pedem ambas uma string `$schema` que comece com `https://schema.management.azure.com/schemas/` e, uma para um template, algo em `resources`, a outra para um arquivo de parâmetros, um objeto em `parameters`; o importador CloudFormation lê uma fonte como YAML ou como JSON e declara assinaturas que pedem uma string em `AWSTemplateFormatVersion`, ou um objeto em `Resources` e algo em `Transform`, um par que não nomeia nenhum arquivo, de modo que um template importado sozinho é reconhecido com qualquer nome, e um par que nomeia os arquivos com que um diretório guarda seu template — `template.yaml`, `template.yml`, `template.json` e os nomes que terminam com `.template`, `.template.yaml`, `.template.yml`, `.template.json`, `.cfn.yaml`, `.cfn.yml` ou `.cfn.json` — e, para um arquivo de parâmetros, uma assinatura que nomeia `parameters.json`, `params.json` e os nomes que terminam com `.parameters.json`, `-parameters.json`, `.params.json` ou `-params.json` e pede uma lista cuja primeira entrada tem uma string `ParameterKey`; o exemplo `import` do kit Go lê uma fonte como YAML e pede a string `DemoSource` em `kind`. Em Go:"
   },
   "711e2d9589c1b821": {
     "at": "2026-11-04T01:29:35.126Z",
@@ -120646,6 +120697,17 @@
     "status": "machine",
     "text": "Os dois lugares onde a chave foi escrita são relatados, porque uma chave escrita duas vezes costuma ser duas edições pensadas como duas chaves diferentes — e o autor precisa dos dois para saber qual mudar."
   },
+  "ab67c58acd12c38c": {
+    "at": "2026-11-27T17:42:11.551Z",
+    "job": "session-0003-20261127174211",
+    "revision": {
+      "from": "f3a934a2e3516e54",
+      "reviewed": false
+    },
+    "srcHash": "ab67c58acd12c38c",
+    "status": "machine",
+    "text": "**`aggrega import`.** Plugins importadores geram rascunhos de arquivos Aggrega a partir de projetos Langflow, Flowise, n8n, Dify, CrewAI, LangGraph, Google ADK, Microsoft Agent Framework, MCP e Docker Compose e a partir de templates do Azure Resource Manager e do AWS CloudFormation, pontuando cada mapeamento em relação ao catálogo; `--sync` mantém os rascunhos em sincronia com sua origem."
+  },
   "ab6b9c86ae134225": {
     "at": "2026-11-03T08:18:34.158Z",
     "job": "session-0076-20261103081834",
@@ -136759,6 +136821,17 @@
     "srcHash": "c11ce081acf2e763",
     "status": "machine",
     "text": "Fronteiras lógicas aninhadas (por exemplo, namespaces dentro de um cluster). Chaves: uma ou mais letras, dígitos, sublinhados ou hifens. Um ponto não é permitido. Padrão: `^[a-zA-Z0-9_-]+$`."
+  },
+  "c121e44e520fef80": {
+    "at": "2026-11-27T17:41:57.149Z",
+    "job": "session-0001-20261127174157",
+    "revision": {
+      "from": "bfe6bc28affc738e",
+      "reviewed": false
+    },
+    "srcHash": "c121e44e520fef80",
+    "status": "machine",
+    "text": "[core-importers](plugins/core-importers.md) — os importadores do compilador, de Langflow, Flowise e n8n até Compose, MCP, os frameworks de agentes, os importadores de esquemas de recursos, os templates do Azure Resource Manager e os templates do AWS CloudFormation: o que cada um lê e rascunha, o alvo para o qual uma importação rascunha, suas configurações e sua publicação a cada release do compilador."
   },
   "c122c4c67da0ff69": {
     "at": "2026-11-13T18:50:20.840Z",
