@@ -1,0 +1,36 @@
+# Sources read: main.tf, terraform.tfvars, .terraform.lock.hcl.
+# Parameters the draft carries nowhere: environment.
+# Substrate the source creates, left to the operator: aws_vpc.main (aws_vpc).
+apiVersion: aggrega.ai/v1beta1
+kind: Aggregate
+metadata:
+  name: imported/orders
+  version: 0.1.0
+  description: Draft Aggregate imported from a source in the terraform format.
+spec:
+  components:
+    # The resource aws_ses_configuration_set.mail.
+    mail:
+      type: imported/component/aws-ses-configuration-set
+      values:
+        name: "orders-mail"
+    # The resource module.orders_db.
+    orders-db:
+      type: core/datastore/postgres
+      values:
+        database: "orders"
+        user: "orders"
+    # The resource module.report.
+    report:
+      type: core/compute/function
+      values:
+        # Left for the author, since the source does not give it: values.runtime, which its Component core/compute/function requires.
+        runtime: "python3.12"
+      uses:
+        orders-db:
+          orders-db:
+            target: orders-db
+            inject:
+              env:
+                - in: "DB_HOST"
+                  from: host

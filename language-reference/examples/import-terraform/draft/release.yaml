@@ -1,0 +1,30 @@
+apiVersion: aggrega.ai/v1beta1
+kind: Release
+metadata:
+  name: imported/orders
+  # environment is a drafted default, since no source names the environment this Release deploys to; change it to name the one it deploys to.
+  environment: development
+  version: 0.1.0
+  description: Draft Release imported from a source in the terraform format.
+spec:
+  aggregate: imported/orders
+  manifest: imported/orders
+  components:
+    mail: {}
+    # Module parameters the source sets and the draft does not translate: identifier.
+    orders-db:
+      infra:
+        engine_version: "16"
+        storage:
+          size: "20Gi"
+        overrides:
+          instance_class: "db.t4g.micro"
+          subnet_group: "orders-private"
+    # Module parameters the source sets and the draft does not translate: function_name, handler, runtime, create_role.
+    report:
+      infra:
+        overrides:
+          lambda_role: "arn:aws:iam::123456789012:role/orders-report"
+          logging_log_group: "/aws/lambda/orders-report"
+        # Left for the Release, since the source cannot supply it: infra.image, the container image in Amazon ECR the function runs, which the Recipe requires and the source names none of
+        image: "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.0.0"
