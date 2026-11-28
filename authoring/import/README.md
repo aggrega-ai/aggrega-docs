@@ -26,6 +26,9 @@ workspace, and what happens to them next is up to you.
 <li class="diagram-chip diagram-chip-source">Microsoft Agent Framework</li>
 <li class="diagram-chip diagram-chip-source">MCP client configurations</li>
 <li class="diagram-chip diagram-chip-source">Compose</li>
+<li class="diagram-chip diagram-chip-source">Azure Resource Manager</li>
+<li class="diagram-chip diagram-chip-source">CloudFormation</li>
+<li class="diagram-chip diagram-chip-source">Terraform</li>
 </ul>
 </div>
 <div class="diagram-arrow" aria-hidden="true"></div>

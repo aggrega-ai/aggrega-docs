@@ -20,6 +20,7 @@ publishes them with every compiler release:
 | `importer/arm-schema` | `import:arm-schema` | an Azure resource provider's Bicep type file, `types.json`, as JSON, drafting a Component and a Recipe for the `arm` provider |
 | `importer/arm` | `import:arm` | an Azure Resource Manager template, language version 1.0 or 2.0, and the parameters file beside it, as JSON with comments, drafting an Aggregate, a Release, a Manifest for the `arm` target and the Component and Recipe drafted for a resource no catalog Component covers |
 | `importer/cloudformation` | `import:cloudformation` | an AWS CloudFormation template, AWS SAM templates among them, as YAML or JSON, and the parameters file beside it, drafting an Aggregate, a Release, a Manifest for the `cloudformation` target and the Component and Recipe drafted for a resource no catalog Component covers |
+| `importer/terraform` | `import:terraform` | a Terraform or OpenTofu configuration, in HCL or JSON, with the local modules it calls, the variable files, the record of the installed modules and the dependency lock file beside it, drafting an Aggregate, a Release, a Manifest for the `terraform` target and the Component and Recipe drafted for a resource or a published module no catalog Component covers |
 
 Each is built from the compiler's own sources and stamped with the compiler's version, so the
 importers released with the compiler at `X.Y.Z` report version `X.Y.Z`, and their Plugin entities
@@ -61,7 +62,8 @@ templates of a project rather than a vendor's schema, and drafts an Aggregate, a
 through the format-neutral core the importers of an infrastructure format share, as
 [The ARM importer](#the-arm-importer) describes. The CloudFormation importer reads the templates of a
 project the same way, through the same core, as [The CloudFormation importer](#the-cloudformation-importer)
-describes. How the
+describes, and the Terraform importer the configurations of a project, with the local modules they call, as
+[The Terraform importer](#the-terraform-importer) describes. How the
 importer socket works, and
 what it is handed, is described under
 [The importer socket](plugin-contract.md#the-importer-socket--draft-authoring-output).
@@ -112,7 +114,7 @@ rules every importer is selected by, which
 sets out:
 
 - Within one name, the highest version runs, or the version a `plugins.importer` entry names.
-- Where your catalog holds an importer of another name for `langflow`, `flowise`, `n8n`, `mcp`, `compose`, `dify`, `crewai`, `langgraph`, `google-adk`, `agent-framework`, `cloudformation-schema`, `terraform-schema`, `arm-schema` or `arm`, two importers
+- Where your catalog holds an importer of another name for `langflow`, `flowise`, `n8n`, `mcp`, `compose`, `dify`, `crewai`, `langgraph`, `google-adk`, `agent-framework`, `cloudformation-schema`, `terraform-schema`, `arm-schema`, `arm` or `terraform`, two importers
   advertise the format, and an import that attaches neither is refused naming both, under
   [A parse or import format is advertised by more than one plugin](../errors/fatal-halts.md#a-parse-or-import-format-is-advertised-by-more-than-one-plugin).
   A `plugins.importer` entry naming the one you want settles it.
@@ -203,6 +205,13 @@ declares:
   beside a template, a directory is recognised by the template and the importer reads the parameters
   file. A template with neither a version line nor a `Transform` is imported by naming
   `--format cloudformation`.
+- **Terraform and OpenTofu configurations** — a `.tf` file, read as HCL, that holds a block of one of the
+  kinds `resource`, `module`, `data`, `variable`, `output`, `provider`, `terraform` or `locals`; a `.tf.json`
+  file, read as JSON, that holds an object at `resource` or at `module`; a `*.tfvars` file, read as HCL, or a
+  `*.tfvars.json` file, read as JSON; the dependency lock file, `.terraform.lock.hcl`, holding a `provider`
+  block; and the record of the installed modules, `.terraform/modules/modules.json`, holding a list at
+  `Modules`. Every signature names its files, so a directory hands the importer those files alone, at any
+  depth, and a file imported on its own is recognised by the name it carries.
 
 A source matching two of them is refused naming both formats, and is imported by naming the one with
 `--format`. The Langflow, Flowise, n8n, LangGraph and resource-schema importers read their source
@@ -234,7 +243,13 @@ importer declares the names above of a project's templates and its parameters fi
 those files of a directory alone, at any depth, and no other, reading each template
 through the template reader it carries and a parameters file through the parser that serves
 `parse:json`, and names a file among them that is neither a template nor a parameters file among the
-sources it did not read. A
+sources it did not read; the Terraform
+importer declares the names of a configuration's files — `*.tf`, `*.tf.json`, `*.tfvars`, `*.tfvars.json`,
+`.terraform.lock.hcl` and `.terraform/modules/modules.json` —, so it is handed those files of a directory
+alone, at any depth, reads a configuration file with the HCL reader it carries and a variable file, the lock
+file and the record of the installed modules through the parsers that serve `parse:hcl` and `parse:json`, and
+names an override file, a directory no module call reaches and the other files beneath a `.terraform/`
+directory among the sources it did not read. A
 signature naming no file — the Langflow,
 Flowise and n8n importers', the MCP importer's for a registry server description, the LangGraph
 importer's for a configuration naming its schema, the Dify importer's, the Agent Framework importer's and
@@ -278,6 +293,7 @@ unless you set another. `<name>` is the first of these that is not empty:
   | `importer/agent-framework` | the agent's `name`; its `displayName` is not read |
   | `importer/arm` | none: a template carries no name of its own |
 | `importer/cloudformation` | none: a template carries no name of its own |
+| `importer/terraform` | none: a configuration carries no name of its own |
 
 - the name of the directory the import was handed, whole — `my.project` keeps its full stop, written
   `my-project` — as Compose names a project after the directory holding it; `aggrega import .` names
@@ -3333,6 +3349,367 @@ its own instead, with the strong match recorded as a hint. Under `render_mode: l
 is written alone as `import-decisions.json`, and no draft is. `layout` and `attach_egress_allowlist`
 apply to a platform an importer drafts and this one drafts none, so neither is read.
 
+## The Terraform importer
+
+The `importer/terraform` importer reads the Terraform and OpenTofu configurations a project holds, the
+local modules they call, and the variable files beside them, and drafts what a Release of the standard
+library's `terraform` Recipes needs: an Aggregate with one instance for each resource and each module call
+it carries, a Release carrying what the configuration states for its variables, a Manifest for the
+`terraform` target, and, for a resource or a published module no Component of the catalog stands for, a
+Component and a Recipe drafted from the configuration. It builds on the format-neutral core the importers
+of an infrastructure format share, so one source drafts one byte sequence whatever order its files list
+its blocks in. [Import a Terraform configuration](../../authoring/import/terraform.md) walks one
+configuration from the import to a build. It differs from the `importer/terraform-schema` importer, which
+reads the export of `terraform providers schema -json` and drafts the Component and Recipe a provider's
+resource would take: this one reads the configuration that uses the resources.
+
+### What it reads
+
+A configuration is the `.tf` and `.tf.json` files of one directory, outside any `.terraform/` directory,
+read as Terraform reads them, each in the syntax its name declares: a `.tf` file opening with a byte-order
+mark or ending its lines with CRLF reads as the same file without them, and a `.tf.json` file opening with
+a byte-order mark is refused. The importer reads a configuration file with an HCL reader of its own, so no
+configuration file is read by a parser of your catalog. A variable file and the dependency lock file are read through the parser that serves `parse:hcl`, and a
+`*.tfvars.json` file and the record of the installed modules through the parser that serves `parse:json`:
+the ones your catalog serves, where it serves them, and otherwise the parsers the compiler carries. The
+import reads no cloud account, runs no `terraform` command and fetches no module: a value Terraform learns
+when it applies the configuration is carried as the text Terraform evaluates then.
+
+Besides the configuration it reads, beside the root module:
+
+- the variable files Terraform reads, in the order it reads them: `terraform.tfvars`,
+  `terraform.tfvars.json`, then each `*.auto.tfvars` and `*.auto.tfvars.json` file in lexical order, then
+  the one other `*.tfvars` or `*.tfvars.json` file, last, as a command naming it reads it; a later file's
+  value wins. Where the directory holds several of those other files, none is read and the import warns
+  `parameter-files-not-read`, as it drafts one Release for one environment;
+- the record of the modules `terraform init` installed, `.terraform/modules/modules.json`, which gives the
+  version of a module call that states none exactly;
+- the dependency lock file, `.terraform.lock.hcl`, which gives each provider the version a Recipe
+  drafted for a resource requires it at, as a constraint admitting every version of that major version
+  from the locked minor version on.
+
+No other file beneath a `.terraform/` directory is read: the modules `terraform init` installed and the
+providers it fetched are named once as not read.
+
+The signatures recognise a `.tf` file holding a block of any of the kinds Terraform reads at the top of a
+file — `resource`, `module`, `data`, `variable`, `output`, `provider`, `terraform` or `locals` —, read as HCL;
+a `.tf.json` file holding an object at `resource` or at `module`, read as JSON; a `*.tfvars` file, read as
+HCL, and a `*.tfvars.json` file, read as JSON; the lock file when it holds a `provider` block; and the
+record of the installed modules when it holds a list at `Modules`. Every signature names its files, so
+the importer is handed those files of a directory, at any depth, and no other, and a file imported on its
+own is recognised by the name it carries. An import naming no format reads, to recognise the directory, the
+files every importer's patterns select; one naming `--format terraform` runs no recognition.
+
+A configuration file that does not parse, one that writes a block of a kind Terraform reads with the wrong
+labels or with a body that is no object, a variable file that does not parse, and a lock file or a record
+of installed modules that does not parse stop the import under `parse-failed`, naming the file, and the
+line and column of the first fault. A `*.tfvars` file giving a variable a value that reads a variable or
+calls a function stops it the same way, as Terraform refuses such a file.
+
+An import holding no configuration file stops under `source-refused`, naming the files a module is.
+
+### The root module
+
+The root module is the directory an import starts from. Where an import holds the configuration of one
+directory, that directory is the root module. Where it holds several, the root is the one no other
+directory calls through a local module source; two directories called by none stop the import under
+`source-refused`, naming both and the `root` setting, which names the path of the root module's directory
+inside the imported directory. A `root` that is not text, or names no directory holding configuration, stops
+the import under `source-refused` too. Tests of the importer hold each refusal:
+`TestRootSeveralCandidatesAndNoRootRefused` for several roots and no `root`, `TestReadSettingsRefusesARootThatIsNotText`
+for a `root` that is not text, and `TestSelectRoot` for a `root` naming no directory.
+
+The importer reads the root module's directory and, through its literal local module sources, each
+directory they reach, directly or through one another. A directory no call reaches is named in the
+Aggregate's opening comment among the sources not read.
+
+An override file, `override.tf`, `override.tf.json` and a file whose name ends `_override.tf` or
+`_override.tf.json`, is named in the Aggregate's opening comment as not read and not merged. Terraform
+merges the blocks of an override file into the blocks of the same address, and the importer does not merge,
+so reading one beside the configuration would draft a resource its merged form does not describe: the
+comment names the file, and what an override file sets is for you to write into the draft.
+`TestReadDirOverrideFileNotRead` holds this. A file Terraform
+skips by its name — one whose name opens with a full stop or ends with `~`, or opens and ends with `#` — is
+never read.
+
+A block the importer does not read is named in the opening comment with its file and line: each `moved`,
+`import`, `removed` and `check` block, each `backend` and `cloud` block of a `terraform` block, and each
+block of a kind Terraform does not read. The draft carries nothing such a block declares.
+
+### Lowering expressions
+
+Each argument of a resource, a data source or a module call is lowered to a value the core reads:
+
+- An expression reading no variable and holding no operation, conversion, call, conditional, `for`
+  expression, splat or step over a computed value is the literal its value is, a number exactly as written.
+  A number literal whose binary exponent passes 1024 in either direction is not written in decimal: it is
+  left for the author as its token, reported `value-not-carried`.
+- An object or a list is its members or items, each lowered, in the order written.
+- A template is the text it composes of its literal text and its interpolations, a literal part as
+  Terraform reads it, so `"$${x}"` is the text `${x}`.
+- `var.x` is the parameter `x` of the Aggregate at the root module, and the argument the call binds `x` to
+  inside a local module; `local.y` is the value of its expression, lowered where it is read; `count.index`,
+  `each.key` and `each.value` are the instance's.
+- `<type>.<name>.<attribute>` is a reference to that attribute of the resource, `data.<type>.<name>...` of
+  the data source, and `module.<call>.<output>` the output of a module node, or, for a local module, the
+  value the output holds.
+- `jsonencode(<value>)` is that value, written as the property it encodes.
+- Any other call, a conditional, a `for` expression, a splat, a template directive, an operation, an index
+  over a computed value, `terraform.workspace` and `path.*` are text Terraform evaluates when it applies the
+  configuration. The importer does not evaluate one ahead of time: it leaves the key for the
+  [answers file](../import-answers.md) and warns `value-not-carried`, naming the key and what the
+  expression reads. A local value that reads itself, and a value that expands past the bound the core
+  puts on one read, are left the same way.
+- A `dynamic` block is left out and reported `value-not-carried`, naming the block and where it is written:
+  Terraform writes its blocks once for each item of its `for_each` when it applies the configuration, so
+  write the blocks it makes by hand.
+
+A `lifecycle` block, `provider`, `depends_on`, `count` and `for_each` are read by the importer itself and
+are no property of an instance.
+
+A variable of the root module is a parameter of the Aggregate, declared under `spec.parameters` with the
+type as the core reads a parameter's type — `string`, `number` and `bool` as written; list, set and tuple
+types as lists; map types as maps; object types as objects; `any` and no type as none —, its description,
+its default where that is a literal, and `secure` where the variable is `sensitive`. A default of `null` is
+the literal `null`. A default written as an expression, `nullable = false` and a `validation` block are named
+in the Aggregate's opening comment as not carried. The value a variable file gives a variable is the
+parameter's value in the Release. A variable file that sets a variable the root module does not declare,
+or one that gives a variable a value holding an operation, a conditional, a `for` expression, a splat, an index over a computed
+value, or a number past the exponent bound above, does not supply it: the import warns `value-not-carried`, naming the
+variable and the file, and the value is for you to write as a literal.
+
+Each output of the root module is named in the Aggregate's opening comment with the instance and the
+`provides` key that carries it, or as carried by none.
+
+### Which Component a resource is
+
+The importer gives each resource one class, as [Classes](#classes) lists them for the ARM importer: folded
+into another's instance, substrate, not carried, mapped, drafted, or held back. A resource the
+configuration reads and does not create, a data source, is no instance: a key reading it is a pointer the
+Release leaves for the answers file, the comment above the key naming the data source and the arguments
+it looks the resource up by. A resource type the importer leaves to the operator, and so drafts nothing for
+under `substrate-left-to-operator`, is the network the components run in, identity and access, the hosts
+and clusters components run on and their groups, log groups and workspaces, the subnet group of a database
+or a cache, a load balancer and its listeners, the scaling of a service, a function's invoke permissions,
+the DNS zone a record is written in, the environment or plan a container app or web app runs in, the
+resource group or project and the APIs it enables, and an API Management service, for Amazon Web Services,
+Azure and Google Cloud. A target group, a listener rule, a parameter group, the origins and the security
+policy of a Front Door profile, a management lock and a diagnostic setting are not carried, each reported
+`resource-not-carried` with what the Recipe of the hub does instead.
+
+### The table
+
+A row of the table maps a resource type, or a published module's registry address such as
+`terraform-aws-modules/rds/aws`, to the Component of the catalog that stands for it and to the Recipe of
+the `terraform` capability that realizes it. The rows are generated from the hub's `terraform` Recipes: a
+Recipe sourcing a published module by its repository gives a row keyed by the module's registry address,
+and one writing its resources, in its artifacts, in a local directory it sources or in an ArtifactLibrary
+it imports, a row keyed by the type of the one resource, written once, that no other such resource
+references. A resource a sourced module deploys as its own maps through the row derived for its type from
+the module's row. What a Recipe's text does not say of where a property goes, the rows written by hand
+say, with the Whens that tell apart the Components a Recipe's text does not — an Amazon ECS service is a
+server where it registers its tasks with a load balancer and a worker where it does not —, and the Recipes
+no row reaches, each with why. The importer's Plugin entity names, in its description, the hub revision its
+table was read from, so a Recipe added to the hub later is mapped by a later release of the importer, and a
+type no row maps is drafted from the configuration, as [Drafted from the
+configuration](#drafted-from-the-configuration) describes.
+
+Three tests of the importer's repository hold the table to the hub:
+
+- `TestTheTerraformTableIsWhatTheHubGenerates` regenerates the generated rows from the hub's `terraform`
+  Recipes and the Components and libraries they read, and fails when the committed table is not what that
+  writes, or names a revision the hub holds no commit of;
+- `TestEveryTerraformRecipeIsAccountedFor` fails when a `terraform` Recipe or FeatureRecipe of the hub is
+  reached by no row and is listed, with a reason, in no entry of what the table does not import;
+- `TestEveryTerraformHandRowNamesAHubEntity` fails when a row written by hand names a Component or a
+  Recipe the hub does not hold, or a category or a trait other than its Component's, or when Whens are
+  written for a Recipe the hub does not hold.
+
+A row can hold a condition on the resource's properties, which tells apart the Components one type is. Where
+the property a condition reads is set by a variable with no value and no default, the resource is decided
+with no row and the import warns `discriminator-unresolved`, naming the rows it could take and the ways
+out: give the value a default, or map the type through `mapping_overrides`, keyed by `terraform` and the
+type or the module address as the table keys it. A resource whose drafted Component would take a name the
+catalog holds and this import did not draft is held back and warned `component-exists`, naming the
+`mapping_overrides` entry to write.
+
+### Local modules
+
+A module call whose `source` is a literal path beginning `./` or `../` and naming a directory the import
+holds is flattened: the module's resources, data sources and calls are read as resources of the Aggregate
+whose address Terraform writes `module.<call>.<address>`, its variables bound to the arguments the call
+gives them, lowered in the caller's scope, else to their defaults, and `module.<call>.<output>` read as the
+value the output holds. Modules nested in it are flattened the same way, and each instance's comment names
+the Terraform address that deploys it. Each flattened resource takes the `depends_on` of the call that
+deploys it. A call whose directory lies outside the imported directory, holds no configuration the import
+holds, or whose source is not a literal is not read: the import warns `linked-source-not-read`, naming
+the call and the reason, and each output of it the configuration reads is carried as text the draft does not
+write. A call setting no value of a variable its module declares with no default, and one setting an
+argument its module declares no variable of, are reported `value-not-carried`. Local module calls reading
+one another's directories in a cycle, and a directory declaring one address twice, stop the import under
+`source-refused`, as Terraform refuses them. The local modules read deploy at most 10000 resources, and a
+call that would pass the bound is not read, reported `resource-not-carried`.
+
+### Published modules
+
+A module call whose source is a registry address, a private registry address, a git repository, an OCI
+registry or another address is one instance of the module form, typed by its registry address. Where a row
+maps the address, the instance is the Component the row names. Otherwise the importer drafts a Component
+and a Recipe that source the module whole:
+
+- a public registry address is sourced from the git repository the registry publishes it from,
+  `https://github.com/<namespace>/terraform-<provider>-<name>.git`, at the tag `v<version>`, with the
+  directory after `//` as its subdirectory;
+- an Azure Verified Module, one of the namespace `Azure` whose name opens `avm-`, has its Recipe bind
+  `enable_telemetry` to `false`, and a call's own value of it is never carried;
+- a git address is sourced from its repository at the ref it names, and an OCI address from its registry at
+  the tag or digest it names;
+- a private registry address, and any other, such as an archive, an object-storage bucket or a Mercurial
+  repository, is sourced from a git repository whose `url` is left for you, the address named, and the import
+  warns `linked-source-not-read`;
+- a module stating no exact version, with none in the record of the installed modules from the source the
+  call names, is sourced at none, and the import warns `module-version-unpinned`.
+
+A Recipe the module call is drafted for is a plain file for you to read and edit, and does not validate until
+the `url` or the `version` the warning names is written.
+
+### Repetition
+
+A resource, a data source or a published module call repeated by `count` or `for_each` is one instance for
+each key the configuration states literally, each lowered reading its key as `count.index`, `each.key` and
+`each.value`, keyed by its label and its key, so `aws_sqs_queue.q` over the keys `a` and `b` is `q-a` and
+`q-b`, the comment above each naming the address Terraform deploys it at, `aws_sqs_queue.q["a"]`:
+
+- a `count` that lowers to a literal whole number is the instances `0` to one less;
+- a `count` written as a reference ? 1 : 0, in parentheses or not, whose reference is a root variable of type
+  `bool` deploys its one instance under that parameter, as the instance's `active`;
+- a `for_each` that lowers to an object or a literal map, or to `toset` over a list of literal text, is one
+  instance for each key, in lexical order, a key written twice taking the value written last;
+- a local value written as the count or the `for_each` is read as its expression.
+
+A local module call stating literal keys is flattened once for each, under the name `<call>-<key>`. Every
+other `count` and `for_each` — a variable, any other conditional, a call, a reference —, a repetition of no
+key, and one whose instances would pass the bound on what one read expands, state no literal keys: the
+resource is drafted once and the import warns `repetition-not-expanded`, naming the resource and what its
+expression reads, or, for a repetition of no key, `resource-not-carried`. A local module call stating no literal
+keys, or whose `count` deploys one instance or none under a variable, is read once the same way, the draft
+writing no `active` on each resource it flattens.
+
+### Providers
+
+Each resource is attributed to a provider by the `provider` argument it writes, else by the prefix of its
+type, through the `required_providers` of its module, at the version the lock file records. A provider a
+Recipe takes settings of — Google Cloud's `project` and `region`, which a Recipe takes as `infra.overrides`
+keys `project_id` and `region` — is read from the root module's provider block that configures the resource, and
+written into the Release's entry. A provider's other settings, each setting of a provider block of a local
+module, and each resource selecting an aliased provider configuration are not carried: the import warns
+`provider-configuration-not-carried`, naming the block or the resource and the setting, and says to set
+it in the environment the built configuration is applied from, since a provider's configuration belongs
+where Terraform runs, and the compiler's output carries no credential. For a resource selecting an alias, the
+draft deploys through the provider's default configuration, and the warning names the settings of the alias
+it carries and those it does not.
+
+### Secrets
+
+A secret is attached by reference and never written. A `random_password` or `random_string` an instance
+reads at a credential slot is no instance of its own: it is a `core/random-password` on the first instance
+reading it, carrying its `length` and whether it holds special characters, and a `core/referenced-secret`
+naming the first's on each other; a reader whose Recipe admits only another feature type at the slot takes
+that type in its place. A random secret read only at the master passwords a service generates —
+`aws_db_instance.password`, `aws_rds_cluster.master_password` and the Redshift Serverless administrator
+password, and the matching inputs of the RDS and Aurora modules — is left out, since the Recipe has the
+service generate and keep that password: the import warns `resource-not-carried`, naming the Recipes, and
+the Aggregate's opening comment names the secret. A secret of AWS Secrets Manager, Azure Key Vault or Google
+Secret Manager, which the configuration creates or reads as a data source, is a `core/referenced-secret` on
+each reader, its `origin` the name, the ARN or the ID the configuration writes for it as a literal, and its
+value is never written. A reader drafted from the configuration is no instance a row maps: it is warned
+`credential-flow`, and the Recipe drafted for it reads the property as a secret.
+
+A variable marked `sensitive` is a parameter marked `secure`: its value is never written as a value, a key
+reading it, or text composed with it, is left for the answers file, and the import warns `value-not-carried`,
+naming the variable and never its value. A sensitive output of a local module that reads an
+attribute of a resource whole is a credential read from that resource, which a consumer reading it is warned of as
+`credential-flow`.
+
+### Folding and connections
+
+A resource the importer reads as part of another is read so once its values are lowered: a child an inline
+rule names — the task definition an Amazon ECS service runs — takes the place of each reference its
+parents write, and a child a parent's link names, such as the server a database is created on, is read as
+part of the one resource the link names. A child a row folds into its parent's instance is reported
+`resource-folded`; where the row carries none of it, `resource-not-carried`.
+
+A reference between resources is a connection between instances. Where a resource reads an attribute
+another resource's Recipe publishes, the Aggregate draws a connection to that instance and delivers the value
+under the name the reader used through the connection's `inject`, so the value follows the producer wherever
+the build places it. A `depends_on`, and a reference no `inject` carries, is a connection with no entry; a
+reference the draft cannot wire is named in a comment above the connection and warned `reference-not-wired`.
+A producer is drafted before its consumers, ties broken by the resource's identifier. A reference to a
+resource the draft leaves to the operator names a resource the build's root module does not declare, so the
+key reading it is left for the answers file.
+
+### Drafted from the configuration
+
+A resource no row maps is drafted as the `importer/terraform-schema` importer drafts one from the
+provider's schema: a Component under the namespace `target_namespace` names, with the arguments the
+configuration writes under the provider's own names, and a Recipe that writes one resource of that type,
+requiring the provider at the version the lock file records, and publishing the resource's identifier alone,
+as its `id` key, which every resource exports. Two resources of one type no row maps share one Component and
+one Recipe. The drafts' swap hint names `aggrega import --format terraform-schema`, which drafts the
+Component from the provider's schema instead. A published module no row maps is drafted as a Recipe sourcing
+it whole, as [Published modules](#published-modules) describes. A draft is a plain file for you to read and
+edit.
+
+### The target
+
+The importer declares `terraform` as its default target, so an import that names no target drafts a
+Manifest for `terraform` where a Recipe of the catalog binds to it, as
+[What a target adds](#what-a-target-adds) describes. The Manifest maps each component type to the Recipe
+of its row, and each drafted instance to the Recipe drafted for it, which exists on the `terraform` target
+alone; an import naming another target leaves a drafted instance unmapped, and the warning names it. The
+check that the declaration matches the Plugin entity is the load-time refusal `wasm-contract-mismatch`
+naming `importer.defaultTarget`, which the importer's own Plugin entity, generated from its self-report,
+passes. The built configuration is a new root module: Terraform identifies a resource by its address, so
+applying it over the state of the configuration the source deployed replaces each resource whose address the
+build writes differently.
+
+### What the import reports
+
+The importer raises the codes of the table below, besides `credential-carried` and `credential-emptied`
+as [What an import reports](#what-an-import-reports) lists them. The command prints each as
+`<severity>: <message>` and no code; the editor session's `aggrega/import` method and the assistant's
+`import` tool return each with its `code`, which is where to read one.
+
+| Code | Severity | Reported when |
+| --- | --- | --- |
+| `parse-failed` | `halt` | A configuration file, a variable file, the lock file or the record of installed modules does not parse, or a `*.tfvars` value reads a variable or calls a function, naming the file and the place. |
+| `source-refused` | `halt` | The import holds no configuration file, or several root modules and no `root` setting naming one, or a `root` setting that is not text or names no directory it holds, or local modules reading one another in a cycle, or a directory declaring one address twice. |
+| `parameter-files-not-read` | `warn` | The root module's directory holds several variable files Terraform reads only where a command names one, so none is read. |
+| `linked-source-not-read` | `warn` | A local module call's source is outside the imported directory, names no directory the import holds or is not literal, or the source of a published module cannot be derived from its address. |
+| `module-version-unpinned` | `warn` | A published module call states no exact version, so the Recipe drafted for it leaves `spec.source.version` empty. |
+| `substrate-left-to-operator` | `warn` | A resource the configuration creates is substrate, which the draft leaves to you. |
+| `resource-not-carried` | `warn` | A resource, a random secret or a folded child no Recipe takes, a repetition of no key, or local modules past the bound. |
+| `resource-folded` | `info` | A child resource is written into its parent's instance. |
+| `resource-drafted-from-source` | `info` | A resource or a published module no row maps is drafted as a Component and a Recipe. |
+| `reference-not-wired` | `warn` | A reference no connection carries; the comment above the instance's connection names it. |
+| `value-not-carried` | `warn` | A value or an expression the draft does not write, a `dynamic` block, or a variable file value it does not supply, with the key it would be written at. |
+| `repetition-not-expanded` | `warn` | A `count` or `for_each` states no literal keys, so the resource or local module is drafted once. |
+| `credential-flow` | `warn` | A resource drafted from the configuration reads a credential of another resource. |
+| `discriminator-unresolved` | `warn` | The property that chooses a resource's Component is set by a variable with no value. |
+| `provider-configuration-not-carried` | `warn` | A provider block sets a setting no Recipe takes, a local module's provider block sets one, or a resource selects an aliased provider configuration. |
+| `component-exists` | `warn` | A resource is held back because the Component name its draft would take is held already. |
+
+### The settings it reads
+
+It reads `root`, `target_namespace`, `reuse_mode`, `reuse_threshold`, `emit_hints`, `render_mode`,
+`mapping_overrides` and `empty_credentials`, as [Settings](#settings) describes them, and no other
+setting; `mapping_overrides` is keyed by `terraform`, then by the resource type or the module's registry
+address. `reuse_mode: hints-only` references no Component: each resource a row maps is drafted as a
+Component of its own instead, with the strong match recorded as a hint. Under `render_mode: llm` the
+decision record is written alone as `import-decisions.json`, and no draft is. `layout` and
+`attach_egress_allowlist` apply to a platform an importer drafts and this one drafts none, so neither is
+read.
+
 ## The resource-schema importers
 
 The `importer/cloudformation-schema`, `importer/terraform-schema` and `importer/arm-schema` importers
@@ -3576,7 +3953,7 @@ binds to the default, the import drafts no Manifest, and a diagnostic says why. 
 is drafted for is the first of these: the one it names, the one its record names, the importer's
 declared default, none. A default is taken under the same test a named target is accepted by, so a
 target no Recipe binds to is refused with `import-target-unbound` where it is named, and reported,
-not refused, where it is the default. The ARM importer declares `arm`, and the CloudFormation importer `cloudformation`. Loading an importer refuses,
+not refused, where it is the default. The ARM importer declares `arm`, the CloudFormation importer `cloudformation`, and the Terraform importer `terraform`. Loading an importer refuses,
 under `wasm-contract-mismatch` and naming `importer.defaultTarget`, a Plugin entity that records a
 default other than the one the importer reports of itself; an entity recording none makes no claim
 and is not compared.
@@ -3619,7 +3996,7 @@ plugins:
 | `layout` | `platform` | `platform` drafts the platform that runs the flow, carrying the flow, with each part of it a Component of its own wired to the platform, as [The platform carrying the flow](#the-platform-carrying-the-flow) describes. `nodes` drafts every node as a Component of its own, as [Node by node](#node-by-node) describes. For the Dify importer, `platform` drafts the Dify installation carrying the application, as [What an application becomes](#what-an-application-becomes) describes. Any other value drafts as `platform`, and the import warns with `unknown-layout`. |
 | `empty_credentials` | `none` | Which credential values the flow the platform carries has written empty, as [Credential values the flow holds](#credential-values-the-flow-holds) lists them, which the Release the MCP importer drafts has written empty, as [Credential values a server holds](#credential-values-a-server-holds) lists them, which the Release the Compose importer drafts has written empty, as [Credential values a service holds](#credential-values-a-service-holds) lists them, which the application the Dify importer carries has written empty, as [Credential values an application holds](#credential-values-an-application-holds) lists them, which the Release the CrewAI importer drafts has written empty, as [Credential values a declaration holds](#credential-values-a-declaration-holds) lists them, which the Release the LangGraph importer drafts has written empty, as [The environment a configuration states](#the-environment-a-configuration-states) lists them, which the Release the Google ADK importer drafts has written empty, as [Credential values a configuration holds](#credential-values-a-configuration-holds) lists them, and which the Release the Agent Framework importer drafts has written empty, as [Credential values a declarative agent holds](#credential-values-a-declarative-agent-holds) lists them. `none` writes none empty: each is carried as written and named in a `credential-carried` warning. `marked` writes empty what a format marks as a credential and every member of an MCP server's configuration. `all` writes empty the inputs a format marks as no credential that can carry one as well — request headers, query parameters, a request written as a command line, an input named for a key. What the draft writes so that a node reaches its connection is written whatever this says. Any other value halts the import, which drafts nothing, with `unknown-empty-credentials`. A draft made node by node reads no value, and so does not read this setting. |
 | `resource_types` | none | The resource types a resource-schema importer drafts: a list whose entries are a type's name, or an object with the `type` and a `component` that names the Component the type is drafted as, as [Which types are drafted](#which-types-are-drafted) describes. With no list, the one type the sources hold is drafted. Any other value halts the import, which drafts nothing, with `resource-types-unreadable`. Read by the resource-schema importers alone. |
-| `root` | none | The path, inside the imported directory, of the template an import starts from where it is handed several, as [The ARM importer](#the-arm-importer) and [The CloudFormation importer](#the-cloudformation-importer) describe. Without it the import starts from the one template no other links, and two templates linked by none stop it under `source-refused`, naming both files and `root`. A link outside the imported directory is not read and is warned `linked-source-not-read`. Read by the ARM importer and the CloudFormation importer; a value that is not text halts the import under `source-refused`. |
+| `root` | none | The path, inside the imported directory, of the template an import starts from where it is handed several, as [The ARM importer](#the-arm-importer) and [The CloudFormation importer](#the-cloudformation-importer) describe. Without it the import starts from the one template no other links, and two templates linked by none stop it under `source-refused`, naming both files and `root`. A link outside the imported directory is not read and is warned `linked-source-not-read`. Read by the ARM importer and the CloudFormation importer; a value that is not text halts the import under `source-refused`. For the Terraform importer it is the path of the root module's directory, the one an import starts from where it holds the configuration of several directories no call links, as [The Terraform importer](#the-terraform-importer) describes; the same refusals hold. |
 | `attach_egress_allowlist` | `false` | `true` attaches the standard library's `core/egress-allowlist` Feature to each platform instance the draft writes, as `egress-allowlist`, setting none of its `infra`, as [What the draft leaves for the Release](#what-the-draft-leaves-for-the-release) describes. `false` attaches nothing. A draft that writes no platform, under `layout: nodes`, and the Dify importer's draft, whose entry for the Dify installation takes no Feature, attach nothing whatever this says, and with it `true` the import warns with `feature-not-attached`. Any value that is not a boolean reads as `false`. |
 
 A setting an importer does not know is ignored.
@@ -3690,6 +4067,6 @@ drafted a Release and owes nothing, an `info` naming the `aggrega pull` to run n
 Each compiler release builds the importers from the tagged sources and generates their Plugin
 entities from the importers themselves, so an entity's capability, recognition signatures, host
 functions and description are what its importer reports. The release signs and publishes them,
-`importer/langflow`, `importer/flowise`, `importer/n8n`, `importer/mcp`, `importer/compose`, `importer/dify`, `importer/crewai`, `importer/langgraph`, `importer/google-adk`, `importer/agent-framework`, `importer/cloudformation-schema`, `importer/terraform-schema`, `importer/arm-schema` and `importer/arm` at the release's version, beside the other
+`importer/langflow`, `importer/flowise`, `importer/n8n`, `importer/mcp`, `importer/compose`, `importer/dify`, `importer/crewai`, `importer/langgraph`, `importer/google-adk`, `importer/agent-framework`, `importer/cloudformation-schema`, `importer/terraform-schema`, `importer/arm-schema`, `importer/arm` and `importer/terraform` at the release's version, beside the other
 core plugins, and records their entities with the other core plugins' entities for the standard
 catalog.
