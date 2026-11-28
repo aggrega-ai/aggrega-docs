@@ -114,7 +114,7 @@ rules every importer is selected by, which
 sets out:
 
 - Within one name, the highest version runs, or the version a `plugins.importer` entry names.
-- Where your catalog holds an importer of another name for `langflow`, `flowise`, `n8n`, `mcp`, `compose`, `dify`, `crewai`, `langgraph`, `google-adk`, `agent-framework`, `cloudformation-schema`, `terraform-schema`, `arm-schema`, `arm` or `terraform`, two importers
+- Where your catalog holds an importer of another name for `langflow`, `flowise`, `n8n`, `mcp`, `compose`, `dify`, `crewai`, `langgraph`, `google-adk`, `agent-framework`, `cloudformation-schema`, `terraform-schema`, `arm-schema`, `arm`, `cloudformation` or `terraform`, two importers
   advertise the format, and an import that attaches neither is refused naming both, under
   [A parse or import format is advertised by more than one plugin](../errors/fatal-halts.md#a-parse-or-import-format-is-advertised-by-more-than-one-plugin).
   A `plugins.importer` entry naming the one you want settles it.
@@ -3514,7 +3514,7 @@ table was read from, so a Recipe added to the hub later is mapped by a later rel
 type no row maps is drafted from the configuration, as [Drafted from the
 configuration](#drafted-from-the-configuration) describes.
 
-Three tests of the importer's repository hold the table to the hub:
+These tests of the importer's repository hold the table to the hub:
 
 - `TestTheTerraformTableIsWhatTheHubGenerates` regenerates the generated rows from the hub's `terraform`
   Recipes and the Components and libraries they read, and fails when the committed table is not what that
@@ -3669,7 +3669,7 @@ of its row, and each drafted instance to the Recipe drafted for it, which exists
 alone; an import naming another target leaves a drafted instance unmapped, and the warning names it. The
 check that the declaration matches the Plugin entity is the load-time refusal `wasm-contract-mismatch`
 naming `importer.defaultTarget`, which the importer's own Plugin entity, generated from its self-report,
-passes. The built configuration is a new root module: Terraform identifies a resource by its address, so
+passes. `TestTerraformImportBuildsBack` imports a configuration naming no target and builds the drafts, which write the root module under `dist/terraform`, so the default is the `terraform` target. The built configuration is a new root module: Terraform identifies a resource by its address, so
 applying it over the state of the configuration the source deployed replaces each resource whose address the
 build writes differently.
 
@@ -4067,6 +4067,6 @@ drafted a Release and owes nothing, an `info` naming the `aggrega pull` to run n
 Each compiler release builds the importers from the tagged sources and generates their Plugin
 entities from the importers themselves, so an entity's capability, recognition signatures, host
 functions and description are what its importer reports. The release signs and publishes them,
-`importer/langflow`, `importer/flowise`, `importer/n8n`, `importer/mcp`, `importer/compose`, `importer/dify`, `importer/crewai`, `importer/langgraph`, `importer/google-adk`, `importer/agent-framework`, `importer/cloudformation-schema`, `importer/terraform-schema`, `importer/arm-schema`, `importer/arm` and `importer/terraform` at the release's version, beside the other
+`importer/langflow`, `importer/flowise`, `importer/n8n`, `importer/mcp`, `importer/compose`, `importer/dify`, `importer/crewai`, `importer/langgraph`, `importer/google-adk`, `importer/agent-framework`, `importer/cloudformation-schema`, `importer/terraform-schema`, `importer/arm-schema`, `importer/arm`, `importer/cloudformation` and `importer/terraform` at the release's version, beside the other
 core plugins, and records their entities with the other core plugins' entities for the standard
 catalog.
