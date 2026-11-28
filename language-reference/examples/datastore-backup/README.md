@@ -474,4 +474,4 @@ target. Each of those binds to another target, so pinned here it renders as its
 own output beside the Compose file, for a target this Release does not deploy to.
 The ways forward are to remove the attachment from the Release, deploying the
 database there with no backup, or to deploy it through a Manifest for a target
-that has a backup product, as the other five Releases do.
+that has a backup product, as the example's other Releases do.

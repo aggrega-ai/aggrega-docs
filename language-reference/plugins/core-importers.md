@@ -3197,9 +3197,10 @@ hosts), identity and access (`AWS::IAM::*`), hosts and their groups, clusters an
 (`AWS::EC2::Instance`, `AWS::AutoScaling::*`, `AWS::EKS::*`, `AWS::ImageBuilder::*`), the Amazon ECS
 cluster a service runs in, log groups, the subnet groups of a database and of a cache, a load balancer
 and its listeners, the scaling of a service, a function's invoke permissions and the hosted zone a
-record is written in. A target group, a listener rule and an alarm are not carried, since the hub's
+record is written in. A target group, a listener rule and an alarm are not carried. The hub's
 `public-ingress-ecs` FeatureRecipes, on CloudFormation and Terraform, realize `core/public-ingress` for Amazon ECS
-from an attachment and the import drafts none, and no Feature realizes an alarm an import can map; the target group a
+from an attachment, and the import drafts no such attachment from a target group or a listener rule; no Feature
+realizes an alarm an import can map. The target group a
 service reads is reported `value-not-carried`. A Systems Manager parameter, an RDS parameter group and a
 REST API are drafted from the template, though the catalog holds a Recipe near each, since no Recipe
 realizes what the template writes.
