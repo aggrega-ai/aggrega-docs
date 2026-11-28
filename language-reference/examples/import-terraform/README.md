@@ -3,22 +3,21 @@ example:
   level: advanced
   tier: importers
   position: 13
-  products: [core/datastore/postgres, core/compute/function]
-  shows: [import, cloud-infrastructure, connections]
+  products: [core/datastore/postgres, core/messaging/kinesis-data-streams]
+  shows: [import, cloud-infrastructure]
 ---
 
-# Import a Terraform configuration — a PostgreSQL module, a Lambda function module and a mail configuration set
+# Import a Terraform configuration — a PostgreSQL instance, a Kinesis stream and a mail configuration set
 
-A Terraform configuration for AWS — the published RDS module declaring a
-PostgreSQL instance, the published Lambda module declaring a function that reads
-the instance's address, an Amazon SES configuration set, and a VPC the others
-are meant to run in — drafted into Aggrega files by `aggrega import`: the two
-modules mapped to the standard library's Components, the configuration set,
-which no catalog Component stands for, drafted from the configuration, and the
-VPC left to the operator. The build writes one Terraform root configuration that
-composes each component as a child module. The two Recipes that run the
-published modules fetch their sources, so the pull needs network access to
-`github.com` as well as the catalog.
+A Terraform configuration for AWS — an `aws_db_instance` PostgreSQL instance, a
+Kinesis data stream, an Amazon SES configuration set, and a VPC the others are
+meant to run in — drafted into Aggrega files by `aggrega import`: the instance
+and the stream mapped to the standard library's Components, the configuration
+set, which no catalog Component stands for, drafted from the configuration, and
+the VPC left to the operator. The build writes one Terraform root configuration
+that composes each component as a child module. Every Recipe the build uses
+holds its resources itself, so the example runs with no network beyond the
+catalog.
 
 [Import a Terraform configuration](../../../authoring/import/terraform.md) walks
 it step by step: the command, the files it writes and why each line is there,
@@ -27,8 +26,8 @@ This folder holds each stage of that walkthrough:
 
 | folder or file | what it holds |
 |---|---|
-| `source/` | the `.aggrega-config.yaml` that makes the folder a workspace, and `orders/`: the configuration `main.tf`, its variable file `terraform.tfvars`, the dependency lock file `.terraform.lock.hcl`, and `import-answers.yaml`, which answers the two values the import owes, the function's runtime and image |
-| `draft/` | the files `aggrega import orders` wrote, unchanged, `release.lock` left out, and what it printed: `stdout.txt` on standard output, `import.txt` on standard error. The drafted Release validates and builds as it is, with the answers written into it |
+| `source/` | the `.aggrega-config.yaml` that makes the folder a workspace, and `orders/`: the configuration `main.tf`, its variable file `terraform.tfvars` and the dependency lock file `.terraform.lock.hcl` |
+| `draft/` | the files `aggrega import orders` wrote, unchanged, `release.lock` left out, and what it printed: `stdout.txt` on standard output, `import.txt` on standard error. The drafted Release validates and builds as it is |
 
 The lock file is written by hand for this example and holds no hashes; a lock
 file `terraform init` writes holds them, and the import reads only the version
@@ -64,8 +63,7 @@ cd import-terraform
 The import drafts the Aggrega files beside the configuration, in `source/`. It
 weighs the configuration against the standard-library catalog and drafts for the
 `terraform` target, the importer's default, so the Release names the Manifest it
-needs. It reads the two answers in `orders/import-answers.yaml`, the function's
-runtime and image, and then pulls what the drafted Release depends on:
+needs. It then pulls what the drafted Release depends on:
 
 ```sh
 cd source

@@ -1,21 +1,20 @@
 # Import a Terraform configuration
 
-This walkthrough imports a small Terraform configuration for AWS — the published
-RDS module declaring a PostgreSQL instance, the published Lambda module declaring
-a function that reads the instance's address, an Amazon SES configuration set and
-a VPC — and builds the result as one Terraform root configuration. The import
-drafts the Aggregate, the Release and the Manifest: the two modules become
+This walkthrough imports a small Terraform configuration for AWS — a PostgreSQL
+instance, a Kinesis data stream, an Amazon SES configuration set and a VPC — and
+builds the result as one Terraform root configuration. The import drafts the
+Aggregate, the Release and the Manifest: the instance and the stream become
 references to the standard library's Components, the configuration set, which no
 Component stands for, is drafted from the configuration, the VPC is left to you,
 and the values the configuration states in a form a Release can take are carried
-over. Two values it cannot, the function's runtime and image, it asks you for
-once; a few more it leaves, and the page shows which and where. Every file and
-every block of output below comes from a real run; the configuration and each
-stage of the walkthrough are in the
+over. Every file and every block of output below comes from a real run; the
+configuration and each stage of the walkthrough are in the
 [import-terraform](../../language-reference/examples/import-terraform/README.md)
 example, where a check script runs the import again, compares what it writes,
 what it prints and the blocks this page quotes with the files kept there, and
-validates and builds the drafted Release.
+validates and builds the drafted Release. The excerpts under
+[A module the catalog maps](#a-module-the-catalog-maps) and later headings come
+from separate runs the check script does not repeat.
 
 ## Draft the example
 
@@ -40,11 +39,9 @@ cd import-terraform
 
 `main.tf` is a Terraform configuration written in HCL. It requires the AWS
 provider and configures it for one region, declares one variable, and then
-declares a VPC, a database through the published RDS module, a function through
-the published Lambda module, and a configuration set for Amazon SES. The function
-reads the database's address through its environment, and the modules are given
-the existing subnet group, execution role and log group they would otherwise
-create:
+declares a VPC, a PostgreSQL instance as an `aws_db_instance` resource, a
+Kinesis data stream, and a configuration set for Amazon SES. The instance is
+placed in a DB subnet group that already exists:
 
 <!-- quotes: source/orders/main.tf -->
 ```hcl
@@ -70,37 +67,22 @@ resource "aws_vpc" "main" {
   cidr_block = "10.0.0.0/16"
 }
 
-module "orders_db" {
-  source  = "terraform-aws-modules/rds/aws"
-  version = "6.1.0"
-
-  identifier        = "orders-${var.environment}"
-  engine            = "postgres"
-  engine_version    = "16"
-  instance_class    = "db.t4g.micro"
-  allocated_storage = 20
-  db_name           = "orders"
-  username          = "orders"
-
-  db_subnet_group_name = "orders-private"
+resource "aws_db_instance" "orders" {
+  identifier                  = "orders-${var.environment}"
+  engine                      = "postgres"
+  engine_version              = "16"
+  instance_class              = "db.t4g.micro"
+  allocated_storage           = 20
+  db_name                     = "orders"
+  username                    = "orders"
+  manage_master_user_password = true
+  db_subnet_group_name        = "orders-private"
 }
 
-module "report" {
-  source  = "terraform-aws-modules/lambda/aws"
-  version = "7.2.0"
-
-  function_name = "orders-report"
-  handler       = "index.handler"
-  runtime       = "python3.12"
-
-  create_role = false
-  lambda_role = "arn:aws:iam::123456789012:role/orders-report"
-
-  logging_log_group = "/aws/lambda/orders-report"
-
-  environment_variables = {
-    DB_HOST = module.orders_db.db_instance_address
-  }
+resource "aws_kinesis_stream" "events" {
+  name             = "order-events"
+  shard_count      = 1
+  retention_period = 48
 }
 
 resource "aws_ses_configuration_set" "mail" {
@@ -154,7 +136,7 @@ The import recognises a configuration by its files: a `.tf` file that holds a
 block Terraform reads, a `.tf.json` file that holds resources or module calls, a
 variable file, or a lock file. It reads the files of the directory it is given
 and the local modules they call, reads the variable files and the lock file
-beside them, and reads no provider and no state file: a value Terraform computes while
+beside them, and reads no provider and no state: a value Terraform computes while
 it applies, such as the address of the database, is carried as the reference that
 computes it, never looked up.
 
@@ -201,11 +183,11 @@ On standard error, with `<workspace>` standing for the folder you ran it in:
 read as the terraform format, with drafted paths relative to <workspace>
 info: the drafts are for the target "terraform", the importer's declared default; an import naming a target drafts for that one
 [… omitted: the warning that the provider's region is not carried, the info line saying the configuration set is drafted from the source, and the warning that the VPC is left to the operator, each of which the next sections come to]
+mapped aws_db_instance.orders (aws_db_instance) to core/datastore/postgres as a reference, HIGH at 0.9
+mapped aws_kinesis_stream.events (aws_kinesis_stream) to core/messaging/kinesis-data-streams as a reference, HIGH at 0.8675
 mapped aws_ses_configuration_set.mail (aws_ses_configuration_set) to imported/component/aws-ses-configuration-set as a draft, NONE at 0.1
 made no choice for aws_vpc.main (aws_vpc)
-mapped module.orders_db (terraform-aws-modules/rds/aws) to core/datastore/postgres as a reference, HIGH at 0.9
-mapped module.report (terraform-aws-modules/lambda/aws) to core/compute/function as a reference, HIGH at 0.9
-Pull complete: <workspace>/release.lock (entities=8, source_artifacts=2, external_inputs=0)
+Pull complete: <workspace>/release.lock (entities=8, source_artifacts=0, external_inputs=0)
 ```
 
 - **The `warn` lines**, which the output above leaves out, say two things. The
@@ -222,56 +204,26 @@ Pull complete: <workspace>/release.lock (entities=8, source_artifacts=2, externa
   and that the import can instead draft one from the vendor's description of the
   type, with `--format terraform-schema`, as
   [Deploy a service the catalog does not have](resource-schemas.md) describes.
-- **The `mapped` lines** say what each resource and module call became. The
-  `orders_db` module call is an instance of the standard library's
-  `core/datastore/postgres`, matched in the high tier and referenced, and the
-  `report` module call is an instance of `core/compute/function` in the same
-  way. The configuration set matches no Component, so it is a draft, with no
-  match. The VPC is a resource the import makes no choice for.
+- **The `mapped` lines** say what each resource became. `aws_db_instance.orders`
+  is an instance of the standard library's `core/datastore/postgres`, matched in
+  the high tier and referenced, and the stream is an instance of
+  `core/messaging/kinesis-data-streams` in the same way. The configuration set
+  matches no Component, so it is a draft, with no match. The VPC is a resource the
+  import makes no choice for.
 - **The pull** is the import fetching what the drafted Release depends on, as
   [`aggrega pull`](../../language-reference/cli/aggrega-pull.md) does, into
-  `release.lock`. The two Recipes that run the published modules source them
-  from their repositories, so `source_artifacts` is `2` and the pull reaches
-  `github.com` as well as the catalog.
+  `release.lock`. The Recipes the Manifest names write their resources
+  themselves and source nothing from outside the catalog, so `source_artifacts` is
+  `0`.
 
-## Answer what the import owes
+## What the import asks
 
-Two values the configuration does not give a place in a Release are owed: the
-function's runtime, which the Component requires and the Lambda module's
-`runtime` argument is not translated into, and the image the function runs. Where
-nothing can answer a question, the import writes the values it owes into
-`import-answers.yaml`, beside the configuration, each with its key and an empty
-answer, lists them, and exits with status 1. Importing the configuration without
-that file says, after the lines above:
-
-```text
-warn: aggregate.yaml: spec.components.report.values.runtime is still empty: Left for the author, since the source does not give it: values.runtime, which its Component core/compute/function requires.
-warn: release.yaml: spec.components.report.infra.image is still empty: Container image serving the function. On AWS Lambda it is an image in Amazon ECR, in the function's Region, that implements Lambda's runtime API.
-2 values the drafts leave empty are still owed, listed in the answers file <workspace>/orders/import-answers.yaml: write each beside its key there, then run the import again
-```
-
-The example keeps the file with both answered, an image address that is a
-placeholder for the image you build and push:
-
-<!-- quotes: source/orders/import-answers.yaml -->
-```yaml
-# Values the import could not draft from the source, keyed by the drafted file and the key path inside
-# it. Write each one beside its key; an import of the same source, and a sync, read them from here and
-# ask nothing. A secret is never written here: its key asks where the secret comes from — a variable
-# name, ${NAME}, or the name of a Kubernetes Secret.
-aggregate.yaml:
-  # Left for the author, since the source does not give it: values.runtime, which its Component
-  # core/compute/function requires.
-  spec.components.report.values.runtime: "python3.12"
-release.yaml:
-  # Container image serving the function. On AWS Lambda it is an image in Amazon ECR, in the function's
-  # Region, that implements Lambda's runtime API.
-  spec.components.report.infra.image: "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.0.0"
-```
-
-The import reads the file, writes both answers into the drafts, and goes on to
-pull; the run quoted above is that run. A later import and `--sync` read the same
-file, so the answers are given once.
+Nothing here: every value the Components require is in the configuration, so the
+import writes no answers file. Where a value is missing, as with a function's
+image, the import writes the values it owes into `import-answers.yaml` beside the
+configuration, each with its key and an empty answer, lists them, and exits with
+status 1; you write each one beside its key and run the import again, and a later
+import and `--sync` read the same file.
 [The import answers file](../../language-reference/import-answers.md) describes
 it in full.
 
@@ -297,44 +249,30 @@ metadata:
   description: Draft Aggregate imported from a source in the terraform format.
 spec:
   components:
+    # The resource aws_db_instance.orders.
+    orders:
+      type: core/datastore/postgres
+      values:
+        database: "orders"
+        user: "orders"
+    # The resource aws_kinesis_stream.events.
+    events:
+      type: core/messaging/kinesis-data-streams
     # The resource aws_ses_configuration_set.mail.
     mail:
       type: imported/component/aws-ses-configuration-set
       values:
         name: "orders-mail"
-    # The resource module.orders_db.
-    orders-db:
-      type: core/datastore/postgres
-      values:
-        database: "orders"
-        user: "orders"
-    # The resource module.report.
-    report:
-      type: core/compute/function
-      values:
-        # Left for the author, since the source does not give it: values.runtime, which its Component core/compute/function requires.
-        runtime: "python3.12"
-      uses:
-        orders-db:
-          orders-db:
-            target: orders-db
-            inject:
-              env:
-                - in: "DB_HOST"
-                  from: host
 ```
 
 The comments at the top say which files the import read, which variables it
 carries nowhere, and which resources it left to you. Here `environment` is
-carried nowhere: the configuration uses it only inside the database's
+carried nowhere: the configuration uses it only inside the instance's
 `identifier`, which the draft does not translate. An instance is named after the
-resource or the module call, in lower case with hyphens, `orders_db` to
-`orders-db`, and the resource `aws_ses_configuration_set.mail` becomes `mail`.
-The values a Component takes from the configuration are `values`: the database
-`orders` and its user. The function reads the database's address through a
-connection: `DB_HOST` takes the instance's `host` through an `inject` block, in
-place of the reference `module.orders_db.db_instance_address`. The configuration
-set is a Component of a type the import drafted,
+resource or the module call, in lower case with hyphens, and the resource
+`aws_ses_configuration_set.mail` becomes `mail`. The values a Component takes
+from the configuration are `values`: the database `orders` and its user. The
+configuration set is a Component of a type the import drafted,
 `imported/component/aws-ses-configuration-set`.
 
 `release.yaml` — the environment, each instance's settings:
@@ -353,9 +291,8 @@ spec:
   aggregate: imported/orders
   manifest: imported/orders
   components:
-    mail: {}
-    # Module parameters the source sets and the draft does not translate: identifier.
-    orders-db:
+    # Properties the source writes and the draft does not place: identifier, manage_master_user_password.
+    orders:
       infra:
         engine_version: "16"
         storage:
@@ -363,29 +300,23 @@ spec:
         overrides:
           instance_class: "db.t4g.micro"
           subnet_group: "orders-private"
-    # Module parameters the source sets and the draft does not translate: function_name, handler, runtime, create_role.
-    report:
-      infra:
-        overrides:
-          lambda_role: "arn:aws:iam::123456789012:role/orders-report"
-          logging_log_group: "/aws/lambda/orders-report"
-        # Left for the Release, since the source cannot supply it: infra.image, the container image in Amazon ECR the function runs, which the Recipe requires and the source names none of
-        image: "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.0.0"
+    # Properties the source writes and the draft does not place: name, shard_count, retention_period.
+    events: {}
+    mail: {}
 ```
 
 The environment, `development`, is a default the import writes because no
-configuration names one. The database's engine version and storage come across as
+configuration names one. The instance's engine version and storage come across as
 the Component's own settings, `engine_version` and `storage.size`; what the
-Component has no setting for goes under `infra.overrides` with the module's own
-argument name: the instance class and the subnet group the configuration names.
-The function's entry holds the execution role and the log group under
-`infra.overrides` the same way, and the image from the answers file. The comment
-above each instance lists the module arguments the draft does not translate:
-`identifier` for the database, and `function_name`, `handler`, `runtime` and
-`create_role` for the function, so the configuration's setting is stated, not
-dropped silently. An argument whose value is not a constant — a call such as
-`join(...)`, a conditional or an operation — is not evaluated: it is named in the
-same comment, for you to write where the Component takes it.
+Component has no setting for goes under `infra.overrides`, with the Recipe's key
+for it: the instance class and the DB subnet group the configuration names. The
+comment above each instance lists the arguments the draft does not place:
+`identifier` and `manage_master_user_password` for the instance, and `name`,
+`shard_count` and `retention_period` for the stream, so the configuration's
+setting is stated, not dropped silently. An argument whose value is not a
+constant — a call such as `join(...)`, a conditional or an operation — is not
+evaluated: it is named in the same comment, for you to write where the Component
+takes it.
 
 `manifest.yaml` — the Recipe each instance is realized with on `terraform`:
 
@@ -401,9 +332,9 @@ spec:
     components:
       type: {}
       name:
+        orders: terraform/postgres-rds
+        events: terraform/kinesis-data-streams
         mail: terraform/aws-ses-configuration-set
-        orders-db: terraform/postgres-rds-terraform-aws-modules
-        report: terraform/function-lambda
 ```
 
 The configuration set has no Component of the standard library, so the import
@@ -486,18 +417,16 @@ aggrega build --release release.yaml --auto-pull
 The build ends:
 
 ```text
-Build completed: 365 files written to <workspace>/dist
+Build completed: 5 files written to <workspace>/dist
 ```
 
-Most of the files are the two published modules, which the build copies into the
-output as they are published. The root configuration and the directory of each
-component are:
+The root configuration and the directory of each component are:
 
 ```text
 dist/terraform/aggrega.modules.tf
+dist/terraform/modules/events/
 dist/terraform/modules/mail/
-dist/terraform/modules/orders-db/
-dist/terraform/modules/report/
+dist/terraform/modules/orders/
 ```
 
 ## Read the root module
@@ -513,61 +442,63 @@ holds the whole Release and one `terraform plan` sees all of it. It writes no
 # component's own files. One configuration means one dependency graph, which is
 # what lets a reference or a depends_on reach from one component to another.
 
+module "events" {
+  source = "./modules/events"
+}
+
 module "mail" {
   source = "./modules/mail"
 
   name = "orders-mail"
 }
 
-module "orders-db" {
-  source = "./modules/orders-db"
-
-  allocated_storage           = 20
-  backup_retention_period     = 7
-  create_db_subnet_group      = false
-  db_name                     = "orders"
-  db_subnet_group_name        = "orders-private"
-  engine                      = "postgres"
-  engine_version              = "16"
-  family                      = "postgres16"
-  identifier                  = "orders-db"
-  instance_class              = "db.t4g.micro"
-  manage_master_user_password = true
-  multi_az                    = false
-  port                        = "5432"
-  skip_final_snapshot         = false
-  storage_type                = "gp3"
-  username                    = "orders"
-}
-
-module "report" {
-  source = "./modules/report"
-
-  create_package                    = false
-  create_role                       = false
-  environment_variables             = {"DB_HOST":"${module.orders-db.db_instance_address}","FUNCTION_RUNTIME":"python3.12"}
-  function_name                     = "report"
-  ignore_source_code_hash           = true
-  image_uri                         = "123456789012.dkr.ecr.eu-west-1.amazonaws.com/orders-report:1.0.0"
-  lambda_role                       = "arn:aws:iam::123456789012:role/orders-report"
-  logging_log_group                 = "/aws/lambda/orders-report"
-  memory_size                       = 128
-  package_type                      = "Image"
-  reserved_concurrent_executions    = 5
-  use_existing_cloudwatch_log_group = true
+module "orders" {
+  source = "./modules/orders"
 }
 ```
 
-The database's arguments come from the Component's settings and from the Recipe's
-own: the instance class and the subnet group the configuration named,
-`create_db_subnet_group = false` because the group already exists, the
-engine, and the identifier the Recipe derives from the instance's name,
-`orders-db`. The function reads the database's address as
-`${module.orders-db.db_instance_address}`, which Terraform resolves when it
-applies, and takes the answers as `image_uri`, `lambda_role` and
-`logging_log_group`. The arguments the draft does not translate, `function_name`
-among them, take the Recipe's values, not the configuration's: `report`, not
-`orders-report`.
+The instance's own file, `modules/orders/main.tf`, holds the `aws_db_instance`
+the Recipe writes, with the engine, the instance class, the storage and the DB
+subnet group from the Release:
+
+```hcl
+resource "aws_db_instance" "orders" {
+  identifier     = "orders"
+  engine         = "postgres"
+  engine_version = "16"
+  port           = 5432
+
+  ## ── Compute ──────────────────────────────────────────────
+  instance_class = "db.t4g.micro"
+
+  ## ── Storage ──────────────────────────────────────────────
+  allocated_storage = 20
+  storage_type      = "gp3"
+
+  ## ── Database ─────────────────────────────────────────────
+  db_name  = "orders"
+  username = "orders"
+
+  ## Black-Box: RDS manages the password via Secrets Manager.
+  manage_master_user_password = true
+
+  ## ── HA ───────────────────────────────────────────────────
+  multi_az = false
+
+  ## ── Backup ───────────────────────────────────────────────
+  backup_retention_period = 7
+
+  ## ── Provider-specific overrides ──────────────────────────
+  db_subnet_group_name = "orders-private"
+}
+
+output "address" {
+  value = aws_db_instance.orders.address
+}
+```
+
+The identifier is the instance's name, `orders`: the draft does not translate
+the configuration's `identifier`, so the Recipe's own takes its place.
 
 ## Deploy it
 
@@ -586,8 +517,72 @@ creates what it planned. The [Terraform provider](../../language-reference/provi
 page sets out how the root configuration is laid out, where a provider is
 configured and what the provider does and does not run. Before the configuration
 applies, the resources the Release names but the configuration does not create
-must exist: the subnet group `orders-private`, the execution role and the log
-group.
+must exist: the DB subnet group `orders-private`.
+
+## A module the catalog maps
+
+A call to a published module that the catalog maps is read as the module's
+resources would be: it becomes an instance of the Component the module's Recipe
+implements, and the arguments of the call are carried through the Recipe's keys.
+A configuration that calls `terraform-aws-modules/rds/aws` and
+`terraform-aws-modules/lambda/aws`:
+
+```hcl
+module "orders_db" {
+  source  = "terraform-aws-modules/rds/aws"
+  version = "6.1.0"
+
+  identifier           = "orders-${var.environment}"
+  engine               = "postgres"
+  engine_version       = "16"
+  instance_class       = "db.t4g.micro"
+  allocated_storage    = 20
+  db_name              = "orders"
+  username             = "orders"
+  db_subnet_group_name = "orders-private"
+}
+
+module "report" {
+  source  = "terraform-aws-modules/lambda/aws"
+  version = "7.2.0"
+
+  function_name = "orders-report"
+  handler       = "index.handler"
+  runtime       = "python3.12"
+
+  create_role       = false
+  lambda_role       = "arn:aws:iam::123456789012:role/orders-report"
+  logging_log_group = "/aws/lambda/orders-report"
+
+  environment_variables = {
+    DB_HOST = module.orders_db.db_instance_address
+  }
+}
+```
+
+is mapped as:
+
+```text
+mapped module.orders_db (terraform-aws-modules/rds/aws) to core/datastore/postgres as a reference, HIGH at 0.9
+mapped module.report (terraform-aws-modules/lambda/aws) to core/compute/function as a reference, HIGH at 0.9
+```
+
+and the Manifest names the Recipes that source those modules:
+
+```yaml
+        orders-db: terraform/postgres-rds-terraform-aws-modules
+        report: terraform/function-lambda
+```
+
+The function reads the database's address through a connection, `DB_HOST` taking
+the instance's `host` through an `inject` block in place of the reference
+`module.orders_db.db_instance_address`. The module's own arguments the Component
+has a place for are carried, such as the subnet group, and the ones it has not
+are listed in the comment above the instance, as the function's `function_name`,
+`handler`, `runtime` and `create_role` are. The function's runtime and image are
+owed, so the import writes them into `import-answers.yaml` and exits with status
+1 until you answer them. These Recipes source the published modules from their
+repositories, so the pull fetches them.
 
 ## Other providers
 
@@ -682,11 +677,11 @@ aggrega import orders --sync
 ```
 
 It reads the target the record keeps, `terraform`, and changes only what the
-import wrote. After the database's `allocated_storage` changes from `20` to `50`
+import wrote. After the instance's `allocated_storage` changes from `20` to `50`
 in `main.tf`, the import says:
 
 ```text
-changed spec.components.orders-db.infra.storage.size in release.yaml
+changed spec.components.orders.infra.storage.size in release.yaml
 ```
 
 and writes `release.yaml` with that one line changed; the values you wrote beside
@@ -746,13 +741,12 @@ resource "aws_elasticache_cluster" "cache" {
 
 ## Variable files
 
-The import reads the variable files Terraform reads when it applies a directory,
-in the order Terraform reads them: `terraform.tfvars`, `terraform.tfvars.json`,
-then each file ending in `.auto.tfvars` or `.auto.tfvars.json`, in name order, a
-later file's value winning. Where the directory also holds exactly one other
-`*.tfvars` file, it is read last, as a command naming it would read it. Where it
-holds several, which Terraform reads only where a command names one, the import
-has no one environment to draft, reads none of them, and says so:
+The import reads `terraform.tfvars` and `terraform.tfvars.json`, and the files
+ending in `.auto.tfvars`, for the values of the variables, as Terraform does
+without being told which to read. A directory that holds other variable files, such
+as `dev.tfvars` and `prod.tfvars`, which Terraform reads only where a command
+names one, has no one environment to draft, and the import reads none of them and
+says so:
 
 ```text
 warn: the root module's directory holds several variable files Terraform reads only where a command names one, dev.tfvars, prod.tfvars, and the import reads none of them, as one import drafts one Release for one environment: leave beside the configuration only the one whose values the Release takes, or rename it to end in .auto.tfvars
@@ -911,7 +905,7 @@ The import drafts what the configuration states and what your catalog determines
 and says where it stopped. For a configuration it leaves these:
 
 - **The substrate the configuration creates to serve others.** The VPC
-  `aws_vpc.main` exists in the configuration for the database and the function.
+  `aws_vpc.main` exists in the configuration for the instance.
   The draft creates no network: a Recipe of the catalog takes a network, its
   subnets and its firewall rules by their IDs or names under `infra.overrides`,
   and the network is yours. The same holds for the other resources of that kind,
@@ -925,12 +919,11 @@ and says where it stopped. For a configuration it leaves these:
   the root configuration.
 - **Values the draft does not place.** Each instance's comment lists the module
   arguments and resource arguments the draft does not place, among them here the
-  database's identifier and the function's name, handler and runtime, so the
+  instance's identifier and the stream's name, shard count and retention period, so the
   configuration's setting is stated, not dropped silently. Where a Component has a
   place for one, you write it.
 - **Expressions that are not constants.** A call, a conditional or an operation is
   not evaluated; the argument is named in the comment and left for you.
-- **What Terraform does not read.** The import reads nothing under `.terraform/`
-  but the record of the installed modules, and no file Terraform ignores: a name
-  starting with a dot, ending in a tilde, or starting and ending with a hash
-  sign.
+- **Files Terraform does not read, and the state.** The import reads no state, no
+  provider and nothing under `.terraform/` but the record of the installed
+  modules, and it does not read a file Terraform ignores.

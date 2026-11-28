@@ -9,28 +9,17 @@ metadata:
   description: Draft Aggregate imported from a source in the terraform format.
 spec:
   components:
+    # The resource aws_db_instance.orders.
+    orders:
+      type: core/datastore/postgres
+      values:
+        database: "orders"
+        user: "orders"
+    # The resource aws_kinesis_stream.events.
+    events:
+      type: core/messaging/kinesis-data-streams
     # The resource aws_ses_configuration_set.mail.
     mail:
       type: imported/component/aws-ses-configuration-set
       values:
         name: "orders-mail"
-    # The resource module.orders_db.
-    orders-db:
-      type: core/datastore/postgres
-      values:
-        database: "orders"
-        user: "orders"
-    # The resource module.report.
-    report:
-      type: core/compute/function
-      values:
-        # Left for the author, since the source does not give it: values.runtime, which its Component core/compute/function requires.
-        runtime: "python3.12"
-      uses:
-        orders-db:
-          orders-db:
-            target: orders-db
-            inject:
-              env:
-                - in: "DB_HOST"
-                  from: host
