@@ -80,7 +80,7 @@ The same condition covers a contract that cannot constrain anything as written. 
 A `format:` naming a format outside the supported set cannot constrain anything either, and it is refused at the same point, before any Release value is checked, so it too halts the build whether or not a Release supplies the parameter. Inside a nested contract — under `items:`, `properties:` or `valuesType:` — it is this condition that refuses it: the report points at the key, such as `.spec.parameters.<parameter>.items.format`, and its detail names the declaration, the format as written and every supported name:
 > parameter `"<parameter>.items"`: format `"<format>"` is not supported; the supported formats are email, uri, hostname, ipv4, ipv6, uuid, date-time, date
 
-On a parameter's own declaration the same name is refused one step earlier, by the Aggregate's schema, whose `format` admits only the supported names. That refusal is the document failing its kind's schema — a different condition, with its own short code, `E0215` — and `aggrega pull` and `aggrega validate --release` list it after reporting the Release's `aggregate:` reference as unresolvable (`E0170`), since the Aggregate carrying the name did not load:
+On a parameter's own declaration the same name is refused one step earlier, by the Aggregate's schema, whose `format` admits only the supported names. That refusal is the document failing its kind's schema, which the document envelope check reports under a different condition with its own short code, `E0215`, and `aggrega pull` and `aggrega validate --release` list it after reporting the Release's `aggregate:` reference as unresolvable (`E0170`), since the Aggregate carrying the name did not load:
 > document envelope validation failed (Aggregate, at `<path>`); `<line>`:`<column>`: spec.parameters.`<parameter>`.format: enum: `<format>` does not equal any of: [email uri hostname ipv4 ipv6 uuid date-time date]. correct the document to match its kind's schema
 
 The predicate-error detail covers both ways a `validate:` predicate can fail to produce a verdict: a function the surface does not register, and a reference to something other than `.value`. Each is reported against the predicate rather than against the value, and each names what it could not resolve.
@@ -790,6 +790,19 @@ Emitted messages. Each opens with the sentence for the field at fault, then says
 Any of the three fields can report any of those endings; a value that is neither shape ends with `line <line>: <shape> is written where text or a map is expected`, naming what was written — `a list`, most often.
 
 **How to fix:** open the entity at the line the message names. Write the body in place as a block scalar, or replace the whole value with a single `$import:` entry. A mapping carrying `$import:` and anything else is not one of the two shapes — move the extra keys inside the imported file, or write the body in place. A misspelled `$import` — a missing `$`, most often — reads as an ordinary key and is reported as the single key that is not `$import`.
+
+### A field that does not accept `$import:` is written as one
+
+<!-- covers: pkg/validator/envelope.ErrEntityEnvelope -->
+
+`$import:` replaces a field's whole content only where the field accepts it: a Recipe's or FeatureRecipe's `valuesMapping:`, `workload:` and each `artifacts.<name>:` entry, a Release's `parameters:`, a Component's or Feature's `schema:` and each of its pillars, and the `valueSchema:` and `infraSchema:` of each `usesSchema` socket. Every other map an entity writes directly under `spec` — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, an Aggregate's `parameters:` and `exportedComponents:` — and a Plugin's `runtime.configKV:` hold their entries as written. A `$import` key in one of them would be read as one more entry under that name: in `assertions:`, a rule whose body is the reference text, which therefore never fails; in `provides:`, a published key named `$import`; in `locals:`, a local of that name. So the document is refused as it is read, naming the field, whether `$import` is the map's only key or one beside others, and whether it is written in the map itself or brought in by a merge key `<<`.
+
+The kind's schema admits such a map, because these are open maps of names, so the refusal comes after the schema has accepted the document, from the same document envelope check, under `E0215`; [`aggrega validate`](../cli/aggrega-validate.md) on the entity labels it `shape` rather than `schema`. Writing a single entry as an import — `assertions: {guard: {$import: …}}` — is refused by the schema itself, under the same code, because an entry's value is text.
+
+Emitted message, naming the field and the line and column of the `$import` key:
+> document envelope validation failed (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named "$import" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it
+
+**How to fix:** write the entries in the document itself, each under its own name. No library holds assertions, provides or locals, so these maps are written where they are used. A rule that should hold whichever Recipe binds a Component belongs in that Component's own `assertions:`, which every binding is checked against.
 
 ### A reference to a library entry carries whitespace
 
@@ -6843,7 +6856,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0212` | `workload attachment slot is not referenceable` | A Workload references a slot whose fill publishes no locator |
 | `E0213` | `workload featuresSchema cross-check failed` | A Workload attachment names a slot the entity does not declare, or a delivery the slot forbids |
 | `E0214` | `workload validation failed` | A Workload does not satisfy the Workload schema |
-| `E0215` | `document envelope validation failed` | YAML anchor aliased inside its own content; Divergent Release (extends + aggregate pointer) |
+| `E0215` | `document envelope validation failed` | YAML anchor aliased inside its own content; A field that does not accept `$import:` is written as one; Divergent Release (extends + aggregate pointer) |
 | `E0216` | `validator/jsonschema: x-aggrega extension evaluation failed` | An `x-aggrega-when:` or `x-aggrega-validate:` predicate cannot be evaluated |
 | `E0218` | `validator/jsonschema: schema resolution failed` | A declared schema cannot be resolved |
 | `E0220` | `extends chain exceeds maximum depth` | An `extends:` chain runs past the depth bound |
