@@ -7194,6 +7194,17 @@
     "status": "machine",
     "text": "`plugin.spec.provider.contract`"
   },
+  "08d374b553dfea82": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "3d604c5abbc1d92a",
+      "reviewed": false
+    },
+    "srcHash": "08d374b553dfea82",
+    "status": "machine",
+    "text": "同じチェックは、スキーマが受け入れる文書を 1 つ、独自のコード `E0383` で拒否します。`$import:` を受け付けないフィールドのマップ（たとえば `assertions:`、`provides:`、`locals:`）に書かれた `$import` キーで、そのままでは `$import` という名前のエントリとして読まれてしまうものです。[`aggrega validate`](../cli/aggrega-validate.md) は、この拒否に `schema` ではなく `shape` というラベルを付けます。[A field that does not accept `$import:` is written as one (インポートを受け付けないフィールドがインポートとして書かれている)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) に、該当するフィールドが挙げられています。"
+  },
   "08d7696490749714": {
     "at": "2026-10-29T19:15:25.530Z",
     "job": "session-0015-20261029191525",
@@ -23760,6 +23771,17 @@
     "status": "machine",
     "text": "**ローカルパス。** Release の `aggregate`、`manifest`、`extends` 参照、または Manifest の `extends` が `./` または `../`（POSIX の相対パス接頭辞）で始まる場合、Release からの相対位置でディスクから直接読み込まれます。カタログ検索もレジストリ呼び出しも行われません。明示的な接頭辞により、ローカルパスの意図と名前の検索が構文レベルで区別されます。`aggregate: ./aggregate.yaml` と書く Release はファイルを指定し、`aggregate: checkout` は `metadata.name` によって Aggregate を指定します。リゾルバは、どの層を適用するかを決めるために文字列の内容を推測することはありません。接頭辞が判別子です。それ以外のすべての参照は、Aggregate 内の Component の `type` も含め、ワークスペースとキャッシュの層およびレジストリの層を通じて解決されます。ローカルで作成したエンティティはワークスペースルートの `catalog/` の下か、`workspace.catalog_dirs` に列挙されたディレクトリに置きます。相対ファイルパスとして書かれた `type` は、どのカタログにも存在しないエンティティとしてビルドを停止させます。"
   },
+  "1e5225d0e47f49d9": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "42c40e9103964cbb",
+      "reviewed": false
+    },
+    "srcHash": "1e5225d0e47f49d9",
+    "status": "machine",
+    "text": "a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it（$import キーが $import: を受け付けないフィールドに書かれています。フィールドのエントリをその場に書いてください。このフィールドは $import: を受け付けないため、これは「$import」という名前のエントリとして読まれ、何もインポートしません。フィールドのエントリはドキュメント自体に、それぞれ固有の名前で書いてください。$import: がフィールドの内容全体を置き換えるのは、そのフィールドが受け付ける場合に限られます）"
+  },
   "1e5270af91924c21": {
     "at": "2026-10-29T21:59:45.311Z",
     "job": "session-0027-20261029215945",
@@ -25286,6 +25308,17 @@
     "srcHash": "2029e0c3920c8bf0",
     "status": "machine",
     "text": "`aggrega/irGraph` — エディタからの内部調査用に、Release のコンパイル済み IR グラフを返します。`release` はワークスペースルートからの相対パスで、その内部にある Release を指定します。ルートから実行したときに `aggrega build --release` が受け取るのと同じ値です。それ以外の形式は、代わりに送るべきものを示す標準の invalid-params エラーで拒否されます。絶対パス、ワークスペースルートの外に解決されるパス（記述どおりに外へ出る場合も、ファイルや途中のディレクトリへのリンクを通じて外へ出る場合も含みます）、空の値はいずれも解決されずに拒否されるため、リクエストがワークスペースの保持しないファイルについて報告することはありません。ワークスペース設定が `build.authoring_release` として、または `workspace.releases` のキーとして指定する Release は、そのファイルがどこにあってもワークスペースが保持するものとみなされるため、そこへ通じるワークスペース内のリンクは、`aggrega/releaseCandidates` がそれを列挙するのと同様に受け入れられます。Release が読み込むカタログディレクトリを走査できない場合（たとえば存在するが読み取れない場合）は、[`aggrega inspect`](aggrega-inspect.md) が拒否するのと同様に、他の何かを読み込む前に拒否されます。エラーは `1004` entity-not-resolvable で、そのメッセージはコマンドラインがそのディレクトリについて出力するレポートを 1 行にしたもの（`[CATALOG_ERROR] <directory>: catalog load: …`）であり、残りのディレクトリからグラフが描かれることはありません。ワークスペース設定に列挙されているがディレクトリではないもの（たとえばそこに何も存在しない場合）も、同じ方法かつ同じ時点で拒否されます。エラーは `1004` entity-not-resolvable で、そのメッセージはすべてのコマンドがそれに対して返す拒否であり、そのエントリ、それを列挙している設定ファイルと行、および設定項目を示します（[ローカルエンティティの読み込み元](configuration.md#where-local-entities-are-read-from)）。読み込みがその内部にとどまるべきディレクトリの外へ通じるリンクを保持するカタログディレクトリ（ワークスペース内のカタログディレクトリの下、または設定がワークスペース外に指定するカタログディレクトリの下に、他の場所からリンクされたドキュメントやディレクトリがある場合）も、同じ方法かつ同じ時点で、`1004` と、リンクとその行き先を示すその条件固有の文で拒否されます。そのようなリンクを通じては何も読み込まれません。それを除いて描かれたグラフでは、同名の別のエンティティがその代わりに解決される可能性があるためです。Release がその Aggregate や Manifest を識別子で指定している場合に、Release と並ぶドキュメントの中から外へ通じるリンクも同様です。Release、その Manifest、またはそれが継承する Release がパス（`aggregate:`、`manifest:`、`extends:`、またはパラメータの `$import:`）で指定するファイルが、記述どおりに、またはリンクを通じてワークスペースの外へ通じる場合は、その条件固有の文（[fatal-halts.md](../errors/fatal-halts.md) §「A reference to another file leads out of the directory it must stay inside（別のファイルへの参照が、その内部にとどまるべきディレクトリの外へ通じています）」）で拒否されます。エラーのデータは、そのファイルへ通じた Release 内のキーを位置として示し、そのファイルからは何も読み込まれません。設定がワークスペース外に指定する Release は、それを保持するディレクトリに対して同様に制約されるため、それ自身またはその継承チェーン上の Release が記述するパスがそのディレクトリを出る場合も拒否されます。`aggrega/releaseCandidates` は絶対パスで応答するため、一方のインターフェースの出力を他方に渡すクライアントは両者の間で変換する必要があることに注意してください。このパラメータが、ドキュメント単位の `file` および `uri` パラメータが受け入れる表記を拒否するのは意図的であり、その判断基準は[送信するパラメータが受け入れる表記](#which-spellings-a-parameter-you-send-accepts)で説明しています。グラフは、作成者が機密と宣言したすべての値を、コマンドラインで `--ir-graph` が伏せるのとまったく同じように伏せます。各値は [`aggrega-inspect`](aggrega-inspect.md#machine-readable-output) の「Machine-readable output」が説明するマーカーに置き換えられ、それ以外はすべてコンパイラが記録したとおりに渡されます。`unredacted: true` はそれらの値を平文で要求します。これはコマンドラインの `--unredacted` のプロトコル上の表記であり、要求する唯一の方法です。指定がない場合または `false` の場合、応答はそれらの値を伏せます。この場合、応答が届く先にはすべて値が平文で渡るため、クライアントがそれを要求するのは、利用者自身が要求した場合に限ります。"
+  },
+  "202a4b383aab601b": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "5f65c0b13a6e3a3c",
+      "reviewed": false
+    },
+    "srcHash": "202a4b383aab601b",
+    "status": "machine",
+    "text": "**Component による provides の宣言** — Recipe の `spec.provides` はエントリごとに 1 つのキーを公開し、その Recipe が実装する Component は、`spec.schema` の `provides` の柱で、その型が公開するキーを宣言します。`inject` の `from:` 参照が照合されるのはこの宣言であるため、Component が宣言していないキーを Recipe が公開すると、そのキーは生成されたうえで、利用側が配線する箇所で拒否されます。宣言された契約を超える公開はビルド時には受け入れられるため、この検出は拒否ではなく助言です。`$import` と綴られたキーは例外です。`provides` は `$import:` を受け付けないため、ビルドはそれを拒否します。そのキーに対する検出はその旨を伝え、Component で宣言するのではなくキーをその場に書くよう案内します。Recipes ではデフォルトで有効です。`allow_undeclared_recipe_provides` でオプトアウトできます。"
   },
   "202c0231b9f67e63": {
     "at": "2026-11-01T22:35:23.290Z",
@@ -43595,6 +43628,17 @@
     "srcHash": "37be53498e18151c",
     "status": "machine",
     "text": "自己 inject の解決"
+  },
+  "37bf2611ace170cf": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "d78d5503a85e9ea5",
+      "reviewed": false
+    },
+    "srcHash": "37bf2611ace170cf",
+    "status": "machine",
+    "text": "**修正方法：** Component にキーを宣言し、コンシューマが読む契約に Recipe の出力が含まれるようにします。または、何もそれを消費する予定がない場合は Recipe からの公開をやめます。`$import` と綴られたキーの場合は、provides のキーをそれぞれ固有の名前でその場に書きます。オプトアウトは [aggrega-lint.md](../cli/aggrega-lint.md) の「The discipline rules」にあります。"
   },
   "37c3ec16b76df2d2": {
     "at": "2026-10-22T03:18:41.939034+00:00",
@@ -84268,6 +84312,17 @@
     "srcHash": "6bcff0ae874f9f2a",
     "status": "machine",
     "text": "**修正方法：** 値を `<Library>#<entry-path>` の形に書き直してください。選択可能なバージョンに下限が必要な場合に限り、ライブラリ名の後に `:<version>` を追加します。レジストリホストはすべて削除してください。同じドキュメント内を指すつもりだった場合、ドキュメント内アンカーはライブラリ参照とは別のものであり、それを書いたフィールドはライブラリ形式を期待しています。"
+  },
+  "6bd70c539991b95d": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "0b621dd8c1fe6e55",
+      "reviewed": false
+    },
+    "srcHash": "6bd70c539991b95d",
+    "status": "machine",
+    "text": "`$import:` がフィールドの内容全体を置き換えるのは、そのフィールドが受け付ける場合に限られます。対象は、Recipe または FeatureRecipe の `valuesMapping:`、`workload:` および各 `artifacts.<name>:` エントリ、Release の `parameters:`、Component または Feature の `schema:` とその各ピラー、そして各 `usesSchema` ソケットの `valueSchema:` と `infraSchema:` です。エンティティが `spec` の直下に書くそれ以外のマップ — `assertions:`、`provides:`、`locals:`、`outputLabels:`、`source:`、`featuresSchema:`、Aggregate の `parameters:` と `exportedComponents:` — および Plugin の `runtime.configKV:` は、エントリを書かれたとおりに保持します。これらのいずれかに `$import` キーがあると、その名前の下にあるもう 1 つのエントリとして読まれます。`assertions:` では本体が参照テキストであるルールとなり、そのため決して失敗しません。`provides:` では `$import` という名前の公開キーとなり、`locals:` ではその名前のローカル値となります。そのためドキュメントは読み取りの時点で拒否され、フィールド名と、`$import` がマップの唯一のキーか他のキーと並ぶものかが示されます。マージキー `<<` が `$import` を、マージされたキーとともに読まれるマップ（`outputLabels:` のようなもの）に持ち込む場合も、同じ扱いになります。"
   },
   "6bdab3a1b1911e01": {
     "at": "2026-10-22T02:02:14.297198+00:00",
@@ -155098,6 +155153,17 @@
     "status": "machine",
     "text": "これらの行の下では、操作が目的別にグループ化されています。**Build**（validate、lint、build、preview、graph）、**Dependencies**（pull）、**Author**（import、inspect）、**Publish**（push、sign、deprecate）、**Configuration**（show config、cache）です。"
   },
+  "c530b83bb44ba6db": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "88dc495b90ba5538",
+      "reviewed": false
+    },
+    "srcHash": "c530b83bb44ba6db",
+    "status": "machine",
+    "text": "その種類のスキーマはこのようなマップを受け入れます。これらは名前のオープンなマップだからで、そのため拒否はスキーマがドキュメントを受け入れた後に、同じドキュメントエンベロープのチェックから、独自のコード `E0383` のもとで行われます。エンティティに対する [`aggrega validate`](../cli/aggrega-validate.md) は、これを `schema` ではなく `shape` とラベル付けします。単一のエントリをインポートとして書くこと — `assertions: {guard: {$import: …}}` — は別の拒否です。エントリの値がテキストであるため、スキーマが `E0215` のもとで拒否します。"
+  },
   "c537f24d498f4190": {
     "at": "2026-10-22T04:49:50.527667+00:00",
     "job": "msgbatch_01HwjQt2GEKUPBmjkDpPghCQ",
@@ -178361,6 +178427,13 @@
     "status": "machine",
     "text": "作成者が機密として宣言した値を、除外せずに出力します。その場合、出力が到達するもの（ターミナル、パイプ、ファイル、画面録画）はすべて、それらの値を平文で保持します。--ir-graph が書き出すグラフにのみ作用し、それ以外には作用しないため、--ir-graph が必要です"
   },
+  "e1a13c19da7b90cb": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "srcHash": "e1a13c19da7b90cb",
+    "status": "machine",
+    "text": "`$import` と綴られたキーは例外です。`provides:` は `$import:` を受け付けないため、Recipe の検証やビルドはそれを拒否します。詳しくは [A field that does not accept `$import:` is written as one (インポートを受け付けないフィールドがインポートとして書かれている)](#a-field-that-does-not-accept-import-is-written-as-one) を参照してください。また、Component で宣言しても何も解決しません。そのキーに対する検出は、ビルドがそれを拒否することを伝え、provides のキーをその場に書くよう案内します。"
+  },
   "e1a46a4a0a372741": {
     "at": "2026-10-22T08:03:58.541373+00:00",
     "job": "msgbatch_01JG3MCod2kUphSC2Zwegw3H",
@@ -185745,6 +185818,17 @@
     "srcHash": "eb529f615797622d",
     "status": "machine",
     "text": "`AGGREGA_IDENTITY_TOKEN` — キーレス方式の OIDC ID トークンです(`--identity-token` に対応する環境変数)。`SIGSTORE_ID_TOKEN` も sigstore エコシステムとの相互運用のためのエイリアスとして受け付けますが、優先順位は `AGGREGA_IDENTITY_TOKEN` および GitHub Actions の環境内エンドポイントより下になります。このトークンが設定フィールドになることはありません。"
+  },
+  "eb52faaa51452545": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "abdfe4655b32a878",
+      "reviewed": false
+    },
+    "srcHash": "eb52faaa51452545",
+    "status": "machine",
+    "text": "ドキュメントのカテゴリと `E0215` — カタログエンティティでは `[CATALOG_ERROR E0215]` — または、その `$import` キーでは `E0383`"
   },
   "eb53c11f9d352ff3": {
     "at": "2026-10-22T04:31:59.273856+00:00",

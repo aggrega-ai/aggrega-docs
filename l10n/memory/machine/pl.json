@@ -7188,6 +7188,17 @@
     "status": "machine",
     "text": "`plugin.spec.provider.contract`"
   },
+  "08d374b553dfea82": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "3d604c5abbc1d92a",
+      "reviewed": false
+    },
+    "srcHash": "08d374b553dfea82",
+    "status": "machine",
+    "text": "Ta sama kontrola odrzuca dokument, który schemat akceptuje, z własnym kodem `E0383`: klucz `$import` zapisany w mapie, której pole nie akceptuje `$import:` — na przykład `assertions:`, `provides:` lub `locals:` — i który w przeciwnym razie zostałby odczytany jako wpis o nazwie `$import`. [`aggrega validate`](../cli/aggrega-validate.md) oznacza to odrzucenie etykietą `shape`, a nie `schema`; [A field that does not accept `$import:` is written as one (Pole, które nie akceptuje importu, jest zapisane jako import)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) wymienia te pola."
+  },
   "08d7696490749714": {
     "at": "2026-10-29T19:15:25.530Z",
     "job": "session-0015-20261029191525",
@@ -23754,6 +23765,17 @@
     "status": "machine",
     "text": "**Ścieżka lokalna.** Odwołanie `aggregate`, `manifest` lub `extends` encji Release albo `extends` encji Manifest, zaczynające się od `./` lub `../` (prefiks względnej ścieżki POSIX), jest odczytywane bezpośrednio z dysku względem encji Release. Bez wyszukiwania w katalogu, bez wywołania rejestru. Jawny prefiks na poziomie składniowym odróżnia zamiar użycia ścieżki lokalnej od wyszukiwania po nazwie: encja Release, która zapisuje `aggregate: ./aggregate.yaml`, wskazuje plik; `aggregate: checkout` wskazuje encję Aggregate po jej `metadata.name`. Resolver nigdy nie analizuje treści ciągu znaków, aby zdecydować, który poziom ma zastosowanie — wyróżnikiem jest prefiks. Każde inne odwołanie, w tym `type` encji Component w encji Aggregate, jest rozwiązywane przez poziom workspace i pamięci podręcznej oraz poziom rejestru: encję utworzoną lokalnie umieszcza się w `catalog/` w katalogu głównym workspace lub w katalogu wymienionym w `workspace.catalog_dirs`, a `type` zapisany jako względna ścieżka pliku zatrzymuje kompilację jako encja, której nie zawiera żaden katalog."
   },
+  "1e5225d0e47f49d9": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "42c40e9103964cbb",
+      "reviewed": false
+    },
+    "srcHash": "1e5225d0e47f49d9",
+    "status": "machine",
+    "text": "a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it (klucz $import jest zapisany w polu, które nie przyjmuje $import:; zapisz wpisy pola w miejscu; pole nie przyjmuje $import:, więc jest to odczytywane jako wpis o nazwie „$import” i niczego nie importuje; zapisz wpisy pola w samym dokumencie, każdy pod własną nazwą; $import: zastępuje całą zawartość pola tylko tam, gdzie to pole je przyjmuje)"
+  },
   "1e5270af91924c21": {
     "at": "2026-10-29T21:59:45.311Z",
     "job": "session-0027-20261029215945",
@@ -25280,6 +25302,17 @@
     "srcHash": "2029e0c3920c8bf0",
     "status": "machine",
     "text": "`aggrega/irGraph` — skompilowany graf IR dla encji Release, do introspekcji w edytorze. `release` to ścieżka względna wobec katalogu głównego obszaru roboczego, wskazująca znajdującą się w nim encję Release — ta sama wartość, którą przyjmuje `aggrega build --release` uruchomione z katalogu głównego. Każda inna postać jest odrzucana standardowym błędem nieprawidłowych parametrów, który wskazuje, co należy wysłać zamiast niej: ścieżka bezwzględna, ścieżka prowadząca poza katalog główny obszaru roboczego — czy to wychodząca z niego w zapisanej postaci, czy prowadząca na zewnątrz przez dowiązanie, do pliku albo do katalogu po drodze — oraz wartość pusta są odrzucane, a nie rozwiązywane, więc żadne żądanie nie raportuje o pliku, którego obszar roboczy nie zawiera. Encja Release, którą nazywa konfiguracja obszaru roboczego, jako `build.authoring_release` lub jako klucz `workspace.releases`, należy do obszaru roboczego bez względu na to, gdzie leży jej plik, więc prowadzące do niej dowiązanie wewnątrz obszaru roboczego jest akceptowane, tak jak wymienia ją `aggrega/releaseCandidates`. Katalog katalogu encji, który czyta Release, a którego nie da się przejść — na przykład taki, który istnieje, ale nie da się go odczytać — jest odrzucany tak, jak odrzuca go [`aggrega inspect`](aggrega-inspect.md), zanim cokolwiek innego zostanie odczytane: błąd to `1004` entity-not-resolvable, jego komunikatem jest raport, który wiersz poleceń wypisuje dla tego katalogu, w jednym wierszu (`[CATALOG_ERROR] <directory>: catalog load: …`), i nie powstaje żaden graf z pozostałych katalogów. Katalog wymieniony w konfiguracji obszaru roboczego, który nie jest katalogiem — na przykład w jego miejscu nic nie istnieje — jest odrzucany w ten sam sposób i w tym samym momencie, z `1004` entity-not-resolvable, a jego komunikatem jest odmowa, jaką daje mu każde polecenie, wskazująca wpis, plik konfiguracji i wiersz, które go wymieniają, oraz ustawienie ([Where local entities are read from](configuration.md#where-local-entities-are-read-from)). Katalog katalogu encji zawierający dowiązanie prowadzące poza katalog, w którym muszą pozostać jego odczyty — dokument lub katalog dowiązany z innego miejsca, wewnątrz katalogu katalogu encji w obszarze roboczym albo wewnątrz takiego, który konfiguracja nazywa poza nim — jest odrzucany w ten sam sposób i w tym samym momencie, z `1004` i własnym zdaniem danego warunku, które wskazuje dowiązanie i miejsce, do którego prowadzi: przez takie dowiązanie nic nie jest odczytywane, a graf powstały bez niego mógłby w jego miejsce rozwiązać inną encję o tej samej nazwie. Tak samo jest z dowiązaniem prowadzącym na zewnątrz spośród dokumentów obok encji Release, gdy Release nazywa swoją encję Aggregate lub Manifest przez tożsamość. Plik, który Release, jej Manifest lub rozszerzana przez nią encja Release nazywa ścieżką — `aggregate:`, `manifest:`, `extends:` lub `$import:` parametrów — i który prowadzi poza obszar roboczy, w zapisanej postaci lub przez dowiązanie, jest odrzucany z własnym zdaniem danego warunku ([fatal-halts.md](../errors/fatal-halts.md) §„A reference to another file leads out of the directory it must stay inside (Odwołanie do innego pliku prowadzi poza katalog, w którym musi pozostać)”), przy czym dane błędu umieszczają go na kluczu w encji Release, który doprowadził do pliku, i nic nie jest z tego pliku odczytywane; encja Release, którą konfiguracja nazywa poza obszarem roboczym, jest w ten sam sposób ograniczona do zawierającego ją katalogu, więc ścieżka zapisana przez nią lub przez encję Release z jej łańcucha, która opuszcza ten katalog, również jest odrzucana. Należy pamiętać, że `aggrega/releaseCandidates` odpowiada ścieżkami bezwzględnymi, więc klient zasilający jedną powierzchnię drugą dokonuje konwersji między nimi. To, że ten parametr odrzuca zapis akceptowany przez parametry `file` i `uri` dotyczące dokumentu, jest zamierzone, a [Which spellings a parameter you send accepts](#which-spellings-a-parameter-you-send-accepts) wyjaśnia, co o tym decyduje. Graf ukrywa każdą wartość, którą autor zadeklarował jako wrażliwą, dokładnie tak, jak ukrywa ją `--ir-graph` w wierszu poleceń: każda jest zastępowana znacznikiem opisanym w [`aggrega-inspect`](aggrega-inspect.md#machine-readable-output) „Machine-readable output”, a wszystko inne jest przekazywane tak, jak zapisał to kompilator. `unredacted: true` żąda tych wartości jawnie — to protokołowy odpowiednik `--unredacted` z wiersza poleceń i jedyny sposób, by o nie poprosić; gdy go brak lub ma wartość `false`, odpowiedź je ukrywa. Wszystko, do czego trafi odpowiedź, zawiera wtedy te wartości jawnie, więc klient prosi o nie tylko tam, gdzie poprosiła o nie osoba, która z niego korzysta."
+  },
+  "202a4b383aab601b": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "5f65c0b13a6e3a3c",
+      "reviewed": false
+    },
+    "srcHash": "202a4b383aab601b",
+    "status": "machine",
+    "text": "**Provides zadeklarowane przez Component** — `spec.provides` encji Recipe publikuje jeden klucz na wpis, a encja Component, którą Recipe implementuje, deklaruje w filarze `provides` swojego `spec.schema`, które klucze udostępnia dany typ. To właśnie z tą deklaracją sprawdzane jest odwołanie `from:` w `inject`, więc klucz publikowany przez Recipe bez deklaracji w encji Component jest wytwarzany, a następnie odrzucany tam, gdzie konsument go podłącza. Publikowanie poza zadeklarowanym kontraktem jest akceptowane w czasie budowania, dlatego wynik ma charakter doradczy, a nie odrzucenia. Wyjątkiem jest klucz zapisany jako `$import`: budowanie go odrzuca, ponieważ `provides` nie przyjmuje `$import:`, a wynik dotyczący tego klucza mówi o tym i wskazuje, aby zapisać klucze w miejscu, zamiast deklarować go w encji Component. Domyślnie włączona dla encji Recipes; rezygnacja przez `allow_undeclared_recipe_provides`."
   },
   "202c0231b9f67e63": {
     "at": "2026-11-01T22:35:23.290Z",
@@ -43582,6 +43615,17 @@
     "srcHash": "37be53498e18151c",
     "status": "machine",
     "text": "Rozwiązywanie self-inject"
+  },
+  "37bf2611ace170cf": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "d78d5503a85e9ea5",
+      "reviewed": false
+    },
+    "srcHash": "37bf2611ace170cf",
+    "status": "machine",
+    "text": "**Jak naprawić:** należy zadeklarować klucz w encji Component, aby kontrakt odczytywany przez konsumenta obejmował to, co emituje Recipe — albo przestać publikować go z encji Recipe, jeśli nic nie ma go konsumować. Dla klucza zapisanego jako `$import` należy zapisać klucze provides w miejscu, każdy pod własną nazwą. Możliwość rezygnacji opisano w sekcji „The discipline rules” w [aggrega-lint.md](../cli/aggrega-lint.md)."
   },
   "37c3ec16b76df2d2": {
     "at": "2026-10-22T22:51:15.481474+00:00",
@@ -84251,6 +84295,17 @@
     "srcHash": "6bcff0ae874f9f2a",
     "status": "machine",
     "text": "**Jak naprawić:** należy przepisać wartość jako `<Library>#<entry-path>`, dodając `:<version>` po nazwie biblioteki tylko tam, gdzie potrzebne jest dolne ograniczenie wybieranej wersji. Należy usunąć host rejestru. Jeśli odwołanie miało wskazywać wnętrze tego samego dokumentu, kotwica wewnątrz dokumentu jest czymś innym niż odwołanie do biblioteki, a pole, w którym je zapisano, oczekuje postaci bibliotecznej."
+  },
+  "6bd70c539991b95d": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "0b621dd8c1fe6e55",
+      "reviewed": false
+    },
+    "srcHash": "6bd70c539991b95d",
+    "status": "machine",
+    "text": "`$import:` zastępuje całą zawartość pola tylko tam, gdzie pole je przyjmuje: `valuesMapping:`, `workload:` i każdy wpis `artifacts.<name>:` encji Recipe lub FeatureRecipe, `parameters:` encji Release, `schema:` encji Component lub Feature oraz każdy z jej filarów, a także `valueSchema:` i `infraSchema:` każdego gniazda `usesSchema`. Każda inna mapa, którą encja zapisuje bezpośrednio pod `spec` — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, `parameters:` i `exportedComponents:` encji Aggregate — oraz `runtime.configKV:` encji Plugin przechowują swoje wpisy tak, jak je zapisano. Klucz `$import` w jednej z nich zostałby odczytany jako jeszcze jeden wpis o tej nazwie: w `assertions:` jako reguła, której treścią jest tekst odwołania i która dlatego nigdy nie zawodzi; w `provides:` jako opublikowany klucz o nazwie `$import`; w `locals:` jako wartość lokalna o tej nazwie. Dlatego dokument jest odrzucany już przy odczycie, ze wskazaniem pola oraz informacją, czy `$import` jest jedynym kluczem mapy, czy jednym z kilku. Klucz scalania `<<`, który wprowadza `$import` do mapy odczytywanej wraz ze scalonymi kluczami, jak `outputLabels:`, liczy się tak samo."
   },
   "6bdab3a1b1911e01": {
     "at": "2026-10-22T09:15:22.065068+00:00",
@@ -154967,6 +155022,17 @@
     "status": "machine",
     "text": "Poniżej tych wierszy operacje są pogrupowane według tego, co chce się zrobić: **Build** (validate, lint, build, preview, graph), **Dependencies** (pull), **Author** (import, inspect), **Publish** (push, sign, deprecate) i **Configuration** (show config, cache)."
   },
+  "c530b83bb44ba6db": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "88dc495b90ba5538",
+      "reviewed": false
+    },
+    "srcHash": "c530b83bb44ba6db",
+    "status": "machine",
+    "text": "Schemat danego rodzaju dopuszcza taką mapę, ponieważ są to otwarte mapy nazw, więc odrzucenie następuje po tym, jak schemat zaakceptował dokument, w ramach tej samej kontroli envelope dokumentu, pod własnym kodem `E0383`; [`aggrega validate`](../cli/aggrega-validate.md) uruchomione na encji oznacza je jako `shape`, a nie `schema`. Zapisanie pojedynczego wpisu jako importu — `assertions: {guard: {$import: …}}` — to inne odrzucenie: odrzuca je schemat, pod kodem `E0215`, ponieważ wartość wpisu jest tekstem."
+  },
   "c537f24d498f4190": {
     "at": "2026-10-22T23:34:49.752518+00:00",
     "job": "msgbatch_01TcV2pobuFt4qNmD9rzSXon",
@@ -178228,6 +178294,13 @@
     "status": "machine",
     "text": "Wypisuje wartości, które autor zadeklarował jako wrażliwe, zamiast je ukrywać. Wszystko, do czego trafiają dane wyjściowe — terminal, potok, plik, nagranie ekranu — zawiera wtedy te wartości jawnym tekstem. Dotyczy grafu zapisywanego przez --ir-graph i niczego więcej, dlatego wymaga --ir-graph"
   },
+  "e1a13c19da7b90cb": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "srcHash": "e1a13c19da7b90cb",
+    "status": "machine",
+    "text": "Wyjątkiem jest klucz zapisany jako `$import`. `provides:` nie przyjmuje `$import:`, więc walidacja lub budowanie encji Recipe go odrzuca, jak wyjaśnia [A field that does not accept `$import:` is written as one (Pole, które nie akceptuje importu, jest zapisane jako import)](#a-field-that-does-not-accept-import-is-written-as-one), a zadeklarowanie go w encji Component niczego by nie naprawiło: wynik dotyczący tego klucza mówi, że budowanie go odrzuca, i wskazuje, aby zapisać klucze provides w miejscu."
+  },
   "e1a46a4a0a372741": {
     "at": "2026-10-23T00:02:43.446982+00:00",
     "job": "msgbatch_013KkBfZb9E8JzDFk2rQG1By",
@@ -185612,6 +185685,17 @@
     "srcHash": "eb529f615797622d",
     "status": "machine",
     "text": "`AGGREGA_IDENTITY_TOKEN` — bezkluczowy token tożsamości OIDC (odpowiednik `--identity-token` w zmiennych środowiskowych). `SIGSTORE_ID_TOKEN` jest uwzględniany jako alias zapewniający interoperacyjność z ekosystemem sigstore, o priorytecie niższym niż `AGGREGA_IDENTITY_TOKEN` i punkt końcowy dostępny w środowisku GitHub Actions. Token nigdy nie jest polem konfiguracji."
+  },
+  "eb52faaa51452545": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "abdfe4655b32a878",
+      "reviewed": false
+    },
+    "srcHash": "eb52faaa51452545",
+    "status": "machine",
+    "text": "kategoria dokumentu z `E0215` — `[CATALOG_ERROR E0215]` dla encji katalogu — lub z `E0383` dla tego klucza `$import`"
   },
   "eb53c11f9d352ff3": {
     "at": "2026-10-22T23:26:41.069265+00:00",

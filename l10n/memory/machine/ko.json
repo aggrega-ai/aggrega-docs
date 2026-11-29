@@ -7200,6 +7200,17 @@
     "status": "machine",
     "text": "`plugin.spec.provider.contract`"
   },
+  "08d374b553dfea82": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "3d604c5abbc1d92a",
+      "reviewed": false
+    },
+    "srcHash": "08d374b553dfea82",
+    "status": "machine",
+    "text": "같은 검사는 스키마가 받아들이는 문서 하나를 고유한 코드 `E0383`로 거부합니다. `$import:`를 받지 않는 필드의 맵(예: `assertions:`, `provides:`, `locals:`)에 쓴 `$import` 키로, 그대로 두면 `$import`라는 이름의 항목으로 읽히게 됩니다. [`aggrega validate`](../cli/aggrega-validate.md)는 이 거부에 `schema`가 아니라 `shape`라는 레이블을 붙입니다. [A field that does not accept `$import:` is written as one (가져오기를 받지 않는 필드가 가져오기로 작성되었습니다)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one)에서 해당 필드를 확인할 수 있습니다."
+  },
   "08d7696490749714": {
     "at": "2026-10-29T19:15:25.530Z",
     "job": "session-0015-20261029191525",
@@ -23790,6 +23801,17 @@
     "status": "machine",
     "text": "**로컬 경로.** Release의 `aggregate`, `manifest`, `extends` 참조 또는 Manifest의 `extends`가 `./` 또는 `../`(POSIX 상대 경로 접두사)로 시작하면 Release를 기준으로 디스크에서 직접 읽습니다. 카탈로그 조회도, 레지스트리 호출도 없습니다. 명시적 접두사는 구문 수준에서 로컬 경로 의도와 이름 조회를 구분합니다. `aggregate: ./aggregate.yaml`을 작성한 Release는 파일을 지정하고, `aggregate: checkout`은 `metadata.name`으로 Aggregate를 지정합니다. 해석기는 어느 계층이 적용되는지 결정하기 위해 문자열 내용을 추측하지 않으며, 접두사가 판별 기준입니다. Aggregate 안의 Component `type`을 포함한 그 밖의 모든 참조는 워크스페이스와 캐시 계층 및 레지스트리 계층을 통해 해석됩니다. 로컬에서 작성한 엔티티는 워크스페이스 루트의 `catalog/` 아래나 `workspace.catalog_dirs`에 나열된 디렉터리에 두며, 상대 파일 경로로 작성된 `type`은 어떤 카탈로그에도 없는 엔티티로 간주되어 빌드를 중단합니다."
   },
+  "1e5225d0e47f49d9": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "42c40e9103964cbb",
+      "reviewed": false
+    },
+    "srcHash": "1e5225d0e47f49d9",
+    "status": "machine",
+    "text": "a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it ($import 키가 $import:를 허용하지 않는 필드에 작성되었습니다. 필드의 항목을 그 자리에 작성하십시오. 이 필드는 $import:를 허용하지 않으므로 “$import”라는 이름의 항목으로 읽혀 아무것도 가져오지 않습니다. 필드의 항목은 문서 자체에 각각 고유한 이름으로 작성하십시오. $import:는 필드가 이를 허용하는 곳에서만 필드의 전체 내용을 대체합니다)"
+  },
   "1e5270af91924c21": {
     "at": "2026-10-29T21:59:45.311Z",
     "job": "session-0027-20261029215945",
@@ -25316,6 +25338,17 @@
     "srcHash": "2029e0c3920c8bf0",
     "status": "machine",
     "text": "`aggrega/irGraph` — 편집기 내부 검사를 위한, Release의 컴파일된 IR 그래프입니다. `release`는 워크스페이스 루트를 기준으로 한 상대 경로로, 그 안의 Release를 지정합니다. 루트에서 실행할 때 `aggrega build --release`가 받는 값과 같습니다. 그 밖의 형식은 대신 무엇을 보내야 하는지 알려 주는 표준 invalid-params 오류로 거부됩니다. 절대 경로, 워크스페이스 루트 밖으로 해석되는 경로(작성된 그대로 밖으로 올라가든, 파일이나 경로상의 디렉터리로 향하는 링크를 통해 밖으로 나가든), 빈 값은 모두 해석되지 않고 거부되므로, 요청이 워크스페이스에 없는 파일에 대해 보고하는 일은 없습니다. 워크스페이스 구성이 `build.authoring_release`로 또는 `workspace.releases`의 키로 지정하는 Release는 그 파일이 어디에 있든 워크스페이스가 보유한 것이므로, 그것으로 향하는 워크스페이스 내부의 링크는 `aggrega/releaseCandidates`가 나열하는 대로 허용됩니다. Release가 읽는 카탈로그 디렉터리를 순회할 수 없는 경우(예: 존재하지만 읽을 수 없는 경우)에는 다른 어떤 것도 읽기 전에 [`aggrega inspect`](aggrega-inspect.md)가 거부하는 방식대로 거부됩니다. 오류는 `1004` entity-not-resolvable이고, 메시지는 명령줄이 그 디렉터리에 대해 출력하는 보고를 한 줄로 나타낸 것이며(`[CATALOG_ERROR] <directory>: catalog load: …`), 남은 디렉터리들로 그래프를 그리지 않습니다. 워크스페이스 구성이 나열했지만 디렉터리가 아닌 항목(예: 그 자리에 아무것도 존재하지 않는 경우)도 같은 방식으로 같은 시점에 거부됩니다. 오류는 `1004` entity-not-resolvable이고, 메시지는 모든 명령이 그것에 대해 내는 거부로서, 해당 항목, 그것을 나열한 구성 파일과 줄, 그리고 해당 설정을 지정합니다([로컬 엔터티를 읽는 위치](configuration.md#where-local-entities-are-read-from)). 읽기가 머물러야 하는 디렉터리 밖으로 나가는 링크를 보유한 카탈로그 디렉터리(워크스페이스 내부의 카탈로그 디렉터리 아래에 있든, 구성이 워크스페이스 밖에 지정한 카탈로그 디렉터리 아래에 있든, 다른 곳에서 링크된 문서나 디렉터리)도 같은 방식으로 같은 시점에 거부되며, `1004`와 함께 그 링크와 링크가 향하는 곳을 지정하는 해당 조건 고유의 문장이 주어집니다. 그러한 링크를 통해서는 아무것도 읽지 않으며, 링크 없이 그린 그래프는 그 자리에 같은 이름의 다른 엔터티를 해석할 수 있기 때문입니다. Release가 자신의 Aggregate나 Manifest를 식별자로 지정하는 경우, Release 옆의 문서들 사이에서 밖으로 나가는 링크도 마찬가지입니다. Release, 그 Manifest 또는 그것이 확장하는 Release가 경로로 지정하는 파일(`aggregate:`, `manifest:`, `extends:` 또는 parameters의 `$import:`)이 작성된 그대로든 링크를 통해서든 워크스페이스 밖으로 나가면 해당 조건 고유의 문장으로 거부되며([fatal-halts.md](../errors/fatal-halts.md) §“A reference to another file leads out of the directory it must stay inside (다른 파일에 대한 참조가 머물러야 하는 디렉터리 밖으로 나갑니다)”), 오류의 data는 그 파일로 이어진 Release의 키에 위치를 두고, 그 파일에서는 아무것도 읽지 않습니다. 구성이 워크스페이스 밖에 지정한 Release는 그것을 보유한 디렉터리에 같은 방식으로 묶이므로, 그 Release 또는 그 체인이 이어지는 Release가 작성한, 그 디렉터리를 벗어나는 경로도 거부됩니다. `aggrega/releaseCandidates`는 절대 경로로 응답하므로, 한 쪽 표면의 값을 다른 쪽에 넣는 클라이언트는 둘 사이를 변환해야 합니다. 이 매개변수가 문서별 `file` 및 `uri` 매개변수가 허용하는 표기를 거부하는 것은 의도된 것이며, 무엇이 그것을 결정하는지는 [보내는 매개변수가 허용하는 표기](#which-spellings-a-parameter-you-send-accepts)에서 설명합니다. 그래프는 명령줄에서 `--ir-graph`가 보류하는 것과 정확히 같이 작성자가 민감하다고 선언한 모든 값을 보류합니다. 각 값은 [`aggrega-inspect`](aggrega-inspect.md#machine-readable-output) “Machine-readable output”이 설명하는 마커로 대체되며, 그 밖의 모든 것은 컴파일러가 기록한 그대로 전달됩니다. `unredacted: true`는 그 값들을 평문으로 요청합니다. 이는 명령줄 `--unredacted`의 프로토콜 표기이자 유일한 요청 방법이며, 없거나 `false`이면 응답은 값을 보류합니다. 그러면 응답이 도달하는 모든 곳이 값을 평문으로 지니게 되므로, 클라이언트는 그것을 사용하는 사람이 요청한 경우에만 값을 요청해야 합니다."
+  },
+  "202a4b383aab601b": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "5f65c0b13a6e3a3c",
+      "reviewed": false
+    },
+    "srcHash": "202a4b383aab601b",
+    "status": "machine",
+    "text": "**Component가 선언한 provides** — Recipe의 `spec.provides`는 항목마다 키 하나를 게시하며, Recipe가 구현하는 Component는 자신의 `spec.schema`의 `provides` 기둥에서 해당 타입이 노출하는 키를 선언합니다. `inject` `from:` 참조는 바로 이 선언을 기준으로 검사되므로, Component가 선언하지 않았는데 Recipe가 게시하는 키는 생성된 뒤 소비자가 연결하는 곳에서 거부됩니다. 선언된 계약을 넘어선 게시는 빌드 시점에 허용되며, 이 때문에 이 결과는 거부가 아니라 권고입니다. `$import`로 쓴 키는 예외입니다. `provides`는 `$import:`를 허용하지 않으므로 빌드가 이를 거부하며, 해당 키에 대한 결과는 이를 알려 주고 Component에 선언하는 대신 키를 그 자리에 작성하라고 안내합니다. Recipes에 대해 기본값은 켜짐이며, `allow_undeclared_recipe_provides`로 옵트아웃합니다."
   },
   "202c0231b9f67e63": {
     "at": "2026-11-01T22:35:23.290Z",
@@ -43643,6 +43676,17 @@
     "srcHash": "37be53498e18151c",
     "status": "machine",
     "text": "자기 주입 해석"
+  },
+  "37bf2611ace170cf": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "d78d5503a85e9ea5",
+      "reviewed": false
+    },
+    "srcHash": "37bf2611ace170cf",
+    "status": "machine",
+    "text": "**해결 방법:** Component에 키를 선언하여 소비자가 읽는 계약에 Recipe가 내보내는 것이 포함되도록 하거나, 아무것도 소비할 예정이 없다면 Recipe에서 게시를 중단합니다. `$import`로 쓴 키의 경우 provides 키를 각각 고유한 이름으로 그 자리에 작성합니다. 옵트아웃은 [aggrega-lint.md](../cli/aggrega-lint.md)의 “The discipline rules” 아래에 있습니다."
   },
   "37c3ec16b76df2d2": {
     "at": "2026-10-22T03:18:41.939034+00:00",
@@ -84382,6 +84426,17 @@
     "srcHash": "6bcff0ae874f9f2a",
     "status": "machine",
     "text": "**해결 방법:** 값을 `<Library>#<entry-path>` 형태로 다시 작성하고, 선택 가능한 버전에 하한이 필요한 경우에만 라이브러리 이름 뒤에 `:<version>`을 추가하십시오. 레지스트리 호스트는 모두 제거합니다. 참조가 같은 문서 내부를 가리키려던 것이라면, 문서 내 앵커는 라이브러리 참조와 다른 것이며 그것을 작성한 필드는 라이브러리 형식을 요구합니다."
+  },
+  "6bd70c539991b95d": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "0b621dd8c1fe6e55",
+      "reviewed": false
+    },
+    "srcHash": "6bd70c539991b95d",
+    "status": "machine",
+    "text": "`$import:`는 필드가 이를 허용하는 곳에서만 필드의 전체 내용을 대체합니다. 그 대상은 Recipe 또는 FeatureRecipe의 `valuesMapping:`, `workload:` 및 각 `artifacts.<name>:` 항목, Release의 `parameters:`, Component 또는 Feature의 `schema:`와 그 각 필러, 그리고 각 `usesSchema` 소켓의 `valueSchema:`와 `infraSchema:`입니다. 엔티티가 `spec` 바로 아래에 쓰는 그 밖의 모든 맵 — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, Aggregate의 `parameters:`와 `exportedComponents:` — 및 Plugin의 `runtime.configKV:`는 항목을 작성된 그대로 유지합니다. 이들 중 어느 하나에 `$import` 키가 있으면 그 이름 아래의 항목 하나로 더 읽힙니다. `assertions:`에서는 본문이 참조 텍스트인 규칙이 되어 따라서 절대 실패하지 않고, `provides:`에서는 `$import`라는 이름의 게시된 키가 되며, `locals:`에서는 그 이름의 로컬 값이 됩니다. 그래서 문서는 읽는 시점에 거부되며, 필드를 지목하고, `$import`가 맵의 유일한 키인지 다른 키와 함께 있는지를 알려 줍니다. 병합 키 `<<`가 `$import`를 병합된 키와 함께 읽히는 맵(`outputLabels:`처럼)으로 들여오는 경우도 마찬가지로 취급됩니다."
   },
   "6bdab3a1b1911e01": {
     "at": "2026-10-22T02:02:14.297198+00:00",
@@ -155282,6 +155337,17 @@
     "status": "machine",
     "text": "이 행들 아래에서 작업은 하려는 일에 따라 묶여 있습니다. **Build**(validate, lint, build, preview, graph), **Dependencies**(pull), **Author**(import, inspect), **Publish**(push, sign, deprecate), **Configuration**(show config, cache)입니다."
   },
+  "c530b83bb44ba6db": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "88dc495b90ba5538",
+      "reviewed": false
+    },
+    "srcHash": "c530b83bb44ba6db",
+    "status": "machine",
+    "text": "해당 종류의 스키마는 이러한 맵을 허용합니다. 이는 이름으로 이루어진 열린 맵이기 때문이며, 따라서 거부는 스키마가 문서를 수락한 뒤에 같은 문서 엔벨로프 검사에서 고유한 코드 `E0383`로 이루어집니다. 엔티티에 대한 [`aggrega validate`](../cli/aggrega-validate.md)는 이를 `schema`가 아니라 `shape`로 표시합니다. 단일 항목을 import로 작성하는 경우(`assertions: {guard: {$import: …}}`)는 다른 거부입니다. 항목의 값이 텍스트이므로 스키마가 `E0215`로 거부합니다."
+  },
   "c537f24d498f4190": {
     "at": "2026-10-22T04:49:50.527667+00:00",
     "job": "msgbatch_01HwjQt2GEKUPBmjkDpPghCQ",
@@ -178585,6 +178651,13 @@
     "status": "machine",
     "text": "작성자가 민감하다고 선언한 값을 제외하지 않고 출력합니다. 그러면 출력이 도달하는 모든 곳(터미널, 파이프, 파일, 화면 녹화)에 해당 값이 평문으로 남습니다. --ir-graph가 기록하는 그래프에만 적용되므로 --ir-graph가 필요합니다"
   },
+  "e1a13c19da7b90cb": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "srcHash": "e1a13c19da7b90cb",
+    "status": "machine",
+    "text": "`$import`로 쓴 키는 예외입니다. `provides:`는 `$import:`를 허용하지 않으므로 Recipe를 검증하거나 빌드하면 거부되며, 이는 [A field that does not accept `$import:` is written as one (가져오기를 받지 않는 필드가 가져오기로 작성되었습니다)](#a-field-that-does-not-accept-import-is-written-as-one)에 설명되어 있습니다. Component에 선언해도 아무것도 해결되지 않습니다. 해당 키에 대한 결과는 빌드가 이를 거부한다고 알려 주고 provides 키를 그 자리에 작성하라고 안내합니다."
+  },
   "e1a46a4a0a372741": {
     "at": "2026-10-22T08:03:58.541373+00:00",
     "job": "msgbatch_01JG3MCod2kUphSC2Zwegw3H",
@@ -185977,6 +186050,17 @@
     "srcHash": "eb529f615797622d",
     "status": "machine",
     "text": "`AGGREGA_IDENTITY_TOKEN` — 키리스 OIDC ID 토큰입니다(`--identity-token`에 대응하는 환경 변수). `SIGSTORE_ID_TOKEN`도 sigstore 생태계와의 상호 운용을 위한 별칭으로 인정되며, `AGGREGA_IDENTITY_TOKEN`과 GitHub Actions 환경의 엔드포인트보다 낮은 순위를 가집니다. 토큰은 구성 필드로 지정할 수 없습니다."
+  },
+  "eb52faaa51452545": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "abdfe4655b32a878",
+      "reviewed": false
+    },
+    "srcHash": "eb52faaa51452545",
+    "status": "machine",
+    "text": "문서의 범주와 `E0215` — 카탈로그 엔티티는 `[CATALOG_ERROR E0215]` — 또는 그 `$import` 키는 `E0383`"
   },
   "eb53c11f9d352ff3": {
     "at": "2026-10-22T04:31:59.273856+00:00",

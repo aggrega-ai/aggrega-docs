@@ -6568,6 +6568,17 @@
     "status": "machine",
     "text": "`plugin.spec.provider.contract`"
   },
+  "08d374b553dfea82": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "3d604c5abbc1d92a",
+      "reviewed": false
+    },
+    "srcHash": "08d374b553dfea82",
+    "status": "machine",
+    "text": "La misma comprobación rechaza un documento que el esquema acepta, con un código propio, `E0383`: una clave `$import` escrita en un mapa cuyo campo no acepta `$import:` — por ejemplo `assertions:`, `provides:` o `locals:` — y que de otro modo se leería como una entrada llamada `$import`. [`aggrega validate`](../cli/aggrega-validate.md) etiqueta ese rechazo como `shape` y no como `schema`; [A field that does not accept `$import:` is written as one (Un campo que no acepta la importación se escribe como tal)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) nombra los campos."
+  },
   "08d7696490749714": {
     "at": "2026-10-30T06:04:18.554Z",
     "job": "session-0066-20261030060418",
@@ -21647,6 +21658,17 @@
     "status": "machine",
     "text": "**Ruta local.** Una referencia `aggregate`, `manifest` o `extends` de una Release, o el `extends` de un Manifest, que comienza con `./` o `../` (un prefijo de ruta relativa POSIX) se lee directamente del disco, de forma relativa a la Release. Sin búsqueda en el catálogo, sin llamada al registro. El prefijo explícito distingue en el nivel sintáctico la intención de ruta local de la búsqueda por nombre: una Release que escribe `aggregate: ./aggregate.yaml` nombra un archivo; `aggregate: checkout` nombra un Aggregate por su `metadata.name`. El resolvedor nunca examina el contenido de la cadena para decidir qué nivel se aplica — el prefijo es el discriminante. Cualquier otra referencia, incluido un `type` de Component en un Aggregate, se resuelve mediante el nivel de workspace y caché y el nivel de registro: una entidad escrita localmente se coloca bajo `catalog/` en la raíz del workspace o en un directorio que enumera `workspace.catalog_dirs`, y un `type` escrito como ruta de archivo relativa detiene el build como una entidad que ningún catálogo contiene."
   },
+  "1e5225d0e47f49d9": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "42c40e9103964cbb",
+      "reviewed": false
+    },
+    "srcHash": "1e5225d0e47f49d9",
+    "status": "machine",
+    "text": "a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it (una clave $import está escrita en un campo que no acepta $import:; escribe las entradas del campo en su sitio; el campo no acepta $import:, así que se lee como una entrada llamada «$import» y no importa nada; escribe las entradas del campo en el propio documento, cada una con su propio nombre; $import: sustituye todo el contenido de un campo solo donde ese campo lo acepta)"
+  },
   "1e5270af91924c21": {
     "at": "2026-11-02T20:11:57.931Z",
     "job": "session-0013-20261102201157",
@@ -23033,6 +23055,17 @@
     "srcHash": "2029e0c3920c8bf0",
     "status": "machine",
     "text": "`aggrega/irGraph` — el grafo IR compilado de una Release, para la introspección en el editor. `release` es una ruta relativa a la raíz del espacio de trabajo que nombra una Release dentro de él — el mismo valor que toma `aggrega build --release` cuando se ejecuta desde la raíz. Cualquier otra forma se rechaza con el error estándar invalid-params que nombra qué enviar en su lugar: una ruta absoluta, una ruta que se resuelve fuera de la raíz del espacio de trabajo — tanto si sale tal como está escrita como si sale a través de un enlace, al archivo o a un directorio del camino — y un valor vacío se rechazan todos en lugar de resolverse, de modo que una solicitud nunca informa sobre un archivo que el espacio de trabajo no contiene. Una Release que nombra la configuración de tu espacio de trabajo, como `build.authoring_release` o como clave de `workspace.releases`, pertenece al espacio de trabajo dondequiera que esté su archivo, así que se acepta un enlace dentro del espacio de trabajo que lleve a ella, tal como la lista `aggrega/releaseCandidates`. Un directorio de catálogo que lee la Release y que no se puede recorrer — uno que existe y no se puede leer, por ejemplo — se rechaza como lo rechaza [`aggrega inspect`](aggrega-inspect.md), antes de leer nada más: el error es `1004` entity-not-resolvable, su mensaje es el informe que imprime la línea de comandos para ese directorio, en una línea (`[CATALOG_ERROR] <directory>: catalog load: …`), y no se traza ningún grafo sobre los directorios restantes. Un directorio que lista la configuración del espacio de trabajo y que no es un directorio — no existe nada allí, por ejemplo — se rechaza de la misma manera y en el mismo momento, `1004` entity-not-resolvable, con el mensaje del rechazo que le da cualquier comando, que nombra la entrada, el archivo y la línea de configuración que la listan y el ajuste ([Desde dónde se leen las entidades locales](configuration.md#where-local-entities-are-read-from)). Un directorio de catálogo que contiene un enlace que sale del directorio dentro del cual deben quedarse sus lecturas — un documento o un directorio enlazado desde otro lugar, bajo un directorio de catálogo dentro del espacio de trabajo o bajo uno que la configuración nombra fuera de él — se rechaza de la misma manera y en el mismo momento, con `1004` y la frase propia de la condición que nombra el enlace y adónde lleva: no se lee nada a través de un enlace así, y un grafo trazado sin él podría resolver en su lugar otra entidad con el mismo nombre. Lo mismo ocurre con un enlace que sale de los documentos que están junto a la Release, donde la Release nombra su Aggregate o su Manifest por identidad. Un archivo que la Release, su Manifest o una Release que esta extiende nombra mediante una ruta — `aggregate:`, `manifest:`, `extends:` o un `$import:` de parameters — y que sale del espacio de trabajo, tal como está escrito o a través de un enlace, se rechaza con la frase propia de la condición ([fatal-halts.md](../errors/fatal-halts.md) §«A reference to another file leads out of the directory it must stay inside (Una referencia a otro archivo sale del directorio dentro del cual debe permanecer)»), con los datos del error situándolo en la clave de la Release que llevó al archivo, y no se lee nada de ese archivo; una Release que la configuración nombra fuera del espacio de trabajo se ciñe de la misma manera al directorio que la contiene, así que también se rechaza una ruta que escriba ella, o una Release a la que lleve su cadena, y que salga de ese directorio. Ten en cuenta que `aggrega/releaseCandidates` responde con rutas absolutas, así que un cliente que alimenta una superficie con la otra convierte entre ambas. Que este parámetro rechace una grafía que los parámetros por documento `file` y `uri` aceptan es deliberado, y [Qué grafías acepta un parámetro que envías](#which-spellings-a-parameter-you-send-accepts) explica qué lo decide. El grafo oculta cada valor que un autor declaró sensible, exactamente como lo oculta `--ir-graph` en la línea de comandos: cada uno se sustituye por el marcador que describe [`aggrega-inspect`](aggrega-inspect.md#machine-readable-output) en «Salida legible por máquina», y todo lo demás se lleva tal como lo registró el compilador. `unredacted: true` pide esos valores en claro — la grafía del protocolo para el `--unredacted` de la línea de comandos, y la única forma de pedirlos; si está ausente o es `false`, la respuesta los oculta. Todo lo que alcanza la respuesta lleva entonces los valores en claro, así que un cliente solo los pide donde lo ha hecho la persona que lo usa."
+  },
+  "202a4b383aab601b": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "5f65c0b13a6e3a3c",
+      "reviewed": false
+    },
+    "srcHash": "202a4b383aab601b",
+    "status": "machine",
+    "text": "**Provides declarados por el Component** — el `spec.provides` de una Recipe publica una clave por entrada, y el Component que implementa la Recipe declara, en el pilar `provides` de su `spec.schema`, qué claves expone el tipo. Es con esa declaración con la que se comprueba una referencia `inject` `from:`, de modo que una clave que una Recipe publica sin que el Component la declare se produce y luego se rechaza donde un consumidor la conecta. Publicar más allá del contrato declarado se acepta en tiempo de build, por eso el hallazgo es orientativo y no un rechazo. Una clave escrita `$import` es la excepción: el build la rechaza, porque `provides` no acepta `$import:`, y el hallazgo sobre esa clave lo dice y te indica que escribas las claves en su sitio en lugar de declararla en el Component. Activada de forma predeterminada para las Recipes; desactivable con `allow_undeclared_recipe_provides`."
   },
   "202c0231b9f67e63": {
     "at": "2026-11-02T19:03:21.213Z",
@@ -39729,6 +39762,17 @@
     "srcHash": "37be53498e18151c",
     "status": "machine",
     "text": "Resolución de self-inject"
+  },
+  "37bf2611ace170cf": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "d78d5503a85e9ea5",
+      "reviewed": false
+    },
+    "srcHash": "37bf2611ace170cf",
+    "status": "machine",
+    "text": "**Cómo corregirlo:** declara la clave en el Component, para que el contrato que lee un consumidor incluya lo que emite la Recipe — o deja de publicarla desde la Recipe donde nada vaya a consumirla. Para una clave escrita `$import`, escribe las claves de provides en su sitio, cada una con su propio nombre. La opción de exclusión está en «Las reglas de disciplina» en [aggrega-lint.md](../cli/aggrega-lint.md)."
   },
   "37c3ec16b76df2d2": {
     "at": "2026-11-03T10:34:01.071Z",
@@ -76889,6 +76933,17 @@
     "srcHash": "6bcff0ae874f9f2a",
     "status": "machine",
     "text": "**Cómo corregirlo:** reescribe el valor como `<Library>#<entry-path>`, añadiendo `:<version>` después del nombre de la biblioteca solo donde necesites un mínimo sobre qué versión puede seleccionarse. Elimina cualquier host de registro. Donde la referencia debía apuntar dentro del mismo documento, un ancla interna al documento es algo distinto de una referencia a biblioteca, y el campo en el que la escribiste espera la forma de biblioteca."
+  },
+  "6bd70c539991b95d": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "0b621dd8c1fe6e55",
+      "reviewed": false
+    },
+    "srcHash": "6bd70c539991b95d",
+    "status": "machine",
+    "text": "`$import:` sustituye todo el contenido de un campo solo donde el campo lo acepta: `valuesMapping:`, `workload:` y cada entrada `artifacts.<name>:` de una Recipe o de una FeatureRecipe, `parameters:` de una Release, `schema:` de un Component o de una Feature y cada uno de sus pilares, y `valueSchema:` e `infraSchema:` de cada socket `usesSchema`. Cualquier otro mapa que una entidad escribe directamente bajo `spec` — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, `parameters:` y `exportedComponents:` de un Aggregate — y `runtime.configKV:` de un Plugin conservan sus entradas tal como están escritas. Una clave `$import` en uno de ellos se leería como una entrada más con ese nombre: en `assertions:`, una regla cuyo cuerpo es el texto de la referencia, que por tanto nunca falla; en `provides:`, una clave publicada llamada `$import`; en `locals:`, un valor local con ese nombre. Por eso el documento se rechaza al leerlo, nombrando el campo, tanto si `$import` es la única clave del mapa como si es una más entre otras. Una clave de combinación `<<` que introduce `$import` en un mapa leído con sus claves combinadas, como lo es `outputLabels:`, cuenta igual."
   },
   "6bdab3a1b1911e01": {
     "at": "2026-10-22T13:57:55.995Z",
@@ -141640,6 +141695,17 @@
     "status": "machine",
     "text": "Debajo de esas filas, las operaciones se agrupan según lo que has venido a hacer: **Build** (validate, lint, build, preview, graph), **Dependencies** (pull), **Author** (import, inspect), **Publish** (push, sign, deprecate) y **Configuration** (show config, cache)."
   },
+  "c530b83bb44ba6db": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "88dc495b90ba5538",
+      "reviewed": false
+    },
+    "srcHash": "c530b83bb44ba6db",
+    "status": "machine",
+    "text": "El esquema del tipo admite un mapa así, porque son mapas abiertos de nombres, de modo que el rechazo llega después de que el esquema haya aceptado el documento, desde la misma comprobación del envelope del documento, con un código propio, `E0383`; [`aggrega validate`](../cli/aggrega-validate.md) sobre la entidad lo etiqueta como `shape` en lugar de `schema`. Escribir una sola entrada como importación — `assertions: {guard: {$import: …}}` — es un rechazo distinto: lo rechaza el esquema, con `E0215`, porque el valor de una entrada es texto."
+  },
   "c537f24d498f4190": {
     "at": "2026-11-03T23:30:42.700Z",
     "job": "session-0173-20261103233042",
@@ -162880,6 +162946,13 @@
     "status": "machine",
     "text": "Imprime los valores que un autor declaró sensibles en lugar de retenerlos. Cualquier cosa a la que llegue la salida —un terminal, una tubería, un archivo, una grabación de pantalla— contiene entonces esos valores en claro. Alcanza el grafo que escribe --ir-graph y nada más, por lo que requiere --ir-graph"
   },
+  "e1a13c19da7b90cb": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "srcHash": "e1a13c19da7b90cb",
+    "status": "machine",
+    "text": "Una clave escrita `$import` es la excepción. `provides:` no acepta `$import:`, así que validar o compilar la Recipe la rechaza, como explica [A field that does not accept `$import:` is written as one (Un campo que no acepta la importación se escribe como tal)](#a-field-that-does-not-accept-import-is-written-as-one), y declararla en el Component no arreglaría nada: el hallazgo sobre esa clave dice que el build la rechaza y te indica que escribas las claves de provides en su sitio."
+  },
   "e1a46a4a0a372741": {
     "at": "2026-11-04T09:20:00.075Z",
     "job": "session-0226-20261104092000",
@@ -169615,6 +169688,17 @@
     "srcHash": "eb529f615797622d",
     "status": "machine",
     "text": "`AGGREGA_IDENTITY_TOKEN`: el token de identidad OIDC keyless (el equivalente en el entorno de `--identity-token`). `SIGSTORE_ID_TOKEN` se acepta como alias de interoperabilidad del ecosistema sigstore, con menor prioridad que `AGGREGA_IDENTITY_TOKEN` y el endpoint ambiental de GitHub Actions. El token nunca es un campo de configuración."
+  },
+  "eb52faaa51452545": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "abdfe4655b32a878",
+      "reviewed": false
+    },
+    "srcHash": "eb52faaa51452545",
+    "status": "machine",
+    "text": "la categoría del documento con `E0215` — `[CATALOG_ERROR E0215]` para una entidad del catálogo — o con `E0383` para esa clave `$import`"
   },
   "eb53c11f9d352ff3": {
     "at": "2026-11-03T19:28:15.304Z",

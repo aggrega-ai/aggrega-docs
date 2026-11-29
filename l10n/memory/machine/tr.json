@@ -7190,6 +7190,17 @@
     "status": "machine",
     "text": "`plugin.spec.provider.contract`"
   },
+  "08d374b553dfea82": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "3d604c5abbc1d92a",
+      "reviewed": false
+    },
+    "srcHash": "08d374b553dfea82",
+    "status": "machine",
+    "text": "Aynı denetim, şemanın kabul ettiği bir belgeyi de kendine ait `E0383` koduyla reddeder: alanı `$import:` kabul etmeyen bir eşlemede — örneğin `assertions:`, `provides:` veya `locals:` — yazılmış bir `$import` anahtarı, aksi hâlde `$import` adlı bir giriş olarak okunurdu. [`aggrega validate`](../cli/aggrega-validate.md) bu reddi `schema` yerine `shape` olarak etiketler; [A field that does not accept `$import:` is written as one (İçe aktarmayı kabul etmeyen bir alan, içe aktarma olarak yazılmıştır)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) alanları adlandırır."
+  },
   "08d7696490749714": {
     "at": "2026-10-29T19:15:25.530Z",
     "job": "session-0015-20261029191525",
@@ -23762,6 +23773,17 @@
     "status": "machine",
     "text": "**Yerel yol.** Bir Release'in `./` veya `../` (bir POSIX göreli yol öneki) ile başlayan `aggregate`, `manifest` veya `extends` başvurusu ya da bir Manifest'in `extends` başvurusu, Release'e göre doğrudan diskten okunur. Katalog araması yok, registry çağrısı yok. Açık önek, sözdizimi düzeyinde yerel yol niyetini ad aramasından ayırır: `aggregate: ./aggregate.yaml` yazan bir Release bir dosyayı adlandırır; `aggregate: checkout` ise bir Aggregate'i `metadata.name` değeriyle adlandırır. Çözümleyici, hangi katmanın uygulanacağına karar vermek için dizenin içeriğini asla koklamaz — ayırt edici olan önektir. Bir Aggregate içindeki bir Component `type` değeri de dahil olmak üzere diğer her başvuru, çalışma alanı ve önbellek katmanı ile registry katmanı üzerinden çözümlenir: yerel olarak yazılmış bir varlık, çalışma alanı kökündeki `catalog/` altına veya `workspace.catalog_dirs` içinde listelenen bir dizine yerleştirilir ve göreli bir dosya yolu olarak yazılmış bir `type`, hiçbir kataloğun içermediği bir varlık olarak derlemeyi durdurur."
   },
+  "1e5225d0e47f49d9": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "42c40e9103964cbb",
+      "reviewed": false
+    },
+    "srcHash": "1e5225d0e47f49d9",
+    "status": "machine",
+    "text": "a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it ($import anahtarı, $import: kabul etmeyen bir alana yazılmış; alanın girdilerini yerinde yazın; alan $import: kabul etmez, bu yüzden bu, “$import” adlı bir girdi olarak okunur ve hiçbir şey içe aktarmaz; alanın girdilerini belgenin kendisine, her birini kendi adı altında yazın; $import:, bir alanın tüm içeriğini yalnızca o alanın onu kabul ettiği yerde değiştirir)"
+  },
   "1e5270af91924c21": {
     "at": "2026-10-29T21:59:45.311Z",
     "job": "session-0027-20261029215945",
@@ -25288,6 +25310,17 @@
     "srcHash": "2029e0c3920c8bf0",
     "status": "machine",
     "text": "`aggrega/irGraph` — editör içgözlemi için bir Release'in derlenmiş IR grafı. `release`, çalışma alanı köküne göre göreli bir yoldur ve bu kökün içindeki bir Release'i adlandırır; kökten çalıştırıldığında `aggrega build --release` komutunun aldığı değerin aynısıdır. Başka her biçim, bunun yerine ne gönderilmesi gerektiğini belirten standart geçersiz parametre hatasıyla reddedilir: mutlak bir yol, çalışma alanı kökünün dışına çözümlenen bir yol (ister yazıldığı hâliyle dışarı çıksın, ister dosyaya ya da yol üzerindeki bir dizine giden bir bağlantı üzerinden dışarı götürsün) ve boş bir değer çözümlenmek yerine reddedilir; böylece bir istek, çalışma alanının barındırmadığı bir dosya hakkında hiçbir zaman rapor vermez. Çalışma alanı yapılandırmanızın `build.authoring_release` olarak ya da `workspace.releases` anahtarlarından biri olarak adlandırdığı bir Release, dosyası nerede bulunursa bulunsun çalışma alanının barındırdığı bir Release'tir; bu nedenle çalışma alanının içinden ona giden bir bağlantı, `aggrega/releaseCandidates` onu listelediği gibi kabul edilir. Release'in okuduğu ve gezilemeyen bir katalog dizini (örneğin var olan ama okunamayan bir dizin), başka hiçbir şey okunmadan önce [`aggrega inspect`](aggrega-inspect.md) komutunun reddettiği gibi reddedilir: hata `1004` entity-not-resolvable'dır, mesajı komut satırının o dizin için yazdırdığı rapordur ve tek satırdadır (`[CATALOG_ERROR] <directory>: catalog load: …`), ve kalan dizinler üzerinden hiçbir graf çizilmez. Çalışma alanı yapılandırmasının listelediği ama bir dizin olmayan bir dizin girdisi (örneğin orada hiçbir şey bulunmuyorsa) aynı şekilde ve aynı anda `1004` entity-not-resolvable ile reddedilir; mesajı, her komutun ona verdiği rettir ve girdiyi, onu listeleyen yapılandırma dosyasını ve satırı ve ayarı adlandırır ([Yerel varlıkların okunduğu yer](configuration.md#where-local-entities-are-read-from)). Okumalarının içinde kalması gereken dizinin dışına götüren bir bağlantı barındıran bir katalog dizini (çalışma alanının içindeki bir katalog dizininin ya da yapılandırmanın dışarıda adlandırdığı bir dizinin altında, başka bir yerden bağlanmış bir belge veya dizin) aynı şekilde ve aynı anda, `1004` ile ve koşulun bağlantıyı ve nereye gittiğini adlandıran kendi cümlesiyle reddedilir: böyle bir bağlantı üzerinden hiçbir şey okunmaz ve onsuz çizilen bir graf, onun yerine aynı ada sahip başka bir varlığı çözümleyebilir. Release'in Aggregate'ini veya Manifest'ini kimliğiyle adlandırdığı durumda, Release'in yanındaki belgeler arasında dışarı götüren bir bağlantı da böyledir. Release'in, onun Manifest'inin ya da genişlettiği bir Release'in bir yolla (`aggregate:`, `manifest:`, `extends:` veya bir parameters `$import:`) adlandırdığı ve yazıldığı hâliyle ya da bir bağlantı üzerinden çalışma alanının dışına götüren bir dosya, koşulun kendi cümlesiyle reddedilir ([fatal-halts.md](../errors/fatal-halts.md) §“A reference to another file leads out of the directory it must stay inside (Başka bir dosyaya yapılan bir başvuru, içinde kalması gereken dizinin dışına çıkıyor)”); hatanın verileri onu Release'te dosyaya götüren anahtara yerleştirir ve o dosyadan hiçbir şey okunmaz. Yapılandırmanın çalışma alanının dışında adlandırdığı bir Release de aynı şekilde onu barındıran dizine bağlı tutulur; bu nedenle onun ya da zincirindeki bir Release'in götürdüğü ve o dizinden çıkan bir yol da reddedilir. `aggrega/releaseCandidates` öğesinin mutlak yollarla yanıt verdiğine dikkat edin; bu nedenle bir yüzeyi diğerinden besleyen bir istemci ikisi arasında dönüştürme yapar. Bu parametrenin, belge başına `file` ve `uri` parametrelerinin kabul ettiği bir yazımı reddetmesi kasıtlıdır ve buna neyin karar verdiğini [Gönderdiğiniz bir parametrenin hangi yazımları kabul ettiği](#which-spellings-a-parameter-you-send-accepts) açıklar. Graf, bir yazarın hassas olarak bildirdiği her değeri, `--ir-graph` seçeneğinin komut satırında gizlediği gibi aynen gizler: her biri [`aggrega-inspect`](aggrega-inspect.md#machine-readable-output) “Makine tarafından okunabilir çıktı” bölümünün tanımladığı işaretle değiştirilir ve geri kalan her şey derleyicinin kaydettiği şekilde taşınır. `unredacted: true` bu değerleri açık olarak ister; bu, komut satırındaki `--unredacted` seçeneğinin protokoldeki yazımıdır ve istemenin tek yoludur; yoksa ya da `false` ise yanıt bunları gizler. Bu durumda yanıtın ulaştığı her yer değerleri açık olarak taşır; bu nedenle bir istemci bunları yalnızca onu kullanan kişi istediğinde ister."
+  },
+  "202a4b383aab601b": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "5f65c0b13a6e3a3c",
+      "reviewed": false
+    },
+    "srcHash": "202a4b383aab601b",
+    "status": "machine",
+    "text": "**Provides'ın Component tarafından bildirilmesi** — bir Recipe'nin `spec.provides` alanı her girdi için bir anahtar yayımlar ve Recipe'nin uyguladığı Component, `spec.schema` alanının `provides` sütununda türün hangi anahtarları sunduğunu bildirir. Bir `inject` `from:` başvurusu bu bildirime göre denetlenir; dolayısıyla Component bildirmeden bir Recipe'nin yayımladığı anahtar üretilir, ancak bir tüketici onu bağladığında reddedilir. Bildirilen sözleşmenin ötesinde yayımlama derleme zamanında kabul edilir; bu nedenle bulgu bir ret değil, tavsiye niteliğindedir. `$import` olarak yazılmış bir anahtar istisnadır: `provides`, `$import:` kabul etmediği için derleme onu reddeder; o anahtara ilişkin bulgu bunu söyler ve anahtarları Component üzerinde bildirmek yerine yerinde yazmanızı söyler. Recipes için varsayılan olarak açıktır; `allow_undeclared_recipe_provides` ile devre dışı bırakılır."
   },
   "202c0231b9f67e63": {
     "at": "2026-11-01T22:35:23.290Z",
@@ -43600,6 +43633,17 @@
     "srcHash": "37be53498e18151c",
     "status": "machine",
     "text": "Öz-inject çözümlemesi"
+  },
+  "37bf2611ace170cf": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "d78d5503a85e9ea5",
+      "reviewed": false
+    },
+    "srcHash": "37bf2611ace170cf",
+    "status": "machine",
+    "text": "**Nasıl düzeltilir:** anahtarı Component üzerinde bildirin; böylece bir tüketicinin okuduğu sözleşme Recipe'nin ürettiğini içerir — ya da hiçbir şeyin onu tüketmesi amaçlanmıyorsa Recipe'den yayımlamayı bırakın. `$import` olarak yazılmış bir anahtar için provides anahtarlarını her biri kendi adı altında yerinde yazın. Devre dışı bırakma seçeneği [aggrega-lint.md](../cli/aggrega-lint.md) içinde “The discipline rules” başlığı altındadır."
   },
   "37c3ec16b76df2d2": {
     "at": "2026-10-22T22:51:15.481474+00:00",
@@ -84283,6 +84327,17 @@
     "srcHash": "6bcff0ae874f9f2a",
     "status": "machine",
     "text": "**Nasıl düzeltilir:** değeri `<Library>#<entry-path>` olarak yeniden yazın; kütüphane adından sonra `:<version>` ekini yalnızca hangi sürümün seçilebileceğine bir alt sınır koymanız gerektiğinde ekleyin. Kayıt defteri ana bilgisayarlarını kaldırın. Başvuru aynı belgenin içini göstermek için yazıldıysa, belge içi çapa kütüphane başvurusundan farklı bir şeydir ve onu yazdığınız alan kütüphane biçimini bekler."
+  },
+  "6bd70c539991b95d": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "0b621dd8c1fe6e55",
+      "reviewed": false
+    },
+    "srcHash": "6bd70c539991b95d",
+    "status": "machine",
+    "text": "`$import:`, bir alanın tüm içeriğini yalnızca alanın onu kabul ettiği yerde değiştirir: bir Recipe veya FeatureRecipe'in `valuesMapping:`, `workload:` ve her `artifacts.<name>:` girdisi, bir Release'in `parameters:`, bir Component veya Feature'ın `schema:` ve onun her bir dayanağı, ayrıca her `usesSchema` soketinin `valueSchema:` ve `infraSchema:` alanları. Bir varlığın doğrudan `spec` altına yazdığı diğer her eşleme — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, bir Aggregate'in `parameters:` ve `exportedComponents:` alanları — ile bir Plugin'in `runtime.configKV:` alanı girdilerini yazıldığı gibi tutar. Bunlardan birindeki `$import` anahtarı, o ad altında bir girdi daha olarak okunur: `assertions:` içinde gövdesi başvuru metni olan ve bu yüzden asla başarısız olmayan bir kural; `provides:` içinde `$import` adlı yayımlanmış bir anahtar; `locals:` içinde o adı taşıyan bir yerel değer. Bu nedenle belge okunurken reddedilir; ret, alanı ve `$import` anahtarının eşlemenin tek anahtarı mı yoksa diğerlerinin yanında mı olduğunu belirtir. Birleştirilmiş anahtarlarıyla birlikte okunan bir eşlemeye (`outputLabels:` gibi) `$import` anahtarını getiren `<<` birleştirme anahtarı da aynı sayılır."
   },
   "6bdab3a1b1911e01": {
     "at": "2026-10-22T09:15:22.065068+00:00",
@@ -155027,6 +155082,17 @@
     "status": "machine",
     "text": "Bu satırların altında işlemler, ne yapmak için geldiğinize göre gruplanmıştır: **Build** (validate, lint, build, preview, graph), **Dependencies** (pull), **Author** (import, inspect), **Publish** (push, sign, deprecate) ve **Configuration** (show config, cache)."
   },
+  "c530b83bb44ba6db": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "88dc495b90ba5538",
+      "reviewed": false
+    },
+    "srcHash": "c530b83bb44ba6db",
+    "status": "machine",
+    "text": "Türün şeması böyle bir eşlemeyi kabul eder, çünkü bunlar adlardan oluşan açık eşlemelerdir; bu yüzden ret, şema belgeyi kabul ettikten sonra, aynı belge envelope denetiminden, kendine ait bir kod olan `E0383` altında gelir; varlık üzerinde [`aggrega validate`](../cli/aggrega-validate.md) bunu `schema` yerine `shape` olarak etiketler. Tek bir girdiyi içe aktarma olarak yazmak — `assertions: {guard: {$import: …}}` — farklı bir reddir: onu şema reddeder, `E0215` altında, çünkü bir girdinin değeri metindir."
+  },
   "c537f24d498f4190": {
     "at": "2026-10-22T23:34:49.752518+00:00",
     "job": "msgbatch_01TcV2pobuFt4qNmD9rzSXon",
@@ -178304,6 +178370,13 @@
     "status": "machine",
     "text": "Bir yazarın hassas olarak bildirdiği değerleri gizlemek yerine yazdırır. Bu durumda çıktının ulaştığı her şey — bir terminal, bir boru, bir dosya, bir ekran kaydı — bu değerleri açık olarak taşır. Yalnızca --ir-graph'ın yazdığı grafa ulaşır, başka hiçbir şeye ulaşmaz; bu nedenle --ir-graph gerektirir"
   },
+  "e1a13c19da7b90cb": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "srcHash": "e1a13c19da7b90cb",
+    "status": "machine",
+    "text": "`$import` olarak yazılmış bir anahtar istisnadır. `provides:`, `$import:` kabul etmez; bu yüzden Recipe'yi doğrulamak veya derlemek onu reddeder, [A field that does not accept `$import:` is written as one (İçe aktarmayı kabul etmeyen bir alan, içe aktarma olarak yazılmıştır)](#a-field-that-does-not-accept-import-is-written-as-one) bunu açıklar; onu Component üzerinde bildirmek de hiçbir şeyi düzeltmez: o anahtara ilişkin bulgu, derlemenin onu reddettiğini söyler ve provides anahtarlarını yerinde yazmanızı söyler."
+  },
   "e1a46a4a0a372741": {
     "at": "2026-10-23T00:02:43.446982+00:00",
     "job": "msgbatch_013KkBfZb9E8JzDFk2rQG1By",
@@ -185688,6 +185761,17 @@
     "srcHash": "eb529f615797622d",
     "status": "machine",
     "text": "`AGGREGA_IDENTITY_TOKEN` — anahtarsız OIDC kimlik belirteci (`--identity-token` bayrağının ortam değişkeni karşılığı). `SIGSTORE_ID_TOKEN`, sigstore ekosistemiyle birlikte çalışabilirlik için bir takma ad olarak kabul edilir ve önceliği `AGGREGA_IDENTITY_TOKEN` ile ortamdaki GitHub Actions uç noktasının altındadır. Belirteç hiçbir zaman bir yapılandırma alanı değildir."
+  },
+  "eb52faaa51452545": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "abdfe4655b32a878",
+      "reviewed": false
+    },
+    "srcHash": "eb52faaa51452545",
+    "status": "machine",
+    "text": "belgenin kategorisi ile `E0215` — bir katalog varlığı için `[CATALOG_ERROR E0215]` — veya o `$import` anahtarı için `E0383`"
   },
   "eb53c11f9d352ff3": {
     "at": "2026-10-22T23:26:41.069265+00:00",

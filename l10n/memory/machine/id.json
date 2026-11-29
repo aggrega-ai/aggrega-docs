@@ -7198,6 +7198,17 @@
     "status": "machine",
     "text": "`plugin.spec.provider.contract`"
   },
+  "08d374b553dfea82": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "3d604c5abbc1d92a",
+      "reviewed": false
+    },
+    "srcHash": "08d374b553dfea82",
+    "status": "machine",
+    "text": "Pemeriksaan yang sama menolak satu dokumen yang diterima skema, dengan kode tersendiri, `E0383`: kunci `$import` yang ditulis dalam sebuah peta yang bidangnya tidak menerima `$import:` — misalnya `assertions:`, `provides:`, atau `locals:` — yang jika tidak akan dibaca sebagai entri bernama `$import`. [`aggrega validate`](../cli/aggrega-validate.md) memberi label penolakan itu `shape` dan bukan `schema`; [A field that does not accept `$import:` is written as one (Bidang yang tidak menerima impor ditulis sebagai impor)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) menyebutkan bidang-bidangnya."
+  },
   "08d7696490749714": {
     "at": "2026-10-29T19:15:25.530Z",
     "job": "session-0015-20261029191525",
@@ -23794,6 +23805,17 @@
     "status": "machine",
     "text": "**Path lokal.** Referensi `aggregate`, `manifest`, atau `extends` milik Release, atau `extends` milik Manifest, yang diawali dengan `./` atau `../` (prefiks path relatif POSIX) dibaca langsung dari disk relatif terhadap Release. Tanpa pencarian katalog, tanpa panggilan registry. Prefiks eksplisit membedakan maksud path lokal dari pencarian nama pada tingkat sintaksis: Release yang menulis `aggregate: ./aggregate.yaml` menyebut sebuah file; `aggregate: checkout` menyebut sebuah Aggregate berdasarkan `metadata.name`-nya. Resolver tidak pernah menebak isi string untuk memutuskan tingkat mana yang berlaku — prefiks itulah pembedanya. Setiap referensi lain, termasuk `type` Component dalam sebuah Aggregate, diselesaikan melalui tingkat workspace dan cache serta tingkat registry: entitas yang ditulis secara lokal ditempatkan di bawah `catalog/` pada root workspace atau di direktori yang tercantum dalam `workspace.catalog_dirs`, dan `type` yang ditulis sebagai path file relatif menghentikan build sebagai entitas yang tidak dimuat katalog mana pun."
   },
+  "1e5225d0e47f49d9": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "42c40e9103964cbb",
+      "reviewed": false
+    },
+    "srcHash": "1e5225d0e47f49d9",
+    "status": "machine",
+    "text": "a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it (kunci $import ditulis dalam bidang yang tidak menerima $import:; tulis entri bidang di tempatnya; bidang tidak menerima $import:, sehingga ini dibaca sebagai entri bernama “$import” dan tidak mengimpor apa pun; tulis entri bidang di dokumen itu sendiri, masing-masing dengan namanya sendiri; $import: mengganti seluruh isi bidang hanya di tempat bidang itu menerimanya)"
+  },
   "1e5270af91924c21": {
     "at": "2026-10-29T21:59:45.311Z",
     "job": "session-0027-20261029215945",
@@ -25320,6 +25342,17 @@
     "srcHash": "2029e0c3920c8bf0",
     "status": "machine",
     "text": "`aggrega/irGraph` — graf IR terkompilasi untuk suatu Release, untuk introspeksi editor. `release` adalah path relatif terhadap root workspace, yang menyebutkan Release di dalamnya — nilai yang sama yang diterima `aggrega build --release` ketika dijalankan dari root. Bentuk lain apa pun ditolak dengan kesalahan standar invalid-params yang menyebutkan apa yang harus dikirim sebagai gantinya: path absolut, path yang teresolusi di luar root workspace — baik keluar sebagaimana tertulis maupun melalui link, ke file atau ke direktori di sepanjang jalan — dan nilai kosong semuanya ditolak alih-alih diresolusi, sehingga permintaan tidak pernah melaporkan file yang tidak dimiliki workspace. Release yang disebutkan oleh konfigurasi workspace Anda, sebagai `build.authoring_release` atau sebagai kunci `workspace.releases`, adalah milik workspace di mana pun file-nya berada, sehingga link di dalam workspace yang mengarah kepadanya diterima, sebagaimana `aggrega/releaseCandidates` mencantumkannya. Direktori katalog yang dibaca Release dan tidak dapat ditelusuri — misalnya direktori yang ada tetapi tidak dapat dibaca — ditolak sebagaimana [`aggrega inspect`](aggrega-inspect.md) menolaknya, sebelum hal lain dibaca: kesalahannya adalah `1004` entity-not-resolvable, pesannya adalah laporan yang dicetak baris perintah untuk direktori tersebut, dalam satu baris (`[CATALOG_ERROR] <directory>: catalog load: …`), dan tidak ada graf yang digambar atas direktori yang tersisa. Direktori yang dicantumkan konfigurasi workspace tetapi bukan direktori — misalnya tidak ada apa pun di sana — ditolak dengan cara yang sama dan pada saat yang sama, `1004` entity-not-resolvable, dengan pesan berupa penolakan yang diberikan setiap perintah kepadanya, yang menyebutkan entri tersebut, file konfigurasi dan baris yang mencantumkannya, serta pengaturannya ([Dari mana entitas lokal dibaca](configuration.md#where-local-entities-are-read-from)). Direktori katalog yang berisi link yang keluar dari direktori tempat pembacaannya harus tetap berada — dokumen atau direktori yang di-link dari tempat lain, di bawah direktori katalog di dalam workspace atau di bawah direktori yang disebutkan konfigurasi di luarnya — ditolak dengan cara yang sama dan pada saat yang sama, dengan `1004` dan kalimat kondisi itu sendiri yang menyebutkan link tersebut dan ke mana arahnya: tidak ada yang dibaca melalui link seperti itu, dan graf yang digambar tanpanya dapat meresolusi entitas lain dengan nama yang sama sebagai gantinya. Begitu pula link yang keluar di antara dokumen di samping Release, di mana Release menyebutkan Aggregate atau Manifest-nya berdasarkan identitas. File yang disebutkan melalui path oleh Release, Manifest-nya, atau Release yang diperluasnya — `aggregate:`, `manifest:`, `extends:`, atau `$import:` pada parameters — dan yang keluar dari workspace, sebagaimana tertulis atau melalui link, ditolak dengan kalimat kondisi itu sendiri ([fatal-halts.md](../errors/fatal-halts.md) §“A reference to another file leads out of the directory it must stay inside (Referensi ke file lain keluar dari direktori tempat ia harus tetap berada)”), dengan data kesalahan yang menempatkannya pada kunci di Release yang mengarah ke file tersebut, dan tidak ada yang dibaca dari file itu; Release yang disebutkan konfigurasi di luar workspace dibatasi dengan cara yang sama pada direktori yang memuatnya, sehingga path yang ditulisnya, atau yang ditulis Release yang dituju rantainya, dan yang keluar dari direktori itu juga ditolak. Perhatikan bahwa `aggrega/releaseCandidates` menjawab dengan path absolut, sehingga klien yang mengisi satu permukaan dari yang lain mengonversi di antara keduanya. Bahwa parameter ini menolak ejaan yang diterima parameter per dokumen `file` dan `uri` memang disengaja, dan [Ejaan mana yang diterima parameter yang Anda kirim](#which-spellings-a-parameter-you-send-accepts) menjelaskan apa yang menentukannya. Graf ini menahan setiap nilai yang dideklarasikan sensitif oleh penulis, persis seperti `--ir-graph` menahannya di baris perintah: masing-masing diganti dengan penanda yang dijelaskan [`aggrega-inspect`](aggrega-inspect.md#machine-readable-output) di “Keluaran yang dapat dibaca mesin”, dan semua hal lainnya dibawa sebagaimana dicatat compiler. `unredacted: true` meminta nilai-nilai tersebut dalam bentuk terbuka — ejaan protokol untuk `--unredacted` pada baris perintah, dan satu-satunya cara memintanya; jika tidak ada atau `false`, jawabannya menahannya. Apa pun yang dijangkau jawaban kemudian membawa nilai-nilai tersebut dalam bentuk terbuka, sehingga klien hanya memintanya jika orang yang menggunakannya telah memintanya."
+  },
+  "202a4b383aab601b": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "5f65c0b13a6e3a3c",
+      "reviewed": false
+    },
+    "srcHash": "202a4b383aab601b",
+    "status": "machine",
+    "text": "**Provides yang dideklarasikan oleh Component** — `spec.provides` milik Recipe memublikasikan satu kunci per entri, dan Component yang diimplementasikan Recipe tersebut mendeklarasikan, dalam pilar `provides` dari `spec.schema`-nya, kunci mana yang diekspos tipe tersebut. Terhadap deklarasi itulah referensi `inject` `from:` diperiksa, sehingga kunci yang dipublikasikan Recipe tanpa dideklarasikan Component akan dihasilkan lalu ditolak di tempat konsumen menyambungkannya. Publikasi di luar kontrak yang dideklarasikan diterima pada waktu build, itulah sebabnya temuan ini bersifat anjuran, bukan penolakan. Kunci yang dieja `$import` adalah pengecualian: build menolaknya, karena `provides` tidak menerima `$import:`, dan temuan pada kunci itu menyatakan hal tersebut serta meminta Anda menulis kunci-kunci itu di tempatnya, bukan mendeklarasikannya pada Component. Aktif secara bawaan untuk Recipes; nonaktifkan dengan `allow_undeclared_recipe_provides`."
   },
   "202c0231b9f67e63": {
     "at": "2026-11-01T22:35:23.290Z",
@@ -43664,6 +43697,17 @@
     "srcHash": "37be53498e18151c",
     "status": "machine",
     "text": "Resolusi self-inject"
+  },
+  "37bf2611ace170cf": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "d78d5503a85e9ea5",
+      "reviewed": false
+    },
+    "srcHash": "37bf2611ace170cf",
+    "status": "machine",
+    "text": "**Cara memperbaiki:** deklarasikan kunci pada Component, sehingga kontrak yang dibaca konsumen mencakup apa yang dikeluarkan Recipe — atau berhenti memublikasikannya dari Recipe jika memang tidak ada yang dimaksudkan untuk mengonsumsinya. Untuk kunci yang dieja `$import`, tulis kunci provides di tempatnya, masing-masing dengan namanya sendiri. Opsi pengecualiannya ada di bawah “The discipline rules” dalam [aggrega-lint.md](../cli/aggrega-lint.md)."
   },
   "37c3ec16b76df2d2": {
     "at": "2026-10-23T06:14:11.003127+00:00",
@@ -84397,6 +84441,17 @@
     "srcHash": "6bcff0ae874f9f2a",
     "status": "machine",
     "text": "**Cara memperbaiki:** tulis ulang nilai sebagai `<Library>#<entry-path>`, dengan menambahkan `:<version>` setelah nama pustaka hanya jika Anda memerlukan batas bawah untuk versi yang boleh dipilih. Hapus host registry apa pun. Jika referensi dimaksudkan menunjuk ke dalam dokumen yang sama, anchor dalam dokumen adalah hal yang berbeda dari referensi pustaka, dan field tempat Anda menuliskannya mengharapkan bentuk pustaka."
+  },
+  "6bd70c539991b95d": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "0b621dd8c1fe6e55",
+      "reviewed": false
+    },
+    "srcHash": "6bd70c539991b95d",
+    "status": "machine",
+    "text": "`$import:` mengganti seluruh isi sebuah bidang hanya di tempat bidang tersebut menerimanya: `valuesMapping:`, `workload:` dan setiap entri `artifacts.<name>:` milik Recipe atau FeatureRecipe, `parameters:` milik Release, `schema:` milik Component atau Feature beserta setiap pilarnya, serta `valueSchema:` dan `infraSchema:` dari setiap socket `usesSchema`. Setiap map lain yang ditulis sebuah entitas langsung di bawah `spec` — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, `parameters:` dan `exportedComponents:` milik Aggregate — serta `runtime.configKV:` milik Plugin menyimpan entrinya apa adanya. Kunci `$import` di salah satunya akan dibaca sebagai satu entri lagi dengan nama itu: di `assertions:`, sebuah aturan yang isinya adalah teks referensi dan karena itu tidak pernah gagal; di `provides:`, sebuah kunci yang dipublikasikan bernama `$import`; di `locals:`, sebuah nilai lokal dengan nama itu. Karena itu dokumen ditolak saat dibaca, dengan menyebutkan bidangnya serta apakah `$import` satu-satunya kunci map atau salah satu di antara kunci lain. Kunci gabungan `<<` yang membawa `$import` ke dalam map yang dibaca bersama kunci hasil penggabungannya, seperti `outputLabels:`, dihitung sama."
   },
   "6bdab3a1b1911e01": {
     "at": "2026-10-22T13:57:55.995Z",
@@ -155251,6 +155306,17 @@
     "status": "machine",
     "text": "Di bawah baris-baris itu, operasi dikelompokkan menurut apa yang ingin Anda lakukan: **Build** (validate, lint, build, preview, graph), **Dependencies** (pull), **Author** (import, inspect), **Publish** (push, sign, deprecate), dan **Configuration** (show config, cache)."
   },
+  "c530b83bb44ba6db": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "88dc495b90ba5538",
+      "reviewed": false
+    },
+    "srcHash": "c530b83bb44ba6db",
+    "status": "machine",
+    "text": "Skema jenis tersebut menerima map semacam itu, karena ini adalah map terbuka berisi nama, sehingga penolakan datang setelah skema menerima dokumen, dari pemeriksaan envelope dokumen yang sama, dengan kode tersendiri, `E0383`; [`aggrega validate`](../cli/aggrega-validate.md) pada entitas melabelinya `shape` alih-alih `schema`. Menulis satu entri sebagai impor — `assertions: {guard: {$import: …}}` — adalah penolakan yang berbeda: skema menolaknya, dengan kode `E0215`, karena nilai sebuah entri adalah teks."
+  },
   "c537f24d498f4190": {
     "at": "2026-10-23T08:19:02.010279+00:00",
     "job": "msgbatch_01HBya4ZW1cPiVLxQRwKg5rx",
@@ -178534,6 +178600,13 @@
     "status": "machine",
     "text": "Mencetak nilai yang dinyatakan sensitif oleh penulis alih-alih menyembunyikannya. Apa pun yang dijangkau output — terminal, pipe, file, rekaman layar — kemudian memuat nilai tersebut dalam bentuk terbuka. Hanya menjangkau graf yang ditulis --ir-graph dan tidak yang lain, sehingga memerlukan --ir-graph"
   },
+  "e1a13c19da7b90cb": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "srcHash": "e1a13c19da7b90cb",
+    "status": "machine",
+    "text": "Kunci yang dieja `$import` adalah pengecualian. `provides:` tidak menerima `$import:`, sehingga memvalidasi atau membangun Recipe menolaknya, seperti dijelaskan [A field that does not accept `$import:` is written as one (Bidang yang tidak menerima impor ditulis sebagai impor)](#a-field-that-does-not-accept-import-is-written-as-one), dan mendeklarasikannya pada Component tidak akan memperbaiki apa pun: temuan pada kunci itu menyatakan bahwa build menolaknya dan meminta Anda menulis kunci provides di tempatnya."
+  },
   "e1a46a4a0a372741": {
     "at": "2026-10-23T08:34:04.552030+00:00",
     "job": "msgbatch_01V7s7eyUrCwoDSpkeCSpVQQ",
@@ -185942,6 +186015,17 @@
     "srcHash": "eb529f615797622d",
     "status": "machine",
     "text": "`AGGREGA_IDENTITY_TOKEN` — token identitas OIDC keyless (padanan lingkungan untuk `--identity-token`). `SIGSTORE_ID_TOKEN` diterima sebagai alias interoperabilitas ekosistem sigstore, dengan prioritas di bawah `AGGREGA_IDENTITY_TOKEN` dan endpoint lingkungan GitHub Actions. Token tidak pernah menjadi kolom konfigurasi."
+  },
+  "eb52faaa51452545": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "abdfe4655b32a878",
+      "reviewed": false
+    },
+    "srcHash": "eb52faaa51452545",
+    "status": "machine",
+    "text": "kategori dokumen dengan `E0215` — `[CATALOG_ERROR E0215]` untuk entitas katalog — atau dengan `E0383` untuk kunci `$import` itu"
   },
   "eb53c11f9d352ff3": {
     "at": "2026-10-23T08:19:00.586906+00:00",

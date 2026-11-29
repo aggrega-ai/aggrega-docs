@@ -7188,6 +7188,17 @@
     "status": "machine",
     "text": "`plugin.spec.provider.contract`"
   },
+  "08d374b553dfea82": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "3d604c5abbc1d92a",
+      "reviewed": false
+    },
+    "srcHash": "08d374b553dfea82",
+    "status": "machine",
+    "text": "Cùng phép kiểm tra đó từ chối một tài liệu mà lược đồ chấp nhận, dưới một mã riêng, `E0383`: một khóa `$import` được viết trong một ánh xạ có trường không chấp nhận `$import:` — chẳng hạn `assertions:`, `provides:` hoặc `locals:` — mà nếu không sẽ bị đọc như một mục có tên `$import`. [`aggrega validate`](../cli/aggrega-validate.md) gắn nhãn sự từ chối đó là `shape` thay vì `schema`; [A field that does not accept `$import:` is written as one (Một trường không chấp nhận việc nhập được viết như một lần nhập)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) nêu tên các trường."
+  },
   "08d7696490749714": {
     "at": "2026-10-29T19:15:25.530Z",
     "job": "session-0015-20261029191525",
@@ -23766,6 +23777,17 @@
     "status": "machine",
     "text": "**Đường dẫn cục bộ.** Một tham chiếu `aggregate`, `manifest` hoặc `extends` của một Release, hoặc `extends` của một Manifest, bắt đầu bằng `./` hoặc `../` (một tiền tố đường dẫn tương đối POSIX) được đọc trực tiếp từ đĩa, tương đối với Release. Không tra cứu catalog, không gọi registry. Tiền tố tường minh phân biệt ý định đường dẫn cục bộ với việc tra cứu theo tên ở cấp cú pháp: một Release viết `aggregate: ./aggregate.yaml` nêu tên một tệp; `aggregate: checkout` nêu tên một Aggregate theo `metadata.name` của nó. Trình phân giải không bao giờ dò nội dung chuỗi để quyết định tầng nào được áp dụng — tiền tố chính là yếu tố phân biệt. Mọi tham chiếu khác, kể cả `type` của một Component trong một Aggregate, đều được phân giải qua tầng workspace và bộ nhớ đệm và tầng registry: một thực thể được soạn cục bộ được đặt dưới `catalog/` ở gốc workspace hoặc trong một thư mục mà `workspace.catalog_dirs` liệt kê, và một `type` được viết dưới dạng đường dẫn tệp tương đối sẽ dừng bản build như một thực thể không catalog nào chứa."
   },
+  "1e5225d0e47f49d9": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "42c40e9103964cbb",
+      "reviewed": false
+    },
+    "srcHash": "1e5225d0e47f49d9",
+    "status": "machine",
+    "text": "a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it (một khóa $import được viết trong một trường không chấp nhận $import:; hãy viết các mục của trường tại chỗ; trường không chấp nhận $import:, nên nó được đọc như một mục có tên “$import” và không nhập gì cả; hãy viết các mục của trường ngay trong tài liệu, mỗi mục dưới tên riêng của nó; $import: chỉ thay thế toàn bộ nội dung của một trường ở nơi trường đó chấp nhận nó)"
+  },
   "1e5270af91924c21": {
     "at": "2026-10-29T21:59:45.311Z",
     "job": "session-0027-20261029215945",
@@ -25292,6 +25314,17 @@
     "srcHash": "2029e0c3920c8bf0",
     "status": "machine",
     "text": "`aggrega/irGraph` — đồ thị IR đã biên dịch của một Release, dùng cho việc trình soạn thảo tự kiểm tra. `release` là một đường dẫn tương đối so với thư mục gốc của workspace, chỉ định một Release nằm trong đó — cùng giá trị mà `aggrega build --release` nhận khi chạy từ thư mục gốc. Mọi dạng khác đều bị từ chối bằng lỗi invalid-params tiêu chuẩn, nêu rõ nên gửi gì thay vào đó: một đường dẫn tuyệt đối, một đường dẫn phân giải ra ngoài thư mục gốc của workspace — dù nó leo ra ngoài theo cách viết hay dẫn ra ngoài qua một liên kết, tới tệp hoặc tới một thư mục trên đường đi — và một giá trị rỗng đều bị từ chối thay vì được phân giải, nên một yêu cầu không bao giờ báo cáo về một tệp mà workspace không chứa. Một Release mà cấu hình workspace của bạn chỉ định, dưới dạng `build.authoring_release` hoặc một khóa của `workspace.releases`, là Release mà workspace chứa dù tệp của nó nằm ở đâu, nên một liên kết bên trong workspace dẫn tới nó được chấp nhận, đúng như `aggrega/releaseCandidates` liệt kê nó. Một thư mục catalog mà Release đọc nhưng không thể duyệt — chẳng hạn một thư mục có tồn tại nhưng không đọc được — bị từ chối như [`aggrega inspect`](aggrega-inspect.md) từ chối nó, trước khi bất cứ thứ gì khác được đọc: lỗi là `1004` entity-not-resolvable, thông điệp của nó là báo cáo mà dòng lệnh in ra cho thư mục đó, trên một dòng (`[CATALOG_ERROR] <directory>: catalog load: …`), và không có đồ thị nào được dựng trên các thư mục còn lại. Một thư mục mà cấu hình workspace liệt kê nhưng không phải là thư mục — chẳng hạn không có gì tồn tại ở đó — bị từ chối theo cùng cách và vào cùng thời điểm, `1004` entity-not-resolvable, với thông điệp là lời từ chối mà mọi lệnh đưa ra cho nó, nêu tên mục đó, tệp cấu hình và dòng liệt kê nó, cùng thiết lập liên quan ([Where local entities are read from](configuration.md#where-local-entities-are-read-from)). Một thư mục catalog chứa một liên kết dẫn ra ngoài thư mục mà các lần đọc của nó phải ở bên trong — một tài liệu hoặc một thư mục được liên kết từ nơi khác, bên dưới một thư mục catalog trong workspace hoặc bên dưới một thư mục mà cấu hình chỉ định ở ngoài workspace — bị từ chối theo cùng cách và vào cùng thời điểm, với `1004` và câu thông báo riêng của điều kiện đó nêu tên liên kết và nơi nó dẫn tới: không có gì được đọc qua một liên kết như vậy, và một đồ thị được dựng khi không có nó có thể phân giải một thực thể khác cùng tên thay vào chỗ của nó. Một liên kết dẫn ra ngoài nằm giữa các tài liệu bên cạnh Release cũng vậy, khi Release chỉ định Aggregate hoặc Manifest của nó theo định danh. Một tệp mà Release, Manifest của nó hoặc một Release mà nó kế thừa chỉ định bằng đường dẫn — `aggregate:`, `manifest:`, `extends:` hoặc một `$import:` trong parameters — mà dẫn ra ngoài workspace, theo cách viết hay qua một liên kết, bị từ chối với câu thông báo riêng của điều kiện đó ([fatal-halts.md](../errors/fatal-halts.md) §“A reference to another file leads out of the directory it must stay inside (Một tham chiếu tới tệp khác dẫn ra ngoài thư mục mà nó phải ở bên trong)”), phần data của lỗi đặt nó vào khóa trong Release đã dẫn tới tệp đó, và không có gì được đọc từ tệp đó; một Release mà cấu hình chỉ định ở ngoài workspace cũng bị giới hạn theo cùng cách trong thư mục chứa nó, nên một đường dẫn mà nó hoặc một Release trong chuỗi của nó dẫn tới viết ra mà rời khỏi thư mục đó cũng bị từ chối. Lưu ý rằng `aggrega/releaseCandidates` trả lời bằng đường dẫn tuyệt đối, nên một client chuyển dữ liệu từ bề mặt này sang bề mặt kia cần chuyển đổi giữa hai dạng. Việc tham số này từ chối một cách viết mà các tham số theo từng tài liệu `file` và `uri` chấp nhận là có chủ ý, và [Which spellings a parameter you send accepts](#which-spellings-a-parameter-you-send-accepts) nói điều gì quyết định việc đó. Đồ thị giữ kín mọi giá trị mà tác giả đã khai báo là nhạy cảm, đúng như `--ir-graph` giữ kín chúng trên dòng lệnh: mỗi giá trị được thay bằng dấu đánh dấu mà mục “Machine-readable output” của [`aggrega-inspect`](aggrega-inspect.md#machine-readable-output) mô tả, và mọi thứ khác được mang theo đúng như trình biên dịch đã ghi lại. `unredacted: true` yêu cầu các giá trị đó ở dạng rõ — cách viết của giao thức cho `--unredacted` của dòng lệnh, và là cách duy nhất để yêu cầu; khi vắng mặt hoặc là `false`, câu trả lời giữ kín chúng. Khi đó, mọi nơi câu trả lời đến đều mang các giá trị ở dạng rõ, nên một client chỉ yêu cầu chúng khi người đang dùng nó đã yêu cầu."
+  },
+  "202a4b383aab601b": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "5f65c0b13a6e3a3c",
+      "reviewed": false
+    },
+    "srcHash": "202a4b383aab601b",
+    "status": "machine",
+    "text": "**Provides được Component khai báo** — `spec.provides` của một Recipe công bố một khóa cho mỗi mục, và Component mà Recipe đó hiện thực khai báo, trong trụ `provides` của `spec.schema` của nó, những khóa mà kiểu đó cung cấp. Chính khai báo đó là thứ mà một tham chiếu `inject` `from:` được kiểm tra đối chiếu, nên một khóa mà Recipe công bố mà Component không khai báo sẽ được tạo ra rồi bị từ chối tại nơi một bên tiêu thụ nối nó. Việc công bố vượt ngoài hợp đồng đã khai báo được chấp nhận tại thời điểm build, đó là lý do phát hiện này chỉ mang tính khuyến nghị thay vì từ chối. Khóa được viết là `$import` là ngoại lệ: build từ chối nó, vì `provides` không chấp nhận `$import:`, và phát hiện về khóa đó nói rõ điều này và bảo bạn viết các khóa tại chỗ thay vì khai báo nó trên Component. Mặc định bật cho các Recipes; từ chối bằng `allow_undeclared_recipe_provides`."
   },
   "202c0231b9f67e63": {
     "at": "2026-11-01T22:35:23.290Z",
@@ -43602,6 +43635,17 @@
     "srcHash": "37be53498e18151c",
     "status": "machine",
     "text": "Phân giải self-inject"
+  },
+  "37bf2611ace170cf": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "d78d5503a85e9ea5",
+      "reviewed": false
+    },
+    "srcHash": "37bf2611ace170cf",
+    "status": "machine",
+    "text": "**Cách khắc phục:** khai báo khóa trên Component, để hợp đồng mà bên tiêu thụ đọc bao gồm những gì Recipe phát ra — hoặc ngừng xuất bản nó từ Recipe khi không có gì định tiêu thụ nó. Với khóa được viết là `$import`, hãy viết các khóa provides tại chỗ, mỗi khóa dưới tên riêng của nó. Tùy chọn bỏ qua có trong mục “The discipline rules” ở [aggrega-lint.md](../cli/aggrega-lint.md)."
   },
   "37c3ec16b76df2d2": {
     "at": "2026-10-22T22:51:15.481474+00:00",
@@ -84279,6 +84323,17 @@
     "srcHash": "6bcff0ae874f9f2a",
     "status": "machine",
     "text": "**Cách khắc phục:** viết lại giá trị thành `<Library>#<entry-path>`, chỉ thêm `:<version>` sau tên thư viện khi bạn cần một mức sàn cho phiên bản có thể được chọn. Bỏ mọi host registry. Nếu tham chiếu nhằm trỏ vào bên trong cùng tài liệu, một anchor trong tài liệu là thứ khác với tham chiếu thư viện, và trường bạn viết nó vào yêu cầu dạng thư viện."
+  },
+  "6bd70c539991b95d": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "0b621dd8c1fe6e55",
+      "reviewed": false
+    },
+    "srcHash": "6bd70c539991b95d",
+    "status": "machine",
+    "text": "`$import:` chỉ thay thế toàn bộ nội dung của một trường ở nơi trường đó chấp nhận nó: `valuesMapping:`, `workload:` và mỗi mục `artifacts.<name>:` của một Recipe hoặc FeatureRecipe, `parameters:` của một Release, `schema:` của một Component hoặc Feature cùng từng trụ cột của nó, và `valueSchema:` cùng `infraSchema:` của mỗi socket `usesSchema`. Mọi map khác mà một thực thể ghi trực tiếp dưới `spec` — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, `parameters:` và `exportedComponents:` của một Aggregate — cùng `runtime.configKV:` của một Plugin đều giữ các mục của chúng đúng như được viết. Một khóa `$import` trong một trong số đó sẽ được đọc như thêm một mục dưới tên đó: trong `assertions:`, là một quy tắc có phần thân là văn bản tham chiếu nên không bao giờ thất bại; trong `provides:`, là một khóa được xuất bản có tên `$import`; trong `locals:`, là một giá trị cục bộ mang tên đó. Vì vậy tài liệu bị từ chối ngay khi được đọc, nêu rõ trường, cho biết `$import` là khóa duy nhất của map hay nằm cạnh các khóa khác. Một khóa hợp nhất `<<` đưa `$import` vào một map được đọc cùng các khóa đã hợp nhất, như `outputLabels:`, cũng được tính như vậy."
   },
   "6bdab3a1b1911e01": {
     "at": "2026-10-22T10:27:55.857345+00:00",
@@ -155051,6 +155106,17 @@
     "status": "machine",
     "text": "Bên dưới các hàng đó, các thao tác được nhóm theo việc bạn muốn làm: **Build** (validate, lint, build, preview, graph), **Dependencies** (pull), **Author** (import, inspect), **Publish** (push, sign, deprecate) và **Configuration** (show config, cache)."
   },
+  "c530b83bb44ba6db": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "88dc495b90ba5538",
+      "reviewed": false
+    },
+    "srcHash": "c530b83bb44ba6db",
+    "status": "machine",
+    "text": "Schema của kind chấp nhận một map như vậy, vì đây là các map mở của các tên, nên sự từ chối đến sau khi schema đã chấp nhận tài liệu, từ cùng bước kiểm tra envelope của tài liệu, dưới một mã riêng, `E0383`; [`aggrega validate`](../cli/aggrega-validate.md) trên thực thể gắn nhãn nó là `shape` thay vì `schema`. Việc viết một mục đơn lẻ như một import — `assertions: {guard: {$import: …}}` — là một sự từ chối khác: chính schema từ chối nó, dưới `E0215`, vì giá trị của một mục là văn bản."
+  },
   "c537f24d498f4190": {
     "at": "2026-10-22T23:34:49.752518+00:00",
     "job": "msgbatch_01TcV2pobuFt4qNmD9rzSXon",
@@ -178320,6 +178386,13 @@
     "status": "machine",
     "text": "In ra các giá trị mà tác giả khai báo là nhạy cảm thay vì giữ lại chúng. Mọi nơi đầu ra đi tới — terminal, pipe, tệp, bản ghi màn hình — khi đó sẽ chứa các giá trị đó ở dạng rõ. Chỉ áp dụng cho đồ thị mà --ir-graph ghi ra và không gì khác, vì vậy cần có --ir-graph"
   },
+  "e1a13c19da7b90cb": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "srcHash": "e1a13c19da7b90cb",
+    "status": "machine",
+    "text": "Khóa được viết là `$import` là ngoại lệ. `provides:` không chấp nhận `$import:`, nên việc xác thực hoặc build Recipe sẽ từ chối nó, như [A field that does not accept `$import:` is written as one (Một trường không chấp nhận việc nhập được viết như một lần nhập)](#a-field-that-does-not-accept-import-is-written-as-one) giải thích, và khai báo nó trên Component sẽ không sửa được gì: phát hiện về khóa đó nói rằng build từ chối nó và bảo bạn viết các khóa provides tại chỗ."
+  },
   "e1a46a4a0a372741": {
     "at": "2026-10-23T00:02:43.446982+00:00",
     "job": "msgbatch_013KkBfZb9E8JzDFk2rQG1By",
@@ -185714,6 +185787,17 @@
     "srcHash": "eb529f615797622d",
     "status": "machine",
     "text": "`AGGREGA_IDENTITY_TOKEN` — token định danh OIDC không dùng khóa (biến môi trường tương ứng với `--identity-token`). `SIGSTORE_ID_TOKEN` được chấp nhận như một bí danh tương thích với hệ sinh thái sigstore, xếp hạng thấp hơn `AGGREGA_IDENTITY_TOKEN` và endpoint GitHub Actions có sẵn trong môi trường. Token không bao giờ là một trường cấu hình."
+  },
+  "eb52faaa51452545": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "abdfe4655b32a878",
+      "reviewed": false
+    },
+    "srcHash": "eb52faaa51452545",
+    "status": "machine",
+    "text": "danh mục của tài liệu với `E0215` — `[CATALOG_ERROR E0215]` cho một thực thể catalog — hoặc với `E0383` cho khóa `$import` đó"
   },
   "eb53c11f9d352ff3": {
     "at": "2026-10-22T23:26:42.562574+00:00",

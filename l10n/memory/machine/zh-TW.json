@@ -5886,6 +5886,17 @@
     "status": "machine",
     "text": "`plugin.spec.provider.contract`"
   },
+  "08d374b553dfea82": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "3d604c5abbc1d92a",
+      "reviewed": false
+    },
+    "srcHash": "08d374b553dfea82",
+    "status": "machine",
+    "text": "同一項檢查也會拒絕一種結構描述接受的文件，使用其自身的代碼 `E0383`：在其欄位不接受 `$import:` 的對應表中寫入 `$import` 鍵——例如 `assertions:`、`provides:` 或 `locals:`——否則它會被讀成名為 `$import` 的項目。[`aggrega validate`](../cli/aggrega-validate.md) 將這種拒絕標記為 `shape` 而非 `schema`；[A field that does not accept `$import:` is written as one（不接受匯入的欄位被寫成了匯入）](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) 列出了這些欄位。"
+  },
   "08d7696490749714": {
     "at": "2026-11-18T12:49:35.296Z",
     "job": "session-0011-20261118124935",
@@ -19901,6 +19912,17 @@
     "status": "machine",
     "text": "**本機路徑。** Release 的 `aggregate`、`manifest` 或 `extends` 參照，或 Manifest 的 `extends`，若以 `./` 或 `../`（POSIX 相對路徑前綴）開頭，會相對於該 Release 直接從磁碟讀取。不進行目錄查找，也不呼叫登錄庫。明確的前綴在語法層級區分了本機路徑與名稱查找的意圖：Release 寫成 `aggregate: ./aggregate.yaml` 指名的是檔案；`aggregate: checkout` 則是依 `metadata.name` 指名一個 Aggregate。解析器絕不會窺探字串內容來決定適用哪一層——前綴就是判別依據。其他所有參照，包括 Aggregate 中的 Component `type`，都透過工作區與快取層及登錄庫層解析：在本機撰寫的實體會放在工作區根目錄的 `catalog/` 之下，或放在 `workspace.catalog_dirs` 所列的目錄中，而寫成相對檔案路徑的 `type` 會使建置因「沒有任何目錄持有該實體」而中止。"
   },
+  "1e5225d0e47f49d9": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "42c40e9103964cbb",
+      "reviewed": false
+    },
+    "srcHash": "1e5225d0e47f49d9",
+    "status": "machine",
+    "text": "a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it（$import 鍵被寫在不接受 $import: 的欄位中；請把該欄位的項目就地寫出；該欄位不接受 $import:，因此它被讀成名為「$import」的項目，什麼也不匯入；請把該欄位的項目寫在文件本身中，每個項目使用各自的名稱；$import: 僅在欄位接受它的地方才取代該欄位的全部內容）"
+  },
   "1e528f2b8c1a9940": {
     "at": "2026-11-19T07:28:26.849Z",
     "job": "session-0078-20261119072826",
@@ -21198,6 +21220,17 @@
     "srcHash": "2029e0c3920c8bf0",
     "status": "machine",
     "text": "`aggrega/irGraph` — 某 Release 已編譯的 IR 圖，供編輯器檢視。`release` 是相對於工作區根目錄的路徑，指名其中的一個 Release——與從根目錄執行時 `aggrega build --release` 所接受的值相同。任何其他形式都會以標準的 invalid-params 錯誤拒絕，並指名應改傳什麼：絕對路徑、解析後落在工作區根目錄之外的路徑——不論是照寫就往上爬出去，或是經由連結通往檔案或途中某個目錄——以及空值，都會被拒絕而不被解析，因此請求絕不會回報工作區未持有的檔案。你的工作區設定所指名的 Release，不論是作為 `build.authoring_release` 或作為 `workspace.releases` 的鍵，不論其檔案位在何處，都是工作區所持有的，因此指向它的工作區內連結會被接受，如同 `aggrega/releaseCandidates` 所列出的那樣。Release 所讀取而無法走訪的目錄——例如存在但無法讀取——會如同 [`aggrega inspect`](aggrega-inspect.md) 拒絕它那樣，在讀取其他任何東西之前被拒絕：錯誤為 `1004` entity-not-resolvable，其訊息是命令列為該目錄印出的報告，寫在一行內（`[CATALOG_ERROR] <directory>: catalog load: …`），且不會在其餘的目錄之上繪製圖。工作區設定所列出但不是目錄的目錄——例如該處什麼都不存在——會以同樣方式、在同一時刻被拒絕，`1004` entity-not-resolvable，其訊息是每個命令都給它的拒絕，指名該項目、列出它的設定檔與行號，以及該設定（[本機實體從何處讀取](configuration.md#where-local-entities-are-read-from)）。含有通往目錄讀取所必須留在其內之目錄之外之連結的目錄——從別處連結來的文件或目錄，位在工作區內的目錄資料夾之下，或位在設定所指名而在工作區之外的目錄資料夾之下——會以同樣方式、在同一時刻被拒絕，帶有 `1004` 以及該條件本身的句子，指名該連結與它通往何處：不會經由這樣的連結讀取任何東西，而沒有它所繪製的圖，可能會改解析同名的另一個實體。Release 旁文件之間通往外面的連結也是如此，當 Release 以身分指名其 Aggregate 或 Manifest 時。Release、其 Manifest 或它所延伸的 Release 以路徑指名的檔案——`aggregate:`、`manifest:`、`extends:` 或參數的 `$import:`——若通往工作區之外，不論照寫或經由連結，會以該條件本身的句子拒絕（[fatal-halts.md](../errors/fatal-halts.md) §「A reference to another file leads out of the directory it must stay inside（對另一個檔案的參照通往它必須留在其中之目錄的外面）」），錯誤的資料將它放在 Release 中導向該檔案的鍵上，且不會從該檔案讀取任何東西；設定指名在工作區之外的 Release，同樣被限制在持有它的目錄內，因此它或其鏈所導向的 Release 所寫出、離開該目錄的路徑也會被拒絕。請注意 `aggrega/releaseCandidates` 以絕對路徑回答，因此從一個介面餵給另一個介面的用戶端要在兩者之間轉換。此參數拒絕逐文件的 `file` 與 `uri` 參數所接受的寫法，這是刻意的，而 [你傳送的參數接受哪些表示法](#which-spellings-a-parameter-you-send-accepts) 說明由什麼決定。圖會遮蔽作者宣告為敏感的每個值，完全如同 `--ir-graph` 在命令列上遮蔽它：每個值都被 [`aggrega-inspect`](aggrega-inspect.md#machine-readable-output)「機器可讀輸出」所描述的標記取代，其他一切都如編譯器記錄的那樣攜帶。`unredacted: true` 要求以明文提供這些值——這是通訊協定對命令列 `--unredacted` 的寫法，也是唯一的要求方式；省略或為 `false` 時，答案會遮蔽它們。因此答案所觸及的內容會以明文攜帶這些值，所以用戶端只在使用它的人有權時才要求。"
+  },
+  "202a4b383aab601b": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "5f65c0b13a6e3a3c",
+      "reviewed": false
+    },
+    "srcHash": "202a4b383aab601b",
+    "status": "machine",
+    "text": "**Component 宣告的 provides** — Recipe 的 `spec.provides` 每個項目發布一個鍵，而 Recipe 所實作的 Component 在其 `spec.schema` 的 `provides` 支柱中，宣告該型別公開哪些鍵。`inject` 的 `from:` 參照就是依這項宣告檢查，因此 Recipe 發布了 Component 未宣告的鍵，該鍵會被產生，然後在使用端連接它時被拒絕。在建置時，發布超出宣告的契約是被接受的，這就是為何該發現僅供參考，而不是拒絕。拼寫為 `$import` 的鍵是例外：建置會拒絕它，因為 `provides` 不接受 `$import:`，針對該鍵的發現會說明這一點，並告訴你就地寫出這些鍵，而不是在 Component 上宣告它。對 Recipe 預設啟用；以 `allow_undeclared_recipe_provides` 選擇退出。"
   },
   "2034445a5226d521": {
     "at": "2026-11-19T04:30:28.102Z",
@@ -36332,6 +36365,17 @@
     "srcHash": "37be53498e18151c",
     "status": "machine",
     "text": "自注入解析"
+  },
+  "37bf2611ace170cf": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "d78d5503a85e9ea5",
+      "reviewed": false
+    },
+    "srcHash": "37bf2611ace170cf",
+    "status": "machine",
+    "text": "**修正方式：** 在 Component 上宣告該鍵，使使用端所讀取的契約包含 Recipe 所產生的內容——或者在沒有任何東西打算使用它時，停止從 Recipe 發布它。對於拼寫為 `$import` 的鍵，請就地寫出 provides 的各個鍵，每個鍵使用各自的名稱。選擇退出項在 [aggrega-lint.md](../cli/aggrega-lint.md) 的「紀律規則」之下。"
   },
   "37c3ec16b76df2d2": {
     "at": "2026-11-19T03:23:28.993Z",
@@ -70506,6 +70550,17 @@
     "srcHash": "6bcff0ae874f9f2a",
     "status": "machine",
     "text": "**修正方式：** 將值改寫為 `<Library>#<entry-path>`，只有在你需要對可選取的版本設定下限時，才在程式庫名稱之後加上 `:<version>`。移除任何登錄庫主機。若參照本意是指向同一份文件內部，文件內錨點與程式庫參照是不同的東西，而你寫下它的欄位預期的是程式庫形式。"
+  },
+  "6bd70c539991b95d": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "0b621dd8c1fe6e55",
+      "reviewed": false
+    },
+    "srcHash": "6bd70c539991b95d",
+    "status": "machine",
+    "text": "`$import:` 只在欄位接受它的地方取代該欄位的全部內容：Recipe 或 FeatureRecipe 的 `valuesMapping:`、`workload:` 和每個 `artifacts.<name>:` 項目，Release 的 `parameters:`，Component 或 Feature 的 `schema:` 及其各個支柱，以及每個 `usesSchema` 插槽的 `valueSchema:` 和 `infraSchema:`。實體直接寫在 `spec` 下的其他所有對應表——`assertions:`、`provides:`、`locals:`、`outputLabels:`、`source:`、`featuresSchema:`、Aggregate 的 `parameters:` 和 `exportedComponents:`——以及 Plugin 的 `runtime.configKV:`，都照原樣保留其項目。其中任何一個裡出現 `$import` 鍵，都會被當作該名稱下多出的一個項目：在 `assertions:` 中，是一條本文為參照文字、因而永遠不會失敗的規則；在 `provides:` 中，是一個名為 `$import` 的已發布鍵；在 `locals:` 中，是同名的一個區域值。因此，文件在讀取時就會被拒絕，並指出欄位，以及 `$import` 是對應表中唯一的鍵還是與其他鍵並列。透過合併鍵 `<<` 把 `$import` 帶入一個連同合併鍵一起讀取的對應表（如 `outputLabels:`）時，同樣適用。"
   },
   "6bdab3a1b1911e01": {
     "at": "2026-11-18T16:06:03.597Z",
@@ -129806,6 +129861,17 @@
     "status": "machine",
     "text": "在這些列之下，操作依你來做什麼分組：**Build**（validate、lint、build、preview、graph）、**Dependencies**（pull）、**Author**（import、inspect）、**Publish**（push、sign、deprecate）與 **Configuration**（show config、cache）。"
   },
+  "c530b83bb44ba6db": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "88dc495b90ba5538",
+      "reviewed": false
+    },
+    "srcHash": "c530b83bb44ba6db",
+    "status": "machine",
+    "text": "該種類的結構描述接受這樣的對應表，因為它們是由名稱構成的開放對應表，所以拒絕發生在結構描述已接受文件之後，由同一個文件封套檢查給出，使用其自身的代碼 `E0383`；對實體執行 [`aggrega validate`](../cli/aggrega-validate.md) 時，它被標為 `shape` 而不是 `schema`。把單一項目寫成匯入——`assertions: {guard: {$import: …}}`——是另一種拒絕：由結構描述拒絕，代碼為 `E0215`，因為項目的值是文字。"
+  },
   "c537f24d498f4190": {
     "at": "2026-11-19T09:10:01.152Z",
     "job": "session-0089-20261119091001",
@@ -149542,6 +149608,13 @@
     "status": "machine",
     "text": "印出作者宣告為敏感的值，而不是遮蔽它們。輸出所觸及的任何地方——終端機、管道、檔案、螢幕錄影——都會以明文帶有那些值。只涉及 --ir-graph 所寫出的圖，不涉及其他，因此它需要 --ir-graph"
   },
+  "e1a13c19da7b90cb": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "srcHash": "e1a13c19da7b90cb",
+    "status": "machine",
+    "text": "拼寫為 `$import` 的鍵是例外。`provides:` 不接受 `$import:`，因此驗證或建置該 Recipe 時會拒絕它，詳見 [A field that does not accept `$import:` is written as one（不接受匯入的欄位被寫成了匯入）](#a-field-that-does-not-accept-import-is-written-as-one)，而在 Component 上宣告它也無濟於事：針對該鍵的發現會說明建置會拒絕它，並告訴你就地寫出 provides 的各個鍵。"
+  },
   "e1a46a4a0a372741": {
     "at": "2026-11-19T11:38:44.163Z",
     "job": "session-0101-20261119113844",
@@ -155670,6 +155743,17 @@
     "srcHash": "eb529f615797622d",
     "status": "machine",
     "text": "`AGGREGA_IDENTITY_TOKEN`——無金鑰 OIDC 身分權杖（`--identity-token` 的環境對應項）。`SIGSTORE_ID_TOKEN` 作為 sigstore 生態系互通的別名而被接受，順位低於 `AGGREGA_IDENTITY_TOKEN` 與 GitHub Actions 環境端點。權杖從不是設定欄位。"
+  },
+  "eb52faaa51452545": {
+    "at": "2026-11-29T16:43:39.030Z",
+    "job": "session-0001-20261129164339",
+    "revision": {
+      "from": "abdfe4655b32a878",
+      "reviewed": false
+    },
+    "srcHash": "eb52faaa51452545",
+    "status": "machine",
+    "text": "文件的類別加上 `E0215`——目錄實體為 `[CATALOG_ERROR E0215]`——或對該 `$import` 鍵加上 `E0383`"
   },
   "eb53c11f9d352ff3": {
     "at": "2026-11-19T08:12:17.812Z",
