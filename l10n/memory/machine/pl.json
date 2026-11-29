@@ -459,6 +459,13 @@
     "status": "machine",
     "text": "Encja Recipe wiąże dostawcę z przypiętą wersją — `helm:1.0.0` lub `helm:^1.0.0` — a żadna wersja encji Plugin renderującej dostawcę nie spełnia tego przypięcia. Przypięcie jest jawnym żądaniem, więc kompilacja się zatrzymuje, zamiast je zignorować i renderować przez dowolną wersję, która akurat obsługuje dostawcę; ciche nadpisanie przypięcia dałoby dane wyjściowe, które według deklaracji samego autora nie powinny istnieć."
   },
+  "007eae12677fa589": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "007eae12677fa589",
+    "status": "machine",
+    "text": "FeatureRecipe dla własnej możliwości usługi nic nie renderuje i jest odczytywany przez Recipe, do którego jest dołączony. Recipe, który deklaruje lokalne `native_backup`, konfiguruje automatyczne kopie zapasowe usługi na podstawie dołączenia `core/backup` o nazwie `backup`, powiązanego z `arm/backup-native`, w zakresie, w jakim usługa ma ustawienie dla każdego klucza, a kompilacja zatrzymuje się na hoście, który żadnego nie deklaruje. `arm/backup-azure-backup` zamiast tego zapisuje politykę kopii zapasowych i instancję kopii zapasowej w istniejącym magazynie kopii zapasowych Data Protection wskazanym przez `infra.vault_id`, dla elastycznego serwera PostgreSQL. `arm/shared-config-app-configuration` zapisuje ustawienia, które współdzielą komponenty granicy, jako jedną parę klucz-wartość w istniejącym magazynie App Configuration wskazanym przez `infra.configuration_store_id`. Recipe, który deklaruje lokalne `native_ingress`, publikuje `core/public-ingress` z dołączenia, gdy jest ono powiązane z `arm/public-ingress-native`. [Witryna katalogu](https://aggrega.ai/catalog) wymienia każdy FeatureRecipe `arm`, filtrowany według celu, dla którego buduje."
+  },
   "00803539073b675a": {
     "at": "2026-10-23T00:02:43.446982+00:00",
     "job": "msgbatch_013KkBfZb9E8JzDFk2rQG1By",
@@ -1457,6 +1464,13 @@
     "srcHash": "01bfa3192c62c4f2",
     "status": "machine",
     "text": "**Kiedy brak pliku blokady powoduje odmowę.** Gdy edytor prosi usługę kompilatora o graf encji Release, a przestrzeń robocza w ogóle nie ma pliku blokady, usługa zatrzymuje się i prosi o niego, zamiast rysować graf. Plik blokady, który istnieje, ale po prostu nie zawiera skrótu dla pluginu, to opisany wyżej przypadek: plugin zostaje uruchomiony, a to ostrzeżenie o tym informuje. Narysowany graf jest tym, na podstawie czego czytelnik następnie wnioskuje, a graf zbudowany z niezweryfikowanych bajtów wyglądałby dokładnie tak samo jak sprawdzony. Zob. [`aggrega serve`](../cli/aggrega-serve.md)."
+  },
+  "01c479da49b7accc": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "01c479da49b7accc",
+    "status": "machine",
+    "text": "Druga to `infra.overrides.secrets`, mapa od nazwy zmiennej kontenera do wpisu zawierającego `origin` i `identity`:"
   },
   "01c522618453b861": {
     "at": "2026-10-29T23:52:11.486Z",
@@ -8581,6 +8595,17 @@
     "status": "machine",
     "text": "Sposób emisji wybranego celu, odpowiadający trybowi emitowanej encji: odwołanie do istniejącej encji lub nowo utworzona treść."
   },
+  "0ab7c16cfd058328": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "f81c6ce0e751a734",
+      "reviewed": false
+    },
+    "srcHash": "0ab7c16cfd058328",
+    "status": "machine",
+    "text": "warstwa Free, rozmiar magazynu, liczba shardów lub wysoka dostępność, których warstwa nie przyjmuje, hasło administratora z czegokolwiek innego niż sekret Key Vault; dołączenie `core/backup` bez powiązanego FeatureRecipe albo powiązane z `arm/backup-native` pod nazwą inną niż `backup`"
+  },
   "0abb0cca071ced42": {
     "at": "2026-10-29T18:53:24.886Z",
     "job": "session-0014-20261029185324",
@@ -9074,6 +9099,13 @@
     "srcHash": "0b60a68476121db4",
     "status": "machine",
     "text": "Używaj wyłącznie narzędzi Aggrega i nie twórz samodzielnie żadnego folderu. Jeśli folder obszaru roboczego nie zawiera jeszcze folderu `nats-messaging`, wywołaj raz narzędzie `draft` z `example` ustawionym na `nats-messaging` i bez `dir`: zapisuje ono przykład w nowym folderze `nats-messaging`. Następnie wywołaj narzędzie `build` raz dla każdego pliku Release, w tej kolejności — `release-compose.yaml`, `release-helm-synth.yaml`, `release-compose-auth.yaml` i `release-helm-synth-auth.yaml` — za każdym razem z `workspace_root` ustawionym na `nats-messaging`, `release` ustawionym na ten plik, `auto_pull` ustawionym na true i `write` ustawionym na true. Podaj, które pliki zapisała każda kompilacja; znajdują się w `nats-messaging/dist/`."
+  },
+  "0b621dd8c1fe6e55": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "0b621dd8c1fe6e55",
+    "status": "machine",
+    "text": "`$import:` zastępuje całą zawartość pola tylko tam, gdzie pole je przyjmuje: `valuesMapping:`, `workload:` i każdy wpis `artifacts.<name>:` encji Recipe lub FeatureRecipe, `parameters:` encji Release, `schema:` encji Component lub Feature oraz każdy z jej filarów, a także `valueSchema:` i `infraSchema:` każdego gniazda `usesSchema`. Każda inna mapa, którą encja zapisuje bezpośrednio pod `spec` — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, `parameters:` i `exportedComponents:` encji Aggregate — oraz `runtime.configKV:` encji Plugin przechowują swoje wpisy tak, jak je zapisano. Klucz `$import` w jednej z nich zostałby odczytany jako jeszcze jeden wpis o tej nazwie: w `assertions:` jako reguła, której treścią jest tekst odwołania i która dlatego nigdy nie zawodzi; w `provides:` jako opublikowany klucz o nazwie `$import`; w `locals:` jako wartość lokalna o tej nazwie. Dlatego dokument jest odrzucany już przy odczycie, ze wskazaniem pola, informacją, czy `$import` jest jedynym kluczem mapy, czy jednym z kilku, oraz czy został zapisany w samej mapie, czy wprowadzony kluczem scalania `<<`."
   },
   "0b62b5d9fee8c6bc": {
     "at": "2026-10-22T21:48:24.698354+00:00",
@@ -21161,6 +21193,17 @@
     "status": "machine",
     "text": "CrewAI przechowuje zachowanie załogi (crew) w programie, a jej agentów i zadania deklaruje w plikach\nkonfiguracyjnych, w jednym z dwóch układów; importer odczytuje każdy z nich:"
   },
+  "1b2c8e6c115ed3e2": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "bb05db2f7454482a",
+      "reviewed": false
+    },
+    "srcHash": "1b2c8e6c115ed3e2",
+    "status": "machine",
+    "text": "`avm/res/app/container-app` 0.23.1: jedna aplikacja Container Apps w środowisku operatora, z wewnętrznym ingress, chyba że dołączono `core/public-ingress`, wtedy z zewnętrznym, przy czym `infra.host` dołączenia jest powiązany jako domena niestandardowa obsługiwana z certyfikatem środowiska, który wskazuje `infra.overrides.container_app_environment_certificate_id`"
+  },
   "1b2d4fd4633c326c": {
     "at": "2026-11-12T09:22:17.424Z",
     "job": "session-0008-20261112092217",
@@ -23018,6 +23061,17 @@
     "srcHash": "1d7c47ac538ef802",
     "status": "machine",
     "text": "`--agent` przyjmuje tylko identyfikatory z tabeli powyżej; każdy z nich to identyfikator, którego otwarte narzędzie wiersza poleceń do umiejętności używa dla tego samego asystenta. Każdy inny identyfikator jest odrzucany z podaniem jego nazwy i listy znanych identyfikatorów. Asystent, którego nie ma na liście, nadal może korzystać z Aggrega: należy połączyć go z serwerem MCP, jak opisuje strona [Podłączanie serwera MCP](../../ai-assistants/mcp-server.md), a uzyska dostęp do tych samych narzędzi i materiałów referencyjnych, na które wskazuje umiejętność."
+  },
+  "1d7d6de997fa51dc": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "109b6421cbf9d06b",
+      "reviewed": false
+    },
+    "srcHash": "1d7d6de997fa51dc",
+    "status": "machine",
+    "text": "`sources` — nazwane źródła, każde z nazwą i bajtami, na jednej liście posortowanej według nazwy: w przypadku importu katalogu każdy jego plik wybrany przez zadeklarowane wzorce plików importera, z pominięciem folderu wyników budowania, folderów katalogów i pamięci podręcznej treści obszaru roboczego, nazwany ścieżką rozdzielaną ukośnikami wewnątrz katalogu; oraz pliki, które wpis `plugins.importer` dołączający ten importer deklaruje w `with.sources`, każdy pod swoją nazwą bazową. Plik katalogu i plik z `with.sources` o tej samej nazwie powodują odrzucenie importu, zamiast by jeden przesłaniał drugi. Pole nieobecne, gdy źródeł nie ma."
   },
   "1d7e9e18f3911c04": {
     "at": "2026-11-27T17:41:57.149Z",
@@ -25882,6 +25936,17 @@
     "status": "machine",
     "text": "Obie formy dają ten sam obiekt Workload po parsowaniu; wybór dotyczy wyłącznie ergonomii tworzenia. Zgodnie z ujednoliconym słownictwem importu plików `$import:` przyjmuje jedno źródło — szersze rozróżnienie `$ref:` / `$import:` opisano w [../vocabulary/cross-document-ref.md](../vocabulary/cross-document-ref.md)."
   },
+  "20e2a49146beed22": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "9a9881bea9313bf9",
+      "reviewed": false
+    },
+    "srcHash": "20e2a49146beed22",
+    "status": "machine",
+    "text": "**Do kontenera Container Apps.** Wartość dostarczana przez sąsiada, którą jego producent deklaruje jako wrażliwą, zatrzymuje kompilację w `arm/server-container-apps`, `arm/worker-container-apps` i `arm/task-container-apps`; takie poświadczenie trafia do kontenera zamiast tego z Key Vault, jedną z dwóch dróg."
+  },
   "20e7e907ca826707": {
     "at": "2026-10-22T23:44:18.033086+00:00",
     "job": "msgbatch_01RW6fe423uAAc5jf8jBuLb6",
@@ -26866,6 +26931,17 @@
     "status": "machine",
     "text": "Punkt końcowy monitorowania forwardera jest publikowany wyłącznie na adresie pętli zwrotnej hosta,\npod <http://localhost:2020> — jego punkt końcowy `/api/v1/metrics` raportuje\nprzetworzone i przekazane rekordy. Punkt końcowy nie sprawdza wywołującego, więc nie jest\npublikowany na innych interfejsach hosta, chyba że encja Release ustawi\n`infra.publish_on_all_interfaces: true` dla forwardera. Zamknięcie:\n`docker compose -f dist/app/compose/docker-compose.yaml down`."
   },
+  "224d5fde49cfd308": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "43d82ae9f64a690f",
+      "reviewed": false
+    },
+    "srcHash": "224d5fde49cfd308",
+    "status": "machine",
+    "text": "Kształt strukturalny (apiVersion, kind, metadata, spec najwyższego poziomu) oraz klucz `$import` w mapie, której pole nie akceptuje `$import:`"
+  },
   "224d7c9851946fd9": {
     "at": "2026-10-22T08:52:36.046409+00:00",
     "job": "msgbatch_01RQPKmPhqEGHToRpY4PpQXJ",
@@ -26932,6 +27008,17 @@
     "srcHash": "2269ab563fa308f6",
     "status": "machine",
     "text": "Po ponownym połączeniu klienta należy potwierdzić, że integracja działa: klient powinien wyświetlić prompty do tworzenia treści Aggrega (po jednym na rolę oraz szablon dla każdej encji) oraz narzędzia do tworzenia treści — w tym `scaffold`, `validate`, `describe` i `get-schema`. Po poproszeniu asystenta o wygenerowanie szkieletu komponentu powinien on zwrócić szkielet zawierający pola wymagane przez encję Component. Jeśli nic się nie pojawia, należy sprawdzić, czy `aggrega version` uruchamia się z terminala i czy `command` klienta wskazuje na plik binarny — najczęstszą przyczynę opisuje powyższa uwaga dotycząca `PATH`."
+  },
+  "226c2da0cca88fdd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "b759caf7648d0119",
+      "reviewed": false
+    },
+    "srcHash": "226c2da0cca88fdd",
+    "status": "machine",
+    "text": "skrypty inicjalizujące, plik konfiguracyjny, inny port, rozmiar magazynu, którego usługa nie oferuje; hasło administratora z czegokolwiek innego niż sekret Key Vault; dołączenie `core/backup` bez powiązanego FeatureRecipe albo powiązane z `arm/backup-native` pod nazwą inną niż `backup`"
   },
   "226d5c1f285cbb34": {
     "at": "2026-10-22T11:59:38.351715+00:00",
@@ -30816,6 +30903,17 @@
     "status": "machine",
     "text": "Zarządzana baza danych PostgreSQL i serwer, który ją odczytuje, opisane jednokrotnie jako intencja deweloperska i złożone w **jeden szablon Azure Resource Manager**. Baza danych to serwer elastyczny Azure Database for PostgreSQL, serwer to aplikacja Azure Container Apps, a hasło administratora bazy danych to już istniejący sekret Key Vault, więc żadne hasło nie jest zapisane nigdzie w szablonie."
   },
+  "271d1bd28b71582c": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "63a1ec88b29ed79f",
+      "reviewed": false
+    },
+    "srcHash": "271d1bd28b71582c",
+    "status": "machine",
+    "text": "`aggrega/import` — przekształca obcy opis źródłowy w robocze pliki autorskie Aggrega; jest to ta sama konwersja, którą [`aggrega import`](aggrega-import.md) wykonuje w terminalu. `source` jest wymagane i wskazuje plik lub katalog do konwersji, jako ścieżkę bezwzględną albo względną wobec katalogu głównego obszaru roboczego — opis wyeksportowany przez inne narzędzie znajduje się tam, gdzie go zapisano, więc jest odczytywany tam, gdzie faktycznie się znajduje, a nie tylko wewnątrz obszaru roboczego. Katalog jest odczytywany tak, jak odczytuje go [`aggrega import`](aggrega-import.md): ograniczony do tych jego plików, które wybierają zadeklarowane wzorce plików importera, z pominięciem folderu wyników kompilacji obszaru roboczego `dist/`, folderów katalogu i pamięci podręcznej treści, i zamknięty w sobie, gdziekolwiek się znajduje, więc żadne dowiązanie w nim nie jest śledzone poza niego. `outputDir` jest opcjonalne i wskazuje katalog, do którego trafiają wersje robocze, i **nie** podlega tej zasadzie: następuje do niego zapis, więc jest to ścieżka wewnątrz obszaru roboczego, a wartość bezwzględna lub wskazująca poza katalog główny — wprost albo przez dowiązanie, łącznie z jeszcze nieutworzonym katalogiem pod takim dowiązaniem — jest odrzucana. Gdy zostanie pominięte, wersje robocze trafiają pod katalog główny obszaru roboczego, tam, gdzie zapisuje je [`aggrega import`](aggrega-import.md), gdy nie wskazuje miejsca docelowego — również przy `dryRun`. `format` jawnie wskazuje format źródła; gdy zostanie pominięty, format jest rozpoznawany po sygnaturach deklarowanych przez importery — zarówno z katalogu obszaru roboczego, jak i [importery rdzenia](../plugins/core-importers.md) kompilatora — a źródło, którego żaden nie rozpoznaje albo które rozpoznają importery więcej niż jednego formatu, jest odrzucane z prośbą o `format`, zamiast zgadywania. `target` wskazuje możliwość dostawcy, taką jak `compose` lub `helm` — słowo, z którym wiąże się `spec.capability` encji Recipe — i obok wersji roboczych importera tworzy roboczy Manifest, względem którego buduje się roboczy Release dla tego dostawcy, dokładnie tak jak `aggrega import --target`: `manifest.yaml`, mapujący każdy typ komponentu i każdy typ funkcji potrzebny wersjom roboczym — łącznie z typami katalogowej encji Aggregate, którą roboczy Aggregate włącza w swój skład — na Recipe lub recepturę funkcji tej możliwości, jaką katalog obszaru roboczego dla niego oferuje, według nazwy kwalifikowanej możliwością, bez wersji: na jedyną, jaka istnieje, albo spośród kilku na tę nazwaną od typu. `spec.manifest` encji Release jest ustawiane na niego; typ bez żadnej albo z kilkoma, z których żadna nie ma takiej nazwy, pozostaje niezmapowany, z ustaleniem `warn`, które go wskazuje, a mapowanie utworzone przez sam importer jest zachowywane tam, gdzie katalog oferuje je dla tego typu i tej możliwości, a w przeciwnym razie odrzucane z ustaleniem `warn`. `target`, z którym nie wiąże się żaden Recipe w katalogu, jest odrzucany przed uruchomieniem importera, z podaniem go i możliwości, z którymi wiążą się Recipes katalogu, i nic nie jest zapisywane; gdy zostanie pominięty, Manifest nie jest tworzony — z wyjątkiem trybu `sync`, który tworzy go dla celu wskazanego w zapisie wcześniejszego importu. Importer rdzenia, którego maszyna jeszcze nie ma, jest pobierany przez pierwszy import, który go potrzebuje — zob. [Co mówi odpowiedź importu](#what-an-import-response-tells-you). `dryRun` robi wszystko to, co zwykłe żądanie, z wyjątkiem zapisu, i zwraca wersje robocze jako treść, dla klienta, który najpierw pokazuje je autorowi; nic nie jest tworzone, a `written` jest puste. `sync` aktualizuje względem źródła to, co wcześniejszy import utworzył w `outputDir`, zmieniając tylko to, co zapisał import, tak jak `aggrega import --sync`; bez niego żądanie, którego wersje robocze nadpisałyby istniejący już Aggregate, jest odrzucane. Odpowiedź zawiera `format`, `outputDir`, `written`, `files`, `drift`, `diagnostics`, `decisions` i `halted`. Zob. [Co mówi odpowiedź importu](#what-an-import-response-tells-you), ponieważ źródło, którego importer nie mógł w pełni przekonwertować, daje odpowiedź pomyślną, a nie błąd."
+  },
   "2723a7ee769d879a": {
     "at": "2026-11-11T03:22:50.210Z",
     "job": "session-0005-20261111032250",
@@ -31767,6 +31865,17 @@
     "srcHash": "2857306ebf47078b",
     "status": "machine",
     "text": "Żadne źródło nie pasuje do dwóch z nich. Importery Langflow, Flowise, n8n i LangGraph odczytują swoje źródło\nprzez parser obsługujący `parse:json`; importer MCP konfigurację wymieniającą serwery w\n`servers` przez parser obsługujący `parse:jsonc`, a każde inne źródło przez parser obsługujący\n`parse:json`; importery Compose, Dify, Google ADK i Agent Framework przez parser obsługujący `parse:yaml`; a\nimporter CrewAI pliki klasycznego projektu przez parser obsługujący `parse:yaml`, a pozostałe\nprzez parser obsługujący `parse:jsonc`: ten, który udostępnia katalog\nprzestrzeni roboczej, jeśli go udostępnia, a w przeciwnym razie parser, który kompilator ma wbudowany\ndla danej składni (zob. [Wbudowane wtyczki](embedded-plugins.md)). Import przez którykolwiek z nich nie wymaga więc\nparsera w katalogu i nic nie jest w tym celu pobierane. Parser udostępniany przez katalog jest\nużywany, a parser kompilatora nie odgrywa żadnej roli. Importery Langflow, Flowise, n8n, Dify i Agent Framework\nnie deklarują wzorca pliku, więc każdy odczytuje jeden plik, a import katalogu przez którykolwiek z nich jest\nodrzucany; importer\nMCP deklaruje cztery nazwy plików klientów, więc katalog jest odczytywany przez zawarte w nim\nkonfiguracje klientów; importer Compose deklaruje osiem nazw plików Compose, więc\nkatalog jest odczytywany przez zawarte w nim pliki Compose; importer CrewAI deklaruje sześć\nnazw deklaracji projektu, więc katalog projektu jest odczytywany przez jego deklaracje i\nnic więcej; importer LangGraph deklaruje `langgraph.json`, więc katalog aplikacji jest\nodczytywany wyłącznie przez jej konfigurację, a ani jej kod, ani plik środowiskowy nigdy nie są odczytywane;\nimporter Google ADK deklaruje `root_agent.yaml`, więc katalog aplikacji jest odczytywany wyłącznie przez jej\nkonfigurację główną — konfiguracje wskazywane przez jej podagentów docierają do importera tylko przez\n`with.sources` jego dołączenia — a ani jej kod, ani plik środowiskowy nigdy nie są odczytywane.\nSygnatura niewskazująca pliku — sygnatury importerów Langflow,\nFlowise i n8n, sygnatura importera MCP dla opisu serwera z rejestru, sygnatura importera LangGraph\ndla konfiguracji wskazującej swój schemat, sygnatura importera Dify i importera Agent Framework — dotyczy każdego pliku importowanego osobno: import niepodający formatu odczytuje taki plik\njako JSON i jako YAML, aby je wypróbować, niezależnie od tego, dla którego importera jest przeznaczony, przez te same parsery —\nkompilator ma oba wbudowane, więc dla żadnego nic nie jest pobierane. Plik zawierający komentarz lub końcowy przecinek\nnie parsuje się jako JSON, więc żadna sygnatura odczytująca JSON go nie rozpoznaje; sygnatury importera CrewAI dla\n`crew.jsonc`, `agents/<name>.jsonc` i ich wariantów `.json` oraz sygnatura importera MCP dla\n`.vscode/mcp.json` odczytują JSON z komentarzami przez parser wbudowany w kompilator dla tej składni,\njeśli katalog żadnego nie udostępnia."
+  },
+  "2858ebf7a281943d": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "76c3ea18a0c56ae1",
+      "reviewed": false
+    },
+    "srcHash": "2858ebf7a281943d",
+    "status": "machine",
+    "text": "**Azure API Management przed modelem:** `core/gateway/azure-api-management`, brama AI usługi Azure API Management, usługi hostowanej, udostępnia jedno API modelu za pomocą API na już istniejącej instancji API Management. Jej encje Recipes typu terraform i `arm` odczytują instancję i dodają API, jego operację chat completions, backend, do którego przekazuje, oraz politykę API, która usuwa klucz subskrypcji wywołującego z tego, co przekazuje, i uwierzytelnia się wobec API modelu tak, jak wskazuje `infra.backend_authentication`: tożsamością zarządzaną instancji, kluczem dostawcy przechowywanym w Key Vault lub bez uwierzytelniania. Jej encje Recipes typu helm i compose odwołują się do API skonfigurowanego poza encją Release i zatrzymują build przy każdym dołączeniu. Spośród opisanych niżej mechanizmów kontroli encje Recipes dla celów, które zapisują politykę, czyli terraform i `arm`, realizują semantyczną pamięć podręczną, budżet okresowy, wykrywanie prompt injection i politykę ponowień, każde zapisane w polityce API; [witryna katalogu](https://aggrega.ai/catalog) wymienia realizacje według celu. Nie realizuje limitu współbieżności, ponieważ Microsoft określa limit egzekwowany przez swoją politykę współbieżności jako nigdy w pełni dokładny i niższy, gdy w regionie działa kilka jednostek pojemności, ani łańcucha awaryjnego, ponieważ API przekazuje do jednego backendu, a własny mechanizm awaryjny Azure, grupy priorytetów puli backendów, odsuwa kolejne żądania od backendu, którego wyłącznik obwodu zadziałał, zamiast przesyłać nieudane żądanie do innego modelu. Jej realizacja `core/audit-logging` zatrzymuje każde dołączenie, wskazując, co jest poza jej zasięgiem: sam log, który włącza ustawienie diagnostyczne na instancji; koszt żądania, gdy `require_cost` jest włączone, ponieważ log żądań do modeli w Azure zapisuje liczby tokenów i model, ale żadnej ceny; oraz okres przechowywania, gdy podano `retention_days`, ponieważ wiersz trwa tak długo, jak przechowuje go obszar roboczy Log Analytics, do którego trafia. To, czy polityki są stosowane i egzekwowane tak, jak dokumentuje Microsoft, nie jest obserwowane przez żaden build."
   },
   "2859b355626cfb1d": {
     "at": "2026-10-22T11:59:38.351715+00:00",
@@ -35720,6 +35829,17 @@
     "status": "machine",
     "text": "`release-terraform-aws-backup.yaml` jest natomiast kompilowany z encji Manifest wiążącej `terraform/backup-aws-backup`. Ta realizacja zapisuje własny moduł dołączenia obok modułu bazy danych, zawierający magazyn kopii zapasowych (vault), plan i wybór wskazujący instancję:"
   },
+  "2d9d6b14e83024dc": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "e029705900e6b79d",
+      "reviewed": false
+    },
+    "srcHash": "2d9d6b14e83024dc",
+    "status": "machine",
+    "text": "ponad 25 kontenerów współdzielących przepustowość, klucz partycji złożony z więcej niż trzech ścieżek; dołączenie `core/backup` bez powiązanego FeatureRecipe albo powiązane z `arm/backup-native` pod nazwą inną niż `backup`"
+  },
   "2d9f321d37354e47": {
     "at": "2026-11-27T11:10:44.480Z",
     "job": "session-0005-20261127111044",
@@ -39074,6 +39194,13 @@
     "srcHash": "31ddf87a3c6b3d4f",
     "status": "machine",
     "text": "**Powtarzalne obrazy.** Zarówno brama, jak i backend przypinają jawne tagi\n  obrazów, więc wyrenderowane manifesty odwołują się do stabilnych obrazów."
+  },
+  "31e129f61ffa0f08": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "31e129f61ffa0f08",
+    "status": "machine",
+    "text": "`infra.published_port`, dostarczana wartość, którą jej producent deklaruje jako wrażliwą, hasło rejestru zapisane jako tekst; dołączenie `core/public-ingress` ustawiające `infra.host` bez certyfikatu środowiska, certyfikat bez `infra.host` lub bez dołączenia, drugie dołączenie `core/public-ingress`, `values.path` na nim inny niż `/`"
   },
   "31e18351ef1c9248": {
     "at": "2026-11-26T02:29:28.322Z",
@@ -43594,6 +43721,17 @@
     "status": "machine",
     "text": "`aggrega validate` bez argumentu wczytuje każdą encję katalogu z skonfigurowanych katalogów i sprawdza ją od początku do końca:"
   },
+  "37f21187ee393560": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "ec199bf4ecdcc517",
+      "reviewed": false
+    },
+    "srcHash": "37f21187ee393560",
+    "status": "machine",
+    "text": "hasło administratora z czegokolwiek innego niż sekret Key Vault, ustawienie obliczeń; dołączenie `core/backup` bez powiązanego FeatureRecipe albo powiązane z `arm/backup-native` pod nazwą inną niż `backup`"
+  },
   "37f3550789d1035f": {
     "at": "2026-10-22T11:59:38.351715+00:00",
     "job": "msgbatch_01JciMUysQvZRBY7XtfGAzJm",
@@ -43692,6 +43830,13 @@
     "srcHash": "3817bacb478dd6ac",
     "status": "machine",
     "text": "Poniższe umowy społeczne (Social Contracts) są obecnie egzekwowane konwencją. Każdy wpis wskazuje dyscyplinę, miejsce, w którym konwencja jest udokumentowana, oraz skutki jej naruszenia."
+  },
+  "38187ef3be80f02b": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "38187ef3be80f02b",
+    "status": "machine",
+    "text": "A field that does not accept `$import:` is written as one (Pole, które nie przyjmuje $import:, jest zapisane jako import)"
   },
   "381a23296bc5ce9f": {
     "at": "2026-11-12T08:45:17.034Z",
@@ -43849,6 +43994,17 @@
     "srcHash": "384df8e0b397465c",
     "status": "machine",
     "text": "**Pełny kontekst szablonu** + `.attachment_name`, `.inject` (własne wpisy `inject:` dołączenia, jeśli dołączenie zawiera blok `inject:`), `.context.render_facts` — to, co dostawca hosta zgłosił o renderowaniu hosta — oraz `.context.used_by` — komponenty korzystające z hosta, każdy z własnymi faktami renderowania, jeśli encja FeatureRecipe ustawia `readsCallerRenderFacts: true`. Każde połączenie w `.context.uses` niesie fakty renderowania swojego celu, w `.render_facts`, jeśli encja FeatureRecipe ustawia `readsTargetRenderFacts: true`. `.context.instance_id` i `.context.rendered_name` to tożsamość komponentu hosta i nazwa, którą zgłasza dla niego własny dostawca hosta — ta sama wartość, którą odczytuje encja Recipe hosta, również w `locals:` i `provides:` encji FeatureRecipe — a odwołanie do `.context.rendered_name` zapisane bezpośrednio przerywa kompilację na hoście, którego dostawca nie zgłasza takiej nazwy."
+  },
+  "385211b6ed71895b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "641233880024a782",
+      "reviewed": false
+    },
+    "srcHash": "385211b6ed71895b",
+    "status": "machine",
+    "text": "Każdy Recipe `arm` z tabeli, który wskazuje moduł, opakowuje jeden z modułów Azure Verified Modules firmy Microsoft przy przypiętej wersji, każdy pobrany przy digeście lub commicie zapisanym w `entity.lock`, a każdy wiąże `enableTelemetry: false`. Recipe, który tworzy własny szablon, sam zapisuje zasoby, taki, który wskazuje fragment, nie deklaruje żadnego zasobu, a FeatureRecipe nic nie renderuje albo zapisuje do szablonu Recipe, do którego jest dołączony. Recipe, który odczytuje `infra.overrides` z Release, bierze z niego własne zasoby operatora, a każdy Recipe zatrzymuje się, wskazując po nazwie wartość, której nie może zrealizować. Tabela nazywa każdy Recipe i kilka FeatureRecipes; [witryna katalogu](https://aggrega.ai/catalog) wymienia każdy FeatureRecipe `arm`, filtrowany według celu, dla którego buduje."
   },
   "3853ba8cc18e1f94": {
     "at": "2026-10-22T23:26:42.562574+00:00",
@@ -47805,6 +47961,13 @@
     "srcHash": "3d5e30d949718b56",
     "status": "machine",
     "text": "Zespół rzadko zaczyna od pustej strony. Jego architektura agentów często już istnieje gdzie indziej — jako przepływ Langflow lub Flowise, workflow n8n, aplikacja Dify, serwery MCP skonfigurowane w kliencie, aplikacja Compose czy agenci zadeklarowani w konfiguracji frameworka. **Gniazdo importera** zamienia takie obce źródło w gotowy punkt wyjścia do tworzenia w Aggrega: odczytuje źródło i generuje pierwsze wersje robocze encji `Aggregate` i `Component`, a z konfiguracji MCP, aplikacji Compose lub zadeklarowanej konfiguracji frameworka także roboczą encję `Release`, do przejrzenia i dokończenia przez autora, dzięki czemu zespół przenosi do Aggrega to, co już ma, zamiast tworzyć to ponownie ręcznie. Importer może tworzyć szkice encji katalogu — Components i Recipes — tak samo jak plików encji Aggregate, a host zapisuje, chroni i rejestruje każdy szkicowany plik jednakowo, niezależnie od jego rodzaju. Importer odwzorowuje *znaczenie* — odczytuje, czym jest węzeł źródła, i proponuje encję Aggrega, która go reprezentuje, albo pozostawia go w przepływie przenoszonym przez wygenerowaną platformę; kompilator przekazuje emitowane encje w sposób nieprzejrzysty, tak samo jak pozostaje agnostyczny wobec tego, co produkuje dowolna wtyczka."
+  },
+  "3d604c5abbc1d92a": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "3d604c5abbc1d92a",
+    "status": "machine",
+    "text": "Ta sama kontrola odrzuca dokument, który schemat akceptuje, z tym samym kodem: klucz `$import` zapisany w mapie, której pole nie akceptuje `$import:` — na przykład `assertions:`, `provides:` lub `locals:` — i który w przeciwnym razie zostałby odczytany jako wpis o nazwie `$import`. [`aggrega validate`](../cli/aggrega-validate.md) oznacza to odrzucenie etykietą `shape`, a nie `schema`; [A field that does not accept `$import:` is written as one (Pole, które nie akceptuje importu, jest zapisane jako import)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) wymienia te pola."
   },
   "3d629eb242522102": {
     "at": "2026-10-22T09:04:02.847762+00:00",
@@ -51861,6 +52024,13 @@
     "srcHash": "42c31382843ba009",
     "status": "machine",
     "text": "Odmowa następuje podczas odczytu dokumentu, zanim cokolwiek zostanie pobrane: odrzuca go sprawdzenie samej encji Recipe, a także każda encja Release, która do niej dociera. Niczego nie próbowano, ponieważ nic nie mogło tego spróbować — to odróżnia go od pozyskiwania, które zostało uruchomione i się nie powiodło."
+  },
+  "42c40e9103964cbb": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "42c40e9103964cbb",
+    "status": "machine",
+    "text": "document envelope validation failed (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it (walidacja envelope dokumentu nie powiodła się: pole nie przyjmuje $import:, więc jest to odczytywane jako wpis o nazwie „$import” i niczego nie importuje; zapisz wpisy pola w samym dokumencie, każdy pod własną nazwą; $import: zastępuje całą zawartość pola tylko tam, gdzie to pole je przyjmuje)"
   },
   "42c78b70901d5f89": {
     "at": "2026-10-29T22:01:23.699Z",
@@ -56778,6 +56948,17 @@
     "srcHash": "48a65ab15abd59c0",
     "status": "machine",
     "text": "Jeden efekt, który krok potoku feature-recipe-pipeline wytwarza poza poprawianiem istniejącego dokumentu. Kind to emit_crd lub emit_file; schemat pozostawia go otwartym ciągiem znaków, aby można było dodać nowy rodzaj bez naruszenia ABI, a przy każdym innym rodzaju kompilacja zostaje zatrzymana. Gdy kind to emit_crd, crd przenosi dokument CRD, a file jest pomijane; gdy kind to emit_file, file przenosi plik do zapisania, a crd jest pomijane."
+  },
+  "48ad9b69d8469dfa": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "f171cf9f241e8ce0",
+      "reviewed": false
+    },
+    "srcHash": "48ad9b69d8469dfa",
+    "status": "machine",
+    "text": "Katalog biblioteki standardowej nie zawiera encji FeatureRecipe dla `core/backup` na tym celu. Każda z nich wiąże się z innym celem, więc przypięta tutaj jest renderowana jako osobne wyjście obok pliku Compose, dla celu, na który ta encja Release nie wdraża. Dalsze możliwości to usunięcie dołączenia z encji Release i wdrożenie tam bazy danych bez kopii zapasowej albo wdrożenie jej przez encję Manifest dla celu, który ma produkt do kopii zapasowych, tak jak robią to pozostałe encje Releases z tego przykładu."
   },
   "48ae1022ec85ffec": {
     "at": "2026-10-22T13:38:02.118076+00:00",
@@ -81097,6 +81278,17 @@
     "status": "machine",
     "text": "Używaj wyłącznie narzędzi Aggrega i nie twórz samodzielnie żadnego folderu. Jeśli folder obszaru roboczego nie zawiera jeszcze folderu `mcp-address-from-secret`, wywołaj raz narzędzie `scaffold` z `example` ustawionym na `mcp-address-from-secret` i bez `dir`: zapisuje ono przykład w nowym folderze `mcp-address-from-secret`. Następnie wywołaj narzędzie `build` raz dla każdego pliku Release, w tej kolejności — `release-helm.yaml` i `release-compose.yaml` — za każdym razem z `workspace_root` ustawionym na `mcp-address-from-secret`, `release` ustawionym na ten plik, `auto_pull` ustawionym na true i `write` ustawionym na true. Podaj, które pliki zapisała każda kompilacja; znajdują się w `mcp-address-from-secret/dist/`."
   },
+  "6814060e850a7c62": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "270cc698e321ba4b",
+      "reviewed": false
+    },
+    "srcHash": "6814060e850a7c62",
+    "status": "machine",
+    "text": "W deklaracji samego parametru ta sama nazwa jest odrzucana o krok wcześniej, przez schemat encji Aggregate, którego `format` dopuszcza tylko obsługiwane nazwy. To odrzucenie oznacza, że dokument nie spełnia schematu swojego rodzaju, co kontrola envelope dokumentu zgłasza jako inny warunek, z własnym krótkim kodem `E0215`, a `aggrega pull` i `aggrega validate --release` wymieniają go po zgłoszeniu odwołania `aggregate:` w encji Release jako nierozwiązywalnego (`E0170`), ponieważ encja Aggregate zawierająca tę nazwę się nie załadowała:"
+  },
   "6819467b610ddd71": {
     "at": "2026-10-22T23:53:40.461542+00:00",
     "job": "msgbatch_01TAz2r7XL5YU3Y3vJEvBndz",
@@ -82695,6 +82887,13 @@
     "srcHash": "6a0d25726bbab147",
     "status": "machine",
     "text": "W encji Release, `release.yaml`, granica, w której ląduje komponent, oraz filar `infra`, którego wymaga encja Recipe, czyli umiejscowienie:"
+  },
+  "6a1201f81ec026a7": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "6a1201f81ec026a7",
+    "status": "machine",
+    "text": "**Jak naprawić:** zapisz wpisy w samym dokumencie, każdy pod własną nazwą. Żadna biblioteka nie przechowuje assertions, provides ani locals, więc te mapy zapisuje się tam, gdzie są używane. Reguła, która ma obowiązywać niezależnie od tego, jaka encja Recipe wiąże encję Component, należy do własnych `assertions:` tej encji Component, względem których sprawdzane jest każde powiązanie."
   },
   "6a147a99a46b7c02": {
     "at": "2026-10-22T23:16:14.159554+00:00",
@@ -90950,6 +91149,17 @@
     "srcHash": "745c27bc8ce088da",
     "status": "machine",
     "text": "Subskrypcja Azure, do której wdrażany jest szablon granicy. Referencja przekraczająca granicę odczytuje ją, aby zbudować identyfikator zasobu wdrożenia producenta, a granica wdrażana w zakresie grupy zarządzania wdraża do niej swoją zawartość subskrypcji i grupy zasobów."
+  },
+  "745f1958dc2e89c5": {
+    "at": "2026-11-28T23:47:43.245Z",
+    "job": "session-0005-20261128234743",
+    "revision": {
+      "from": "38561306a0c6e947",
+      "reviewed": false
+    },
+    "srcHash": "745f1958dc2e89c5",
+    "status": "machine",
+    "text": "**Co odczytuje import katalogu.** Źródłem może być katalog, a o tym, co zostanie odczytane, decydują zadeklarowane wzorce plików importera: host odczytuje dokładnie te pliki katalogu, na dowolnej głębokości, które wybiera jeden ze wzorców `files` sygnatur importera — każdy dopasowywany do końca ścieżki pliku w katalogu, rozdzielanej ukośnikami — i przekazuje je jako `sources` w kolejności nazw, z pustym `bytes` i własną nazwą katalogu jako `name`. Żaden inny plik katalogu nie jest otwierany. Folder, do którego build obszaru roboczego zapisuje wyrenderowane pliki — `dist/` pod katalogiem głównym obszaru roboczego — nie jest odczytywany jako część zawierającego go katalogu, podobnie jak foldery katalogów (catalog) obszaru roboczego — te, które wskazują jego stosy wyszukiwania katalogu (catalog), jego własny i każdego Release — oraz jego pamięć podręczna treści, folder `artifact_cache_dir`, w którym są rozmieszczone pobrane encje, migawki katalogów (catalog) i przypięte źródła modułów wyodrębniane przez build: żaden z ich plików nie jest przekazywany ani rozpoznawany, a dowiązanie prowadzące do któregokolwiek z nich jest pomijane, więc katalog, który został zbudowany lub sąsiaduje z katalogiem (catalog), jest odczytywany jako projekt, który zawiera, natomiast katalog będący jednym z tych folderów lub leżący w którymś z nich jest odczytywany tak, jak go wskazano. Sygnatura bez wzorców `files` nie wybiera żadnego pliku katalogu, więc importer, który nie deklaruje żadnego wzorca, odczytuje jeden plik i odrzuca katalog; odrzucany jest też katalog, w którym nie ma pliku wybieranego przez wzorce. Import nie wychodzi poza katalog: dowiązanie wśród plików, które miałyby zostać odczytane, lub dowiązanie do katalogu, prowadzące poza katalog, jest odrzucane, zanim cokolwiek zostanie odczytane, do dowiązania do katalogu nigdy się nie wchodzi, a dowiązanie do pliku niewybieranego przez żaden wzorzec jest pomijane bez odczytu. Rozpoznawanie formatu katalogu podlega tej samej zasadzie — każda sygnatura jest sprawdzana względem plików wybieranych przez jej wzorce, w kolejności nazw, każdy plik jest odczytywany i parsowany najwyżej raz na składnię, a sygnatura bez wzorców nie dotyczy żadnego z nich. Host niczego nie ogranicza: katalog zbyt duży dla importera odrzucają własne limity środowiska wykonawczego importera. Żaden z importerów kompilatora Langflow, Flowise, n8n, Dify i Agent Framework nie deklaruje wzorców `files`, więc każdy odczytuje jeden plik; jego importer MCP deklaruje nazwy czterech konfiguracji klientów, więc odczytuje każdą z nich, która znajduje się w katalogu, jego importer Compose deklaruje osiem nazw plików Compose, więc otrzymuje każdy plik Compose z katalogu i scala te, które odczytałby Compose; jego importer CrewAI deklaruje sześć nazw, pod którymi zapisywane są deklaracje projektu CrewAI, więc otrzymuje deklaracje projektu, a nic z jego programu; jego importer LangGraph deklaruje `langgraph.json`, więc otrzymuje konfigurację aplikacji, a nic z jej kodu ani plików środowiskowych — plik środowiskowy trafia do niego tylko przez `with.sources` jego dołączenia; jego importer Google ADK deklaruje `root_agent.yaml`, więc otrzymuje konfigurację głównego agenta aplikacji, a nic z jej kodu ani pliku środowiskowego — konfiguracje wskazywane przez jej podagentów trafiają do niego tylko przez `with.sources` jego dołączenia; a jego importer Terraform deklaruje nazwy plików konfiguracji, więc otrzymuje te pliki katalogu na dowolnej głębokości i żadnych innych, a pozostałe pliki pod katalogiem `.terraform/` nigdy nie są otwierane."
   },
   "745f43a8a57e013c": {
     "at": "2026-10-22T21:48:24.698354+00:00",
@@ -106678,6 +106888,13 @@
     "status": "machine",
     "text": "Oprócz odczytywanej konfiguracji, obok modułu głównego:"
   },
+  "88dc495b90ba5538": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "88dc495b90ba5538",
+    "status": "machine",
+    "text": "Schemat danego rodzaju dopuszcza taką mapę, ponieważ są to otwarte mapy nazw, więc odrzucenie następuje po tym, jak schemat zaakceptował dokument, w ramach tej samej kontroli envelope dokumentu, pod kodem `E0215`; [`aggrega validate`](../cli/aggrega-validate.md) uruchomione na encji oznacza je jako `shape`, a nie `schema`. Zapisanie pojedynczego wpisu jako importu — `assertions: {guard: {$import: …}}` — odrzuca sam schemat, pod tym samym kodem, ponieważ wartość wpisu jest tekstem."
+  },
   "88e030e774315cce": {
     "at": "2026-10-22T23:34:48.466793+00:00",
     "job": "msgbatch_012aTHHfasvCmeZDPUMZda5D",
@@ -109659,6 +109876,17 @@
     "srcHash": "8cad9abbc424e708",
     "status": "machine",
     "text": "**Ostrzeżenie jest oczekiwane w trakcie programowania i nie zniknie.** Mówi ono,\nże gość został uruchomiony bez zapisanego skrótu treści, z którym można by go porównać, co jest\nprawdą w przypadku gościa zbudowanego przed chwilą: nic go nie opublikowało, więc\nnie ma zapisanego skrótu. Mówi też, dlaczego ponowne rozwiązanie encji Release\nniczego by nie zmieniło — gość wczytywany obok swojej encji w katalogu jest wczytywany\nod nowa przez każdą kompilację, a pobranie zapisuje skrót tylko dla wtyczki zarządczej\npodłączonej w roli transformacji, którą ten gość nie jest — oraz co by to zmieniło: opublikowanie\nwtyczki i odwołanie się do opublikowanej encji. Ostrzeżenie należy rozumieć jako poprawną\nodmowę kompilacji przypisania sobie weryfikacji, której nie przeprowadziła, i spodziewać się go\ntak długo, jak gość jest lokalny."
+  },
+  "8cae62c6df42eaa0": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "855514d6130a37f3",
+      "reviewed": false
+    },
+    "srcHash": "8cae62c6df42eaa0",
+    "status": "machine",
+    "text": "**Wysłany katalog jest wczytywany do plików wskazanych przez jego importer, a katalog, którego nie da się odczytać, jest błędem.** Gdy `source` wskazuje katalog, importer otrzymuje te jego pliki, które wybierają wzorce plików deklarowane przez jego sygnatury, z pominięciem folderu wyników budowania obszaru roboczego `dist/`, folderów katalogu i pamięci podręcznej treści, każdy nazwany ścieżką wewnątrz katalogu, w kolejności posortowanej, obok plików, które jego wpis `plugins.importer` wymienia pod `with.sources`. Importer niedeklarujący wzorców plików, katalog bez plików przez nie wybieranych, plik katalogu i plik z `with.sources` o tej samej nazwie oraz dowiązanie wśród plików czytanych przez import lub dowiązanie do katalogu, które wyprowadza poza katalog — każdy z tych przypadków zwraca błąd z kodem warunku i niczego nie zapisuje."
   },
   "8cb0b6516f8bff70": {
     "at": "2026-10-22T04:21:58.340Z",
@@ -116201,6 +116429,13 @@
     "srcHash": "951f0b06c2c1e144",
     "status": "machine",
     "text": "**Zarezerwowane przestrzenie nazw.** Przestrzenie nazw `aggrega.ai/` i `app.kubernetes.io/` są zarezerwowane dla natywnych informacji o pochodzeniu platformy. Encja Recipe deklarująca klucz `outputLabels` z którymkolwiek z tych prefiksów jest odrzucana przy wczytywaniu z czytelnym błędem katalogu wskazującym błędny klucz. Każdy inny klucz jest akceptowany. Poza tym rdzeń nie kontroluje klucza ani wartości — za klucz lub wartość nieprawidłowe dla powierzchni etykiet docelowego silnika odpowiada autor, a odrzuca je środowisko uruchomieniowe w dalszej części łańcucha; poza regułą zarezerwowanych przestrzeni nazw kompilator nie ingeruje."
+  },
+  "952390f0dce3ec9c": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "952390f0dce3ec9c",
+    "status": "machine",
+    "text": "Emitowany komunikat, wskazujący pole oraz wiersz i kolumnę klucza `$import`:"
   },
   "9527fe555daabe83": {
     "at": "2026-10-22T23:44:18.033086+00:00",
@@ -123523,6 +123758,17 @@
     "status": "machine",
     "text": "Bez `sources` każdy węzeł otrzymuje `default`."
   },
+  "9e892d6b6c70acfd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "451d1cbd6e65865b",
+      "reviewed": false
+    },
+    "srcHash": "9e892d6b6c70acfd",
+    "status": "machine",
+    "text": "Tworzy jedną aplikację App Service uruchamiającą obraz z Release jako niestandardowy kontener Linux w planie App Service operatora, z wyłączonym publicznym dostępem sieciowym, chyba że dołączono `core/public-ingress`"
+  },
   "9e8c63d78c40005e": {
     "at": "2026-10-30T00:21:58.288Z",
     "job": "session-0037-20261030002158",
@@ -127719,6 +127965,17 @@
     "srcHash": "a3a3a2baebb306dd",
     "status": "machine",
     "text": "Odmowa przy sprawdzaniu encji względem konwencji publikowania, a nie przy kompilacji. Prefiks `aggrega.ai/`, a poza encją Feature także `feature.aggrega.ai/`, należą do platformy: klucz zapisany pod jednym z nich niesie znaczenie nadawane przez platformę, więc własna encja, która tam zapisuje, rości sobie prawo do przestrzeni nazw, która do niej nie należy."
+  },
+  "a3a4c7951e5e6ab4": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a19612bf35695ace",
+      "reviewed": false
+    },
+    "srcHash": "a3a4c7951e5e6ab4",
+    "status": "machine",
+    "text": "YAML anchor aliased inside its own content (Kotwica YAML użyta jako alias we własnej treści); A field that does not accept `$import:` is written as one (Pole, które nie przyjmuje $import:, jest zapisane jako import); Divergent Release (extends + aggregate pointer) (Rozbieżna encja Release – extends + wskaźnik aggregate)"
   },
   "a3a6a6e374228abe": {
     "at": "2026-10-22T10:02:42.507672+00:00",
@@ -146767,6 +147024,17 @@
     "status": "machine",
     "text": "Pierwsza wartość w cudzysłowie to nazwa, pod którą zapisano dołączenie; tego dotyczy zdanie otwierające ostrzeżenie. Dwie kolejne poprzedzają słowa, które mówią, czym są: typ Component, na którym znajduje się dołączenie, oraz zadeklarowany slot, od którego dzieli je jedna edycja."
   },
+  "bb38a7869bd1dcaa": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "b359c4687520e328",
+      "reviewed": false
+    },
+    "srcHash": "bb38a7869bd1dcaa",
+    "status": "machine",
+    "text": "Importer nadaje każdemu zasobowi jedną klasę, tak jak wymienia je [Klasy](#classes) dla importera ARM: złożony do instancji innego, substrat, nieprzenoszony, zmapowany, utworzony jako szkic lub wstrzymany. Typ zasobu, który importer pozostawia operatorowi i dla którego w związku z tym nie tworzy niczego pod `substrate-left-to-operator`, to sieć, w której działają komponenty (`AWS::EC2::*` z wyjątkiem instancji i szablonu uruchamiania, które są hostami), tożsamość i dostęp (`AWS::IAM::*`), hosty i ich grupy, klastry i obrazy (`AWS::EC2::Instance`, `AWS::AutoScaling::*`, `AWS::EKS::*`, `AWS::ImageBuilder::*`), klaster Amazon ECS, w którym działa usługa, grupy logów, grupy podsieci bazy danych i pamięci podręcznej, load balancer i jego listenery, skalowanie usługi, uprawnienia wywołania funkcji oraz strefa hostowana, w której zapisywany jest rekord. Grupa docelowa, reguła listenera i alarm nie są przenoszone. Encje FeatureRecipes `public-ingress-ecs` z hubu, w CloudFormation i Terraform, realizują `core/public-ingress` dla Amazon ECS na podstawie dołączenia, a import nie tworzy jako szkicu żadnego takiego dołączenia z grupy docelowej ani z reguły listenera; żadna encja Feature nie realizuje alarmu, który import mógłby zmapować. Grupa docelowa, którą odczytuje usługa, jest zgłaszana za pomocą `value-not-carried`. Parametr Systems Manager, grupa parametrów RDS i REST API są tworzone jako szkice na podstawie szablonu, choć katalog zawiera przy każdym z nich zbliżoną encję Recipe, ponieważ żadna encja Recipe nie realizuje tego, co zapisuje szablon."
+  },
   "bb38c9617b33b9c6": {
     "at": "2026-10-22T23:16:14.159554+00:00",
     "job": "msgbatch_01KLr16G9MNxkfeMa3YGcHeY",
@@ -146899,6 +147167,17 @@
     "srcHash": "bb650e6ee5ae28d5",
     "status": "machine",
     "text": "Strona dewelopera dostarcza `values`, a strona operatora dostarcza `infra`, więc obie nigdy nie spierają się o to samo pole. Encja Feature poświadczenia przyjmująca lokalizator z dowolnej strony deklaruje go jako dwa pola, po jednym na filar, a jej własna asercja odrzuca załącznik niosący oba, więc i tam pierwszeństwo nie ma remisu do rozstrzygnięcia. Pierwszeństwo dotyczy wyłącznie wartości pól; nie zmienia kolejności ewaluacji, która podąża za sekwencją kaskady opisaną w [10-compilation-pipeline.md](10-compilation-pipeline.md)."
+  },
+  "bb69c5799e7a983b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "6d6023324f66eba7",
+      "reviewed": false
+    },
+    "srcHash": "bb69c5799e7a983b",
+    "status": "machine",
+    "text": "Tworzy API, jego operację chat completions, jego backend i jego politykę w już istniejącej instancji API Management; nie tworzy instancji. Recipe deklaruje lokalne `native_policy`, a FeatureRecipes `arm` dołączone do bramy zapisują swoje kontrole w tej jednej polityce; `core/audit-logging` jest powiązane z FeatureRecipe, który zatrzymuje się, wskazując, dlaczego brama nie może go utrzymać"
   },
   "bb6a616f20341e2a": {
     "at": "2026-11-02T15:04:50.607Z",
@@ -164355,6 +164634,13 @@
     "status": "machine",
     "text": "`LogoutParams`"
   },
+  "d10b46feccf7066f": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "d10b46feccf7066f",
+    "status": "machine",
+    "text": "Pierwsza to załącznik `core/referenced-secret` na komponencie, powiązany z `arm/key-vault-secret`. Staje się kolejną zmienną kontenera, nazwaną przez `values.key` załącznika, która odczytuje przez `secretRef` sekret aplikacji zawierający odwołanie do Key Vault do sekretu wskazanego przez `origin`, zapisane tak jak dla wpisu `infra.overrides.secrets` poniżej. Container Apps odczytuje go przy użyciu tożsamości przypisanej przez użytkownika, którą jako pierwszą wskazuje `infra.overrides.identity_ids`; musi ona móc odczytać sekret, więc kompilacja zatrzymuje się, dopóki `infra.overrides.identity_ids` nie jest ustawione. `arm/server-container-apps` 1.2.0 odczytuje załącznik; opublikowane wersje `arm/server-container-apps` 1.1.0, `arm/worker-container-apps` 1.1.0 i `arm/task-container-apps` 1.0.0 odczytują go od następnego pull encji Release. Załącznik `core/referenced-secret-set` zatrzymuje kompilację, ponieważ sekret Key Vault zawiera jedną wartość."
+  },
   "d10e419b3b5421b3": {
     "at": "2026-10-22T22:51:15.481474+00:00",
     "job": "msgbatch_01RMZgtQpp1YGjgFqybBRdBA",
@@ -165825,6 +166111,17 @@
     "srcHash": "d2be15d00ba9b393",
     "status": "machine",
     "text": "**Poziom 1 — minimalna użyteczna powierzchnia**"
+  },
+  "d2c2a645c8d669f5": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "5f028926ef1a7828",
+      "reviewed": false
+    },
+    "srcHash": "d2c2a645c8d669f5",
+    "status": "machine",
+    "text": "**`arm` — dostępny w zakresie grupy zasobów, subskrypcji i grupy zarządzania.** Tryb źródłowy (skompilowany szablon ARM, opakowany jako zagnieżdżone wdrożenie) oraz artefakty (fragmenty szablonu) są dostarczane oba; każdy komponent renderowany do jednego katalogu wyjściowego jest składany w jeden `arm-template.json`. Syntetyzowany rodzaj wejściowy nie ma zastosowania do tego providera. Recipes i FeatureRecipes `arm` z katalogu wdrażają zarządzane bazy danych, pamięci podręczne, usługi AI, API Management oraz zasoby obliczeniowe Container Apps i App Service platformy Azure i realizują Features, które się do nich dołączają; [witryna katalogu](https://aggrega.ai/catalog) wymienia je według celu. Zob. [arm → Recipes `arm` w katalogu](providers/arm.md#the-arm-recipes-in-the-catalog). Krawędź `uses` między dwiema granicami `arm` łączy oba szablony, a każdy z nich jest wdrażany jako własne wdrożenie; zob. [arm → Łączenie między wdrożeniami](providers/arm.md#linking-across-deployments). Granica z adnotacją `aggrega.ai/azure-deployment-scope: subscription` wdraża swój szablon w zakresie subskrypcji, a zawartość grupy zasobów — w jednym zagnieżdżonym wdrożeniu; zob. [arm → Wdrażanie w zakresie subskrypcji](providers/arm.md#deploying-at-subscription-scope). Granica z adnotacją `aggrega.ai/azure-deployment-scope: managementGroup` wdraża swój szablon w zakresie grupy zarządzania, a zawartość subskrypcji i grupy zasobów — w dwóch zagnieżdżonych wdrożeniach; zob. [arm → Wdrażanie w zakresie grupy zarządzania](providers/arm.md#deploying-at-management-group-scope). Łącze sięga do producenta wdrożonego w zakresie grupy zasobów, subskrypcji lub grupy zarządzania; zob. [arm → Łączenie między wdrożeniami](providers/arm.md#linking-across-deployments)."
   },
   "d2c4cd6570a62d71": {
     "at": "2026-10-22T23:44:16.479857+00:00",
@@ -171507,6 +171804,17 @@
     "srcHash": "da4d1b0eb013914f",
     "status": "machine",
     "text": "Ograniczenie głębokości do dziesięciu zabezpiecza przed łańcuchem, którego nie wykrywa wykrywanie powtórzeń: takim, który na każdym poziomie przedstawia nową tożsamość, jak moduł ponownie publikowany pod nową wersją na każdym kroku. Ograniczenie jest takie samo jak stosowane przez budowniczego grafu, więc kompozycja, którą da się przypiąć, da się też zbudować."
+  },
+  "da4e91a65b6d960c": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "5f951d74b3e9f2e2",
+      "reviewed": false
+    },
+    "srcHash": "da4e91a65b6d960c",
+    "status": "machine",
+    "text": "`infra.replicas` powyżej 1, nazwa, którą App Service ustawia, rezerwuje lub której nie przyjmuje, klucz `infra.overrides`, którego nie odczytuje; `core/public-ingress` bez certyfikatu, który wskazuje `infra.overrides`"
   },
   "da53b50d2930d84b": {
     "at": "2026-11-28T20:37:22.155Z",
@@ -177708,6 +178016,17 @@
     "status": "machine",
     "text": "Środowisko, `development`, to wartość domyślna, którą zapisuje import, ponieważ żaden agent deklaratywny nie wskazuje środowiska; należy ją zmienić, jeśli encja Release wdraża gdzie indziej. Obraz to odpowiedź, którą import odczytał z `import-answers.yaml`. Agent jest publikowany na adresie pętli zwrotnej maszyny, na porcie 8000, z przekierowaniem do portu, na którym nasłuchuje jego program, `infra.port`, domyślnie 8000. Klucz to odwołanie do zmiennej `${OPENAI_API_KEY}`, nazwane od zmiennej odczytywanej przez agenta deklaratywnego, nigdy wartość. Adres serwera MCP jest zapisany tak, jak określa go agent deklaratywny, do przeglądu, i nie jest ustawiany nigdzie indziej: Agent Framework przekazuje go dostawcy w swoim żądaniu do modelu."
   },
+  "e151ab3fe81bc1f1": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "a77bf082195836d9",
+      "reviewed": false
+    },
+    "srcHash": "e151ab3fe81bc1f1",
+    "status": "machine",
+    "text": "brak `infra.overrides.delegated_subnet_id`, hasło administratora z czegokolwiek innego niż sekret Key Vault; dołączenie `core/backup` bez powiązanego FeatureRecipe albo powiązane z `arm/backup-native` pod nazwą inną niż `backup`"
+  },
   "e152feadfb3f25e3": {
     "at": "2026-10-22T09:15:22.065068+00:00",
     "job": "msgbatch_01PZRcL3mvRgpjTW4rDpG9ri",
@@ -182863,6 +183182,17 @@
     "srcHash": "e80be4967dcfe2cc",
     "status": "machine",
     "text": "**RFC 6901 jest bazową gramatyką ścieżek dla każdej powierzchni ścieżek dokumentu w Aggrega.** Kontrakt pluginów Wasm konsumuje łatki RFC 6901 (zgodnie z wyjściem JSONPatch roli `label-transform` w [`plugins/plugin-contract.md`](plugins/plugin-contract.md)); inwentarz ciągów formatujących gramatyki URI wymienia RFC 6901 obok składni szablonów Go i funkcji pomocniczych Sprig (zgodnie z [`vocabulary/uri-grammar.md`](vocabulary/uri-grammar.md), „Format-string inventory”); eksporty `.locals` poszczególnych encji Recipe używają RFC 6901 do wskazywania pozycji w syntetyzowanych obiektach Workload, które pluginy Wasm Injector otrzymują w potoku pluginów przez ładunek `with` swojego kroku. Jedna gramatyka, wiele konsumujących ją powierzchni."
+  },
+  "e812d31fc351e41e": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "139c4fc6ef12eaac",
+      "reviewed": false
+    },
+    "srcHash": "e812d31fc351e41e",
+    "status": "machine",
+    "text": "rozmiar magazynu, którego warstwa SKU nie przyjmuje, login administratora, który usługa zachowuje dla własnego podmiotu zabezpieczeń; dołączenie `core/backup` bez powiązanego FeatureRecipe albo powiązane z `arm/backup-native` pod nazwą inną niż `backup`"
   },
   "e81350e5e2e37210": {
     "at": "2026-10-29T23:14:13.329Z",
@@ -199746,6 +200076,17 @@
     "srcHash": "fcf4b1a7548cea99",
     "status": "machine",
     "text": "Granica"
+  },
+  "fcf5fc5398ef13c8": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a016b657baa7a033",
+      "reviewed": false
+    },
+    "srcHash": "fcf5fc5398ef13c8",
+    "status": "machine",
+    "text": "Obszar roboczy nie wskazuje żadnego folderu katalogu, więc kompilacja ma do przeszukania tylko encje FeatureRecipes przypięte w jej pliku lockfile, a encja Manifest, która nie wiąże żadnej dla `core/backup`, żadnej nie przypina; komunikat to zaznacza, zamiast twierdzić, że hub nie zawiera żadnej. Gdy jako folder katalogu wskazano kopię roboczą katalogu biblioteki standardowej, to samo zatrzymanie informuje, że żadna encja FeatureRecipe w katalogu nie implementuje `core/backup:1.1.0` dla `compose`, i wymienia te, które implementują go dla innych celów, każdą jako `<capability>/<name>:<version>`: realizacje dla `arm`, `cloudformation` i `terraform`, wśród nich `arm/backup-native:1.0.0` i `terraform/backup-azure-backup:1.0.0`. Lista rośnie wraz z realizacjami w katalogu, a [witryna katalogu](https://aggrega.ai/catalog) filtruje encje Recipes według celu, dla którego budują."
   },
   "fcf6c42bbc865c5b": {
     "at": "2026-10-22T12:39:32.286242+00:00",

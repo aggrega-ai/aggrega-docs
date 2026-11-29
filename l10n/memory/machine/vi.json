@@ -459,6 +459,13 @@
     "status": "machine",
     "text": "Một Recipe liên kết một provider được ghim phiên bản — `helm:1.0.0`, hoặc `helm:^1.0.0` — và không phiên bản Plugin kết xuất provider nào thỏa mãn ghim đó. Ghim là một yêu cầu tường minh, nên bản build dừng thay vì bỏ qua nó và kết xuất qua bất kỳ phiên bản nào tình cờ phục vụ provider; âm thầm ghi đè một ghim sẽ tạo ra đầu ra mà chính khai báo của tác giả nói là không nên tồn tại."
   },
+  "007eae12677fa589": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "007eae12677fa589",
+    "status": "machine",
+    "text": "Một FeatureRecipe cho khả năng riêng của một dịch vụ không kết xuất gì và được Recipe mà nó đính kèm vào đọc. Một Recipe khai báo `native_backup` cục bộ cấu hình các bản sao lưu tự động của dịch vụ từ một phần đính kèm `core/backup` tên `backup`, được liên kết với `arm/backup-native`, trong chừng mực dịch vụ có một thiết lập cho từng khóa, và bản build dừng lại trên một host không khai báo thiết lập nào. Thay vào đó, `arm/backup-azure-backup` ghi một chính sách sao lưu và một phiên bản sao lưu vào một vault sao lưu Data Protection đã có do `infra.vault_id` nêu, cho một máy chủ linh hoạt PostgreSQL. `arm/shared-config-app-configuration` ghi các thiết lập mà các thành phần của một ranh giới dùng chung thành một key-value vào một kho App Configuration đã có do `infra.configuration_store_id` nêu. Một Recipe khai báo `native_ingress` cục bộ xuất bản `core/public-ingress` từ phần đính kèm khi nó được liên kết với `arm/public-ingress-native`. [Trang web danh mục](https://aggrega.ai/catalog) liệt kê mọi FeatureRecipe `arm`, được lọc theo mục tiêu mà nó build."
+  },
   "00803539073b675a": {
     "at": "2026-10-23T00:02:43.446982+00:00",
     "job": "msgbatch_013KkBfZb9E8JzDFk2rQG1By",
@@ -1457,6 +1464,13 @@
     "srcHash": "01bfa3192c62c4f2",
     "status": "machine",
     "text": "**Khi thiếu lockfile thì lại bị từ chối.** Khi một trình soạn thảo yêu cầu dịch vụ trình biên dịch cung cấp đồ thị của một Release và workspace hoàn toàn không có lockfile, dịch vụ sẽ dừng và yêu cầu một lockfile thay vì vẽ đồ thị. Một lockfile có tồn tại và chỉ đơn giản là không ghi digest cho một plugin thì thuộc trường hợp ở trên: plugin vẫn chạy, và cảnh báo này là cách bạn biết điều đó. Một đồ thị được vẽ ra là thứ người đọc sau đó dựa vào để suy luận, và một đồ thị được xây từ các byte chưa được xác minh sẽ trông giống hệt một đồ thị đã được kiểm tra. Xem [`aggrega serve`](../cli/aggrega-serve.md)."
+  },
+  "01c479da49b7accc": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "01c479da49b7accc",
+    "status": "machine",
+    "text": "Tuyến thứ hai là `infra.overrides.secrets`, một ánh xạ từ tên của một biến container tới một mục chứa `origin` và `identity`:"
   },
   "01c522618453b861": {
     "at": "2026-10-29T23:52:11.486Z",
@@ -8587,6 +8601,17 @@
     "status": "machine",
     "text": "Cách đích đã chọn được phát ra, tương ứng với chế độ của một thực thể được phát ra: một tham chiếu tới một thực thể hiện có hoặc một phần thân mới được soạn thảo."
   },
+  "0ab7c16cfd058328": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "f81c6ce0e751a734",
+      "reviewed": false
+    },
+    "srcHash": "0ab7c16cfd058328",
+    "status": "machine",
+    "text": "bậc Free, một dung lượng lưu trữ, số shard hoặc tính sẵn sàng cao mà bậc không nhận, một mật khẩu quản trị từ bất cứ thứ gì ngoài secret của Key Vault; một phần đính kèm `core/backup` không có FeatureRecipe nào được liên kết, hoặc được liên kết với `arm/backup-native` dưới một tên khác `backup`"
+  },
   "0abb0cca071ced42": {
     "at": "2026-10-29T18:53:24.886Z",
     "job": "session-0014-20261029185324",
@@ -9080,6 +9105,13 @@
     "srcHash": "0b60a68476121db4",
     "status": "machine",
     "text": "Chỉ sử dụng các công cụ của Aggrega và không tự tạo thư mục nào. Nếu thư mục không gian làm việc chưa chứa thư mục `nats-messaging`, hãy gọi công cụ `draft` một lần với `example` được đặt thành `nats-messaging` và không có `dir`: công cụ này ghi ví dụ vào một thư mục `nats-messaging` mới. Sau đó gọi công cụ `build` một lần cho mỗi Release, theo thứ tự này — `release-compose.yaml`, `release-helm-synth.yaml`, `release-compose-auth.yaml` và `release-helm-synth-auth.yaml` — mỗi lần với `workspace_root` được đặt thành `nats-messaging`, `release` được đặt thành tệp đó, `auto_pull` được đặt thành true và `write` được đặt thành true. Hãy cho tôi biết mỗi bản build đã ghi những tệp nào; chúng nằm trong `nats-messaging/dist/`."
+  },
+  "0b621dd8c1fe6e55": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "0b621dd8c1fe6e55",
+    "status": "machine",
+    "text": "`$import:` chỉ thay thế toàn bộ nội dung của một trường ở nơi trường đó chấp nhận nó: `valuesMapping:`, `workload:` và mỗi mục `artifacts.<name>:` của một Recipe hoặc FeatureRecipe, `parameters:` của một Release, `schema:` của một Component hoặc Feature cùng từng trụ cột của nó, và `valueSchema:` cùng `infraSchema:` của mỗi socket `usesSchema`. Mọi map khác mà một thực thể ghi trực tiếp dưới `spec` — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, `parameters:` và `exportedComponents:` của một Aggregate — cùng `runtime.configKV:` của một Plugin đều giữ các mục của chúng đúng như được viết. Một khóa `$import` trong một trong số đó sẽ được đọc như thêm một mục dưới tên đó: trong `assertions:`, là một quy tắc có phần thân là văn bản tham chiếu nên không bao giờ thất bại; trong `provides:`, là một khóa được xuất bản có tên `$import`; trong `locals:`, là một giá trị cục bộ mang tên đó. Vì vậy tài liệu bị từ chối ngay khi được đọc, nêu rõ trường, cho biết `$import` là khóa duy nhất của map hay nằm cạnh các khóa khác, và nó được viết ngay trong map hay được đưa vào bởi khóa hợp nhất `<<`."
   },
   "0b62b5d9fee8c6bc": {
     "at": "2026-10-22T21:48:24.698354+00:00",
@@ -21173,6 +21205,17 @@
     "status": "machine",
     "text": "CrewAI giữ hành vi của một crew trong một chương trình và khai báo các agent cùng các task của nó trong các tệp cấu hình,\ntheo một trong hai bố cục, và trình nhập đọc được cả hai:"
   },
+  "1b2c8e6c115ed3e2": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "bb05db2f7454482a",
+      "reviewed": false
+    },
+    "srcHash": "1b2c8e6c115ed3e2",
+    "status": "machine",
+    "text": "`avm/res/app/container-app` 0.23.1: một ứng dụng Container Apps trong môi trường của nhà vận hành, có ingress nội bộ trừ khi `core/public-ingress` được đính kèm, khi đó là ingress bên ngoài, với `infra.host` của phần đính kèm được liên kết làm tên miền tùy chỉnh được phục vụ bằng chứng chỉ môi trường mà `infra.overrides.container_app_environment_certificate_id` nêu"
+  },
   "1b2d4fd4633c326c": {
     "at": "2026-11-12T09:22:17.424Z",
     "job": "session-0008-20261112092217",
@@ -23030,6 +23073,17 @@
     "srcHash": "1d7c47ac538ef802",
     "status": "machine",
     "text": "`--agent` chỉ nhận các định danh trong bảng ở trên, mỗi định danh là định danh mà công cụ dòng lệnh skill mở dùng cho cùng trợ lý đó. Mọi định danh khác đều bị từ chối theo tên, kèm danh sách các định danh mà lệnh biết. Một trợ lý không được liệt kê vẫn có thể dùng Aggrega: hãy kết nối nó với máy chủ MCP như trang [Kết nối máy chủ MCP](../../ai-assistants/mcp-server.md) mô tả, và nó sẽ tiếp cận cùng các công cụ và tài liệu tham khảo mà skill trỏ tới."
+  },
+  "1d7d6de997fa51dc": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "109b6421cbf9d06b",
+      "reviewed": false
+    },
+    "srcHash": "1d7d6de997fa51dc",
+    "status": "machine",
+    "text": "`sources` — các nguồn có tên, mỗi nguồn mang tên và các byte của nó, trong một danh sách sắp xếp theo tên: với một lần import thư mục, mọi tệp của thư mục mà các mẫu tệp được khai báo của importer chọn, trừ thư mục đầu ra build, các thư mục danh mục và bộ nhớ đệm nội dung của workspace, được đặt tên theo đường dẫn phân tách bằng dấu gạch chéo bên trong thư mục; và các tệp mà mục `plugins.importer` gắn importer này khai báo dưới `with.sources`, mỗi tệp dưới tên cơ sở của nó. Một tệp thư mục và một tệp `with.sources` trùng tên sẽ khiến lần import bị từ chối thay vì để tệp này che tệp kia. Vắng mặt khi không có nguồn nào."
   },
   "1d7e9e18f3911c04": {
     "at": "2026-11-27T17:41:57.149Z",
@@ -25894,6 +25948,17 @@
     "status": "machine",
     "text": "Cả hai dạng đều tạo ra cùng một đối tượng Workload sau khi phân tích cú pháp; việc chọn dạng nào chỉ là vấn đề thuận tiện khi soạn thảo. Theo bộ từ vựng nhập tệp hợp nhất, `$import:` chấp nhận một nguồn duy nhất — xem [../vocabulary/cross-document-ref.md](../vocabulary/cross-document-ref.md) để biết sự phân biệt rộng hơn giữa `$ref:` và `$import:`."
   },
+  "20e2a49146beed22": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "9a9881bea9313bf9",
+      "reviewed": false
+    },
+    "srcHash": "20e2a49146beed22",
+    "status": "machine",
+    "text": "**Vào một container Container Apps.** Một giá trị mà một bên lân cận chuyển giao và bên sản xuất của nó khai báo là nhạy cảm sẽ làm bản dựng dừng lại trong `arm/server-container-apps`, `arm/worker-container-apps` và `arm/task-container-apps`; thay vào đó, một thông tin xác thực như vậy đến container từ Key Vault theo một trong hai tuyến."
+  },
   "20e7e907ca826707": {
     "at": "2026-10-22T23:44:18.033086+00:00",
     "job": "msgbatch_01RW6fe423uAAc5jf8jBuLb6",
@@ -26878,6 +26943,17 @@
     "status": "machine",
     "text": "Endpoint giám sát của bộ chuyển tiếp chỉ được công bố trên địa chỉ loopback của host,\ntại <http://localhost:2020> — endpoint `/api/v1/metrics` của nó báo cáo số\nbản ghi đã xử lý và đã chuyển tiếp. Endpoint này không kiểm tra bên gọi, nên nó không được\ncông bố trên các giao diện khác của host trừ khi Release đặt\n`infra.publish_on_all_interfaces: true` cho bộ chuyển tiếp. Gỡ bỏ bằng\n`docker compose -f dist/app/compose/docker-compose.yaml down`."
   },
+  "224d5fde49cfd308": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "43d82ae9f64a690f",
+      "reviewed": false
+    },
+    "srcHash": "224d5fde49cfd308",
+    "status": "machine",
+    "text": "Hình dạng cấu trúc (apiVersion, kind, metadata, spec cấp cao nhất), và một khóa `$import` trong một ánh xạ có trường không chấp nhận `$import:`"
+  },
   "224d7c9851946fd9": {
     "at": "2026-10-22T10:27:55.857345+00:00",
     "job": "msgbatch_01St5AJWD4JFUsFvC38dR1rN",
@@ -26944,6 +27020,17 @@
     "srcHash": "2269ab563fa308f6",
     "status": "machine",
     "text": "Sau khi client kết nối lại, hãy xác nhận rằng tích hợp đang hoạt động: client sẽ liệt kê các prompt soạn thảo của Aggrega (mỗi vai trò một prompt, cộng một mẫu cho từng thực thể) và các công cụ soạn thảo — trong đó có `scaffold`, `validate`, `describe` và `get-schema`. Hãy yêu cầu trợ lý tạo bộ khung cho một thành phần, và nó sẽ trả về một bộ khung chứa các trường mà một Component yêu cầu. Nếu không có gì xuất hiện, hãy kiểm tra rằng `aggrega version` chạy được từ terminal và `command` của client trỏ tới tệp nhị phân — phần lưu ý về `PATH` ở trên đề cập nguyên nhân thường gặp."
+  },
+  "226c2da0cca88fdd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "b759caf7648d0119",
+      "reviewed": false
+    },
+    "srcHash": "226c2da0cca88fdd",
+    "status": "machine",
+    "text": "các tập lệnh khởi tạo, một tệp cấu hình, một cổng khác, một dung lượng lưu trữ mà dịch vụ không cung cấp; một mật khẩu quản trị viên từ nguồn nào khác ngoài bí mật Key Vault; một phần đính kèm `core/backup` không có FeatureRecipe nào được liên kết, hoặc được liên kết với `arm/backup-native` dưới một tên khác `backup`"
   },
   "226d5c1f285cbb34": {
     "at": "2026-10-22T11:59:38.351715+00:00",
@@ -30830,6 +30917,17 @@
     "status": "machine",
     "text": "Một cơ sở dữ liệu PostgreSQL được quản lý và máy chủ đọc nó, được viết một lần dưới dạng ý định của nhà phát triển và được lắp ráp thành **một mẫu Azure Resource Manager**. Cơ sở dữ liệu là một máy chủ linh hoạt Azure Database for PostgreSQL, máy chủ là một ứng dụng Azure Container Apps, và mật khẩu quản trị của cơ sở dữ liệu là một secret Key Vault đã tồn tại, vì vậy không có mật khẩu nào được ghi ở bất kỳ đâu trong mẫu."
   },
+  "271d1bd28b71582c": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "63a1ec88b29ed79f",
+      "reviewed": false
+    },
+    "srcHash": "271d1bd28b71582c",
+    "status": "machine",
+    "text": "`aggrega/import` — chuyển một mô tả nguồn bên ngoài thành các tệp soạn thảo Aggrega dạng bản nháp, cùng phép chuyển đổi mà [`aggrega import`](aggrega-import.md) thực hiện tại terminal. `source` là bắt buộc và chỉ định tệp hoặc thư mục cần chuyển đổi, dưới dạng đường dẫn tuyệt đối hoặc tương đối với thư mục gốc của workspace — một mô tả do công cụ khác xuất ra nằm ở bất cứ nơi nào bạn đã lưu, nên nó được đọc ở nơi nó thực sự nằm chứ không chỉ bên trong workspace. Một thư mục được đọc như cách [`aggrega import`](aggrega-import.md) đọc: các tệp trong đó mà các mẫu tệp do importer khai báo chọn ra, trừ thư mục đầu ra build của workspace là `dist/`, các thư mục catalog và bộ nhớ đệm nội dung, và giới hạn trong chính nó dù nó nằm ở đâu, nên không liên kết nào bên trong được theo ra ngoài nó. `outputDir` là tùy chọn và chỉ định thư mục chứa các bản nháp, và nó **không** mang hợp đồng đó: nó được ghi vào, nên nó là một đường dẫn bên trong workspace, và một giá trị tuyệt đối, hoặc một giá trị phân giải ra ngoài thư mục gốc — theo cách viết, hoặc qua một liên kết, kể cả một thư mục chưa được tạo nằm dưới liên kết đó — sẽ bị từ chối. Bỏ qua nó thì các bản nháp được đặt dưới thư mục gốc của workspace, nơi [`aggrega import`](aggrega-import.md) ghi chúng khi không chỉ định đích — kể cả khi dùng `dryRun`. `format` chỉ định rõ định dạng nguồn; bỏ qua nó thì định dạng được nhận diện bằng các chữ ký mà các importer khai báo — của catalog trong workspace cũng như của [các importer lõi](../plugins/core-importers.md) của trình biên dịch — và một nguồn không importer nào nhận diện được, hoặc được nhận diện bởi importer của nhiều hơn một định dạng, sẽ bị từ chối kèm yêu cầu cung cấp `format` thay vì bị đoán. `target` chỉ định một capability của provider, chẳng hạn `compose` hoặc `helm` — từ mà `spec.capability` của một Recipe gắn vào — và soạn nháp, bên cạnh các bản nháp của importer, Manifest mà Release được soạn nháp build dựa vào cho provider đó, đúng như `aggrega import --target` làm: `manifest.yaml`, ánh xạ mỗi loại component và loại tính năng mà các bản nháp cần — kể cả các loại của một Aggregate trong catalog mà Aggregate được soạn nháp kết hợp — tới Recipe hoặc công thức tính năng của capability đó mà catalog của workspace cung cấp cho nó, theo tên có định danh capability và không có phiên bản: cái duy nhất hiện có, hoặc trong số nhiều cái thì cái được đặt theo tên của loại. `spec.manifest` của Release được đặt trỏ tới nó; một loại không có cái nào, hoặc có nhiều cái nhưng không cái nào được đặt tên như vậy, được để không ánh xạ kèm một phát hiện `warn` nêu tên loại đó, và một ánh xạ mà chính importer đã soạn nháp được giữ lại nếu catalog cung cấp nó cho loại và capability đó, nếu không thì bị loại bỏ kèm một phát hiện `warn`. Một `target` mà không Recipe nào trong catalog gắn vào sẽ bị từ chối trước khi importer chạy, kèm tên của nó và các capability mà các Recipes của catalog gắn vào, và không có gì được ghi; bỏ qua nó thì không có Manifest nào được soạn nháp — trừ khi dùng `sync`, khi đó bản nháp được soạn cho target mà bản ghi của lần import trước chỉ định. Một importer lõi mà máy chưa có sẽ được tải về bởi lần import đầu tiên cần nó — xem [What an import response tells you](#what-an-import-response-tells-you). `dryRun` làm mọi việc mà yêu cầu thông thường làm trừ việc ghi, trả lời bằng các bản nháp dưới dạng nội dung, dành cho client muốn đưa chúng cho người viết xem trước; không có gì được tạo và `written` để trống. `sync` cập nhật những gì một lần import trước đã soạn nháp trong `outputDir` theo nguồn, chỉ thay đổi những gì lần import đó đã ghi, như `aggrega import --sync` làm; không có nó, một yêu cầu mà các bản nháp sẽ ghi đè lên một Aggregate đã có sẽ bị từ chối. Câu trả lời mang `format`, `outputDir`, `written`, `files`, `drift`, `diagnostics`, `decisions` và `halted`. Xem [What an import response tells you](#what-an-import-response-tells-you), vì một nguồn mà importer không thể chuyển đổi hoàn toàn là một câu trả lời thành công chứ không phải một lỗi."
+  },
   "2723a7ee769d879a": {
     "at": "2026-11-11T03:22:50.210Z",
     "job": "session-0005-20261111032250",
@@ -31787,6 +31885,17 @@
     "srcHash": "2857306ebf47078b",
     "status": "machine",
     "text": "Không nguồn nào khớp với hai trong số chúng. Các trình nhập Langflow, Flowise, n8n và LangGraph đọc nguồn của chúng\nqua trình phân tích phục vụ `parse:json`, trình nhập MCP đọc một cấu hình liệt kê các máy chủ của nó dưới\n`servers` qua trình phân tích phục vụ `parse:jsonc` và mọi nguồn khác qua trình phân tích phục vụ\n`parse:json`, các trình nhập Compose, Dify, Google ADK và Agent Framework qua trình phân tích phục vụ `parse:yaml`, và\ntrình nhập CrewAI đọc các tệp của một dự án kiểu cổ điển qua trình phân tích phục vụ `parse:yaml` và các tệp còn lại\nqua trình phân tích phục vụ `parse:jsonc`: đó là trình phân tích mà catalog của\nworkspace của bạn phục vụ, nếu nó phục vụ một trình như vậy, và nếu không thì là trình phân tích mà chính trình biên dịch mang theo\ncho cú pháp đó (xem [Embedded plugins](embedded-plugins.md)). Vì vậy một lần nhập qua bất kỳ trình nào trong số chúng không cần\ntrình phân tích nào trong catalog của bạn, và không có gì được tải về cho nó. Một trình phân tích mà catalog của bạn có phục vụ là trình\nđược dùng, và trình của trình biên dịch không tham gia. Các trình nhập Langflow, Flowise, n8n, Dify và Agent Framework\nkhông khai báo mẫu tệp nào, nên mỗi trình đọc một tệp và việc nhập một thư mục qua bất kỳ trình nào trong số đó đều bị\ntừ chối; trình nhập MCP\nkhai báo bốn tên tệp của client, nên một thư mục được đọc qua các cấu hình client\nmà nó chứa; trình nhập Compose khai báo tám tên tệp Compose, nên một\nthư mục được đọc qua các tệp Compose mà nó chứa; trình nhập CrewAI khai báo sáu\ntên khai báo của một dự án, nên thư mục của một dự án được đọc qua các khai báo của nó và\nkhông gì khác; trình nhập LangGraph khai báo `langgraph.json`, nên thư mục của một ứng dụng được\nđọc chỉ qua cấu hình của nó, và cả mã lẫn tệp môi trường của nó đều không bao giờ được đọc; và\ntrình nhập Google ADK khai báo `root_agent.yaml`, nên thư mục của một ứng dụng được đọc chỉ qua\ncấu hình gốc của nó — các cấu hình mà các sub-agent của nó nêu tên chỉ đến được trình nhập dưới\n`with.sources` của phần đính kèm của nó — và cả mã lẫn tệp môi trường của nó đều không bao giờ được đọc. Một\nchữ ký không nêu tên tệp nào — của các trình nhập Langflow,\nFlowise và n8n, của trình nhập MCP cho một mô tả máy chủ registry, của trình nhập LangGraph\ncho một cấu hình có nêu schema của nó, của trình nhập Dify và của trình nhập Agent Framework — áp dụng cho mọi tệp được nhập riêng lẻ: một lần nhập không nêu định dạng sẽ đọc một tệp như vậy\ndưới dạng JSON, và dưới dạng YAML, để thử chúng, bất kể nó dành cho trình nhập nào, qua chính các trình phân tích đó —\ntrình biên dịch mang theo cả hai, nên không có gì được tải về cho trình nào. Một tệp chứa chú thích hoặc dấu phẩy thừa ở cuối\nkhông phân tích được dưới dạng JSON, nên không chữ ký đọc JSON nào nhận diện nó; các chữ ký của trình nhập CrewAI cho\n`crew.jsonc`, `agents/<name>.jsonc` và các cách viết `.json` của chúng, cùng chữ ký của trình nhập MCP cho\n`.vscode/mcp.json`, đọc JSON có chú thích, qua trình phân tích mà trình biên dịch mang theo cho cú pháp đó\nkhi catalog của bạn không phục vụ trình nào."
+  },
+  "2858ebf7a281943d": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "76c3ea18a0c56ae1",
+      "reviewed": false
+    },
+    "srcHash": "2858ebf7a281943d",
+    "status": "machine",
+    "text": "**Azure API Management đứng trước một mô hình:** `core/gateway/azure-api-management`, AI gateway của Azure API Management, một dịch vụ được lưu trữ, phục vụ một API mô hình thông qua một API trên một instance API Management đã tồn tại. Các Recipes terraform và `arm` của nó đọc instance và thêm API, thao tác chat completions của API, backend mà nó chuyển tiếp tới và chính sách của API, chính sách này loại bỏ khóa đăng ký của bên gọi khỏi những gì nó chuyển tiếp và xác thực với API mô hình theo những gì `infra.backend_authentication` chỉ định: bằng managed identity của instance, bằng một khóa nhà cung cấp lưu trong Key Vault, hoặc không dùng gì. Các Recipes helm và compose của nó tham chiếu một API được cấu hình bên ngoài Release và dừng build khi có bất kỳ lần gắn nào. Trong các cơ chế kiểm soát mô tả bên dưới, các Recipes dành cho những target ghi chính sách, là terraform và `arm`, hiện thực bộ nhớ đệm ngữ nghĩa, ngân sách theo kỳ, sàng lọc prompt injection và chính sách thử lại, mỗi cơ chế được ghi vào chính sách của API; [trang catalog](https://aggrega.ai/catalog) liệt kê các hiện thực theo target. Nó không hiện thực giới hạn đồng thời, vì Microsoft cho biết mức trần mà chính sách đồng thời của mình thực thi không bao giờ hoàn toàn chính xác, và thấp hơn khi nhiều đơn vị dung lượng chạy trong một vùng, cũng không hiện thực chuỗi dự phòng, vì API chuyển tiếp tới một backend duy nhất và cơ chế dự phòng riêng của Azure, các nhóm ưu tiên của một backend pool, chuyển các yêu cầu sau ra khỏi một backend có circuit breaker đã ngắt thay vì gửi tiếp một yêu cầu thất bại tới mô hình khác. Hiện thực `core/audit-logging` của nó dừng mọi lần gắn, nêu tên những gì nằm ngoài tầm với của nó: bản thân nhật ký, thứ được bật bằng một thiết lập chẩn đoán trên instance; chi phí của một yêu cầu, khi `require_cost` được bật, vì nhật ký yêu cầu mô hình của Azure ghi số token và mô hình, không ghi giá; và thời gian lưu giữ, khi `retention_days` được cung cấp, vì một dòng tồn tại chừng nào không gian làm việc Log Analytics chứa nó còn giữ nó. Việc các chính sách được áp dụng và thực thi như Microsoft mô tả không được build nào quan sát."
   },
   "2859b355626cfb1d": {
     "at": "2026-10-22T12:16:26.328227+00:00",
@@ -35740,6 +35849,17 @@
     "status": "machine",
     "text": "`release-terraform-aws-backup.yaml` thay vào đó được build từ một Manifest liên kết `terraform/backup-aws-backup`. Hiện thực hóa này ghi một module riêng của phần đính kèm bên cạnh module của cơ sở dữ liệu, chứa một backup vault, một kế hoạch và một lựa chọn chỉ định phiên bản:"
   },
+  "2d9d6b14e83024dc": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "e029705900e6b79d",
+      "reviewed": false
+    },
+    "srcHash": "2d9d6b14e83024dc",
+    "status": "machine",
+    "text": "hơn 25 container chia sẻ thông lượng, một khóa phân vùng có hơn ba đường dẫn; một phần đính kèm `core/backup` không có FeatureRecipe nào được liên kết, hoặc được liên kết với `arm/backup-native` dưới một tên khác `backup`"
+  },
   "2d9f321d37354e47": {
     "at": "2026-11-27T11:10:44.480Z",
     "job": "session-0005-20261127111044",
@@ -39094,6 +39214,13 @@
     "srcHash": "31ddf87a3c6b3d4f",
     "status": "machine",
     "text": "**Image có thể tái tạo.** Cả gateway và backend đều ghim tag image\n  tường minh, nên các manifest được kết xuất tham chiếu các image ổn định."
+  },
+  "31e129f61ffa0f08": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "31e129f61ffa0f08",
+    "status": "machine",
+    "text": "`infra.published_port`, một giá trị được chuyển giao mà nhà sản xuất của nó khai báo là nhạy cảm, một mật khẩu registry được viết dưới dạng văn bản; một phần đính kèm `core/public-ingress` đặt `infra.host` mà không có chứng chỉ môi trường, chứng chỉ không có `infra.host` hoặc không có phần đính kèm, một phần đính kèm `core/public-ingress` thứ hai, một `values.path` trên đó khác `/`"
   },
   "31e18351ef1c9248": {
     "at": "2026-11-26T02:49:41.979Z",
@@ -43614,6 +43741,17 @@
     "status": "machine",
     "text": "`aggrega validate` khi không có đối số sẽ tải mọi entity của catalog trong các thư mục catalog đã cấu hình và kiểm tra từ đầu đến cuối:"
   },
+  "37f21187ee393560": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "ec199bf4ecdcc517",
+      "reviewed": false
+    },
+    "srcHash": "37f21187ee393560",
+    "status": "machine",
+    "text": "một mật khẩu quản trị từ bất cứ thứ gì ngoài secret của Key Vault, một thiết lập compute; một phần đính kèm `core/backup` không có FeatureRecipe nào được liên kết, hoặc được liên kết với `arm/backup-native` dưới một tên khác `backup`"
+  },
   "37f3550789d1035f": {
     "at": "2026-10-22T14:48:33.335041+00:00",
     "job": "msgbatch_01WywkyBWQ72dRwWQG8Gy8Jr",
@@ -43712,6 +43850,13 @@
     "srcHash": "3817bacb478dd6ac",
     "status": "machine",
     "text": "Các Social Contracts sau đây hiện được thực thi bằng quy ước. Mỗi mục nêu tên kỷ luật, nơi quy ước được ghi lại trong tài liệu, và chế độ lỗi nếu bị vi phạm."
+  },
+  "38187ef3be80f02b": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "38187ef3be80f02b",
+    "status": "machine",
+    "text": "A field that does not accept `$import:` is written as one (Trường không chấp nhận $import: được viết như một import)"
   },
   "381a23296bc5ce9f": {
     "at": "2026-11-12T08:45:17.034Z",
@@ -43869,6 +44014,17 @@
     "srcHash": "384df8e0b397465c",
     "status": "machine",
     "text": "**Ngữ cảnh template đầy đủ** + `.attachment_name`, `.inject` (các mục `inject:` của chính attachment, khi attachment viết một khối `inject:`), `.context.render_facts` — những gì provider của host báo cáo về lần kết xuất của host — và `.context.used_by` — các component sử dụng host, mỗi component mang render facts của riêng nó khi FeatureRecipe đặt `readsCallerRenderFacts: true`. Mỗi kết nối trên `.context.uses` mang render facts của đích của nó, tại `.render_facts`, khi FeatureRecipe đặt `readsTargetRenderFacts: true`. `.context.instance_id` và `.context.rendered_name` là danh tính của component chủ và tên mà provider của chính host báo cáo cho nó — cùng giá trị mà Recipe của host đọc, trên cả `locals:` và `provides:` của FeatureRecipe — và một tham chiếu tới `.context.rendered_name` viết inline sẽ dừng trên một host có provider không báo cáo tên như vậy."
+  },
+  "385211b6ed71895b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "641233880024a782",
+      "reviewed": false
+    },
+    "srcHash": "385211b6ed71895b",
+    "status": "machine",
+    "text": "Mỗi Recipe `arm` trong bảng có nêu một mô-đun bao bọc một trong các Azure Verified Modules của Microsoft ở một phiên bản đã ghim, mỗi mô-đun được lấy tại digest hoặc commit mà `entity.lock` ghi lại, và mỗi Recipe liên kết `enableTelemetry: false`. Một Recipe tự viết template của nó thì tự viết các tài nguyên, một Recipe nêu một fragment không khai báo tài nguyên nào, và một FeatureRecipe không kết xuất gì hoặc ghi vào template của Recipe mà nó được đính kèm. Một Recipe đọc `infra.overrides` của Release lấy các tài nguyên riêng của nhà vận hành từ đó, và mỗi Recipe dừng lại, nêu tên giá trị mà nó không thể hiện thực hóa. Bảng nêu từng Recipe và một vài FeatureRecipes; [trang web danh mục](https://aggrega.ai/catalog) liệt kê mọi FeatureRecipe `arm`, được lọc theo mục tiêu mà nó build."
   },
   "3853ba8cc18e1f94": {
     "at": "2026-10-22T23:26:42.562574+00:00",
@@ -47825,6 +47981,13 @@
     "srcHash": "3d5e30d949718b56",
     "status": "machine",
     "text": "Một nhóm hiếm khi bắt đầu từ trang giấy trắng. Kiến trúc agent của nhóm thường đã tồn tại ở đâu đó — một flow Langflow hoặc Flowise, một workflow n8n, một ứng dụng Dify, các máy chủ MCP mà một client được cấu hình, một ứng dụng Compose, các agent mà cấu hình của một framework khai báo. **Socket trình nhập** biến nguồn ngoại đó thành một khởi đầu thực sự cho việc soạn thảo Aggrega: nó đọc nguồn và tạo bản nháp đầu tiên của các thực thể `Aggregate` và `Component`, và từ một cấu hình MCP, một ứng dụng Compose hoặc cấu hình được khai báo của một framework là một bản nháp `Release`, để tác giả xem xét và hoàn thiện, nhờ đó nhóm mang những gì đã có sang Aggrega thay vì viết lại bằng tay. Trình nhập có thể soạn nháp các thực thể catalog — Components và Recipes — cũng như các tệp của một Aggregate, và host ghi, bảo vệ và ghi lại mọi tệp được soạn nháp như nhau, bất kể loại của chúng. Trình nhập ánh xạ *ý nghĩa* — nó đọc một nút nguồn là gì và đề xuất thực thể Aggrega đại diện cho nút đó, hoặc để nút đó lại bên trong flow mà nền tảng được soạn nháp mang theo; trình biên dịch chuyển tiếp các thực thể được phát ra một cách không trong suốt, đúng như cách nó vẫn không phụ thuộc vào những gì bất kỳ plugin nào tạo ra."
+  },
+  "3d604c5abbc1d92a": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "3d604c5abbc1d92a",
+    "status": "machine",
+    "text": "Cùng phép kiểm tra đó từ chối một tài liệu mà lược đồ chấp nhận, với cùng mã: một khóa `$import` được viết trong một ánh xạ có trường không chấp nhận `$import:` — chẳng hạn `assertions:`, `provides:` hoặc `locals:` — mà nếu không sẽ bị đọc như một mục có tên `$import`. [`aggrega validate`](../cli/aggrega-validate.md) gắn nhãn sự từ chối đó là `shape` thay vì `schema`; [A field that does not accept `$import:` is written as one (Một trường không chấp nhận việc nhập được viết như một lần nhập)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) nêu tên các trường."
   },
   "3d629eb242522102": {
     "at": "2026-10-22T10:27:55.857345+00:00",
@@ -51887,6 +52050,13 @@
     "srcHash": "42c31382843ba009",
     "status": "machine",
     "text": "Nó bị từ chối khi tài liệu được đọc, trước khi bất cứ thứ gì được tải về: kiểm tra riêng Recipe sẽ từ chối nó, và mọi Release đi tới nó cũng vậy. Không có gì được thử, vì không có gì có thể thử — đó là điều phân biệt nó với một lần thu nhận đã chạy và thất bại."
+  },
+  "42c40e9103964cbb": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "42c40e9103964cbb",
+    "status": "machine",
+    "text": "document envelope validation failed (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it (xác thực envelope của tài liệu thất bại: trường không chấp nhận $import:, nên nó được đọc như một mục có tên “$import” và không nhập gì cả; hãy viết các mục của trường ngay trong tài liệu, mỗi mục dưới tên riêng của nó; $import: chỉ thay thế toàn bộ nội dung của một trường ở nơi trường đó chấp nhận nó)"
   },
   "42c78b70901d5f89": {
     "at": "2026-10-29T22:01:23.699Z",
@@ -56804,6 +56974,17 @@
     "srcHash": "48a65ab15abd59c0",
     "status": "machine",
     "text": "Một tác dụng mà một bước feature-recipe-pipeline tạo ra ngoài việc patch một tài liệu có sẵn. Kind là emit_crd hoặc emit_file; schema để nó là một string mở để có thể thêm một loại mới mà không phá vỡ ABI, và bản build dừng lại với bất kỳ loại nào khác. Khi kind là emit_crd, crd mang tài liệu CRD và file bị bỏ qua; khi kind là emit_file, file mang tệp cần ghi và crd bị bỏ qua."
+  },
+  "48ad9b69d8469dfa": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "f171cf9f241e8ce0",
+      "reviewed": false
+    },
+    "srcHash": "48ad9b69d8469dfa",
+    "status": "machine",
+    "text": "Catalog thư viện chuẩn không có FeatureRecipe nào cho `core/backup` trên đích này. Mỗi cái trong số đó đều liên kết với một đích khác, nên nếu được ghim ở đây, nó sẽ được kết xuất thành một đầu ra riêng bên cạnh tệp Compose, cho một đích mà Release này không triển khai tới. Các hướng đi tiếp theo là gỡ phần đính kèm khỏi Release, triển khai cơ sở dữ liệu ở đó mà không có bản sao lưu, hoặc triển khai nó qua một Manifest cho một đích có sản phẩm sao lưu, như các Releases còn lại của ví dụ."
   },
   "48ae1022ec85ffec": {
     "at": "2026-10-22T13:38:02.118076+00:00",
@@ -81125,6 +81306,17 @@
     "status": "machine",
     "text": "Chỉ sử dụng các công cụ của Aggrega và không tự tạo thư mục nào. Nếu thư mục không gian làm việc chưa chứa thư mục `mcp-address-from-secret`, hãy gọi công cụ `scaffold` một lần với `example` được đặt thành `mcp-address-from-secret` và không có `dir`: công cụ này ghi ví dụ vào một thư mục `mcp-address-from-secret` mới. Sau đó gọi công cụ `build` một lần cho mỗi Release, theo thứ tự này — `release-helm.yaml` và `release-compose.yaml` — mỗi lần với `workspace_root` được đặt thành `mcp-address-from-secret`, `release` được đặt thành tệp đó, `auto_pull` được đặt thành true và `write` được đặt thành true. Hãy cho tôi biết mỗi bản build đã ghi những tệp nào; chúng nằm trong `mcp-address-from-secret/dist/`."
   },
+  "6814060e850a7c62": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "270cc698e321ba4b",
+      "reviewed": false
+    },
+    "srcHash": "6814060e850a7c62",
+    "status": "machine",
+    "text": "Trên chính khai báo của một tham số, cùng tên đó bị từ chối sớm hơn một bước, bởi schema của Aggregate, nơi `format` chỉ chấp nhận các tên được hỗ trợ. Sự từ chối đó là việc tài liệu không thỏa mãn schema của kind của nó, và bước kiểm tra envelope của tài liệu báo cáo nó như một điều kiện khác với mã ngắn riêng, `E0215`, còn `aggrega pull` cùng `aggrega validate --release` liệt kê nó sau khi báo cáo rằng tham chiếu `aggregate:` của Release không thể phân giải (`E0170`), vì Aggregate mang tên đó đã không được tải:"
+  },
   "6819467b610ddd71": {
     "at": "2026-10-22T23:53:40.461542+00:00",
     "job": "msgbatch_01TAz2r7XL5YU3Y3vJEvBndz",
@@ -82723,6 +82915,13 @@
     "srcHash": "6a0d25726bbab147",
     "status": "machine",
     "text": "Trong một Release, `release.yaml`, ranh giới mà component rơi vào và trụ cột `infra` mà Recipe yêu cầu, tức vị trí đặt:"
+  },
+  "6a1201f81ec026a7": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "6a1201f81ec026a7",
+    "status": "machine",
+    "text": "**Cách khắc phục:** hãy viết các mục ngay trong tài liệu, mỗi mục dưới tên riêng của nó. Không thư viện nào chứa assertions, provides hay locals, nên các map này được viết ở nơi chúng được dùng. Một quy tắc cần đúng cho dù Recipe nào liên kết một Component thì thuộc về `assertions:` riêng của Component đó, thứ mà mọi liên kết đều được kiểm tra đối chiếu."
   },
   "6a147a99a46b7c02": {
     "at": "2026-10-22T23:16:14.159554+00:00",
@@ -90978,6 +91177,17 @@
     "srcHash": "745c27bc8ce088da",
     "status": "machine",
     "text": "Đăng ký Azure mà template của boundary được triển khai vào. Một tham chiếu xuyên boundary đọc nó để dựng ID tài nguyên của lần triển khai tạo ra, và một boundary được triển khai ở phạm vi nhóm quản lý sẽ triển khai nội dung đăng ký và nội dung nhóm tài nguyên của nó vào đó."
+  },
+  "745f1958dc2e89c5": {
+    "at": "2026-11-28T23:47:43.245Z",
+    "job": "session-0005-20261128234743",
+    "revision": {
+      "from": "38561306a0c6e947",
+      "reviewed": false
+    },
+    "srcHash": "745f1958dc2e89c5",
+    "status": "machine",
+    "text": "**Việc nhập một thư mục đọc những gì.** Nguồn có thể là một thư mục, và các mẫu tệp mà importer khai báo quyết định những gì nó đọc: host đọc đúng những tệp của thư mục, ở bất kỳ độ sâu nào, được một trong các mẫu `files` của các chữ ký của importer chọn — mỗi mẫu được khớp với phần cuối đường dẫn phân tách bằng dấu gạch chéo của tệp bên trong thư mục — và chuyển chúng dưới dạng `sources` theo thứ tự tên, với `bytes` để trống và tên của chính thư mục làm `name`. Không tệp nào khác của thư mục được mở. Thư mục mà một lần build của workspace ghi các tệp đã render vào — `dist/` bên dưới thư mục gốc của workspace — không được đọc như một phần của thư mục chứa nó, và các thư mục catalog của workspace — những thư mục mà các stack tìm kiếm catalog của nó nêu tên, của chính workspace và của mỗi Release — cùng với bộ nhớ đệm nội dung của nó, tức thư mục `artifact_cache_dir`, nơi đặt các thực thể đã tải về, các snapshot catalog và các nguồn mô-đun đã ghim mà một lần build trích xuất, cũng vậy: không tệp nào của chúng được chuyển hay được nhận diện, và một liên kết dẫn tới một trong số đó sẽ bị bỏ qua, nên một thư mục đã được build, hoặc nằm cạnh một catalog, sẽ được đọc như dự án mà nó chứa, còn một thư mục là một trong các thư mục đó, hoặc nằm bên trong một trong số đó, sẽ được đọc đúng như được chỉ định. Một chữ ký không khai báo mẫu `files` nào sẽ không chọn tệp nào của thư mục, nên một importer không khai báo mẫu nào sẽ đọc một tệp và từ chối thư mục, và một thư mục không chứa tệp nào mà các mẫu chọn cũng bị từ chối. Thư mục bị giới hạn trong chính nó: một liên kết nằm trong số các tệp sẽ được đọc, hoặc trỏ tới một thư mục, mà dẫn ra ngoài thư mục sẽ bị từ chối trước khi đọc bất cứ thứ gì, một liên kết tới thư mục không bao giờ được đi vào, và một liên kết tới tệp mà không mẫu nào chọn sẽ bị bỏ qua mà không đọc. Việc nhận diện định dạng của một thư mục theo cùng quy tắc — mỗi chữ ký được thử với các tệp mà mẫu của nó chọn, theo thứ tự tên, mỗi tệp được đọc và phân tích nhiều nhất một lần cho mỗi cú pháp, và một chữ ký không khai báo mẫu nào không áp dụng cho tệp nào. Host không giới hạn gì: một thư mục quá lớn đối với importer sẽ bị từ chối bởi các giới hạn runtime của chính importer. Không importer nào trong số các importer Langflow, Flowise, n8n, Dify và Agent Framework của trình biên dịch khai báo mẫu `files`, nên mỗi importer đọc một tệp; importer MCP của nó khai báo tên của bốn cấu hình client, nên nó đọc mọi tệp trong số đó mà thư mục chứa, importer Compose của nó khai báo tám tên tệp Compose, nên nó được chuyển mọi tệp Compose mà thư mục chứa và hợp nhất những tệp mà Compose sẽ đọc; và importer CrewAI của nó khai báo sáu tên mà các khai báo của một dự án CrewAI được ghi dưới đó, nên nó được chuyển các khai báo của dự án và không phần nào của chương trình; và importer LangGraph của nó khai báo `langgraph.json`, nên nó được chuyển cấu hình của ứng dụng và không phần nào của mã hay các tệp môi trường, một tệp môi trường chỉ đến được với nó qua `with.sources` của phần đính kèm; và importer Google ADK của nó khai báo `root_agent.yaml`, nên nó được chuyển cấu hình root agent của ứng dụng và không phần nào của mã hay tệp môi trường, các cấu hình mà sub-agent của nó nêu tên chỉ đến được với nó qua `with.sources` của phần đính kèm; và importer Terraform của nó khai báo tên các tệp của một cấu hình, nên nó được chuyển các tệp đó của một thư mục ở bất kỳ độ sâu nào và không tệp nào khác, và các tệp còn lại bên dưới một thư mục `.terraform/` không bao giờ được mở."
   },
   "745f43a8a57e013c": {
     "at": "2026-10-22T22:51:15.481474+00:00",
@@ -106714,6 +106924,13 @@
     "status": "machine",
     "text": "Ngoài cấu hình mà nó đọc, cạnh module gốc:"
   },
+  "88dc495b90ba5538": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "88dc495b90ba5538",
+    "status": "machine",
+    "text": "Schema của kind chấp nhận một map như vậy, vì đây là các map mở của các tên, nên sự từ chối đến sau khi schema đã chấp nhận tài liệu, từ cùng bước kiểm tra envelope của tài liệu, dưới `E0215`; [`aggrega validate`](../cli/aggrega-validate.md) trên thực thể gắn nhãn nó là `shape` thay vì `schema`. Việc viết một mục đơn lẻ như một import — `assertions: {guard: {$import: …}}` — bị chính schema từ chối, dưới cùng mã đó, vì giá trị của một mục là văn bản."
+  },
   "88e030e774315cce": {
     "at": "2026-10-22T23:34:48.466793+00:00",
     "job": "msgbatch_012aTHHfasvCmeZDPUMZda5D",
@@ -109701,6 +109918,17 @@
     "srcHash": "8cad9abbc424e708",
     "status": "machine",
     "text": "**Cảnh báo là điều được dự kiến trong khi bạn phát triển, và nó sẽ không biến mất.** Cảnh báo cho biết\nguest đã chạy mà không có digest nội dung được ghi nhận để đối chiếu, và đó\nlà sự thật với một guest bạn vừa build cách đây một phút: chưa có gì công bố nó, nên\nkhông có digest nào được ghi nhận. Cảnh báo cũng cho biết vì sao việc phân giải lại Release sẽ không\nthay đổi điều đó — một guest được đọc từ bên cạnh entity của nó trong một thư mục catalog sẽ được mọi lần build đọc\nlại từ đầu, và một lần pull chỉ ghi nhận digest cho một plugin quản trị\nđược gắn ở vai trò transform, mà guest này thì không phải — và điều gì sẽ thay đổi được: công bố\nplugin và tham chiếu đến entity đã công bố. Hãy hiểu cảnh báo này là việc build\nđúng đắn từ chối khẳng định một phép xác minh mà nó chưa thực hiện, và hãy chờ đợi nó\nchừng nào guest còn ở cục bộ."
+  },
+  "8cae62c6df42eaa0": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "855514d6130a37f3",
+      "reviewed": false
+    },
+    "srcHash": "8cae62c6df42eaa0",
+    "status": "machine",
+    "text": "**Một thư mục bạn gửi được đọc thành các tệp mà importer của nó chỉ định, và thư mục nào nó không đọc được là một lỗi.** Khi `source` chỉ định một thư mục, importer được giao những tệp trong đó mà các mẫu tệp do chữ ký của nó khai báo chọn, trừ thư mục đầu ra build của workspace `dist/`, các thư mục catalog và bộ nhớ đệm nội dung, mỗi tệp được đặt tên theo đường dẫn bên trong thư mục, theo thứ tự đã sắp xếp, bên cạnh các tệp mà mục `plugins.importer` của nó chỉ định dưới `with.sources`. Một importer không khai báo mẫu tệp nào, một thư mục không chứa tệp nào được chọn, một tệp của thư mục và một tệp `with.sources` trùng tên, và một liên kết trong số các tệp mà import sẽ đọc, hoặc trỏ tới một thư mục, dẫn ra ngoài thư mục — mỗi trường hợp đều trả về lỗi mang mã của điều kiện, và không có gì được ghi."
   },
   "8cb0b6516f8bff70": {
     "at": "2026-10-22T04:21:58.340Z",
@@ -116243,6 +116471,13 @@
     "srcHash": "951f0b06c2c1e144",
     "status": "machine",
     "text": "**Các namespace dành riêng.** Các namespace `aggrega.ai/` và `app.kubernetes.io/` được dành riêng cho thông tin nguồn gốc gốc của nền tảng. Một Recipe khai báo một khóa `outputLabels` dưới một trong hai tiền tố này sẽ bị từ chối khi nạp, kèm một lỗi catalog rõ ràng nêu tên khóa vi phạm. Mọi khóa khác đều được chấp nhận. Ngoài ra lõi không kiểm soát khóa hay giá trị — một khóa hoặc giá trị không hợp lệ đối với bề mặt nhãn của engine đích là trách nhiệm của tác giả, và môi trường chạy ở hạ nguồn sẽ từ chối nó; trình biên dịch không can thiệp ngoài quy tắc namespace dành riêng."
+  },
+  "952390f0dce3ec9c": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "952390f0dce3ec9c",
+    "status": "machine",
+    "text": "Thông báo được phát ra, nêu trường cùng dòng và cột của khóa `$import`:"
   },
   "9527fe555daabe83": {
     "at": "2026-10-22T23:44:18.033086+00:00",
@@ -123565,6 +123800,17 @@
     "status": "machine",
     "text": "Khi không có `sources`, mọi nút nhận `default`."
   },
+  "9e892d6b6c70acfd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "451d1cbd6e65865b",
+      "reviewed": false
+    },
+    "srcHash": "9e892d6b6c70acfd",
+    "status": "machine",
+    "text": "Viết một ứng dụng App Service chạy image của Release dưới dạng container Linux tùy chỉnh, trên gói App Service của nhà vận hành, với quyền truy cập mạng công khai bị tắt trừ khi `core/public-ingress` được đính kèm"
+  },
   "9e8c63d78c40005e": {
     "at": "2026-10-30T00:21:58.288Z",
     "job": "session-0037-20261030002158",
@@ -127761,6 +128007,17 @@
     "srcHash": "a3a3a2baebb306dd",
     "status": "machine",
     "text": "Một sự từ chối khi kiểm tra thực thể theo các quy ước xuất bản, không phải khi dựng. Tiền tố `aggrega.ai/`, và `feature.aggrega.ai/` bên ngoài một Feature, thuộc sở hữu của nền tảng: một khóa viết dưới các tiền tố này mang ý nghĩa do nền tảng gán, nên một thực thể của bạn ghi vào đó là đang chiếm một không gian tên mà nó không sở hữu."
+  },
+  "a3a4c7951e5e6ab4": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a19612bf35695ace",
+      "reviewed": false
+    },
+    "srcHash": "a3a4c7951e5e6ab4",
+    "status": "machine",
+    "text": "YAML anchor aliased inside its own content (Anchor YAML được alias bên trong chính nội dung của nó); A field that does not accept `$import:` is written as one (Trường không chấp nhận $import: được viết như một import); Divergent Release (extends + aggregate pointer) (Release phân kỳ (extends + con trỏ aggregate))"
   },
   "a3a6a6e374228abe": {
     "at": "2026-10-22T11:01:14.074299+00:00",
@@ -146833,6 +147090,17 @@
     "status": "machine",
     "text": "Giá trị đầu tiên trong ngoặc kép là tên mà đính kèm được viết dưới đó, cũng là điều câu mở đầu của cảnh báo nói đến. Hai giá trị tiếp theo được giới thiệu bằng những từ cho biết chúng là gì: kiểu Component mà đính kèm nằm trên, và slot đã khai báo mà nó cách một lần chỉnh sửa."
   },
+  "bb38a7869bd1dcaa": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "b359c4687520e328",
+      "reviewed": false
+    },
+    "srcHash": "bb38a7869bd1dcaa",
+    "status": "machine",
+    "text": "Trình nhập gán cho mỗi tài nguyên một lớp, như [Các lớp](#classes) liệt kê cho trình nhập ARM: được gấp vào instance của tài nguyên khác, nền tảng, không được mang theo, đã ánh xạ, được tạo bản nháp, hoặc bị giữ lại. Loại tài nguyên mà trình nhập để lại cho người vận hành, và vì vậy không tạo bản nháp nào cho nó dưới `substrate-left-to-operator`, là mạng mà các thành phần chạy trong đó (`AWS::EC2::*` trừ instance và launch template, vốn là host), danh tính và quyền truy cập (`AWS::IAM::*`), host và các nhóm của chúng, cluster và image (`AWS::EC2::Instance`, `AWS::AutoScaling::*`, `AWS::EKS::*`, `AWS::ImageBuilder::*`), cluster Amazon ECS mà một dịch vụ chạy trong đó, nhóm log, nhóm subnet của cơ sở dữ liệu và của bộ nhớ đệm, một bộ cân bằng tải và các listener của nó, việc mở rộng quy mô của một dịch vụ, quyền gọi của một hàm và hosted zone nơi một bản ghi được viết. Một target group, một quy tắc listener và một alarm không được mang theo. Các FeatureRecipes `public-ingress-ecs` của hub, trên CloudFormation và Terraform, hiện thực hóa `core/public-ingress` cho Amazon ECS từ một mục đính kèm, và quá trình nhập không tạo bản nháp mục đính kèm như vậy từ một target group hay một quy tắc listener; không có Feature nào hiện thực hóa một alarm mà quá trình nhập có thể ánh xạ. Target group mà một dịch vụ đọc được báo cáo bằng `value-not-carried`. Một tham số Systems Manager, một nhóm tham số RDS và một REST API được tạo bản nháp từ template, dù danh mục có một Recipe gần với mỗi thứ, vì không có Recipe nào hiện thực hóa những gì template viết."
+  },
   "bb38c9617b33b9c6": {
     "at": "2026-10-22T23:16:14.159554+00:00",
     "job": "msgbatch_01KLr16G9MNxkfeMa3YGcHeY",
@@ -146965,6 +147233,17 @@
     "srcHash": "bb650e6ee5ae28d5",
     "status": "machine",
     "text": "Phía nhà phát triển cung cấp `values` và phía vận hành cung cấp `infra`, nên hai bên không bao giờ tranh chấp cùng một trường. Một Feature thông tin xác thực lấy bộ định vị từ một trong hai phía khai báo nó thành hai trường, mỗi trụ cột một trường, và chính assertion của nó từ chối một phần đính kèm mang cả hai, nên ở đó thứ tự ưu tiên cũng không có thế hòa nào cần phân xử. Thứ tự ưu tiên chỉ chi phối giá trị của các trường; nó không sắp xếp lại việc đánh giá, vốn tuân theo trình tự lan truyền theo tầng trong [10-compilation-pipeline.md](10-compilation-pipeline.md)."
+  },
+  "bb69c5799e7a983b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "6d6023324f66eba7",
+      "reviewed": false
+    },
+    "srcHash": "bb69c5799e7a983b",
+    "status": "machine",
+    "text": "Viết một API, thao tác chat completions của nó, backend của nó và chính sách của nó trên một phiên bản API Management đã tồn tại; nó không tạo phiên bản nào. Recipe khai báo `native_policy` cục bộ, và các FeatureRecipes `arm` được đính kèm vào cổng gateway ghi các kiểm soát của chúng vào chính sách duy nhất đó; `core/audit-logging` được liên kết với một FeatureRecipe dừng lại, nêu lý do cổng gateway không thể giữ nó"
   },
   "bb6a616f20341e2a": {
     "at": "2026-11-02T15:04:50.607Z",
@@ -164439,6 +164718,13 @@
     "status": "machine",
     "text": "`LogoutParams`"
   },
+  "d10b46feccf7066f": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "d10b46feccf7066f",
+    "status": "machine",
+    "text": "Tuyến thứ nhất là một đính kèm `core/referenced-secret` trên thành phần, gắn với `arm/key-vault-secret`. Nó trở thành thêm một biến container, được đặt tên bởi `values.key` của đính kèm, đọc qua `secretRef` một secret ứng dụng chứa tham chiếu Key Vault tới secret mà `origin` nêu tên, được viết như với một mục của `infra.overrides.secrets` bên dưới. Container Apps đọc nó bằng danh tính do người dùng chỉ định mà `infra.overrides.identity_ids` nêu tên đầu tiên; danh tính này phải đọc được secret, nên bản dựng dừng lại khi `infra.overrides.identity_ids` chưa được đặt. `arm/server-container-apps` 1.2.0 đọc đính kèm này; các phiên bản đã phát hành `arm/server-container-apps` 1.1.0, `arm/worker-container-apps` 1.1.0 và `arm/task-container-apps` 1.0.0 đọc nó từ lần pull tiếp theo của một Release. Một đính kèm `core/referenced-secret-set` làm bản dựng dừng lại, vì một secret Key Vault chỉ chứa một giá trị."
+  },
   "d10e419b3b5421b3": {
     "at": "2026-10-22T22:51:15.481474+00:00",
     "job": "msgbatch_01RMZgtQpp1YGjgFqybBRdBA",
@@ -165909,6 +166195,17 @@
     "srcHash": "d2be15d00ba9b393",
     "status": "machine",
     "text": "**Tầng 1 — bề mặt tối thiểu khả dụng**"
+  },
+  "d2c2a645c8d669f5": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "5f028926ef1a7828",
+      "reviewed": false
+    },
+    "srcHash": "d2c2a645c8d669f5",
+    "status": "machine",
+    "text": "**`arm` — khả dụng ở phạm vi nhóm tài nguyên, subscription và management group.** Chế độ sourced (một template ARM đã biên dịch, được bọc thành một deployment lồng nhau) và artifact (các phân đoạn template) đều được cung cấp; mọi thành phần kết xuất vào một thư mục đầu ra sẽ được lắp ráp thành một `arm-template.json`. Loại đầu vào tổng hợp không áp dụng cho provider này. Các Recipes và FeatureRecipes `arm` của catalog triển khai các cơ sở dữ liệu được quản lý, bộ nhớ đệm, dịch vụ AI, API Management cùng tài nguyên tính toán Container Apps và App Service của Azure, và hiện thực các Features gắn vào chúng; [trang catalog](https://aggrega.ai/catalog) liệt kê chúng theo target. Xem [arm → Các Recipes `arm` trong catalog](providers/arm.md#the-arm-recipes-in-the-catalog). Một cạnh `uses` giữa hai ranh giới `arm` liên kết hai template, mỗi template được triển khai như một deployment riêng; xem [arm → Liên kết giữa các deployment](providers/arm.md#linking-across-deployments). Một ranh giới được chú thích `aggrega.ai/azure-deployment-scope: subscription` triển khai template của nó ở phạm vi subscription, với nội dung nhóm tài nguyên trong một deployment lồng nhau; xem [arm → Triển khai ở phạm vi subscription](providers/arm.md#deploying-at-subscription-scope). Một ranh giới được chú thích `aggrega.ai/azure-deployment-scope: managementGroup` triển khai template của nó ở phạm vi management group, với nội dung subscription và nhóm tài nguyên trong hai deployment lồng nhau; xem [arm → Triển khai ở phạm vi management group](providers/arm.md#deploying-at-management-group-scope). Một liên kết có thể tới producer được triển khai ở phạm vi resource group, subscription hoặc management group; xem [arm → Liên kết giữa các deployment](providers/arm.md#linking-across-deployments)."
   },
   "d2c4cd6570a62d71": {
     "at": "2026-10-22T23:44:16.479857+00:00",
@@ -171597,6 +171894,17 @@
     "srcHash": "da4d1b0eb013914f",
     "status": "machine",
     "text": "Giới hạn độ sâu bằng mười chặn chuỗi mà việc phát hiện lặp không thấy được: chuỗi mang một định danh mới ở mỗi cấp, như một module được phát hành lại dưới một phiên bản mới ở mỗi bước. Giới hạn này giống với giới hạn mà bộ dựng đồ thị áp dụng, nên một tổ hợp ghim được cũng là một tổ hợp build được."
+  },
+  "da4e91a65b6d960c": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "5f951d74b3e9f2e2",
+      "reviewed": false
+    },
+    "srcHash": "da4e91a65b6d960c",
+    "status": "machine",
+    "text": "`infra.replicas` trên 1, một tên mà App Service đặt, dành riêng hoặc không nhận, một khóa `infra.overrides` mà nó không đọc; `core/public-ingress` không có chứng chỉ mà `infra.overrides` nêu"
   },
   "da53b50d2930d84b": {
     "at": "2026-11-28T20:37:22.155Z",
@@ -177800,6 +178108,17 @@
     "status": "machine",
     "text": "Môi trường, `development`, là giá trị mặc định mà quá trình nhập ghi vì không có agent khai báo nào nêu tên một môi trường; hãy thay đổi nó khi Release triển khai ở nơi khác. Image là câu trả lời mà quá trình nhập đã đọc từ `import-answers.yaml`. Agent được công bố trên địa chỉ loopback của máy bạn, trên cổng 8000, chuyển tiếp tới cổng mà chương trình của nó lắng nghe, `infra.port`, là 8000 trừ khi bạn đặt giá trị khác. Khóa là tham chiếu biến `${OPENAI_API_KEY}`, được đặt tên theo biến mà agent khai báo đọc, không bao giờ là một giá trị. Địa chỉ của máy chủ MCP được viết đúng như agent khai báo nêu, để xem xét, và không được đặt ở bất kỳ nơi nào khác: Agent Framework trao nó cho nhà cung cấp trong yêu cầu gửi tới mô hình."
   },
+  "e151ab3fe81bc1f1": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "a77bf082195836d9",
+      "reviewed": false
+    },
+    "srcHash": "e151ab3fe81bc1f1",
+    "status": "machine",
+    "text": "thiếu `infra.overrides.delegated_subnet_id`, một mật khẩu quản trị từ bất cứ thứ gì ngoài secret của Key Vault; một phần đính kèm `core/backup` không có FeatureRecipe nào được liên kết, hoặc được liên kết với `arm/backup-native` dưới một tên khác `backup`"
+  },
   "e152feadfb3f25e3": {
     "at": "2026-10-22T10:27:55.857345+00:00",
     "job": "msgbatch_01St5AJWD4JFUsFvC38dR1rN",
@@ -182957,6 +183276,17 @@
     "srcHash": "e80be4967dcfe2cc",
     "status": "machine",
     "text": "**RFC 6901 là nền tảng ngữ pháp đường dẫn cho mọi bề mặt đường dẫn tài liệu trong Aggrega.** Hợp đồng plugin Wasm tiếp nhận các bản vá RFC 6901 (theo đầu ra JSONPatch của vai trò `label-transform` trong [`plugins/plugin-contract.md`](plugins/plugin-contract.md)); danh mục chuỗi định dạng của ngữ pháp URI nêu RFC 6901 cùng với cú pháp Go template và các hàm trợ giúp Sprig (theo mục “Format-string inventory” trong [`vocabulary/uri-grammar.md`](vocabulary/uri-grammar.md)); các export `.locals` theo từng Recipe dùng RFC 6901 để trỏ tới các vị trí trong Workload được tổng hợp mà các plugin Wasm Injector nhận trong pipeline plugin thông qua payload `with` của bước của chúng. Một ngữ pháp, nhiều bề mặt tiếp nhận."
+  },
+  "e812d31fc351e41e": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "139c4fc6ef12eaac",
+      "reviewed": false
+    },
+    "srcHash": "e812d31fc351e41e",
+    "status": "machine",
+    "text": "một dung lượng lưu trữ mà bậc của SKU không nhận, một đăng nhập quản trị mà dịch vụ giữ cho principal riêng của nó; một phần đính kèm `core/backup` không có FeatureRecipe nào được liên kết, hoặc được liên kết với `arm/backup-native` dưới một tên khác `backup`"
   },
   "e81350e5e2e37210": {
     "at": "2026-10-29T23:14:13.329Z",
@@ -199868,6 +200198,17 @@
     "srcHash": "fcf4b1a7548cea99",
     "status": "machine",
     "text": "Ranh giới"
+  },
+  "fcf5fc5398ef13c8": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a016b657baa7a033",
+      "reviewed": false
+    },
+    "srcHash": "fcf5fc5398ef13c8",
+    "status": "machine",
+    "text": "Workspace không chỉ định thư mục catalog nào, nên bản build chỉ có thể tìm trong các FeatureRecipes mà lockfile của nó ghim, và một Manifest không liên kết cái nào cho `core/backup` thì không ghim cái nào; thông báo nói rõ điều đó thay vì khẳng định rằng hub không có cái nào. Khi một bản checkout của catalog thư viện chuẩn được chỉ định làm thư mục catalog, cùng lần dừng đó cho biết không có FeatureRecipe nào trong catalog triển khai `core/backup:1.1.0` cho `compose`, và liệt kê những cái triển khai nó cho các đích khác, mỗi cái theo dạng `<capability>/<name>:<version>`: các bản hiện thực cho `arm`, `cloudformation` và `terraform`, trong đó có `arm/backup-native:1.0.0` và `terraform/backup-azure-backup:1.0.0`. Danh sách tăng lên cùng với các bản hiện thực của catalog, và [trang catalog](https://aggrega.ai/catalog) lọc Recipes theo đích mà chúng build cho."
   },
   "fcf6c42bbc865c5b": {
     "at": "2026-10-22T12:39:32.286242+00:00",

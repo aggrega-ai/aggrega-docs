@@ -407,6 +407,13 @@
     "status": "machine",
     "text": "Uma Recipe associa um provedor com versão fixada — `helm:1.0.0` ou `helm:^1.0.0` — e nenhuma versão de Plugin de renderização de provedores satisfaz a fixação. A fixação é uma solicitação explícita, então o build é interrompido em vez de ignorá-la e renderizar por meio de qualquer versão que sirva o provedor no momento; sobrepor uma fixação silenciosamente produziria uma saída que a própria declaração do autor diz que não deveria existir."
   },
+  "007eae12677fa589": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "007eae12677fa589",
+    "status": "machine",
+    "text": "Uma FeatureRecipe para a capacidade própria de um serviço não renderiza nada e é lida pela Recipe à qual é anexada. Uma Recipe que declara o `native_backup` local configura os backups automáticos do serviço a partir de um anexo `core/backup` chamado `backup`, vinculado a `arm/backup-native`, na medida em que o serviço tem uma configuração para cada chave, e o build é interrompido em um host que não declara nenhum. `arm/backup-azure-backup`, em vez disso, escreve uma política de backup e uma instância de backup em um cofre de backup do Data Protection existente nomeado por `infra.vault_id`, para um servidor flexível do PostgreSQL. `arm/shared-config-app-configuration` escreve as configurações que os componentes de um limite compartilham como um único key-value em um repositório do App Configuration existente nomeado por `infra.configuration_store_id`. Uma Recipe que declara o `native_ingress` local publica `core/public-ingress` a partir do anexo quando ele está vinculado a `arm/public-ingress-native`. O [site do catálogo](https://aggrega.ai/catalog) lista cada FeatureRecipe `arm`, filtrada pelo destino para o qual ela constrói."
+  },
   "00803539073b675a": {
     "at": "2026-11-04T09:43:36.104Z",
     "job": "session-0228-20261104094336",
@@ -1320,6 +1327,13 @@
     "srcHash": "01bfa3192c62c4f2",
     "status": "machine",
     "text": "**Onde a falta de um arquivo de bloqueio causa, em vez disso, uma recusa.** Quando um editor pede ao serviço do compilador o grafo de uma Release e o espaço de trabalho não tem nenhum arquivo de bloqueio, o serviço para e pede um em vez de desenhar um grafo. Um arquivo de bloqueio que existe e simplesmente não registra digest para um plugin é, em vez disso, o caso acima: o plugin é executado, e este aviso é a forma como você fica sabendo. Um grafo desenhado é aquilo sobre o que um leitor raciocina depois, e um construído a partir de bytes não verificados pareceria exatamente igual a um verificado. Veja [`aggrega serve`](../cli/aggrega-serve.md)."
+  },
+  "01c479da49b7accc": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "01c479da49b7accc",
+    "status": "machine",
+    "text": "A segunda é `infra.overrides.secrets`, um mapa do nome de uma variável de contêiner para uma entrada que contém `origin` e `identity`:"
   },
   "01c522618453b861": {
     "at": "2026-11-03T16:48:59.633Z",
@@ -7854,6 +7868,17 @@
     "status": "machine",
     "text": "Como o destino escolhido é emitido, espelhando o modo de uma entidade emitida: uma referência a uma entidade existente ou um corpo recém-redigido."
   },
+  "0ab7c16cfd058328": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "f81c6ce0e751a734",
+      "reviewed": false
+    },
+    "srcHash": "0ab7c16cfd058328",
+    "status": "machine",
+    "text": "a camada Free, um tamanho de armazenamento, um número de shards ou uma alta disponibilidade que a camada não aceita, uma senha de administrador de qualquer origem que não seja um segredo do Key Vault; um anexo `core/backup` sem nenhuma FeatureRecipe vinculada, ou vinculado a `arm/backup-native` com um nome diferente de `backup`"
+  },
   "0abb0cca071ced42": {
     "at": "2026-10-30T05:36:18.193Z",
     "job": "session-0065-20261030053618",
@@ -8318,6 +8343,13 @@
     "srcHash": "0b60a68476121db4",
     "status": "machine",
     "text": "Use somente as ferramentas do Aggrega e não crie nenhuma pasta você mesmo. Se a pasta do workspace ainda não contiver uma pasta `nats-messaging`, chame a ferramenta `draft` uma vez com `example` definido como `nats-messaging` e sem `dir`: ela grava o exemplo em uma nova pasta `nats-messaging`. Depois chame a ferramenta `build` uma vez para cada Release, nesta ordem — `release-compose.yaml`, `release-helm-synth.yaml`, `release-compose-auth.yaml` e `release-helm-synth-auth.yaml` —, cada vez com `workspace_root` definido como `nats-messaging`, `release` definido como esse arquivo, `auto_pull` definido como true e `write` definido como true. Diga-me quais arquivos cada build gravou; eles ficam em `nats-messaging/dist/`."
+  },
+  "0b621dd8c1fe6e55": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "0b621dd8c1fe6e55",
+    "status": "machine",
+    "text": "`$import:` substitui todo o conteúdo de um campo somente onde o campo o aceita: `valuesMapping:`, `workload:` e cada entrada `artifacts.<name>:` de uma Recipe ou de uma FeatureRecipe, `parameters:` de uma Release, `schema:` de um Component ou de uma Feature e cada um de seus pilares, e `valueSchema:` e `infraSchema:` de cada socket `usesSchema`. Qualquer outro mapa que uma entidade escreve diretamente sob `spec` — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, `parameters:` e `exportedComponents:` de um Aggregate — e `runtime.configKV:` de um Plugin mantêm suas entradas como estão escritas. Uma chave `$import` em um deles seria lida como mais uma entrada com esse nome: em `assertions:`, uma regra cujo corpo é o texto da referência, que portanto nunca falha; em `provides:`, uma chave publicada chamada `$import`; em `locals:`, um valor local com esse nome. Por isso o documento é recusado ao ser lido, nomeando o campo, seja `$import` a única chave do mapa ou uma entre outras, e seja ela escrita no próprio mapa ou trazida por uma chave de mesclagem `<<`."
   },
   "0b62b5d9fee8c6bc": {
     "at": "2026-11-03T08:33:46.400Z",
@@ -19259,6 +19291,17 @@
     "status": "machine",
     "text": "O CrewAI mantém o comportamento de uma crew em um programa e declara seus agentes e suas tarefas em arquivos de configuração, em uma de duas estruturas, e o importador lê qualquer uma delas:"
   },
+  "1b2c8e6c115ed3e2": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "bb05db2f7454482a",
+      "reviewed": false
+    },
+    "srcHash": "1b2c8e6c115ed3e2",
+    "status": "machine",
+    "text": "`avm/res/app/container-app` 0.23.1: um app do Container Apps no ambiente do operador, com ingress interno a menos que `core/public-ingress` esteja anexado, caso em que é externo, com o `infra.host` do anexo vinculado como domínio personalizado servido com o certificado do ambiente que `infra.overrides.container_app_environment_certificate_id` nomeia"
+  },
   "1b2d4fd4633c326c": {
     "at": "2026-11-12T09:22:17.424Z",
     "job": "session-0008-20261112092217",
@@ -20954,6 +20997,17 @@
     "srcHash": "1d7c47ac538ef802",
     "status": "machine",
     "text": "`--agent` aceita apenas os identificadores da tabela acima, cada um sendo o identificador que a ferramenta de linha de comando aberta para skills usa para o mesmo assistente. Qualquer outro identificador é recusado pelo nome, com a lista dos que ele conhece. Um assistente que não está listado ainda pode usar o Aggrega: conecte-o ao servidor MCP como descreve [Conectar o servidor MCP](../../ai-assistants/mcp-server.md), e ele alcança as mesmas ferramentas e o mesmo material de referência para os quais a skill aponta."
+  },
+  "1d7d6de997fa51dc": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "109b6421cbf9d06b",
+      "reviewed": false
+    },
+    "srcHash": "1d7d6de997fa51dc",
+    "status": "machine",
+    "text": "`sources` — as fontes nomeadas, cada uma com seu nome e seus bytes, em uma única lista ordenada por nome: para uma importação de um diretório, cada arquivo dele que os padrões de arquivo declarados do importador selecionam, excluídos a pasta de saída de build, as pastas de catálogo e o cache de conteúdo do workspace, nomeado pelo seu caminho separado por barras dentro do diretório; e os arquivos que a entrada `plugins.importer` que vincula este importador declara em `with.sources`, cada um com seu nome base. Um arquivo do diretório e um arquivo de `with.sources` com o mesmo nome fazem a importação ser recusada, em vez de um esconder o outro. Ausente onde não há nenhuma."
   },
   "1d7e9e18f3911c04": {
     "at": "2026-11-27T17:41:57.149Z",
@@ -23582,6 +23636,17 @@
     "status": "machine",
     "text": "O id do nó consumidor — a extremidade source de uma aresta uses direcionada."
   },
+  "20e2a49146beed22": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "9a9881bea9313bf9",
+      "reviewed": false
+    },
+    "srcHash": "20e2a49146beed22",
+    "status": "machine",
+    "text": "**Para um contêiner do Container Apps.** Um valor que um vizinho entrega e que seu produtor declara sensível interrompe o build em `arm/server-container-apps`, `arm/worker-container-apps` e `arm/task-container-apps`; uma credencial assim chega ao contêiner, em vez disso, a partir do Key Vault, por uma de duas vias."
+  },
   "20e7e907ca826707": {
     "at": "2026-11-04T03:28:35.383Z",
     "job": "session-0197-20261104032835",
@@ -24484,6 +24549,17 @@
     "status": "machine",
     "text": "O endpoint de monitoramento do forwarder é publicado apenas no endereço de loopback do host, em <http://localhost:2020> — o seu endpoint `/api/v1/metrics` informa os registros processados e encaminhados. O endpoint não verifica nenhum chamador, então ele não é publicado nas outras interfaces do host, a menos que a Release defina `infra.publish_on_all_interfaces: true` no forwarder. Para desmontar, use `docker compose -f dist/app/compose/docker-compose.yaml down`."
   },
+  "224d5fde49cfd308": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "43d82ae9f64a690f",
+      "reviewed": false
+    },
+    "srcHash": "224d5fde49cfd308",
+    "status": "machine",
+    "text": "Forma estrutural (apiVersion, kind, metadata, spec de nível superior) e uma chave `$import` em um mapa cujo campo não aceita `$import:`"
+  },
   "224d7c9851946fd9": {
     "at": "2026-10-22T11:34:20.013Z",
     "job": "session-0033-20261022113420",
@@ -24546,6 +24622,17 @@
     "srcHash": "2269ab563fa308f6",
     "status": "machine",
     "text": "Depois que o cliente se reconectar, confirme que a integração está ativa: o cliente deve listar os prompts de criação de Aggrega (um por função, mais um modelo por entidade) e as ferramentas de criação — entre elas `scaffold`, `validate`, `describe` e `get-schema`. Peça ao assistente que gere o esqueleto de um componente, e ele deve retornar um esqueleto com os campos que um Component exige. Se nada aparecer, verifique se `aggrega version` é executado em um terminal e se o `command` do cliente aponta para o binário — a observação sobre o `PATH` acima cobre a causa mais comum."
+  },
+  "226c2da0cca88fdd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "b759caf7648d0119",
+      "reviewed": false
+    },
+    "srcHash": "226c2da0cca88fdd",
+    "status": "machine",
+    "text": "scripts de inicialização, um arquivo de configuração, outra porta, um tamanho de armazenamento que o serviço não oferece; uma senha de administrador vinda de algo que não seja um segredo do Key Vault; um anexo `core/backup` sem nenhuma FeatureRecipe vinculada, ou vinculado a `arm/backup-native` com um nome diferente de `backup`"
   },
   "226d5c1f285cbb34": {
     "at": "2026-11-02T23:32:53.197Z",
@@ -28059,6 +28146,17 @@
     "status": "machine",
     "text": "Um banco de dados PostgreSQL gerenciado e o servidor que o lê, escritos uma única vez como intenção do desenvolvedor e montados em **um único modelo do Azure Resource Manager**. O banco de dados é um servidor flexível do Azure Database for PostgreSQL, o servidor é um aplicativo Azure Container Apps e a senha de administrador do banco de dados é um segredo do Key Vault que já existe, de modo que nenhuma senha é escrita em lugar algum do modelo."
   },
+  "271d1bd28b71582c": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "63a1ec88b29ed79f",
+      "reviewed": false
+    },
+    "srcHash": "271d1bd28b71582c",
+    "status": "machine",
+    "text": "`aggrega/import` — transforma a descrição de uma origem externa em rascunhos de arquivos de autoria do Aggrega, a mesma conversão que [`aggrega import`](aggrega-import.md) realiza em um terminal. `source` é obrigatório e indica o arquivo ou o diretório a converter, como caminho absoluto ou relativo à raiz do workspace — uma descrição exportada por outra ferramenta fica onde você a salvou, então ela é lida onde realmente está, e não apenas dentro do workspace. Um diretório é lido como [`aggrega import`](aggrega-import.md) lê um: limitado aos arquivos dele que os padrões de arquivo declarados pelo importador selecionam, excluídas a pasta de saída de build do workspace, `dist/`, as pastas de catálogo e o cache de conteúdo, e restrito a si mesmo onde quer que esteja, de modo que nenhum link dentro dele é seguido para fora. `outputDir` é opcional e indica o diretório para onde vão os rascunhos, e **não** segue esse contrato: nele se escreve, então é um caminho dentro do workspace, e um valor absoluto, ou um que se resolve fora da raiz — como escrito, ou por meio de um link, incluindo um diretório ainda não criado abaixo dele — é recusado. Se você o omitir, os rascunhos vão para baixo da raiz do workspace, onde [`aggrega import`](aggrega-import.md) os grava quando não indica nenhum destino — também com `dryRun`. `format` indica explicitamente o formato da origem; se você o omitir, o formato é reconhecido pelas assinaturas que os importadores declaram — tanto os do catálogo do workspace quanto os [importadores principais](../plugins/core-importers.md) do compilador —, e uma origem que nenhum reconhece, ou que importadores de mais de um formato reconhecem, é recusada pedindo `format` em vez de ser adivinhada. `target` indica uma capability de provider, como `compose` ou `helm` — a palavra à qual o `spec.capability` de uma Recipe se vincula — e gera como rascunho, ao lado dos rascunhos do importador, o Manifest contra o qual a Release em rascunho é construída para esse provider, exatamente como `aggrega import --target` faz: `manifest.yaml`, que mapeia cada tipo de componente e cada tipo de funcionalidade de que os rascunhos precisam — incluindo os tipos de um Aggregate do catálogo que o Aggregate em rascunho compõe — para a Recipe ou a receita de funcionalidade dessa capability que o catálogo do workspace oferece para ele, pelo seu nome qualificado pela capability e sem versão: a única que existe ou, entre várias, a que tem o nome do tipo. O `spec.manifest` da Release é definido para ele; um tipo sem nenhuma, ou com várias e nenhuma com esse nome, fica sem mapeamento com uma constatação `warn` que o nomeia, e um mapeamento que o próprio importador gerou é mantido onde o catálogo o oferece para esse tipo e essa capability, e descartado com uma constatação `warn` caso contrário. Um `target` ao qual nenhuma Recipe do catálogo se vincula é recusado antes de o importador ser executado, nomeando-o junto com as capabilities às quais as Recipes do catálogo se vinculam, e nada é gravado; se você o omitir, nenhum Manifest é gerado — exceto com `sync`, que gera o rascunho para o destino que o registro da importação anterior nomeia. Um importador principal que a máquina ainda não tem é baixado pela primeira importação que precisa dele — veja [O que uma resposta de importação informa a você](#what-an-import-response-tells-you). `dryRun` faz tudo o que a solicitação simples faz, exceto gravar, respondendo com os rascunhos como conteúdo, para um cliente que os mostra primeiro ao autor; nada é criado nesse modo e `written` fica vazio. `sync` atualiza em relação à origem o que uma importação anterior gerou em `outputDir`, alterando apenas o que a importação gravou, como `aggrega import --sync` faz; sem ele, uma solicitação cujos rascunhos sobrescreveriam um Aggregate já existente é recusada. A resposta traz `format`, `outputDir`, `written`, `files`, `drift`, `diagnostics`, `decisions` e `halted`. Veja [O que uma resposta de importação informa a você](#what-an-import-response-tells-you), porque uma origem que o importador não conseguiu converter por completo é uma resposta bem-sucedida e não um erro."
+  },
   "2723a7ee769d879a": {
     "at": "2026-11-11T03:22:50.210Z",
     "job": "session-0005-20261111032250",
@@ -28921,6 +29019,17 @@
     "srcHash": "2850e605e939488f",
     "status": "machine",
     "text": "**Mensagens emitidas**, cada uma nomeando o algoritmo da chave efetivamente fornecida — `an RSA key` ou `an Ed25519 key`. Uma chave de verificação fixada:"
+  },
+  "2858ebf7a281943d": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "76c3ea18a0c56ae1",
+      "reviewed": false
+    },
+    "srcHash": "2858ebf7a281943d",
+    "status": "machine",
+    "text": "**Azure API Management na frente de um modelo:** `core/gateway/azure-api-management`, o AI gateway do Azure API Management, um serviço hospedado, serve uma API de modelo por meio de uma API em uma instância do API Management que já existe. Suas Recipes terraform e `arm` leem a instância e adicionam a API, sua operação de chat completions, o backend para o qual encaminha e a política da API, que remove a chave de assinatura do chamador do que encaminha e se autentica na API do modelo conforme `infra.backend_authentication` indica: com a identidade gerenciada da instância, com uma chave de provedor mantida no Key Vault ou sem nada. Suas Recipes helm e compose fazem referência a uma API configurada fora da Release e interrompem o build em qualquer vinculação. Dos controles descritos abaixo, as Recipes dos targets que escrevem a política, terraform e `arm`, realizam o cache semântico, o orçamento por período, a triagem de injeção de prompt e a política de retentativa, cada um escrito na política da API; o [site do catálogo](https://aggrega.ai/catalog) lista as realizações por target. Ela não realiza o limite de concorrência, já que a Microsoft considera o teto que sua política de concorrência aplica nunca totalmente preciso, e mais baixo quando várias unidades de capacidade são executadas em uma região, nem a cadeia de fallback, já que a API encaminha para um único backend e o fallback próprio do Azure, os grupos de prioridade de um pool de backends, desvia as requisições posteriores de um backend cujo circuit breaker disparou, em vez de enviar uma requisição que falhou a outro modelo. Sua realização de `core/audit-logging` interrompe cada vinculação, nomeando o que está fora de seu alcance: o próprio log, que uma configuração de diagnóstico na instância ativa; quanto uma requisição custou, enquanto `require_cost` estiver ativado, já que o log de requisições de modelo do Azure registra contagens de tokens e o modelo, e nenhum preço; e uma retenção, quando `retention_days` é informado, já que uma linha dura enquanto o workspace do Log Analytics em que ela cai a mantiver. Que as políticas se apliquem e sejam aplicadas como a Microsoft documenta não é observado por nenhum build."
   },
   "2859b355626cfb1d": {
     "at": "2026-11-02T23:50:30.937Z",
@@ -32559,6 +32668,17 @@
     "status": "machine",
     "text": "`release-terraform-aws-backup.yaml` é compilada a partir de um Manifest que vincula `terraform/backup-aws-backup` em vez disso. Esta realização escreve um módulo próprio da vinculação ao lado do módulo do banco de dados, contendo um cofre de backup, um plano e uma seleção que nomeia a instância:"
   },
+  "2d9d6b14e83024dc": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "e029705900e6b79d",
+      "reviewed": false
+    },
+    "srcHash": "2d9d6b14e83024dc",
+    "status": "machine",
+    "text": "mais de 25 contêineres que compartilham throughput, uma chave de partição com mais de três caminhos; um anexo `core/backup` sem nenhuma FeatureRecipe vinculada, ou vinculado a `arm/backup-native` com um nome diferente de `backup`"
+  },
   "2d9f321d37354e47": {
     "at": "2026-11-27T11:10:44.480Z",
     "job": "session-0005-20261127111044",
@@ -35687,6 +35807,13 @@
     "srcHash": "31ddf87a3c6b3d4f",
     "status": "machine",
     "text": "**Imagens reproduzíveis.** Tanto o gateway quanto o backend fixam tags de imagem explícitas, então os manifestos renderizados referenciam imagens estáveis."
+  },
+  "31e129f61ffa0f08": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "31e129f61ffa0f08",
+    "status": "machine",
+    "text": "`infra.published_port`, uma entrega que seu produtor declara como sensível, uma senha de registry escrita como texto; um anexo `core/public-ingress` que define `infra.host` sem o certificado do ambiente, o certificado sem `infra.host` ou sem o anexo, um segundo anexo `core/public-ingress`, um `values.path` nele diferente de `/`"
   },
   "31e18351ef1c9248": {
     "at": "2026-11-26T02:29:28.322Z",
@@ -39721,6 +39848,17 @@
     "status": "machine",
     "text": "O contrato de API pública da Recipe. Preenchido a partir da avaliação de provides. Disponível no valuesMapping da renderização base para autorreferência (por exemplo, {{ .provides.host }}). NÃO disponível dentro do próprio template de provides (a invariante de autocontenção de provides). Os chamadores resolvem chaves de inject em relação a estes valores."
   },
+  "37f21187ee393560": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "ec199bf4ecdcc517",
+      "reviewed": false
+    },
+    "srcHash": "37f21187ee393560",
+    "status": "machine",
+    "text": "uma senha de administrador de qualquer origem que não seja um segredo do Key Vault, uma configuração de computação; um anexo `core/backup` sem nenhuma FeatureRecipe vinculada, ou vinculado a `arm/backup-native` com um nome diferente de `backup`"
+  },
   "37f3550789d1035f": {
     "at": "2026-11-02T23:06:16.435Z",
     "job": "session-0017-20261102230616",
@@ -39805,6 +39943,13 @@
     "srcHash": "38171495f5d07ea7",
     "status": "machine",
     "text": "Alguns providers mesclam seus contribuidores em um único documento por caminho de montagem: `compose` em um único `docker-compose.yaml`, `cloudformation` em um único template de stack, `arm` em um único `arm-template.json`. Um documento mesclado só pode conter as seções que seu montador modela, então uma marca em `artifacts:` diz onde o conteúdo de um fragmento é *colocado*, e não que cada chave dentro do fragmento sobrevive."
+  },
+  "38187ef3be80f02b": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "38187ef3be80f02b",
+    "status": "machine",
+    "text": "A field that does not accept `$import:` is written as one (Um campo que não aceita $import: é escrito como um import)"
   },
   "381a23296bc5ce9f": {
     "at": "2026-11-12T08:45:17.034Z",
@@ -39947,6 +40092,17 @@
     "srcHash": "384df8e0b397465c",
     "status": "machine",
     "text": "**Contexto de template completo** + `.attachment_name`, `.inject` (as entradas `inject:` próprias da vinculação, quando a vinculação escreve um bloco `inject:`), `.context.render_facts` — o que o provedor do host reportou sobre a renderização do host — e `.context.used_by` — os componentes que usam o host, cada um carregando os seus próprios fatos de renderização quando a FeatureRecipe define `readsCallerRenderFacts: true`. Cada conexão em `.context.uses` carrega os fatos de renderização do seu destino, em `.render_facts`, quando a FeatureRecipe define `readsTargetRenderFacts: true`. `.context.instance_id` e `.context.rendered_name` são a identidade do componente host e o nome que o próprio provedor do host reporta para ele — o mesmo valor que a Recipe do host lê, também nos `locals:` e `provides:` da FeatureRecipe — e uma referência a `.context.rendered_name` escrita inline provoca uma interrupção em um host cujo provedor não reporta nenhum nome desse tipo."
+  },
+  "385211b6ed71895b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "641233880024a782",
+      "reviewed": false
+    },
+    "srcHash": "385211b6ed71895b",
+    "status": "machine",
+    "text": "Cada Recipe `arm` da tabela que nomeia um módulo envolve um dos Azure Verified Modules da Microsoft em uma versão fixada, cada um buscado no digest ou no commit que `entity.lock` registra, e cada uma vincula `enableTelemetry: false`. Uma Recipe que escreve seu template escreve os recursos por conta própria, uma que nomeia um fragmento não declara nenhum recurso, e uma FeatureRecipe não renderiza nada ou escreve no template da Recipe à qual é anexada. Uma Recipe que lê `infra.overrides` da Release tira daí os recursos do próprio operador, e cada Recipe interrompe, indicando pelo nome, um valor que não consegue realizar. A tabela nomeia cada Recipe e algumas FeatureRecipes; o [site do catálogo](https://aggrega.ai/catalog) lista cada FeatureRecipe `arm`, filtrada pelo destino para o qual ela constrói."
   },
   "3853ba8cc18e1f94": {
     "at": "2026-11-03T20:25:36.476Z",
@@ -43635,6 +43791,13 @@
     "status": "machine",
     "text": "Uma equipe raramente começa do zero. Sua arquitetura de agentes muitas vezes já existe em outro lugar — um flow do Langflow ou do Flowise, um workflow do n8n, uma aplicação do Dify, os servidores MCP com os quais um cliente está configurado, uma aplicação Compose, os agentes que a configuração de um framework declara. O **socket de importadores** transforma essa fonte externa em um ponto de partida concreto para a autoria no Aggrega: ele lê a fonte e gera entidades `Aggregate` e `Component` em primeiro rascunho e, a partir de uma configuração MCP, de uma aplicação Compose ou da configuração declarada de um framework, um rascunho de `Release`, para que um autor revise e conclua, de modo que uma equipe leve para o Aggrega o que já tem, em vez de reescrevê-lo à mão. Um importador pode rascunhar entidades de catálogo — Components e Recipes — além dos arquivos de um Aggregate, e o host grava, protege e registra todo arquivo rascunhado da mesma forma, qualquer que seja o seu tipo. Um importador mapeia *significado* — ele lê o que um nó da fonte é e propõe a entidade do Aggrega que o representa, ou o deixa dentro do flow que a plataforma em rascunho carrega; o compilador repassa as entidades emitidas de forma opaca, exatamente como permanece agnóstico em relação ao que qualquer plugin produz."
   },
+  "3d604c5abbc1d92a": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "3d604c5abbc1d92a",
+    "status": "machine",
+    "text": "A mesma verificação recusa um documento que o esquema aceita, com o mesmo código: uma chave `$import` escrita em um mapa cujo campo não aceita `$import:` — `assertions:`, `provides:` ou `locals:`, por exemplo — e que, de outro modo, seria lida como uma entrada chamada `$import`. [`aggrega validate`](../cli/aggrega-validate.md) rotula essa recusa como `shape` em vez de `schema`; [A field that does not accept `$import:` is written as one (Um campo que não aceita importação é escrito como tal)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) nomeia os campos."
+  },
   "3d629eb242522102": {
     "at": "2026-10-22T13:22:28.626Z",
     "job": "session-0038-20261022132228",
@@ -47286,6 +47449,13 @@
     "srcHash": "42c31382843ba009",
     "status": "machine",
     "text": "Ele é recusado quando o documento é lido, antes que qualquer coisa seja baixada: verificar a Recipe sozinha o recusa, e o mesmo faz toda Release que chega a ela. Nada foi tentado, porque nada poderia tentá-lo — e é isso que o distingue de uma aquisição que foi executada e falhou."
+  },
+  "42c40e9103964cbb": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "42c40e9103964cbb",
+    "status": "machine",
+    "text": "document envelope validation failed (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it (falha na validação do envelope do documento: o campo não aceita $import:, então isso é lido como uma entrada chamada “$import” e não importa nada; escreva as entradas do campo no próprio documento, cada uma com seu próprio nome; $import: substitui todo o conteúdo de um campo somente onde esse campo o aceita)"
   },
   "42c78b70901d5f89": {
     "at": "2026-10-30T19:53:23.628Z",
@@ -51863,6 +52033,17 @@
     "srcHash": "48a65ab15abd59c0",
     "status": "machine",
     "text": "Um efeito que uma etapa de pipeline feature-recipe produz além de aplicar um patch a um documento existente. Kind é emit_crd ou emit_file; o esquema o deixa como uma string aberta para que um novo tipo possa ser adicionado sem uma quebra da ABI, e um build é interrompido diante de qualquer outro tipo. Quando kind é emit_crd, crd traz o documento CRD e file é omitido; quando kind é emit_file, file traz o arquivo a ser escrito e crd é omitido."
+  },
+  "48ad9b69d8469dfa": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "f171cf9f241e8ce0",
+      "reviewed": false
+    },
+    "srcHash": "48ad9b69d8469dfa",
+    "status": "machine",
+    "text": "O catálogo da biblioteca padrão não contém nenhuma FeatureRecipe para `core/backup` neste destino. Cada uma delas se vincula a outro destino, então, fixada aqui, ela é renderizada como uma saída própria ao lado do arquivo do Compose, para um destino no qual esta Release não implanta. Os caminhos possíveis são remover a vinculação da Release, implantando ali o banco de dados sem backup, ou implantá-lo por meio de um Manifest para um destino que tenha um produto de backup, como fazem as outras Releases do exemplo."
   },
   "48ae1022ec85ffec": {
     "at": "2026-11-03T05:48:27.674Z",
@@ -73975,6 +74156,17 @@
     "status": "machine",
     "text": "Use somente as ferramentas do Aggrega e não crie nenhuma pasta você mesmo. Se a pasta do workspace ainda não contiver uma pasta `mcp-address-from-secret`, chame a ferramenta `scaffold` uma vez com `example` definido como `mcp-address-from-secret` e sem `dir`: ela grava o exemplo em uma nova pasta `mcp-address-from-secret`. Depois chame a ferramenta `build` uma vez para cada Release, nesta ordem — `release-helm.yaml` e `release-compose.yaml` —, cada vez com `workspace_root` definido como `mcp-address-from-secret`, `release` definido como esse arquivo, `auto_pull` definido como true e `write` definido como true. Diga-me quais arquivos cada build gravou; eles ficam em `mcp-address-from-secret/dist/`."
   },
+  "6814060e850a7c62": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "270cc698e321ba4b",
+      "reviewed": false
+    },
+    "srcHash": "6814060e850a7c62",
+    "status": "machine",
+    "text": "Na própria declaração de um parâmetro, o mesmo nome é recusado um passo antes, pelo esquema do Aggregate, cujo `format` só admite os nomes suportados. Essa recusa é o documento falhando no esquema do seu tipo, o que a verificação do envelope do documento relata como uma condição diferente, com seu próprio código curto, `E0215`, e `aggrega pull` e `aggrega validate --release` a listam depois de relatar a referência `aggregate:` da Release como não resolvível (`E0170`), já que o Aggregate que traz o nome não foi carregado:"
+  },
   "6819467b610ddd71": {
     "at": "2026-11-04T06:48:44.911Z",
     "job": "session-0212-20261104064844",
@@ -75444,6 +75636,13 @@
     "srcHash": "6a0d25726bbab147",
     "status": "machine",
     "text": "Em uma Release, `release.yaml`, a fronteira em que o componente aterrissa e o pilar `infra` que a Recipe exige, a colocação:"
+  },
+  "6a1201f81ec026a7": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "6a1201f81ec026a7",
+    "status": "machine",
+    "text": "**Como corrigir:** escreva as entradas no próprio documento, cada uma com seu próprio nome. Nenhuma biblioteca contém assertions, provides ou locals, então esses mapas são escritos onde são usados. Uma regra que deve valer qualquer que seja a Recipe que vincule um Component pertence aos `assertions:` do próprio Component, contra os quais cada vinculação é verificada."
   },
   "6a147a99a46b7c02": {
     "at": "2026-11-03T15:47:42.282Z",
@@ -82970,6 +83169,17 @@
     "srcHash": "745c27bc8ce088da",
     "status": "machine",
     "text": "A assinatura do Azure na qual o template da fronteira é implantado. Uma referência entre fronteiras a lê para construir o ID do recurso da implantação produtora, e uma fronteira implantada no escopo de um grupo de gerenciamento implanta nela seu conteúdo de assinatura e de grupo de recursos."
+  },
+  "745f1958dc2e89c5": {
+    "at": "2026-11-28T23:47:43.245Z",
+    "job": "session-0005-20261128234743",
+    "revision": {
+      "from": "38561306a0c6e947",
+      "reviewed": false
+    },
+    "srcHash": "745f1958dc2e89c5",
+    "status": "machine",
+    "text": "**O que uma importação de um diretório lê.** Uma fonte pode ser um diretório, e os padrões de arquivo declarados do importador decidem o que ele lê: o host lê exatamente os arquivos do diretório, em qualquer profundidade, que um dos padrões `files` das assinaturas do importador seleciona — cada um comparado com o final do caminho separado por barras do arquivo dentro do diretório — e os entrega como `sources` em ordem de nome, com `bytes` vazio e o nome do próprio diretório como `name`. Nenhum outro arquivo do diretório é aberto. A pasta em que um build do workspace grava seus arquivos renderizados — `dist/` abaixo da raiz do workspace — não é lida como parte de um diretório que a contém, e o mesmo vale para as pastas de catálogo do workspace — as que suas pilhas de busca de catálogo nomeiam, a própria e a de cada Release — e para o seu cache de conteúdo, a pasta `artifact_cache_dir`, onde ficam as entidades baixadas, os snapshots de catálogo e as fontes de módulo fixadas que um build extrai: nenhum de seus arquivos é entregue ou reconhecido, e um link que leva a um deles é ignorado, de modo que um diretório que passou por build, ou que fica ao lado de um catálogo, é lido como o projeto que contém, enquanto um diretório que é uma dessas pastas, ou está dentro de uma delas, é lido conforme nomeado. Uma assinatura que não declara nenhum padrão `files` não seleciona nenhum arquivo de um diretório, de modo que um importador que não declara nenhum lê um único arquivo e recusa um diretório, e um diretório que não contém nenhum arquivo que seus padrões selecionem também é recusado. O diretório fica restrito a si mesmo: um link entre os arquivos que o host leria, ou para um diretório, que leva para fora do diretório é recusado antes que qualquer coisa seja lida, um link para um diretório nunca é percorrido, e um link para um arquivo que nenhum padrão seleciona é ignorado sem ser lido. Reconhecer o formato de um diretório segue a mesma regra — cada assinatura é testada contra os arquivos que seus padrões selecionam, em ordem de nome, cada arquivo lido e analisado no máximo uma vez por sintaxe, e uma assinatura que não declara nenhum padrão não se aplica a nenhum deles. O host não limita nada: um diretório grande demais para o importador é recusado pelos limites de runtime próprios do importador. Nenhum dos importadores Langflow, Flowise, n8n, Dify e Agent Framework do compilador declara padrões `files`, de modo que cada um lê um único arquivo; seu importador MCP declara os nomes das quatro configurações de cliente, de modo que lê cada uma delas que um diretório contém; seu importador Compose declara os oito nomes de arquivo do Compose, de modo que recebe cada arquivo Compose que um diretório contém e mescla aqueles que o Compose leria; e seu importador CrewAI declara os seis nomes sob os quais as declarações de um projeto CrewAI são escritas, de modo que recebe as declarações de um projeto e nada do seu programa; e seu importador LangGraph declara `langgraph.json`, de modo que recebe a configuração de uma aplicação e nada do seu código ou dos seus arquivos de ambiente, e um arquivo de ambiente só chega a ele no `with.sources` da sua vinculação; e seu importador Google ADK declara `root_agent.yaml`, de modo que recebe a configuração do agente raiz de uma aplicação e nada do seu código ou do seu arquivo de ambiente, e as configurações que seus subagentes nomeiam só chegam a ele no `with.sources` da sua vinculação; e seu importador Terraform declara os nomes dos arquivos de uma configuração, de modo que recebe esses arquivos de um diretório em qualquer profundidade e nenhum outro, e os demais arquivos sob um diretório `.terraform/` nunca são abertos."
   },
   "745f43a8a57e013c": {
     "at": "2026-11-03T09:43:52.236Z",
@@ -97427,6 +97637,13 @@
     "status": "machine",
     "text": "Além da configuração que lê, ao lado do módulo raiz:"
   },
+  "88dc495b90ba5538": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "88dc495b90ba5538",
+    "status": "machine",
+    "text": "O esquema do tipo admite um mapa assim, porque esses são mapas abertos de nomes, então a recusa vem depois que o esquema aceitou o documento, da mesma verificação do envelope do documento, sob `E0215`; [`aggrega validate`](../cli/aggrega-validate.md) na entidade a rotula como `shape` em vez de `schema`. Escrever uma única entrada como importação — `assertions: {guard: {$import: …}}` — é recusado pelo próprio esquema, sob o mesmo código, porque o valor de uma entrada é texto."
+  },
   "88e030e774315cce": {
     "at": "2026-11-03T21:51:54.059Z",
     "job": "session-0164-20261103215154",
@@ -100185,6 +100402,17 @@
     "srcHash": "8cad9abbc424e708",
     "status": "machine",
     "text": "**O aviso é esperado durante o desenvolvimento, e não vai desaparecer.** Ele diz que o guest foi executado sem um digest de conteúdo registrado com o qual verificá-lo, o que corresponde à verdade de um guest que você compilou há um minuto: ninguém o publicou, então não há digest registrado. Ele também diz por que resolver a Release de novo não mudaria isso — um guest lido ao lado da sua entidade em um diretório de catálogo é lido de novo a cada build, e um pull registra o seu digest apenas para um plugin de governança vinculado em um papel de transformação, o que este guest não é — e o que mudaria: publicar o plugin e referenciar a entidade publicada. Leia o aviso como o build se abstendo corretamente de afirmar uma verificação que não fez, e conte com ele enquanto o guest for local."
+  },
+  "8cae62c6df42eaa0": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "855514d6130a37f3",
+      "reviewed": false
+    },
+    "srcHash": "8cae62c6df42eaa0",
+    "status": "machine",
+    "text": "**Um diretório que você envia é lido nos arquivos que seu importador nomeia, e um que não pode ser lido é um erro.** Onde `source` nomeia um diretório, o importador recebe os arquivos dele que os padrões de arquivo declarados por suas assinaturas selecionam, excluídas a pasta de saída de build do workspace `dist/`, as pastas de catálogo e o cache de conteúdo, cada um nomeado pelo seu caminho dentro do diretório, em ordem, ao lado dos arquivos que sua entrada `plugins.importer` nomeia sob `with.sources`. Um importador que não declara padrões de arquivo, um diretório que não contém nenhum arquivo que eles selecionem, um arquivo do diretório e um arquivo de `with.sources` com o mesmo nome, e um link entre os arquivos que a importação leria, ou para um diretório, que leva para fora do diretório voltam, cada um, como um erro com o código da condição, sem que nada seja gravado."
   },
   "8cb0b6516f8bff70": {
     "at": "2026-10-22T04:21:58.340Z",
@@ -106149,6 +106377,13 @@
     "srcHash": "951f0b06c2c1e144",
     "status": "machine",
     "text": "**Namespaces reservados.** Os namespaces `aggrega.ai/` e `app.kubernetes.io/` são reservados para a proveniência nativa da plataforma. Uma Recipe que declara uma chave de `outputLabels` sob qualquer um dos dois prefixos é rejeitada no carregamento com um erro de catálogo claro que nomeia a chave em questão. Qualquer outra chave é aceita. Fora isso, o núcleo não fiscaliza a chave nem o valor — uma chave ou valor que não seja válido para a superfície de rótulos do mecanismo de destino é responsabilidade do autor, e o runtime posterior o rejeita; o compilador não interfere além da regra de namespaces reservados."
+  },
+  "952390f0dce3ec9c": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "952390f0dce3ec9c",
+    "status": "machine",
+    "text": "Mensagem emitida, nomeando o campo e a linha e a coluna da chave `$import`:"
   },
   "9527fe555daabe83": {
     "at": "2026-11-04T02:50:28.781Z",
@@ -112778,6 +113013,17 @@
     "status": "machine",
     "text": "Sem `sources`, todo nó recebe o `default`."
   },
+  "9e892d6b6c70acfd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "451d1cbd6e65865b",
+      "reviewed": false
+    },
+    "srcHash": "9e892d6b6c70acfd",
+    "status": "machine",
+    "text": "Escreve um app do App Service que executa a imagem da Release como contêiner Linux personalizado, no plano do App Service do operador, com acesso de rede público desativado a menos que `core/public-ingress` esteja anexado"
+  },
   "9e8cf57892e8ce93": {
     "at": "2026-11-03T11:13:54.733Z",
     "job": "session-0096-20261103111354",
@@ -116563,6 +116809,17 @@
     "srcHash": "a3a3a2baebb306dd",
     "status": "machine",
     "text": "Uma recusa ao verificar uma entidade em relação às convenções de publicação, não em um build. O prefixo `aggrega.ai/`, e `feature.aggrega.ai/` fora de uma Feature, pertencem à plataforma: uma chave escrita sob um deles carrega um significado que a plataforma atribui, então uma entidade sua que escreve ali reivindica um namespace que não detém."
+  },
+  "a3a4c7951e5e6ab4": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a19612bf35695ace",
+      "reviewed": false
+    },
+    "srcHash": "a3a4c7951e5e6ab4",
+    "status": "machine",
+    "text": "YAML anchor aliased inside its own content (Âncora YAML referenciada por um alias dentro do seu próprio conteúdo); A field that does not accept `$import:` is written as one (Um campo que não aceita $import: é escrito como um import); Divergent Release (extends + aggregate pointer) (Release divergente (extends + ponteiro aggregate))"
   },
   "a3a6a6e374228abe": {
     "at": "2026-10-30T19:26:00.927Z",
@@ -134103,6 +134360,17 @@
     "status": "machine",
     "text": "O primeiro valor entre aspas é o nome sob o qual a vinculação foi escrita, que é do que trata a frase inicial do aviso. Os dois seguintes são introduzidos pelas palavras que dizem o que são: o tipo de Component em que a vinculação está e o slot declarado do qual ela está a uma edição."
   },
+  "bb38a7869bd1dcaa": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "b359c4687520e328",
+      "reviewed": false
+    },
+    "srcHash": "bb38a7869bd1dcaa",
+    "status": "machine",
+    "text": "O importador atribui a cada recurso uma classe, tal como [Classes](#classes) as enumera para o importador ARM: dobrado na instância de outro, substrato, não transportado, mapeado, gerado como rascunho ou retido. Um tipo de recurso que o importador deixa para o operador, e para o qual portanto não gera nada sob `substrate-left-to-operator`, é a rede em que os componentes são executados (`AWS::EC2::*`, exceto uma instância e um template de execução, que são hosts), a identidade e o acesso (`AWS::IAM::*`), os hosts e seus grupos, os clusters e as imagens (`AWS::EC2::Instance`, `AWS::AutoScaling::*`, `AWS::EKS::*`, `AWS::ImageBuilder::*`), o cluster Amazon ECS em que um serviço é executado, os grupos de logs, os grupos de sub-redes de um banco de dados e de um cache, um balanceador de carga e seus listeners, o dimensionamento de um serviço, as permissões de invocação de uma função e a zona hospedada em que um registro é escrito. Um grupo de destino, uma regra de listener e um alarme não são transportados. As FeatureRecipes `public-ingress-ecs` do hub, no CloudFormation e no Terraform, realizam `core/public-ingress` para o Amazon ECS a partir de uma vinculação, e a importação não gera como rascunho nenhuma vinculação desse tipo a partir de um grupo de destino ou de uma regra de listener; nenhuma Feature realiza um alarme que uma importação consiga mapear. O grupo de destino que um serviço lê é reportado com `value-not-carried`. Um parâmetro do Systems Manager, um grupo de parâmetros RDS e uma API REST são gerados como rascunho a partir do template, embora o catálogo contenha uma Recipe próxima de cada um, já que nenhuma Recipe realiza o que o template escreve."
+  },
   "bb38c9617b33b9c6": {
     "at": "2026-11-03T16:27:44.181Z",
     "job": "session-0129-20261103162744",
@@ -134235,6 +134503,17 @@
     "srcHash": "bb650e6ee5ae28d5",
     "status": "machine",
     "text": "O lado do desenvolvedor fornece `values` e o lado do operador fornece `infra`, então os dois nunca disputam o mesmo campo. Uma Feature de credencial que obtém seu localizador de qualquer um dos lados o declara como dois campos, um por pilar, e sua própria asserção recusa um anexo que carregue ambos, então ali também a precedência não tem empate a desfazer. A precedência rege apenas os valores dos campos; ela não reordena a avaliação, que segue a sequência de cascata em [10-compilation-pipeline.md](10-compilation-pipeline.md)."
+  },
+  "bb69c5799e7a983b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "6d6023324f66eba7",
+      "reviewed": false
+    },
+    "srcHash": "bb69c5799e7a983b",
+    "status": "machine",
+    "text": "Escreve uma API, sua operação de chat completions, seu backend e sua política em uma instância do API Management que já existe; não cria nenhuma instância. A Recipe declara a `native_policy` local, e as FeatureRecipes `arm` anexadas ao gateway escrevem seus controles nessa única política; `core/audit-logging` é vinculado a uma FeatureRecipe que interrompe, nomeando por que o gateway não pode mantê-lo"
   },
   "bb6a616f20341e2a": {
     "at": "2026-11-03T23:30:44.700Z",
@@ -150188,6 +150467,13 @@
     "status": "machine",
     "text": "`LogoutParams`"
   },
+  "d10b46feccf7066f": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "d10b46feccf7066f",
+    "status": "machine",
+    "text": "A primeira é um anexo `core/referenced-secret` no componente, vinculado a `arm/key-vault-secret`. Ele se torna mais uma variável de contêiner, nomeada pelo `values.key` do anexo, que lê por `secretRef` um segredo do app contendo uma referência do Key Vault ao segredo que `origin` nomeia, escrita como para uma entrada de `infra.overrides.secrets` mais abaixo. O Container Apps o lê com a identidade atribuída pelo usuário que `infra.overrides.identity_ids` nomeia primeiro, a qual precisa conseguir ler o segredo, de modo que o build é interrompido enquanto `infra.overrides.identity_ids` não estiver definido. `arm/server-container-apps` 1.2.0 lê o anexo; as versões publicadas `arm/server-container-apps` 1.1.0, `arm/worker-container-apps` 1.1.0 e `arm/task-container-apps` 1.0.0 o leem a partir do próximo pull de uma Release. Um anexo `core/referenced-secret-set` interrompe o build, pois um segredo do Key Vault contém um único valor."
+  },
   "d10e419b3b5421b3": {
     "at": "2026-11-03T10:34:01.071Z",
     "job": "session-0091-20261103103401",
@@ -151533,6 +151819,17 @@
     "srcHash": "d2be15d00ba9b393",
     "status": "machine",
     "text": "**Nível 1 — a superfície mínima viável**"
+  },
+  "d2c2a645c8d669f5": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "5f028926ef1a7828",
+      "reviewed": false
+    },
+    "srcHash": "d2c2a645c8d669f5",
+    "status": "machine",
+    "text": "**`arm` — disponível nos escopos de grupo de recursos, assinatura e grupo de gerenciamento.** O modo de origem (um template ARM compilado, encapsulado como uma implantação aninhada) e os artefatos (fragmentos de template) são ambos fornecidos; todo componente renderizado para um diretório de saída é montado em um único `arm-template.json`. O tipo de entrada sintetizado não se aplica a este provider. As Recipes e FeatureRecipes `arm` do catálogo implantam os bancos de dados gerenciados, caches, serviços de IA, API Management e a computação de Container Apps e App Service do Azure, e realizam as Features que se anexam a eles; o [site do catálogo](https://aggrega.ai/catalog) os lista por target. Consulte [arm → As Recipes `arm` no catálogo](providers/arm.md#the-arm-recipes-in-the-catalog). Uma aresta `uses` entre duas fronteiras `arm` vincula os dois templates, cada um implantado como sua própria implantação; consulte [arm → Vinculando entre implantações](providers/arm.md#linking-across-deployments). Uma fronteira anotada com `aggrega.ai/azure-deployment-scope: subscription` implanta seu template no escopo de assinatura, com seu conteúdo de grupo de recursos em uma implantação aninhada; consulte [arm → Implantando no escopo de assinatura](providers/arm.md#deploying-at-subscription-scope). Uma fronteira anotada com `aggrega.ai/azure-deployment-scope: managementGroup` implanta seu template no escopo de grupo de gerenciamento, com seu conteúdo de assinatura e de grupo de recursos em duas implantações aninhadas; consulte [arm → Implantando no escopo de grupo de gerenciamento](providers/arm.md#deploying-at-management-group-scope). Um link alcança um produtor implantado no escopo de grupo de recursos, de assinatura ou de grupo de gerenciamento; consulte [arm → Vinculando entre implantações](providers/arm.md#linking-across-deployments)."
   },
   "d2c4cd6570a62d71": {
     "at": "2026-11-04T01:50:23.893Z",
@@ -156719,6 +157016,17 @@
     "srcHash": "da4d1b0eb013914f",
     "status": "machine",
     "text": "Um limite de profundidade de dez serve de proteção para a cadeia que a detecção de repetições não consegue ver: uma que apresenta uma identidade nova a cada nível, como faz um módulo republicado com uma nova versão a cada passo. O limite é o mesmo que o construtor do grafo aplica, de modo que uma composição que pode ser fixada é também uma composição que pode ser construída."
+  },
+  "da4e91a65b6d960c": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "5f951d74b3e9f2e2",
+      "reviewed": false
+    },
+    "srcHash": "da4e91a65b6d960c",
+    "status": "machine",
+    "text": "`infra.replicas` acima de 1, um nome que o App Service define, reserva ou não aceita, uma chave de `infra.overrides` que não lê; `core/public-ingress` sem o certificado que `infra.overrides` nomeia"
   },
   "da53b50d2930d84b": {
     "at": "2026-11-28T20:37:22.155Z",
@@ -162401,6 +162709,17 @@
     "status": "machine",
     "text": "O ambiente, `development`, é um padrão que a importação grava porque nenhum agente declarativo nomeia um; altere-o quando a Release fizer o deploy em outro lugar. A imagem é a resposta que a importação leu de `import-answers.yaml`. O agente é publicado no endereço de loopback da sua máquina, na porta 8000, encaminhando para a porta em que seu programa escuta, `infra.port`, 8000, a menos que você a defina. A chave é a referência a variável `${OPENAI_API_KEY}`, nomeada a partir da variável que o agente declarativo lê, nunca um valor. O endereço do servidor MCP é escrito tal como o agente declarativo o declara, para revisão, e não é definido em nenhum outro lugar: o Agent Framework o entrega ao provedor em sua requisição ao modelo."
   },
+  "e151ab3fe81bc1f1": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "a77bf082195836d9",
+      "reviewed": false
+    },
+    "srcHash": "e151ab3fe81bc1f1",
+    "status": "machine",
+    "text": "a ausência de `infra.overrides.delegated_subnet_id`, uma senha de administrador de qualquer origem que não seja um segredo do Key Vault; um anexo `core/backup` sem nenhuma FeatureRecipe vinculada, ou vinculado a `arm/backup-native` com um nome diferente de `backup`"
+  },
   "e152feadfb3f25e3": {
     "at": "2026-10-22T13:57:55.995Z",
     "job": "session-0040-20261022135755",
@@ -167086,6 +167405,17 @@
     "srcHash": "e80be4967dcfe2cc",
     "status": "machine",
     "text": "**A RFC 6901 é a gramática de caminhos de referência para toda superfície de caminho de documento no Aggrega.** O contrato de plugins Wasm consome patches RFC 6901 (conforme a saída JSONPatch do papel `label-transform` em [`plugins/plugin-contract.md`](plugins/plugin-contract.md)); o inventário de strings de formato da gramática de URI cita a RFC 6901 ao lado da sintaxe de templates Go e dos helpers Sprig (conforme [`vocabulary/uri-grammar.md`](vocabulary/uri-grammar.md) “Format-string inventory”); as exportações `.locals` de cada Recipe usam a RFC 6901 para apontar para posições do Workload sintetizado que os plugins Wasm Injector recebem no pipeline de plugins por meio do payload `with` da sua etapa. Uma gramática, várias superfícies que a consomem."
+  },
+  "e812d31fc351e41e": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "139c4fc6ef12eaac",
+      "reviewed": false
+    },
+    "srcHash": "e812d31fc351e41e",
+    "status": "machine",
+    "text": "um tamanho de armazenamento que a camada da SKU não aceita, um login de administrador que o serviço reserva a um principal próprio; um anexo `core/backup` sem nenhuma FeatureRecipe vinculada, ou vinculado a `arm/backup-native` com um nome diferente de `backup`"
   },
   "e81350e5e2e37210": {
     "at": "2026-11-03T12:09:20.360Z",
@@ -182685,6 +183015,17 @@
     "srcHash": "fcf4b1a7548cea99",
     "status": "machine",
     "text": "Fronteira"
+  },
+  "fcf5fc5398ef13c8": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a016b657baa7a033",
+      "reviewed": false
+    },
+    "srcHash": "fcf5fc5398ef13c8",
+    "status": "machine",
+    "text": "O espaço de trabalho não nomeia nenhum diretório de catálogo, então o build só pode pesquisar entre as FeatureRecipes que seu lockfile fixa, e um Manifest que não vincula nenhuma para `core/backup` não fixa nenhuma; a mensagem diz isso em vez de afirmar que o hub não contém nenhuma. Com um checkout do catálogo da biblioteca padrão indicado como diretório de catálogo, a mesma interrupção diz que nenhuma FeatureRecipe no catálogo implementa `core/backup:1.1.0` para `compose`, e lista as que o implementam para outros destinos, cada uma como `<capability>/<name>:<version>`: as realizações para `arm`, `cloudformation` e `terraform`, entre elas `arm/backup-native:1.0.0` e `terraform/backup-azure-backup:1.0.0`. A lista cresce à medida que as realizações do catálogo crescem, e o [site do catálogo](https://aggrega.ai/catalog) filtra as Recipes pelo destino para o qual elas fazem build."
   },
   "fcf762c7cc5493b0": {
     "at": "2026-11-05T18:07:43.144Z",

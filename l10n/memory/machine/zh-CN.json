@@ -459,6 +459,13 @@
     "status": "machine",
     "text": "某个 Recipe 绑定了一个固定版本的 provider（`helm:1.0.0` 或 `helm:^1.0.0`），但没有任何渲染 provider 的 Plugin 版本满足该版本固定。版本固定是一个明确的请求，因此构建会停止，而不是忽略它并通过恰好服务该 provider 的任意版本进行渲染；静默覆盖版本固定会产生作者自己的声明认为不应存在的输出。"
   },
+  "007eae12677fa589": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "007eae12677fa589",
+    "status": "machine",
+    "text": "服务自身能力的 FeatureRecipe 不渲染任何内容，由其所附加的 Recipe 读取。声明本地 `native_backup` 的 Recipe 根据名为 `backup`、绑定到 `arm/backup-native` 的 `core/backup` 附件配置服务的自动备份，只要服务对每个键都有对应设置；若宿主未声明任何设置，构建会中止。`arm/backup-azure-backup` 则将备份策略和备份实例写入由 `infra.vault_id` 指明的现有 Data Protection 备份保管库，适用于 PostgreSQL 灵活服务器。`arm/shared-config-app-configuration` 将边界的组件共享的设置作为一个键值写入由 `infra.configuration_store_id` 指明的现有 App Configuration 存储。声明本地 `native_ingress` 的 Recipe 在附件绑定到 `arm/public-ingress-native` 时，根据该附件发布 `core/public-ingress`。[目录站点](https://aggrega.ai/catalog)列出每个 `arm` FeatureRecipe，并按其构建所面向的目标筛选。"
+  },
   "00803539073b675a": {
     "at": "2026-10-22T08:03:58.541373+00:00",
     "job": "msgbatch_01JG3MCod2kUphSC2Zwegw3H",
@@ -1463,6 +1470,13 @@
     "srcHash": "01bfa3192c62c4f2",
     "status": "machine",
     "text": "**缺少锁文件时反而会拒绝的情形。** 当编辑器向编译器服务请求某个 Release 的图而工作区完全没有锁文件时，服务会停止并要求提供锁文件，而不是绘制图。锁文件存在、只是没有为某个插件记录摘要，则属于上述情形：插件照常运行，你通过这条警告得知此事。读者随后会依据绘制出的图进行推理，而由未经校验的字节构建的图看起来与经过校验的图完全一样。参见 [`aggrega serve`](../cli/aggrega-serve.md)。"
+  },
+  "01c479da49b7accc": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "01c479da49b7accc",
+    "status": "machine",
+    "text": "第二条是 `infra.overrides.secrets`，它是从容器变量名到包含 `origin` 和 `identity` 的条目的映射："
   },
   "01c522618453b861": {
     "at": "2026-10-29T23:52:11.486Z",
@@ -8605,6 +8619,17 @@
     "status": "machine",
     "text": "所选目标的输出方式，与输出实体的模式一致：对现有实体的引用，或新起草的实体主体。"
   },
+  "0ab7c16cfd058328": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "f81c6ce0e751a734",
+      "reviewed": false
+    },
+    "srcHash": "0ab7c16cfd058328",
+    "status": "machine",
+    "text": "Free 层、层级不接受的存储大小、分片数或高可用性、来自 Key Vault 机密之外的管理员密码；一个 `core/backup` 附件，未绑定任何 FeatureRecipe，或以 `backup` 以外的名称绑定到 `arm/backup-native`"
+  },
   "0abb0cca071ced42": {
     "at": "2026-10-29T18:53:24.886Z",
     "job": "session-0014-20261029185324",
@@ -9104,6 +9129,13 @@
     "srcHash": "0b60a68476121db4",
     "status": "machine",
     "text": "只使用 Aggrega 工具，不要自己创建任何文件夹。如果工作区文件夹中还没有 `nats-messaging` 文件夹，调用一次 `draft` 工具，将 `example` 设为 `nats-messaging`，不设 `dir`：它会把示例写入一个新的 `nats-messaging` 文件夹。然后按以下顺序为每个 Release 各调用一次 `build` 工具——`release-compose.yaml`、`release-helm-synth.yaml`、`release-compose-auth.yaml` 和 `release-helm-synth-auth.yaml`——每次都将 `workspace_root` 设为 `nats-messaging`、`release` 设为该文件、`auto_pull` 设为 true、`write` 设为 true。告诉我每次构建写入了哪些文件；它们位于 `nats-messaging/dist/` 下。"
+  },
+  "0b621dd8c1fe6e55": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "0b621dd8c1fe6e55",
+    "status": "machine",
+    "text": "`$import:` 只在字段接受它的地方替换该字段的全部内容：Recipe 或 FeatureRecipe 的 `valuesMapping:`、`workload:` 和每个 `artifacts.<name>:` 条目，Release 的 `parameters:`，Component 或 Feature 的 `schema:` 及其各个支柱，以及每个 `usesSchema` 插槽的 `valueSchema:` 和 `infraSchema:`。实体直接写在 `spec` 下的其他所有映射——`assertions:`、`provides:`、`locals:`、`outputLabels:`、`source:`、`featuresSchema:`、Aggregate 的 `parameters:` 和 `exportedComponents:`——以及 Plugin 的 `runtime.configKV:`，都按原样保存其条目。其中任何一个里出现 `$import` 键，都会被当作该名称下多出的一个条目：在 `assertions:` 中，是一条正文为引用文本、因而永远不会失败的规则；在 `provides:` 中，是一个名为 `$import` 的已发布键；在 `locals:` 中，是同名的一个局部值。因此，文档在读取时就会被拒绝，并指出字段，以及 `$import` 是映射中唯一的键还是与其他键并列，是写在映射本身里还是通过合并键 `<<` 带入。"
   },
   "0b62b5d9fee8c6bc": {
     "at": "2026-10-22T03:12:40.354254+00:00",
@@ -21257,6 +21289,17 @@
     "status": "machine",
     "text": "CrewAI 将 crew 的行为保存在程序中，并在配置文件中声明其 agent 和任务，配置文件采用两种布局之一，导入器两种都能读取："
   },
+  "1b2c8e6c115ed3e2": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "bb05db2f7454482a",
+      "reviewed": false
+    },
+    "srcHash": "1b2c8e6c115ed3e2",
+    "status": "machine",
+    "text": "`avm/res/app/container-app` 0.23.1：运营者环境中的一个 Container Apps 应用，其 ingress 为内部，除非附加了 `core/public-ingress`，此时为外部，并将该附件的 `infra.host` 绑定为自定义域，由 `infra.overrides.container_app_environment_certificate_id` 所指明的环境证书提供服务"
+  },
   "1b2d4fd4633c326c": {
     "at": "2026-11-12T09:22:17.424Z",
     "job": "session-0008-20261112092217",
@@ -23120,6 +23163,17 @@
     "srcHash": "1d7c47ac538ef802",
     "status": "machine",
     "text": "`--agent` 只接受上表中的标识符，每个标识符都是开放的 skills 命令行工具对同一助手使用的标识符。任何其他标识符都会按名称被拒绝，并附上它认识的标识符列表。未列出的助手仍然可以使用 Aggrega：按照[连接 MCP 服务器](../../ai-assistants/mcp-server.md)中的描述将其连接到 MCP 服务器，它就能访问 skill 所指向的相同工具和参考资料。"
+  },
+  "1d7d6de997fa51dc": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "109b6421cbf9d06b",
+      "reviewed": false
+    },
+    "srcHash": "1d7d6de997fa51dc",
+    "status": "machine",
+    "text": "`sources`——具名源，每项携带其名称和字节，放在按名称排序的一个列表中：导入目录时，包括该目录中被导入器声明的文件模式选中的每个文件（工作区的构建输出文件夹、目录文件夹和内容缓存除外），以其在目录内用斜杠分隔的路径命名；以及挂载该导入器的 `plugins.importer` 条目在 `with.sources` 下声明的文件，各以其基本名命名。目录文件与 `with.sources` 文件同名时，导入会被拒绝，而不是让一个遮蔽另一个。没有源时不出现。"
   },
   "1d7e9e18f3911c04": {
     "at": "2026-11-27T17:41:57.149Z",
@@ -25986,6 +26040,17 @@
     "status": "machine",
     "text": "两种形式在解析后产生相同的 Workload 对象；选择哪种只关乎编写的便利性。根据统一的文件导入词汇，`$import:` 只接受单个来源——关于更广泛的 `$ref:` / `$import:` 区别，参见 [../vocabulary/cross-document-ref.md](../vocabulary/cross-document-ref.md)。"
   },
+  "20e2a49146beed22": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "9a9881bea9313bf9",
+      "reviewed": false
+    },
+    "srcHash": "20e2a49146beed22",
+    "status": "machine",
+    "text": "**进入 Container Apps 容器。** 邻居交付、且其生产者声明为敏感的值，会使构建在 `arm/server-container-apps`、`arm/worker-container-apps` 和 `arm/task-container-apps` 中中止；此类凭据改为从 Key Vault 进入容器，有两条路径。"
+  },
   "20e7e907ca826707": {
     "at": "2026-10-22T05:07:43.448651+00:00",
     "job": "msgbatch_017U8zLucNunw6USSWNfR6c8",
@@ -26970,6 +27035,17 @@
     "status": "machine",
     "text": "转发器的监控端点仅发布在主机的回环地址上，\n位于 <http://localhost:2020>——其 `/api/v1/metrics` 端点报告\n已处理和已转发的记录。该端点不校验调用方，因此除非 Release 在转发器上设置\n`infra.publish_on_all_interfaces: true`，否则不会发布在主机的其他接口上。使用\n`docker compose -f dist/app/compose/docker-compose.yaml down` 拆除。"
   },
+  "224d5fde49cfd308": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "43d82ae9f64a690f",
+      "reviewed": false
+    },
+    "srcHash": "224d5fde49cfd308",
+    "status": "machine",
+    "text": "结构形态（apiVersion、kind、metadata、顶层 spec），以及在其字段不接受 `$import:` 的映射中写入的 `$import` 键"
+  },
   "224d7c9851946fd9": {
     "at": "2026-10-22T01:50:22.319444+00:00",
     "job": "msgbatch_01VwQyd4vfmNKqBKVTg2vP5W",
@@ -27036,6 +27112,17 @@
     "srcHash": "2269ab563fa308f6",
     "status": "machine",
     "text": "客户端重新连接后，确认集成已生效：客户端应列出 Aggrega 的编写提示（每个角色一个，另加一个按实体的模板）以及编写工具，其中包括 `scaffold`、`validate`、`describe` 和 `get-schema`。让助手搭建一个组件，它应返回一个骨架，其中包含 Component 所需的字段。如果没有任何内容出现，请检查 `aggrega version` 能否在终端中运行，以及客户端的 `command` 是否解析到该二进制文件——上文关于 `PATH` 的说明涵盖了常见原因。"
+  },
+  "226c2da0cca88fdd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "b759caf7648d0119",
+      "reviewed": false
+    },
+    "srcHash": "226c2da0cca88fdd",
+    "status": "machine",
+    "text": "初始化脚本、配置文件、另一个端口、服务不提供的存储大小；来自 Key Vault 机密之外任何来源的管理员密码；一个 `core/backup` 附件，未绑定任何 FeatureRecipe，或以 `backup` 以外的名称绑定到 `arm/backup-native`"
   },
   "226d5c1f285cbb34": {
     "at": "2026-10-22T02:42:41.008096+00:00",
@@ -30928,6 +31015,17 @@
     "status": "machine",
     "text": "一个托管的 PostgreSQL 数据库和读取它的服务器，只需作为开发者意图编写一次，就会被组装成**一个 Azure Resource Manager 模板**。数据库是 Azure Database for PostgreSQL 灵活服务器，服务器是 Azure Container Apps 应用，数据库的管理员密码是一个已存在的 Key Vault 机密，因此模板中任何地方都不会写入密码。"
   },
+  "271d1bd28b71582c": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "63a1ec88b29ed79f",
+      "reviewed": false
+    },
+    "srcHash": "271d1bd28b71582c",
+    "status": "machine",
+    "text": "`aggrega/import` — 将外部源描述转换为 Aggrega 编写文件草稿，与 [`aggrega import`](aggrega-import.md) 在终端执行的转换相同。`source` 为必填项，指明要转换的文件或目录，可以是绝对路径，也可以相对于工作区根目录——由其他工具导出的描述位于你保存它的任何位置，因此它在实际所在位置读取，而不仅限于工作区内。目录的读取方式与 [`aggrega import`](aggrega-import.md) 相同：读取其中由导入器声明的文件模式所选中的文件，工作区的构建输出文件夹 `dist/`、目录文件夹和内容缓存除外，并且无论目录位于何处都限定在其自身范围内，因此不会沿其中的任何链接跳出该目录。`outputDir` 是可选的，指明草稿存放的目录，它**不**遵循上述约定：它是被写入的，因此是工作区内的路径，绝对值或解析到根目录之外的值（无论按字面写法还是经由链接，包括位于这样的链接之下、尚未创建的目录）都会被拒绝。省略它，草稿就放在工作区根目录下，即 [`aggrega import`](aggrega-import.md) 未指定目标时写入的位置——在 `dryRun` 下也是如此。`format` 显式指明源格式；省略它，则按导入器声明的特征识别格式——工作区目录中的导入器与编译器的[核心导入器](../plugins/core-importers.md)一视同仁——没有导入器能识别的源，或被多种格式的导入器识别的源，会被拒绝并要求提供 `format`，而不是靠猜测。`target` 指明一个 provider 能力，例如 `compose` 或 `helm`——即 Recipe 的 `spec.capability` 所绑定的词——并在导入器的草稿之外，为该 provider 起草所起草的 Release 据以构建的 Manifest，与 `aggrega import --target` 的行为完全相同：`manifest.yaml`，将草稿所需的每个组件类型和功能类型（包括所起草的 Aggregate 所组合的目录 Aggregate 的类型）映射到工作区目录为其提供的该能力的 Recipe 或功能配方，使用其能力限定名称且不带版本：只有一个时取该项，有多个时取以该类型命名的那一项。Release 的 `spec.manifest` 设为它；没有任何对应项，或有多个但都不以该类型命名的类型保持未映射，并产生一条指明它的 `warn` 发现；导入器自行起草的映射，若目录为该类型和能力提供了它则保留，否则丢弃并产生一条 `warn` 发现。目录中没有任何 Recipe 绑定的 `target` 会在导入器运行前被拒绝，消息指明该 target 及目录中 Recipes 所绑定的能力，且不写入任何内容；省略它则不起草 Manifest——`sync` 下除外，此时会为先前导入记录中指明的 target 起草。机器上尚未持有的核心导入器，会由第一次需要它的导入获取——参见[import 响应告诉你什么](#what-an-import-response-tells-you)。`dryRun` 执行普通请求的全部操作但不写入，以内容形式返回草稿，供先将其展示给作者的客户端使用；在此模式下不创建任何内容，`written` 为空。`sync` 会使先前导入在 `outputDir` 中起草的内容与源保持同步，只改动导入所写的内容，与 `aggrega import --sync` 相同；不带它时，草稿将覆盖已存在的 Aggregate 的请求会被拒绝。答复携带 `format`、`outputDir`、`written`、`files`、`drift`、`diagnostics`、`decisions` 和 `halted`。参见[import 响应告诉你什么](#what-an-import-response-tells-you)，因为导入器未能完全转换的源是一个成功的答复，而不是错误。"
+  },
   "2723a7ee769d879a": {
     "at": "2026-11-11T03:22:50.210Z",
     "job": "session-0005-20261111032250",
@@ -31879,6 +31977,17 @@
     "srcHash": "2857306ebf47078b",
     "status": "machine",
     "text": "没有来源会同时匹配其中两个。Langflow、Flowise、n8n 和 LangGraph 导入器通过提供 `parse:json` 的解析器读取其来源；\nMCP 导入器将在 `servers` 下列出其服务器的配置通过提供 `parse:jsonc` 的解析器读取，其他所有来源则通过提供\n`parse:json` 的解析器读取；Compose、Dify、Google ADK 和 Agent Framework 导入器通过提供 `parse:yaml` 的解析器读取；\nCrewAI 导入器将经典项目的文件通过提供 `parse:yaml` 的解析器读取，其他文件\n通过提供 `parse:jsonc` 的解析器读取：即你的\n工作区目录所提供的解析器（若有提供），否则为编译器自身针对该语法携带的\n解析器（参见 [Embedded plugins](embedded-plugins.md)）。因此通过其中任何一个导入\n都不需要你的目录中有解析器，也不会为此获取任何内容。你的目录确实提供的解析器即为\n所用的解析器，编译器自带的解析器不起作用。Langflow、Flowise、n8n、Dify 和 Agent Framework 导入器\n不声明文件模式，因此每个只读取一个文件，通过它们中任何一个导入目录都会\n被拒绝；MCP\n导入器声明了四个客户端文件名，因此目录通过其中包含的客户端\n配置读取；Compose 导入器声明了八个 Compose 文件名，因此\n目录通过其中包含的 Compose 文件读取；CrewAI 导入器声明了项目声明的六个\n名称，因此项目目录仅通过其声明读取，\n不读取其他任何内容；LangGraph 导入器声明了 `langgraph.json`，因此应用目录\n仅通过其配置读取，绝不会读取其代码或环境文件；\nGoogle ADK 导入器声明了 `root_agent.yaml`，因此应用目录仅通过其\n根配置读取 —— 其子 agent 所指定的配置只有在\n其挂载的 `with.sources` 下才会到达导入器 —— 绝不会读取其代码或环境文件。\n不指定文件的签名 —— Langflow、\nFlowise 和 n8n 导入器的签名、MCP 导入器针对注册表服务器描述的签名、LangGraph\n导入器针对指明其 schema 的配置的签名、Dify 导入器和 Agent Framework 导入器的签名 —— 适用于每个单独导入的文件：未指明格式的导入会将此类文件\n分别按 JSON 和 YAML 读取以进行尝试，无论它面向哪个导入器，都通过上述相同的解析器 ——\n编译器两者都携带，因此两者都无需获取任何内容。包含注释或尾随逗号的文件\n无法解析为 JSON，因此任何读取 JSON 的签名都不会识别它；CrewAI 导入器针对\n`crew.jsonc`、`agents/<name>.jsonc` 及其 `.json` 写法的签名，以及 MCP 导入器针对\n`.vscode/mcp.json` 的签名，读取带注释的 JSON，在你的目录未提供解析器时\n通过编译器针对该语法携带的解析器读取。"
+  },
+  "2858ebf7a281943d": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "76c3ea18a0c56ae1",
+      "reviewed": false
+    },
+    "srcHash": "2858ebf7a281943d",
+    "status": "machine",
+    "text": "**模型前置 Azure API Management：**`core/gateway/azure-api-management` 是托管服务 Azure API Management 的 AI 网关，它通过一个已存在的 API Management 实例上的 API 为一个模型 API 提供服务。它的 terraform 和 `arm` Recipes 读取该实例，并添加该 API、其聊天补全操作、其转发目标后端以及该 API 的策略；该策略会从转发内容中移除调用方的订阅密钥，并按 `infra.backend_authentication` 的设定向模型 API 进行身份验证：使用实例的托管标识、使用保存在 Key Vault 中的提供方密钥，或不进行身份验证。它的 helm 和 compose Recipes 引用在该 Release 之外配置的 API，任何附加都会使构建中止。在下文的控制项中，写入该策略的目标所对应的 Recipes，即 terraform 和 `arm`，实现语义缓存、周期预算、提示注入筛查和重试策略，均写入该 API 的策略；[目录站点](https://aggrega.ai/catalog)按目标列出这些实现。它不实现并发限制，因为 Microsoft 表示其并发策略所执行的上限从来不完全准确，并且当一个区域中运行多个容量单元时会更低；它也不实现回退链，因为该 API 只转发到一个后端，而 Azure 自身的回退机制（后端池的优先级组）是将后续请求从断路器已跳闸的后端移走，而不是把失败的请求转发给另一个模型。它对 `core/audit-logging` 的实现会使每次附加中止，并指出其能力范围之外的内容：日志本身，需由实例上的诊断设置开启；启用 `require_cost` 时请求的成本，因为 Azure 的模型请求日志只记录 token 数和模型，不记录价格；以及给出 `retention_days` 时的保留期，因为一行记录的保留时长取决于它所写入的 Log Analytics 工作区。这些策略是否按 Microsoft 文档所述生效并执行，任何构建都无法观察到。"
   },
   "2859b355626cfb1d": {
     "at": "2026-10-22T02:42:41.008096+00:00",
@@ -35851,6 +35960,17 @@
     "status": "machine",
     "text": "`release-terraform-aws-backup.yaml` 则由一个绑定 `terraform/backup-aws-backup` 的 Manifest 构建。此实现在数据库的模块旁写出附加自己的模块，其中包含一个备份保管库、一个计划和一个指定该实例的选择："
   },
+  "2d9d6b14e83024dc": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "e029705900e6b79d",
+      "reviewed": false
+    },
+    "srcHash": "2d9d6b14e83024dc",
+    "status": "machine",
+    "text": "超过 25 个共享吞吐量的容器、超过三条路径的分区键；一个 `core/backup` 附件，未绑定任何 FeatureRecipe，或以 `backup` 以外的名称绑定到 `arm/backup-native`"
+  },
   "2d9f321d37354e47": {
     "at": "2026-11-27T11:10:44.480Z",
     "job": "session-0005-20261127111044",
@@ -39229,6 +39349,13 @@
     "srcHash": "31ddf87a3c6b3d4f",
     "status": "machine",
     "text": "**可复现的镜像。** 网关和后端都固定了显式的镜像标签，因此渲染出的清单引用稳定的镜像。"
+  },
+  "31e129f61ffa0f08": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "31e129f61ffa0f08",
+    "status": "machine",
+    "text": "`infra.published_port`、其生产者声明为敏感的传递值、以文本写入的镜像仓库密码；设置了 `infra.host` 却没有环境证书的 `core/public-ingress` 附件、没有 `infra.host` 或没有该附件的证书、第二个 `core/public-ingress` 附件、其上不是 `/` 的 `values.path`"
   },
   "31e18351ef1c9248": {
     "at": "2026-11-26T04:38:23.947Z",
@@ -43757,6 +43884,17 @@
     "status": "machine",
     "text": "不带参数的 `aggrega validate` 会加载所配置目录下的每个目录实体，并对其进行端到端检查："
   },
+  "37f21187ee393560": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "ec199bf4ecdcc517",
+      "reviewed": false
+    },
+    "srcHash": "37f21187ee393560",
+    "status": "machine",
+    "text": "来自 Key Vault 机密之外的管理员密码、计算设置；一个 `core/backup` 附件，未绑定任何 FeatureRecipe，或以 `backup` 以外的名称绑定到 `arm/backup-native`"
+  },
   "37f3550789d1035f": {
     "at": "2026-10-22T02:42:41.008096+00:00",
     "job": "msgbatch_01EVa3HgqoCo1GqPpjD6nota",
@@ -43855,6 +43993,13 @@
     "srcHash": "3817bacb478dd6ac",
     "status": "machine",
     "text": "以下 Social Contracts 目前由约定维持。每个条目说明该纪律、记录该约定的位置，以及违反时的失效模式。"
+  },
+  "38187ef3be80f02b": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "38187ef3be80f02b",
+    "status": "machine",
+    "text": "A field that does not accept `$import:` is written as one（不接受 $import: 的字段被写成了导入）"
   },
   "381a23296bc5ce9f": {
     "at": "2026-11-12T08:45:17.034Z",
@@ -44012,6 +44157,17 @@
     "srcHash": "384df8e0b397465c",
     "status": "machine",
     "text": "**完整模板上下文** + `.attachment_name`、`.inject`（附件自身的 `inject:` 条目，在附件编写了 `inject:` 块时）、`.context.render_facts`——宿主的 provider 关于宿主渲染所上报的信息——以及 `.context.used_by`——使用该宿主的组件，在 FeatureRecipe 设置 `readsCallerRenderFacts: true` 时，每个组件都携带其自身的渲染事实。在 FeatureRecipe 设置 `readsTargetRenderFacts: true` 时，`.context.uses` 上的每个连接都在 `.render_facts` 处携带其目标的渲染事实。`.context.instance_id` 和 `.context.rendered_name` 是宿主组件的标识以及宿主自身的 provider 为其上报的名称——与宿主的 Recipe 读取的值相同，在 FeatureRecipe 的 `locals:` 和 `provides:` 上也是如此——内联写入的 `.context.rendered_name` 引用在 provider 不上报此类名称的宿主上会中止。"
+  },
+  "385211b6ed71895b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "641233880024a782",
+      "reviewed": false
+    },
+    "srcHash": "385211b6ed71895b",
+    "status": "machine",
+    "text": "表中每个指明模块的 `arm` Recipe 都在固定的版本处封装 Microsoft 的一个 Azure Verified Modules，每个都在 `entity.lock` 记录的摘要或提交处获取，并且每个都绑定 `enableTelemetry: false`。自行编写模板的 Recipe 自己编写资源，指明片段的 Recipe 不声明任何资源，FeatureRecipe 不渲染任何内容，或写入其所附加的 Recipe 的模板。读取 Release 的 `infra.overrides` 的 Recipe 从中获取运营者自己的资源，每个 Recipe 遇到无法实现的值时都会指明其名称并中止。表中列出每个 Recipe 和部分 FeatureRecipes；[目录站点](https://aggrega.ai/catalog)列出每个 `arm` FeatureRecipe，并按其构建所面向的目标筛选。"
   },
   "3853ba8cc18e1f94": {
     "at": "2026-10-22T04:43:27.484470+00:00",
@@ -47987,6 +48143,13 @@
     "srcHash": "3d5e30d949718b56",
     "status": "machine",
     "text": "团队很少从零开始。其智能体架构往往已存在于别处——一个 Langflow 或 Flowise 流程、一个 n8n 工作流、一个 Dify 应用、某个客户端所配置的 MCP 服务器、一个 Compose 应用、某个框架配置所声明的智能体。**导入器插槽**将这类外部来源转化为 Aggrega 编写的起点：它读取来源并生成初稿 `Aggregate` 和 `Component` 实体，并且根据 MCP 配置、Compose 应用或框架声明的配置生成一份草稿 `Release`，供作者审阅和完善，从而让团队把已有的内容延续到 Aggrega 中，而不必手工重新编写。导入器可以起草目录实体——Components 和 Recipes——以及 Aggregate 的文件，宿主对每个起草的文件一视同仁地写入、把关并记录，无论其类型如何。导入器映射的是*含义*——它读取来源节点是什么，并提出代表它的 Aggrega 实体，或将其留在草稿平台所承载的流程之中；编译器不透明地传递所输出的实体，正如它与任何插件产出的内容无关。"
+  },
+  "3d604c5abbc1d92a": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "3d604c5abbc1d92a",
+    "status": "machine",
+    "text": "同一项检查还会拒绝一种模式接受的文档，使用同一个代码：在其字段不接受 `$import:` 的映射中写入 `$import` 键——例如 `assertions:`、`provides:` 或 `locals:`——否则它会被读作名为 `$import` 的条目。[`aggrega validate`](../cli/aggrega-validate.md) 将这种拒绝标记为 `shape` 而不是 `schema`；[A field that does not accept `$import:` is written as one（不接受导入的字段却写成了导入）](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) 列出了这些字段。"
   },
   "3d629eb242522102": {
     "at": "2026-10-22T01:56:20.260469+00:00",
@@ -52055,6 +52218,13 @@
     "srcHash": "42c31382843ba009",
     "status": "machine",
     "text": "它在读取文档时、获取任何内容之前就被拒绝：单独检查该 Recipe 会拒绝它，每个到达它的 Release 也会拒绝它。没有进行任何尝试，因为没有任何东西能够尝试——这正是它与已运行但失败的获取的区别。"
+  },
+  "42c40e9103964cbb": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "42c40e9103964cbb",
+    "status": "machine",
+    "text": "document envelope validation failed (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it（文档信封验证失败：该字段不接受 $import:，因此它被读作名为“$import”的条目，什么也不导入；请把该字段的条目写在文档本身中，每个条目使用各自的名称；$import: 仅在字段接受它的地方才替换该字段的全部内容）"
   },
   "42c78b70901d5f89": {
     "at": "2026-10-29T22:01:23.699Z",
@@ -56986,6 +57156,17 @@
     "srcHash": "48a65ab15abd59c0",
     "status": "machine",
     "text": "feature-recipe-pipeline 步骤在修补现有文档之外产生的一个效果。kind 为 emit_crd 或 emit_file；schema 将其保留为开放字符串，以便新增类型时不破坏 ABI，而遇到任何其他类型时构建会中止。kind 为 emit_crd 时，crd 携带 CRD 文档且省略 file；kind 为 emit_file 时，file 携带要写入的文件且省略 crd。"
+  },
+  "48ad9b69d8469dfa": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "f171cf9f241e8ce0",
+      "reviewed": false
+    },
+    "srcHash": "48ad9b69d8469dfa",
+    "status": "machine",
+    "text": "标准库目录中没有针对此目标的 `core/backup` FeatureRecipe。其中每一个都绑定到另一个目标，因此若在此处固定，它会作为单独的输出渲染在 Compose 文件旁边，而该输出面向的是此 Release 并不部署到的目标。可行的做法是从 Release 中移除该附加，在那里部署不带备份的数据库；或者像示例中的其他 Releases 那样，通过面向拥有备份产品的目标的 Manifest 部署它。"
   },
   "48ae1022ec85ffec": {
     "at": "2026-10-22T03:00:38.891470+00:00",
@@ -81424,6 +81605,17 @@
     "status": "machine",
     "text": "只使用 Aggrega 工具，不要自己创建任何文件夹。如果工作区文件夹中还没有 `mcp-address-from-secret` 文件夹，调用一次 `scaffold` 工具，将 `example` 设为 `mcp-address-from-secret`，不设 `dir`：它会把示例写入一个新的 `mcp-address-from-secret` 文件夹。然后按以下顺序为每个 Release 各调用一次 `build` 工具——`release-helm.yaml` 和 `release-compose.yaml`——每次都将 `workspace_root` 设为 `mcp-address-from-secret`、`release` 设为该文件、`auto_pull` 设为 true、`write` 设为 true。告诉我每次构建写入了哪些文件；它们位于 `mcp-address-from-secret/dist/` 下。"
   },
+  "6814060e850a7c62": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "270cc698e321ba4b",
+      "reviewed": false
+    },
+    "srcHash": "6814060e850a7c62",
+    "status": "machine",
+    "text": "在参数自身的声明上，同一名称会提前一步被 Aggregate 的 schema 拒绝，该 schema 的 `format` 只接受受支持的名称。这一拒绝是文档未通过其类型的 schema，文档信封检查会将其作为一个不同的条件，以其自己的短代码 `E0215` 报告，`aggrega pull` 和 `aggrega validate --release` 会在报告 Release 的 `aggregate:` 引用无法解析（`E0170`）之后列出它，因为携带该名称的 Aggregate 未能加载："
+  },
   "6819467b610ddd71": {
     "at": "2026-10-22T05:25:45.661574+00:00",
     "job": "msgbatch_01GK3s5ypk3MzMWPEKha5JkC",
@@ -83028,6 +83220,13 @@
     "srcHash": "6a0d25726bbab147",
     "status": "machine",
     "text": "在 Release（`release.yaml`）中，写 component 落入的边界以及 Recipe 所要求的 `infra` 支柱，即放置位置："
+  },
+  "6a1201f81ec026a7": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "6a1201f81ec026a7",
+    "status": "machine",
+    "text": "**修复方法：**把条目写在文档本身中，每个条目使用各自的名称。没有任何库保存 assertions、provides 或 locals，因此这些映射要写在使用它们的地方。无论哪个 Recipe 绑定某个 Component，都应成立的规则，属于该 Component 自己的 `assertions:`，每个绑定都要对照它检查。"
   },
   "6a147a99a46b7c02": {
     "at": "2026-10-22T04:05:10.557953+00:00",
@@ -91331,6 +91530,17 @@
     "srcHash": "745c27bc8ce088da",
     "status": "machine",
     "text": "边界的模板所部署到的 Azure 订阅。跨边界引用读取它，以构造生产方部署的资源 ID；在管理组作用域部署的边界会把其订阅内容和资源组内容部署到该订阅中。"
+  },
+  "745f1958dc2e89c5": {
+    "at": "2026-11-28T23:47:43.245Z",
+    "job": "session-0005-20261128234743",
+    "revision": {
+      "from": "38561306a0c6e947",
+      "reviewed": false
+    },
+    "srcHash": "745f1958dc2e89c5",
+    "status": "machine",
+    "text": "**导入目录时读取哪些内容。** 源可以是一个目录，由导入器声明的文件模式决定读取什么：宿主恰好读取该目录中（任意深度）被导入器各签名的某个 `files` 模式选中的文件——每个文件以其在目录内以斜杠分隔的路径的末尾进行匹配——并按名称顺序以 `sources` 交出，此时 `bytes` 为空，`name` 为目录自身的名称。目录中的其他文件都不会被打开。工作区构建写入其渲染文件的文件夹——工作区根目录下的 `dist/`——不会作为包含它的目录的一部分被读取，工作区的 catalog 文件夹——其 catalog 搜索栈所指定的那些，包括工作区自身的和每个 Release 的——以及其内容缓存，即 `artifact_cache_dir` 文件夹（其中存放拉取的实体、catalog 快照和构建所提取的已固定模块源码），同样不会被读取：这些文件夹中的文件都不会被交出或参与识别，指向其中任何一个的链接会被跳过；因此，已构建过的目录，或与某个 catalog 并列的目录，会按其所含的项目读取，而本身就是这些文件夹之一或位于其中之一内部的目录则按所指定的那样读取。未声明 `files` 模式的签名不会选中目录中的任何文件，因此未声明任何模式的导入器只读取单个文件并拒绝目录；不包含任何被其模式选中的文件的目录同样会被拒绝。目录被限定在自身范围内：在要读取的文件中，若有链接（或指向目录的链接）通向目录之外，会在读取任何内容之前被拒绝；指向目录的链接从不进入；指向未被任何模式选中的文件的链接会被跳过、不予读取。识别目录的格式遵循同一规则——每个签名针对其模式选中的文件按名称顺序逐一尝试，每个文件对每种语法至多读取并解析一次，未声明模式的签名不适用于其中任何文件。宿主不设任何上限：对导入器来说过大的目录由导入器自身的运行时限制拒绝。编译器的 Langflow、Flowise、n8n、Dify 和 Agent Framework 导入器都未声明 `files` 模式，因此各自只读取单个文件；其 MCP 导入器声明了四种客户端配置的文件名，因此会读取目录中包含的每一个此类文件；其 Compose 导入器声明了八个 Compose 文件名，因此会收到目录中包含的每个 Compose 文件，并合并 Compose 会读取的那些文件；其 CrewAI 导入器声明了 CrewAI 项目声明所使用的六个文件名，因此会收到项目的声明，而不会收到其程序的任何部分；其 LangGraph 导入器声明了 `langgraph.json`，因此会收到应用的配置，而不会收到其任何代码或环境文件，环境文件只能通过其挂载的 `with.sources` 传入；其 Google ADK 导入器声明了 `root_agent.yaml`，因此会收到应用的根代理配置，而不会收到其任何代码或环境文件，其子代理所指定的配置只能通过其挂载的 `with.sources` 传入；其 Terraform 导入器声明了配置各文件的名称，因此会收到目录中任意深度的这些文件，而不会收到其他文件，`.terraform/` 目录下的其余文件从不会被打开。"
   },
   "745f43a8a57e013c": {
     "at": "2026-10-22T03:12:40.354254+00:00",
@@ -107115,6 +107325,13 @@
     "status": "machine",
     "text": "除它所读取的配置外，在根模块旁边："
   },
+  "88dc495b90ba5538": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "88dc495b90ba5538",
+    "status": "machine",
+    "text": "该类型的 schema 接受这样的映射，因为它们是由名称构成的开放映射，所以拒绝发生在 schema 已接受文档之后，由同一个文档信封检查给出，代码为 `E0215`；对实体运行 [`aggrega validate`](../cli/aggrega-validate.md) 时，它被标为 `shape` 而不是 `schema`。把单个条目写成导入——`assertions: {guard: {$import: …}}`——则由 schema 本身拒绝，代码相同，因为条目的值是文本。"
+  },
   "88e030e774315cce": {
     "at": "2026-10-22T04:49:50.527667+00:00",
     "job": "msgbatch_01HwjQt2GEKUPBmjkDpPghCQ",
@@ -110114,6 +110331,17 @@
     "srcHash": "8cad9abbc424e708",
     "status": "machine",
     "text": "**开发期间出现这条警告是预期之中的，而且它不会消失。** 它表示该 guest 在运行时没有可供校验的已记录内容摘要，这正是一分钟前刚构建的 guest 的实际情况：没有任何东西发布过它，因此没有记录在案的摘要。它还说明了为什么重新解析该 Release 不会改变这一点——从 catalog 目录中其实体旁边读取的 guest 会被每次构建重新读取，而拉取操作只会为挂接在 transform 角色上的治理插件记录摘要，而这个 guest 不是这样的插件——以及什么才能改变这一点：发布该插件并引用已发布的实体。应将这条警告理解为构建正确地拒绝声称自己执行了并未执行的校验；只要 guest 仍在本地，就会一直看到它。"
+  },
+  "8cae62c6df42eaa0": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "855514d6130a37f3",
+      "reviewed": false
+    },
+    "srcHash": "8cae62c6df42eaa0",
+    "status": "machine",
+    "text": "**你发送的目录会被读取为其导入器所指定的文件，无法读取的目录则返回错误。** 当 `source` 指向一个目录时，交给导入器的是该目录中被其签名所声明的文件模式选中的文件（工作区的构建输出文件夹 `dist/`、目录文件夹和内容缓存除外），每个文件以其在目录内的路径命名，按排序顺序排列，与其 `plugins.importer` 条目在 `with.sources` 下指定的文件并列。以下情况都会返回带有相应条件代码的错误，且不写入任何内容：导入器未声明任何文件模式；目录中没有被这些模式选中的文件；目录中的文件与 `with.sources` 中的文件同名；导入将读取的文件中存在通向目录之外的链接，或存在指向目录的链接。"
   },
   "8cb0b6516f8bff70": {
     "at": "2026-10-22T01:28:14.340357+00:00",
@@ -116692,6 +116920,13 @@
     "srcHash": "951f0b06c2c1e144",
     "status": "machine",
     "text": "**保留命名空间。** `aggrega.ai/` 和 `app.kubernetes.io/` 命名空间保留给平台原生溯源使用。声明了这两个前缀之一下的 `outputLabels` 键的 Recipe 会在加载时被拒绝，并给出一条指明违规键的明确 catalog 错误。其他所有键都被接受。除此之外，核心不对键或值做检查——对目标引擎的标签面无效的键或值由作者负责，并由下游运行时拒绝；除保留命名空间规则外，编译器不加干预。"
+  },
+  "952390f0dce3ec9c": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "952390f0dce3ec9c",
+    "status": "machine",
+    "text": "发出的消息，指明字段以及 `$import` 键所在的行和列："
   },
   "9527fe555daabe83": {
     "at": "2026-10-22T05:07:43.448651+00:00",
@@ -124042,6 +124277,17 @@
     "status": "machine",
     "text": "没有 `sources` 时，每个节点都获得 `default`。"
   },
+  "9e892d6b6c70acfd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "451d1cbd6e65865b",
+      "reviewed": false
+    },
+    "srcHash": "9e892d6b6c70acfd",
+    "status": "machine",
+    "text": "编写一个 App Service 应用，在运营者的 App Service 计划上以 Linux 自定义容器运行 Release 的镜像，除非附加了 `core/public-ingress`，否则关闭公共网络访问"
+  },
   "9e8c63d78c40005e": {
     "at": "2026-10-30T00:21:58.288Z",
     "job": "session-0037-20261030002158",
@@ -128256,6 +128502,17 @@
     "srcHash": "a3a3a2baebb306dd",
     "status": "machine",
     "text": "这是按发布约定检查实体时的拒绝，而非构建时的拒绝。`aggrega.ai/` 前缀，以及 Feature 之外的 `feature.aggrega.ai/`，归平台所有：写在这些前缀下的键带有平台赋予的含义，因此你自己的实体若写在其中，就是在占用一个不属于它的命名空间。"
+  },
+  "a3a4c7951e5e6ab4": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a19612bf35695ace",
+      "reviewed": false
+    },
+    "srcHash": "a3a4c7951e5e6ab4",
+    "status": "machine",
+    "text": "YAML anchor aliased inside its own content（YAML 锚点在其自身内容中被别名引用）; A field that does not accept `$import:` is written as one（不接受 $import: 的字段被写成了导入）; Divergent Release (extends + aggregate pointer)（分歧的 Release（extends + aggregate 指针））"
   },
   "a3a6a6e374228abe": {
     "at": "2026-10-22T02:30:34.989739+00:00",
@@ -147424,6 +147681,17 @@
     "status": "machine",
     "text": "第一个带引号的值是附件所使用的名称，也就是警告开头一句所针对的内容。随后的两个值由说明其含义的文字引出：附件所在的 Component 类型，以及与该名称仅相差一次编辑的已声明槽位。"
   },
+  "bb38a7869bd1dcaa": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "b359c4687520e328",
+      "reviewed": false
+    },
+    "srcHash": "bb38a7869bd1dcaa",
+    "status": "machine",
+    "text": "导入器为每个资源指定一个类别，如 [类别](#classes) 为 ARM 导入器所列：折叠进另一个资源的实例、底层、未携带、已映射、已起草或已扣留。导入器留给运维人员、因此在 `substrate-left-to-operator` 下不起草任何内容的资源类型包括：组件运行所在的网络（除作为主机的实例和启动模板之外的 `AWS::EC2::*`）、身份与访问（`AWS::IAM::*`）、主机及其分组、集群与镜像（`AWS::EC2::Instance`、`AWS::AutoScaling::*`、`AWS::EKS::*`、`AWS::ImageBuilder::*`）、服务运行所在的 Amazon ECS 集群、日志组、数据库和缓存的子网组、负载均衡器及其监听器、服务的伸缩、函数的调用权限，以及写入记录的托管区域。目标组、监听器规则和告警不会被携带。hub 中的 `public-ingress-ecs` FeatureRecipes 在 CloudFormation 和 Terraform 上，从一个挂载项为 Amazon ECS 实现 `core/public-ingress`，而导入不会从目标组或监听器规则起草这样的挂载项；没有任何 Feature 实现导入可以映射的告警。服务读取的目标组会以 `value-not-carried` 报告。Systems Manager 参数、RDS 参数组和 REST API 会根据模板起草，尽管目录中每一种附近都有一个 Recipe，因为没有任何 Recipe 实现模板所写的内容。"
+  },
   "bb38c9617b33b9c6": {
     "at": "2026-10-22T04:05:10.557953+00:00",
     "job": "msgbatch_01Pqt8yvyetbk47g1hoiAyit",
@@ -147556,6 +147824,17 @@
     "srcHash": "bb650e6ee5ae28d5",
     "status": "machine",
     "text": "开发者一侧提供 `values`，运维一侧提供 `infra`，因此二者从不争夺同一字段。从任一侧获取定位符的凭据 Feature 会将其声明为两个字段，每个支柱一个，并且其自身的断言会拒绝同时携带二者的挂载，因此在那里优先级也无需打破平局。优先级只决定字段值；它不会重新排列求值顺序，求值遵循 [10-compilation-pipeline.md](10-compilation-pipeline.md) 中的级联顺序。"
+  },
+  "bb69c5799e7a983b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "6d6023324f66eba7",
+      "reviewed": false
+    },
+    "srcHash": "bb69c5799e7a983b",
+    "status": "machine",
+    "text": "在一个已存在的 API Management 实例上编写 API、其聊天补全操作、其后端及其策略；它不创建实例。该 Recipe 声明本地的 `native_policy`，附加到网关的 `arm` FeatureRecipes 将各自的控制写入这唯一的策略；`core/audit-logging` 绑定到一个会中止的 FeatureRecipe，并指明网关无法保留它的原因"
   },
   "bb6a616f20341e2a": {
     "at": "2026-11-02T15:04:50.607Z",
@@ -165114,6 +165393,13 @@
     "status": "machine",
     "text": "`LogoutParams`"
   },
+  "d10b46feccf7066f": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "d10b46feccf7066f",
+    "status": "machine",
+    "text": "第一条是组件上的 `core/referenced-secret` 附件，绑定到 `arm/key-vault-secret`。它成为多出的一个容器变量，由附件的 `values.key` 命名，通过 `secretRef` 读取一个应用机密，该机密持有指向 `origin` 所指机密的 Key Vault 引用，写法与下文 `infra.overrides.secrets` 的条目相同。Container Apps 使用 `infra.overrides.identity_ids` 首先列出的用户分配标识读取它，该标识必须能够读取该机密，因此在 `infra.overrides.identity_ids` 未设置时，构建会中止。`arm/server-container-apps` 1.2.0 读取该附件；已发布的 `arm/server-container-apps` 1.1.0、`arm/worker-container-apps` 1.1.0 和 `arm/task-container-apps` 1.0.0 会在 Release 下一次 pull 时读取它。`core/referenced-secret-set` 附件会中止构建，因为一个 Key Vault 机密只保存一个值。"
+  },
   "d10e419b3b5421b3": {
     "at": "2026-10-22T03:18:41.939034+00:00",
     "job": "msgbatch_01WVZNy6gZ7XHn9XMQG1UFc9",
@@ -166586,6 +166872,17 @@
     "srcHash": "d2be15d00ba9b393",
     "status": "machine",
     "text": "**第 1 层——最小可用表面**"
+  },
+  "d2c2a645c8d669f5": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "5f028926ef1a7828",
+      "reviewed": false
+    },
+    "srcHash": "d2c2a645c8d669f5",
+    "status": "machine",
+    "text": "**`arm` —— 在资源组、订阅和管理组范围内可用。** 来源模式（编译后的 ARM 模板，包装为嵌套部署）和制品（模板片段）均已提供；所有渲染到同一个输出目录的组件会组装为一个 `arm-template.json`。合成输入种类不适用于此 provider。目录中的 `arm` Recipes 和 FeatureRecipes 部署 Azure 的托管数据库、缓存、AI 服务、API Management，以及 Container Apps 和 App Service 计算，并实现附加到它们的 Features；[目录站点](https://aggrega.ai/catalog)按目标列出它们。参见 [arm → 目录中的 `arm` Recipes](providers/arm.md#the-arm-recipes-in-the-catalog)。两个 `arm` 边界之间的 `uses` 边会链接这两个模板，每个模板作为各自独立的部署进行部署；参见 [arm → 跨部署链接](providers/arm.md#linking-across-deployments)。带有 `aggrega.ai/azure-deployment-scope: subscription` 注解的边界会在订阅范围部署其模板，其资源组内容放在一个嵌套部署中；参见 [arm → 在订阅范围部署](providers/arm.md#deploying-at-subscription-scope)。带有 `aggrega.ai/azure-deployment-scope: managementGroup` 注解的边界会在管理组范围部署其模板，其订阅和资源组内容放在两个嵌套部署中；参见 [arm → 在管理组范围部署](providers/arm.md#deploying-at-management-group-scope)。链接可到达部署在资源组、订阅或管理组范围的生产方；参见 [arm → 跨部署链接](providers/arm.md#linking-across-deployments)。"
   },
   "d2c4cd6570a62d71": {
     "at": "2026-10-22T05:07:43.448651+00:00",
@@ -172296,6 +172593,17 @@
     "srcHash": "da4d1b0eb013914f",
     "status": "machine",
     "text": "深度上限为十，用于兜底重复检测无法发现的链：每一层都呈现新身份的链，例如每一步都以新版本重新发布的模块。该上限与图构建器所用的上限相同，因此能完成固定的组合也能完成构建。"
+  },
+  "da4e91a65b6d960c": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "5f951d74b3e9f2e2",
+      "reviewed": false
+    },
+    "srcHash": "da4e91a65b6d960c",
+    "status": "machine",
+    "text": "高于 1 的 `infra.replicas`、App Service 设置、保留或不接受的名称、其不读取的 `infra.overrides` 键；没有 `infra.overrides` 所指明证书的 `core/public-ingress`"
   },
   "da53b50d2930d84b": {
     "at": "2026-11-28T20:37:22.155Z",
@@ -178517,6 +178825,17 @@
     "status": "machine",
     "text": "环境 `development` 是导入写入的默认值，因为没有任何声明式智能体指定环境；当该 Release 部署到其他地方时，请修改它。镜像是导入从 `import-answers.yaml` 读取的答案。智能体发布在你机器的回环地址上，端口为 8000，并转发到其程序监听的端口 `infra.port`，未设置时为 8000。密钥是变量引用 `${OPENAI_API_KEY}`，以声明式智能体读取的变量命名，从不是一个值。MCP 服务器的地址按声明式智能体陈述的原样写出，以供审阅，且不在其他任何地方设置：Agent Framework 在其发给模型的请求中将它交给提供商。"
   },
+  "e151ab3fe81bc1f1": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "a77bf082195836d9",
+      "reviewed": false
+    },
+    "srcHash": "e151ab3fe81bc1f1",
+    "status": "machine",
+    "text": "缺少 `infra.overrides.delegated_subnet_id`、来自 Key Vault 机密之外的管理员密码；一个 `core/backup` 附件，未绑定任何 FeatureRecipe，或以 `backup` 以外的名称绑定到 `arm/backup-native`"
+  },
   "e152feadfb3f25e3": {
     "at": "2026-10-22T02:02:14.297198+00:00",
     "job": "msgbatch_016CHyieYQChUE1r8UVGktgV",
@@ -183686,6 +184005,17 @@
     "srcHash": "e80be4967dcfe2cc",
     "status": "machine",
     "text": "**RFC 6901 是 Aggrega 中每个文档路径接口的路径语法基准。** Wasm 插件契约使用 RFC 6901 补丁（参见 [`plugins/plugin-contract.md`](plugins/plugin-contract.md) 中 `label-transform` 角色的 JSONPatch 输出）；URI 语法的格式字符串清单将 RFC 6901 与 Go 模板语法和 Sprig 辅助函数并列（参见 [`vocabulary/uri-grammar.md`](vocabulary/uri-grammar.md) “Format-string inventory”）；每个 Recipe 的 `.locals` 导出使用 RFC 6901 指向合成 Workload 中的位置，Wasm Injector 插件在插件流水线中通过其步骤的 `with` 载荷接收这些位置。一种语法，多个使用接口。"
+  },
+  "e812d31fc351e41e": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "139c4fc6ef12eaac",
+      "reviewed": false
+    },
+    "srcHash": "e812d31fc351e41e",
+    "status": "machine",
+    "text": "SKU 的层级不接受的存储大小、服务为其自身主体保留的管理员登录名；一个 `core/backup` 附件，未绑定任何 FeatureRecipe，或以 `backup` 以外的名称绑定到 `arm/backup-native`"
   },
   "e81350e5e2e37210": {
     "at": "2026-10-29T23:14:13.329Z",
@@ -200651,6 +200981,17 @@
     "srcHash": "fcf4b1a7548cea99",
     "status": "machine",
     "text": "边界"
+  },
+  "fcf5fc5398ef13c8": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a016b657baa7a033",
+      "reviewed": false
+    },
+    "srcHash": "fcf5fc5398ef13c8",
+    "status": "machine",
+    "text": "该工作区未指定任何目录文件夹，因此构建只能在其 lockfile 固定的 FeatureRecipes 中搜索，而未为 `core/backup` 绑定任何条目的 Manifest 也不会固定任何条目；消息会如实说明这一点，而不是声称 hub 中没有任何条目。若将标准库目录的检出副本指定为目录文件夹，同一中止会说明目录中没有任何 FeatureRecipe 为 `compose` 实现 `core/backup:1.1.0`，并列出为其他目标实现它的那些条目，每个都写成 `<capability>/<name>:<version>`：为 `arm`、`cloudformation` 和 `terraform` 提供的实现，其中有 `arm/backup-native:1.0.0` 和 `terraform/backup-azure-backup:1.0.0`。该列表会随目录中实现的增加而增长，[目录站点](https://aggrega.ai/catalog)会按 Recipes 所面向的目标进行筛选。"
   },
   "fcf6c42bbc865c5b": {
     "at": "2026-10-22T02:54:42.494843+00:00",

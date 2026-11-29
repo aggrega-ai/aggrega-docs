@@ -459,6 +459,13 @@
     "status": "machine",
     "text": "Recipe がバージョンを固定した provider（`helm:1.0.0` や `helm:^1.0.0`）をバインドしていますが、そのピンを満たす provider をレンダリングする Plugin のバージョンがありません。ピンは明示的な要求であるため、ビルドはそれを無視してたまたま provider を提供しているバージョンでレンダリングするのではなく、停止します。ピンを黙って上書きすると、作成者自身の宣言が存在すべきでないとする出力が生成されてしまいます。"
   },
+  "007eae12677fa589": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "007eae12677fa589",
+    "status": "machine",
+    "text": "サービス自体の機能のための FeatureRecipe は何もレンダリングせず、アタッチ先の Recipe が読み取ります。ローカルの `native_backup` を宣言する Recipe は、`backup` という名前で `arm/backup-native` にバインドされた `core/backup` アタッチメントから、サービスが各キーに対応する設定を持つ範囲で、サービスの自動バックアップを構成し、いずれも宣言しないホストではビルドが停止します。`arm/backup-azure-backup` は代わりに、`infra.vault_id` が指す既存の Data Protection バックアップコンテナーに、PostgreSQL フレキシブルサーバー向けのバックアップポリシーとバックアップインスタンスを書き込みます。`arm/shared-config-app-configuration` は、境界のコンポーネントが共有する設定を 1 つのキーバリューとして、`infra.configuration_store_id` が指す既存の App Configuration ストアに書き込みます。ローカルの `native_ingress` を宣言する Recipe は、アタッチメントが `arm/public-ingress-native` にバインドされているとき、そのアタッチメントから `core/public-ingress` を公開します。[カタログサイト](https://aggrega.ai/catalog)は、すべての `arm` FeatureRecipe を、ビルド対象のターゲットで絞り込んで一覧表示します。"
+  },
   "00803539073b675a": {
     "at": "2026-10-22T08:03:58.541373+00:00",
     "job": "msgbatch_01JG3MCod2kUphSC2Zwegw3H",
@@ -1457,6 +1464,13 @@
     "srcHash": "01bfa3192c62c4f2",
     "status": "machine",
     "text": "**ロックファイルがない場合は代わりに拒否されるケース：** エディタがコンパイラサービスに Release のグラフを要求し、ワークスペースにロックファイルがまったくない場合、サービスはグラフを描画せずに停止し、ロックファイルを要求します。ロックファイルが存在し、単にプラグインのダイジェストが記録されていないだけの場合は前述のケースに当たります。プラグインは実行され、この警告によってそれがわかります。描画されたグラフは読み手がそれをもとに推論するものであり、検証されていないバイト列から構築されたグラフは、照合済みのものとまったく同じに見えてしまいます。[`aggrega serve`](../cli/aggrega-serve.md) を参照してください。"
+  },
+  "01c479da49b7accc": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "01c479da49b7accc",
+    "status": "machine",
+    "text": "2 つ目は `infra.overrides.secrets` で、コンテナー変数の名前から、`origin` と `identity` を持つエントリへのマップです："
   },
   "01c522618453b861": {
     "at": "2026-10-29T23:52:11.486Z",
@@ -8587,6 +8601,17 @@
     "status": "machine",
     "text": "選択された対象の出力方法で、出力エンティティのモードと対応します。既存エンティティへの参照か、新たに起草された本体のいずれかです。"
   },
+  "0ab7c16cfd058328": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "f81c6ce0e751a734",
+      "reviewed": false
+    },
+    "srcHash": "0ab7c16cfd058328",
+    "status": "machine",
+    "text": "Free ティア、ティアが受け付けないストレージサイズ、シャード数、高可用性、Key Vault シークレット以外からの管理者パスワード；FeatureRecipe がバインドされていない、または `backup` 以外の名前で `arm/backup-native` にバインドされている `core/backup` アタッチメント"
+  },
   "0abb0cca071ced42": {
     "at": "2026-10-29T18:53:24.886Z",
     "job": "session-0014-20261029185324",
@@ -9080,6 +9105,13 @@
     "srcHash": "0b60a68476121db4",
     "status": "machine",
     "text": "Aggrega のツールだけを使い、フォルダーは自分で作成しないでください。ワークスペースフォルダーにまだ `nats-messaging` フォルダーがない場合は、`example` を `nats-messaging` に設定し、`dir` を指定せずに `draft` ツールを一度呼び出してください。これにより、例が新しい `nats-messaging` フォルダーに書き込まれます。次に、`release-compose.yaml`、`release-helm-synth.yaml`、`release-compose-auth.yaml`、`release-helm-synth-auth.yaml` の順に、各 Release について `build` ツールを一度ずつ呼び出してください。毎回、`workspace_root` を `nats-messaging`、`release` をそのファイル、`auto_pull` を true、`write` を true に設定します。各ビルドが書き込んだファイルを教えてください。ファイルは `nats-messaging/dist/` の下にあります。"
+  },
+  "0b621dd8c1fe6e55": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "0b621dd8c1fe6e55",
+    "status": "machine",
+    "text": "`$import:` がフィールドの内容全体を置き換えるのは、そのフィールドが受け付ける場合に限られます。対象は、Recipe または FeatureRecipe の `valuesMapping:`、`workload:` および各 `artifacts.<name>:` エントリ、Release の `parameters:`、Component または Feature の `schema:` とその各ピラー、そして各 `usesSchema` ソケットの `valueSchema:` と `infraSchema:` です。エンティティが `spec` の直下に書くそれ以外のマップ — `assertions:`、`provides:`、`locals:`、`outputLabels:`、`source:`、`featuresSchema:`、Aggregate の `parameters:` と `exportedComponents:` — および Plugin の `runtime.configKV:` は、エントリを書かれたとおりに保持します。これらのいずれかに `$import` キーがあると、その名前の下にあるもう 1 つのエントリとして読まれます。`assertions:` では本体が参照テキストであるルールとなり、そのため決して失敗しません。`provides:` では `$import` という名前の公開キーとなり、`locals:` ではその名前のローカル値となります。そのためドキュメントは読み取りの時点で拒否され、フィールド名と、`$import` がマップの唯一のキーか他のキーと並ぶものか、マップ自体に書かれているのかマージキー `<<` で取り込まれているのかが示されます。"
   },
   "0b62b5d9fee8c6bc": {
     "at": "2026-10-22T03:12:40.354254+00:00",
@@ -21167,6 +21199,17 @@
     "status": "machine",
     "text": "CrewAI はクルーの振る舞いをプログラム内に保持し、エージェントとタスクを 2 つのレイアウトのいずれかで設定ファイルに宣言します。インポーターはどちらも読み取ります。"
   },
+  "1b2c8e6c115ed3e2": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "bb05db2f7454482a",
+      "reviewed": false
+    },
+    "srcHash": "1b2c8e6c115ed3e2",
+    "status": "machine",
+    "text": "`avm/res/app/container-app` 0.23.1: オペレーターの環境にある Container Apps アプリ 1 つ。ingress は `core/public-ingress` がアタッチされていない限り内部で、アタッチされている場合は外部となり、そのアタッチメントの `infra.host` を、`infra.overrides.container_app_environment_certificate_id` が指す環境証明書で提供するカスタムドメインとしてバインドします"
+  },
   "1b2d4fd4633c326c": {
     "at": "2026-11-12T09:22:17.424Z",
     "job": "session-0008-20261112092217",
@@ -23024,6 +23067,17 @@
     "srcHash": "1d7c47ac538ef802",
     "status": "machine",
     "text": "`--agent` は上の表にある識別子のみを受け付けます。各識別子は、オープンなスキル用コマンドラインツールが同じアシスタントに使う識別子です。それ以外の識別子は名前を示して拒否され、既知の識別子の一覧が表示されます。一覧にないアシスタントでも Aggrega を使用できます。[MCP サーバーの接続](../../ai-assistants/mcp-server.md)の説明に従って MCP サーバーに接続すれば、スキルが示すのと同じツールとリファレンス資料にアクセスできます。"
+  },
+  "1d7d6de997fa51dc": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "109b6421cbf9d06b",
+      "reviewed": false
+    },
+    "srcHash": "1d7d6de997fa51dc",
+    "status": "machine",
+    "text": "`sources` — 名前付きのソースで、それぞれが名前とバイト列を持ち、名前順にソートされた 1 つのリストに入ります。ディレクトリのインポートでは、インポーターが宣言したファイルパターンが選択するそのディレクトリのすべてのファイルが、ワークスペースのビルド出力フォルダー、カタログフォルダー、コンテンツキャッシュを除いて、ディレクトリ内のスラッシュ区切りのパスを名前として含まれます。また、このインポーターをアタッチする `plugins.importer` エントリが `with.sources` の下で宣言するファイルが、それぞれベース名で含まれます。同じ名前のディレクトリのファイルと `with.sources` のファイルがある場合、一方が他方を隠すのではなく、インポートが拒否されます。ソースがない場合は存在しません。"
   },
   "1d7e9e18f3911c04": {
     "at": "2026-11-27T17:41:57.149Z",
@@ -25888,6 +25942,17 @@
     "status": "machine",
     "text": "どちらの形式も、パース後には同じ Workload オブジェクトになります。どちらを選ぶかは記述のしやすさの問題です。統一されたファイルインポートの語彙に従い、`$import:` は単一のソースを受け付けます。`$ref:` と `$import:` のより広い区別については [../vocabulary/cross-document-ref.md](../vocabulary/cross-document-ref.md) を参照してください。"
   },
+  "20e2a49146beed22": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "9a9881bea9313bf9",
+      "reviewed": false
+    },
+    "srcHash": "20e2a49146beed22",
+    "status": "machine",
+    "text": "**Container Apps のコンテナーへ。** 隣接するものが渡す値で、そのプロデューサーが機密と宣言しているものは、`arm/server-container-apps`、`arm/worker-container-apps`、`arm/task-container-apps` でビルドを停止させます。そのような認証情報は、代わりに Key Vault からコンテナーに届きます。経路は 2 つあります。"
+  },
   "20e7e907ca826707": {
     "at": "2026-10-22T05:07:43.448651+00:00",
     "job": "msgbatch_017U8zLucNunw6USSWNfR6c8",
@@ -26872,6 +26937,17 @@
     "status": "machine",
     "text": "フォワーダーのモニタリングエンドポイントは、ホストのループバックアドレスでのみ\n<http://localhost:2020> に公開されます — その `/api/v1/metrics` エンドポイントは、\n処理および転送されたレコードを報告します。このエンドポイントは呼び出し元を検査しないため、\nRelease がフォワーダーに `infra.publish_on_all_interfaces: true` を設定しない限り、\nホストの他のインターフェースには公開されません。停止するには\n`docker compose -f dist/app/compose/docker-compose.yaml down` を実行します。"
   },
+  "224d5fde49cfd308": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "43d82ae9f64a690f",
+      "reviewed": false
+    },
+    "srcHash": "224d5fde49cfd308",
+    "status": "machine",
+    "text": "構造的な形状（apiVersion、kind、metadata、トップレベルの spec）と、`$import:` を受け付けないフィールドのマップに書かれた `$import` キー"
+  },
   "224d7c9851946fd9": {
     "at": "2026-10-22T01:50:22.319444+00:00",
     "job": "msgbatch_01VwQyd4vfmNKqBKVTg2vP5W",
@@ -26938,6 +27014,17 @@
     "srcHash": "2269ab563fa308f6",
     "status": "machine",
     "text": "クライアントが再接続したら、連携が有効になっていることを確認します。クライアントには Aggrega のオーサリングプロンプト（ロールごとに 1 つと、エンティティごとのテンプレート）と、`scaffold`、`validate`、`describe`、`get-schema` を含むオーサリングツールが一覧表示されるはずです。アシスタントに component のスキャフォールドを依頼すると、Component に必須のフィールドを備えたスケルトンが返されるはずです。何も表示されない場合は、ターミナルから `aggrega version` が実行できること、およびクライアントの `command` がバイナリに解決されることを確認してください。よくある原因については、上記の `PATH` に関する注記で説明しています。"
+  },
+  "226c2da0cca88fdd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "b759caf7648d0119",
+      "reviewed": false
+    },
+    "srcHash": "226c2da0cca88fdd",
+    "status": "machine",
+    "text": "初期化スクリプト、設定ファイル、別のポート、サービスが提供しないストレージサイズ。Key Vault のシークレット以外から取得する管理者パスワード。FeatureRecipe がバインドされていない、または `backup` 以外の名前で `arm/backup-native` にバインドされている `core/backup` アタッチメント"
   },
   "226d5c1f285cbb34": {
     "at": "2026-10-22T02:42:41.008096+00:00",
@@ -30822,6 +30909,17 @@
     "status": "machine",
     "text": "マネージド PostgreSQL データベースと、それを読み取るサーバーを、開発者の意図として一度だけ記述し、**1 つの Azure Resource Manager テンプレート**に組み立てます。データベースは Azure Database for PostgreSQL フレキシブルサーバー、サーバーは Azure Container Apps アプリで、データベースの管理者パスワードは既に存在する Key Vault シークレットなので、テンプレートのどこにもパスワードは書かれません。"
   },
+  "271d1bd28b71582c": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "63a1ec88b29ed79f",
+      "reviewed": false
+    },
+    "srcHash": "271d1bd28b71582c",
+    "status": "machine",
+    "text": "`aggrega/import` — 外部のソース記述を Aggrega の作成用ファイルの下書きに変換します。端末で [`aggrega import`](aggrega-import.md) が行うのと同じ変換です。`source` は必須で、変換するファイルまたはディレクトリを、絶対パスまたはワークスペースルートからの相対パスで指定します。別のツールがエクスポートした記述は保存した場所にあるため、ワークスペース内に限らず実際にある場所から読み取られます。ディレクトリは [`aggrega import`](aggrega-import.md) と同じように読み取られます。つまり、インポーターが宣言したファイルパターンが選択するファイルが、ワークスペースのビルド出力フォルダー `dist/`、カタログフォルダー、コンテンツキャッシュを除いて読み込まれ、どこにあってもそのディレクトリ内に限定されるため、内部のリンクをたどって外に出ることはありません。`outputDir` は省略可能で、下書きを置くディレクトリを指定しますが、この扱いは**受けません**。書き込み先であるため、ワークスペース内のパスでなければならず、絶対パスの値や、ルートの外に解決される値（そのまま、またはリンクを経由して。その下にある未作成のディレクトリも含む）は拒否されます。省略すると、下書きはワークスペースルートの下に置かれます。これは [`aggrega import`](aggrega-import.md) が出力先を指定しない場合に書き込む場所で、`dryRun` でも同様です。`format` はソース形式を明示的に指定します。省略すると、インポーターが宣言するシグネチャ（ワークスペースのカタログのものとコンパイラの[コアインポーター](../plugins/core-importers.md)のもの）によって形式が認識されます。どれも認識しないソースや、複数の形式のインポーターが認識するソースは、推測されずに `format` を求めて拒否されます。`target` は `compose` や `helm` などのプロバイダーのケイパビリティ（Recipe の `spec.capability` が結び付く語）を指定し、インポーターの下書きに加えて、下書きされた Release がそのプロバイダー向けにビルドする Manifest を、`aggrega import --target` とまったく同じように下書きします。これは `manifest.yaml` で、下書きが必要とする各コンポーネントタイプと各機能タイプ（下書きされた Aggregate が構成するカタログの Aggregate のタイプも含む）を、ワークスペースのカタログがそのタイプに提供するそのケイパビリティの Recipe または機能レシピに、バージョンなしのケイパビリティ修飾名でマッピングします。対象は、1 つしかなければそれ、複数あればそのタイプにちなんだ名前を持つものです。Release の `spec.manifest` はそれに設定されます。該当するものがないタイプや、複数あってもそのように名付けられたものがないタイプは、それを示す `warn` の検出結果とともにマッピングされないまま残されます。また、インポーター自身が下書きしたマッピングは、カタログがそのタイプとケイパビリティに対して提供している場合は保持され、そうでない場合は `warn` の検出結果とともに破棄されます。カタログ内のどの Recipe も結び付かない `target` は、インポーターの実行前に、それとカタログの Recipes が結び付くケイパビリティを示して拒否され、何も書き込まれません。省略すると Manifest は下書きされません。ただし `sync` では、以前のインポートの記録が示すターゲット向けに下書きされます。マシンがまだ持っていないコアインポーターは、それを必要とする最初のインポートで取得されます。[インポートのレスポンスからわかること](#what-an-import-response-tells-you)を参照してください。`dryRun` は書き込み以外は通常のリクエストと同じ処理をすべて行い、下書きを内容として返します。これは先に作成者に下書きを提示するクライアント向けです。この場合は何も作成されず、`written` は空です。`sync` は、以前のインポートが `outputDir` に下書きしたものを、インポートが書いた部分だけを変更してソースに合わせて更新します。`aggrega import --sync` と同じ動作です。これを指定しない場合、下書きが既存の Aggregate を上書きすることになるリクエストは拒否されます。回答は `format`、`outputDir`、`written`、`files`、`drift`、`diagnostics`、`decisions`、`halted` を持ちます。インポーターが完全に変換できなかったソースはエラーではなく成功した回答になるため、[インポートのレスポンスからわかること](#what-an-import-response-tells-you)を参照してください。"
+  },
   "2723a7ee769d879a": {
     "at": "2026-11-11T03:22:50.210Z",
     "job": "session-0005-20261111032250",
@@ -31773,6 +31871,17 @@
     "srcHash": "2857306ebf47078b",
     "status": "machine",
     "text": "2 つのシグネチャに一致するソースはありません。Langflow、Flowise、n8n、LangGraph の各インポーターはソースを\n`parse:json` を提供するパーサーで読みます。MCP インポーターは、サーバーを\n`servers` の下に列挙する設定を `parse:jsonc` を提供するパーサーで、それ以外のソースを\n`parse:json` を提供するパーサーで読みます。Compose、Dify、Google ADK、Agent Framework の各インポーターは `parse:yaml` を提供するパーサーで読み、\nCrewAI インポーターはクラシックなプロジェクトのファイルを `parse:yaml` を提供するパーサーで、それ以外を\n`parse:jsonc` を提供するパーサーで読みます。いずれもワークスペースのカタログが提供するものがあればそれを、\nなければコンパイラ自身がその構文用に持つパーサーを使います（[Embedded plugins](embedded-plugins.md) を参照）。そのため、これらのいずれを通したインポートでも\nカタログにパーサーは不要で、そのために何も取得されません。カタログがパーサーを提供する場合はそれが\n使われ、コンパイラのパーサーは関与しません。Langflow、Flowise、n8n、Dify、Agent Framework の各インポーターは\nファイルパターンを宣言しないため、それぞれ 1 つのファイルを読み、これらを通したディレクトリのインポートは\n拒否されます。MCP\nインポーターは 4 つのクライアントファイル名を宣言するため、ディレクトリはそこに含まれるクライアント\n設定を通して読まれます。Compose インポーターは 8 つの Compose ファイル名を宣言するため、\nディレクトリはそこに含まれる Compose ファイルを通して読まれます。CrewAI インポーターはプロジェクトの宣言の 6 つの\n名前を宣言するため、プロジェクトのディレクトリはその宣言を通してのみ読まれ、\nそれ以外は読まれません。LangGraph インポーターは `langgraph.json` を宣言するため、アプリケーションのディレクトリは\nその設定のみを通して読まれ、コードも環境ファイルも読まれることはありません。そして\nGoogle ADK インポーターは `root_agent.yaml` を宣言するため、アプリケーションのディレクトリは\nそのルート設定のみを通して読まれ — サブエージェントが指定する設定は、\nアタッチメントの `with.sources` の下でのみインポーターに届きます — コードも環境ファイルも読まれることはありません。\nファイルを指定しないシグネチャ — Langflow、\nFlowise、n8n の各インポーターのもの、レジストリのサーバー記述に対する MCP インポーターのもの、スキーマを指定する設定に対する LangGraph\nインポーターのもの、Dify インポーターのもの、Agent Framework インポーターのもの — は、単独でインポートされるすべてのファイルに適用されます。フォーマットを指定しないインポートは、どのインポーター向けのファイルであっても、それらと同じパーサーを通して、試しにそのファイルを\nJSON として、また YAML として読みます —\nコンパイラは両方を持つため、どちらについても何も取得されません。コメントや末尾のカンマを含むファイルは\nJSON としてパースできないため、JSON を読むシグネチャはそれを認識しません。CrewAI インポーターの\n`crew.jsonc`、`agents/<name>.jsonc` およびそれらの `.json` 表記に対するシグネチャと、MCP インポーターの\n`.vscode/mcp.json` に対するシグネチャは、コメント付き JSON を読みます。カタログがパーサーを提供しない場合は、コンパイラがその構文用に持つパーサーを通して読みます。"
+  },
+  "2858ebf7a281943d": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "76c3ea18a0c56ae1",
+      "reviewed": false
+    },
+    "srcHash": "2858ebf7a281943d",
+    "status": "machine",
+    "text": "**モデルの前段に置く Azure API Management:** `core/gateway/azure-api-management` は、ホスト型サービスである Azure API Management の AI ゲートウェイであり、既存の API Management インスタンス上の API を通じて 1 つのモデル API を提供します。その terraform と `arm` の Recipes はインスタンスを読み取り、API、そのチャット補完オペレーション、転送先のバックエンド、および API のポリシーを追加します。このポリシーは、転送する内容から呼び出し元のサブスクリプションキーを削除し、`infra.backend_authentication` の指定に従って、インスタンスのマネージド ID、Key Vault に保持されたプロバイダーキー、または認証なしのいずれかでモデル API に認証します。helm と compose の Recipes は Release の外で設定された API を参照し、アタッチメントがあるとビルドを停止させます。以下の制御のうち、ポリシーを書き込むターゲット向けの Recipes、すなわち terraform と `arm` は、セマンティックキャッシュ、期間予算、プロンプトインジェクション検査、リトライポリシーを実現し、それぞれ API のポリシーに書き込みます。[カタログサイト](https://aggrega.ai/catalog)は、実現をターゲット別に一覧にしています。同時実行数制限は実現しません。Microsoft は、同時実行ポリシーが課す上限は決して完全に正確ではなく、リージョン内で複数のキャパシティユニットが稼働すると低くなるとしているためです。フォールバックチェーンも実現しません。API は 1 つのバックエンドに転送し、Azure 独自のフォールバックであるバックエンドプールの優先度グループは、失敗したリクエストを別のモデルに送るのではなく、サーキットブレーカーが作動したバックエンドから後続のリクエストを移すものだからです。`core/audit-logging` の実現は、アタッチメントごとに、届かないものを示してビルドを停止させます。すなわち、ログそのもの（インスタンスの診断設定で有効にします）、`require_cost` が有効な場合のリクエストのコスト（Azure のモデルリクエストログはトークン数とモデルを記録し、価格は記録しないため）、そして `retention_days` が指定された場合の保持期間（行は、それが格納される Log Analytics ワークスペースが保持する限り残るため）です。ポリシーが Microsoft の文書どおりに適用され実施されることは、どのビルドでも観測されません。"
   },
   "2859b355626cfb1d": {
     "at": "2026-10-22T02:42:41.008096+00:00",
@@ -35733,6 +35842,17 @@
     "status": "machine",
     "text": "`release-terraform-aws-backup.yaml` は、代わりに `terraform/backup-aws-backup` をバインドする Manifest からビルドされます。この実現は、データベースのモジュールの隣にアタッチメント独自のモジュールを書き出し、そこにバックアップボールト、プラン、インスタンスを指定する選択を含めます。"
   },
+  "2d9d6b14e83024dc": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "e029705900e6b79d",
+      "reviewed": false
+    },
+    "srcHash": "2d9d6b14e83024dc",
+    "status": "machine",
+    "text": "スループットを共有する 25 を超えるコンテナー、3 つを超えるパスのパーティションキー；FeatureRecipe がバインドされていない、または `backup` 以外の名前で `arm/backup-native` にバインドされている `core/backup` アタッチメント"
+  },
   "2d9f321d37354e47": {
     "at": "2026-11-27T11:10:44.480Z",
     "job": "session-0005-20261127111044",
@@ -39087,6 +39207,13 @@
     "srcHash": "31ddf87a3c6b3d4f",
     "status": "machine",
     "text": "**再現可能なイメージ。** ゲートウェイとバックエンドの両方が明示的なイメージ\n  タグを固定しているため、レンダリングされたマニフェストは安定したイメージを参照します。"
+  },
+  "31e129f61ffa0f08": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "31e129f61ffa0f08",
+    "status": "machine",
+    "text": "`infra.published_port`、プロデューサーが機密と宣言するデリバリー、テキストとして記述されたレジストリパスワード。環境証明書なしで `infra.host` を設定する `core/public-ingress` アタッチメント、`infra.host` なし、またはアタッチメントなしの証明書、2 つ目の `core/public-ingress` アタッチメント、それに付ける `/` 以外の `values.path`"
   },
   "31e18351ef1c9248": {
     "at": "2026-11-26T04:38:23.947Z",
@@ -43607,6 +43734,17 @@
     "status": "machine",
     "text": "引数なしの `aggrega validate` は、設定されたカタログディレクトリ配下のすべてのカタログエンティティを読み込み、エンドツーエンドで検査します。"
   },
+  "37f21187ee393560": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "ec199bf4ecdcc517",
+      "reviewed": false
+    },
+    "srcHash": "37f21187ee393560",
+    "status": "machine",
+    "text": "Key Vault シークレット以外からの管理者パスワード、コンピューティング設定；FeatureRecipe がバインドされていない、または `backup` 以外の名前で `arm/backup-native` にバインドされている `core/backup` アタッチメント"
+  },
   "37f3550789d1035f": {
     "at": "2026-10-22T02:42:41.008096+00:00",
     "job": "msgbatch_01EVa3HgqoCo1GqPpjD6nota",
@@ -43705,6 +43843,13 @@
     "srcHash": "3817bacb478dd6ac",
     "status": "machine",
     "text": "以下の Social Contracts は、現時点では慣例によって守られています。各項目では、規律の内容、その慣例が記載されている箇所、違反した場合の障害モードを示します。"
+  },
+  "38187ef3be80f02b": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "38187ef3be80f02b",
+    "status": "machine",
+    "text": "A field that does not accept `$import:` is written as one（$import: を受け付けないフィールドがインポートとして書かれている）"
   },
   "381a23296bc5ce9f": {
     "at": "2026-11-12T08:45:17.034Z",
@@ -43862,6 +44007,17 @@
     "srcHash": "384df8e0b397465c",
     "status": "machine",
     "text": "**完全なテンプレートコンテキスト** + `.attachment_name`、`.inject`（アタッチメントが `inject:` ブロックを記述している場合の、アタッチメント自身の `inject:` エントリ）、`.context.render_facts`（ホストの provider がホストのレンダリングについて報告した内容）、および `.context.used_by`（ホストを使用するコンポーネント。FeatureRecipe が `readsCallerRenderFacts: true` を設定している場合、それぞれが自身のレンダリングファクトを持ちます）。FeatureRecipe が `readsTargetRenderFacts: true` を設定している場合、`.context.uses` の各接続はターゲットのレンダリングファクトを `.render_facts` に持ちます。`.context.instance_id` と `.context.rendered_name` は、ホストコンポーネントの識別子と、ホスト自身の provider がそれについて報告する名前です。これはホストの Recipe が読むのと同じ値であり、FeatureRecipe の `locals:` と `provides:` でも同様です。インラインで記述された `.context.rendered_name` の参照は、そのような名前を報告しない provider のホストで停止します。"
+  },
+  "385211b6ed71895b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "641233880024a782",
+      "reviewed": false
+    },
+    "srcHash": "385211b6ed71895b",
+    "status": "machine",
+    "text": "表のうちモジュールを挙げている各 `arm` Recipe は、固定されたバージョンの Microsoft の Azure Verified Modules の 1 つをラップします。それぞれ `entity.lock` が記録するダイジェストまたはコミットで取得され、それぞれ `enableTelemetry: false` を束縛します。テンプレートを自ら記述する Recipe はリソースを自身で記述し、フラグメントを挙げる Recipe はリソースを宣言せず、FeatureRecipe は何もレンダリングしないか、アタッチ先の Recipe のテンプレートに書き込みます。Release の `infra.overrides` を読み取る Recipe は、オペレーター自身のリソースをそこから取り込み、各 Recipe は実現できない値があれば名前を挙げて停止します。表には各 Recipe と一部の FeatureRecipes を挙げています。[カタログサイト](https://aggrega.ai/catalog)は、すべての `arm` FeatureRecipe を、ビルド対象のターゲットで絞り込んで一覧表示します。"
   },
   "3853ba8cc18e1f94": {
     "at": "2026-10-22T04:43:27.484470+00:00",
@@ -47825,6 +47981,13 @@
     "srcHash": "3d5e30d949718b56",
     "status": "machine",
     "text": "チームが白紙の状態から始めることはまれです。エージェントのアーキテクチャは、多くの場合すでにどこか別の場所に存在しています。Langflow や Flowise のフロー、n8n のワークフロー、Dify のアプリケーション、クライアントに設定された MCP サーバー、Compose アプリケーション、フレームワークの設定が宣言するエージェントなどです。**インポーターソケット**は、そうした外部ソースを Aggrega のオーサリングの出発点に変えます。ソースを読み取り、最初のドラフトとなる `Aggregate` と `Component` のエンティティを、また MCP の設定、Compose アプリケーション、フレームワークの宣言された設定からはドラフトの `Release` を生成し、作成者がレビューして仕上げられるようにします。これにより、チームは既存の資産を手作業で書き直すことなく Aggrega に引き継げます。インポーターは、Aggregate のファイルだけでなく、カタログエンティティ（Components と Recipes）もドラフトできます。ホストは、ドラフトされたすべてのファイルを、種類を問わず同じように書き込み、保護し、記録します。インポーターは*意味*をマッピングします。ソースのノードが何であるかを読み取り、それを表す Aggrega のエンティティを提案するか、ドラフトされたプラットフォームが保持するフローの中にそのまま残します。コンパイラは、どのプラグインが生成するものにも依存しないのとまったく同じように、出力されたエンティティを不透明なまま受け渡します。"
+  },
+  "3d604c5abbc1d92a": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "3d604c5abbc1d92a",
+    "status": "machine",
+    "text": "同じチェックは、スキーマが受け入れる文書を 1 つ、同じコードで拒否します。`$import:` を受け付けないフィールドのマップ（たとえば `assertions:`、`provides:`、`locals:`）に書かれた `$import` キーで、そのままでは `$import` という名前のエントリとして読まれてしまうものです。[`aggrega validate`](../cli/aggrega-validate.md) は、この拒否に `schema` ではなく `shape` というラベルを付けます。[A field that does not accept `$import:` is written as one (インポートを受け付けないフィールドがインポートとして書かれている)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) に、該当するフィールドが挙げられています。"
   },
   "3d629eb242522102": {
     "at": "2026-10-22T01:56:20.260469+00:00",
@@ -51881,6 +52044,13 @@
     "srcHash": "42c31382843ba009",
     "status": "machine",
     "text": "これはドキュメントの読み込み時、何かが取得される前に拒否されます。Recipe 単体のチェックでも拒否され、それに到達するすべての Release でも拒否されます。試行できるものが何もなかったため、何も試行されていません。この点が、実行されたうえで失敗した取得との違いです。"
+  },
+  "42c40e9103964cbb": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "42c40e9103964cbb",
+    "status": "machine",
+    "text": "document envelope validation failed (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it（ドキュメントエンベロープの検証に失敗しました：このフィールドは $import: を受け付けないため、これは「$import」という名前のエントリとして読まれ、何もインポートしません。フィールドのエントリはドキュメント自体に、それぞれ固有の名前で書いてください。$import: がフィールドの内容全体を置き換えるのは、そのフィールドが受け付ける場合に限られます）"
   },
   "42c78b70901d5f89": {
     "at": "2026-10-29T22:01:23.699Z",
@@ -56798,6 +56968,17 @@
     "srcHash": "48a65ab15abd59c0",
     "status": "machine",
     "text": "feature-recipe-pipeline のステップが既存ドキュメントへのパッチ以外に生じさせる 1 つの効果です。kind は emit_crd または emit_file です。スキーマはこれを開いた文字列のままにしているため、ABI を壊さずに新しい種類を追加できます。それ以外の種類ではビルドが停止します。kind が emit_crd の場合は crd が CRD ドキュメントを持ち、file は省略されます。kind が emit_file の場合は file が書き込むファイルを持ち、crd は省略されます。"
+  },
+  "48ad9b69d8469dfa": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "f171cf9f241e8ce0",
+      "reviewed": false
+    },
+    "srcHash": "48ad9b69d8469dfa",
+    "status": "machine",
+    "text": "標準ライブラリカタログには、このターゲット向けの `core/backup` の FeatureRecipe がありません。それらはいずれも別のターゲットにバインドされるため、ここで固定すると、この Release がデプロイしないターゲット向けの独立した出力として、Compose ファイルの横にレンダリングされます。進め方としては、Release からアタッチメントを削除してバックアップなしでそこにデータベースをデプロイするか、この例の他の Releases のように、バックアップ製品を持つターゲット向けの Manifest を通じてデプロイするかのいずれかです。"
   },
   "48ae1022ec85ffec": {
     "at": "2026-10-22T03:00:38.891470+00:00",
@@ -81114,6 +81295,17 @@
     "status": "machine",
     "text": "Aggrega のツールだけを使い、フォルダーは自分で作成しないでください。ワークスペースフォルダーにまだ `mcp-address-from-secret` フォルダーがない場合は、`example` を `mcp-address-from-secret` に設定し、`dir` を指定せずに `scaffold` ツールを一度呼び出してください。これにより、例が新しい `mcp-address-from-secret` フォルダーに書き込まれます。次に、`release-helm.yaml`、`release-compose.yaml` の順に、各 Release について `build` ツールを一度ずつ呼び出してください。毎回、`workspace_root` を `mcp-address-from-secret`、`release` をそのファイル、`auto_pull` を true、`write` を true に設定します。各ビルドが書き込んだファイルを教えてください。ファイルは `mcp-address-from-secret/dist/` の下にあります。"
   },
+  "6814060e850a7c62": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "270cc698e321ba4b",
+      "reviewed": false
+    },
+    "srcHash": "6814060e850a7c62",
+    "status": "machine",
+    "text": "パラメータ自身の宣言では、同じ名前はその 1 段階前に、`format` がサポートされる名前のみを許容する Aggregate のスキーマによって拒否されます。この拒否は、ドキュメントがその種類のスキーマを満たさないという事態であり、ドキュメントエンベロープのチェックが別の状態として独自の短縮コード `E0215` で報告します。`aggrega pull` と `aggrega validate --release` は、その名前を持つ Aggregate が読み込まれなかったため、Release の `aggregate:` 参照を解決不能（`E0170`）として報告した後にこれを列挙します："
+  },
   "6819467b610ddd71": {
     "at": "2026-10-22T05:25:45.661574+00:00",
     "job": "msgbatch_01GK3s5ypk3MzMWPEKha5JkC",
@@ -82712,6 +82904,13 @@
     "srcHash": "6a0d25726bbab147",
     "status": "machine",
     "text": "Release `release.yaml` には、component が置かれる境界と、Recipe が必要とする `infra` ピラー、つまり配置を書きます。"
+  },
+  "6a1201f81ec026a7": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "6a1201f81ec026a7",
+    "status": "machine",
+    "text": "**修正方法：**エントリをドキュメント自体に、それぞれ固有の名前で書きます。assertions、provides、locals を保持するライブラリはないため、これらのマップは使用する場所に書きます。どの Recipe が Component をバインドしても成り立つべきルールは、その Component 自身の `assertions:` に置きます。すべてのバインディングがこれに対してチェックされます。"
   },
   "6a147a99a46b7c02": {
     "at": "2026-10-22T04:05:10.557953+00:00",
@@ -90977,6 +91176,17 @@
     "srcHash": "745c27bc8ce088da",
     "status": "machine",
     "text": "boundary のテンプレートのデプロイ先となる Azure サブスクリプションです。boundary をまたぐ参照は、生産側のデプロイのリソース ID を組み立てるためにこれを読み取ります。また、管理グループスコープでデプロイされる boundary は、サブスクリプションのコンテンツとリソースグループのコンテンツをこのサブスクリプションにデプロイします。"
+  },
+  "745f1958dc2e89c5": {
+    "at": "2026-11-28T23:47:43.245Z",
+    "job": "session-0005-20261128234743",
+    "revision": {
+      "from": "38561306a0c6e947",
+      "reviewed": false
+    },
+    "srcHash": "745f1958dc2e89c5",
+    "status": "machine",
+    "text": "**ディレクトリのインポートで読まれるもの。** ソースはディレクトリでもよく、何を読むかはインポーターが宣言したファイルパターンが決めます。ホストは、ディレクトリ内の任意の深さにあるファイルのうち、インポーターのシグネチャの `files` パターンのいずれかが選択するもの(それぞれディレクトリ内でのスラッシュ区切りパスの末尾と照合されます)だけを読み、`bytes` を空にし、ディレクトリ自身の名前を `name` として、名前順に `sources` として渡します。ディレクトリのそれ以外のファイルは開かれません。ワークスペースのビルドがレンダリング済みファイルを書き込むフォルダ(ワークスペースのルート直下の `dist/`)は、それを含むディレクトリの一部としては読まれません。ワークスペースのカタログフォルダ(カタログ検索スタックが指すもので、ワークスペース自身のものと各 Release のもの)と、コンテンツキャッシュである `artifact_cache_dir` フォルダ(取得したエンティティ、カタログのスナップショット、ビルドが展開する固定済みのモジュールソースが置かれる場所)も同様に読まれません。これらのフォルダのファイルは 1 つも渡されず、認識にも使われず、そのいずれかへ通じるリンクは飛ばされます。そのため、ビルド済みのディレクトリや、カタログの隣にあるディレクトリはその中のプロジェクトとして読まれ、それらのフォルダのいずれかであるディレクトリやその内部にあるディレクトリは、指定されたとおりに読まれます。`files` パターンを宣言していないシグネチャはディレクトリのファイルを 1 つも選択しないため、パターンを宣言していないインポーターは 1 つのファイルを読み、ディレクトリは拒否します。また、パターンが選択するファイルを 1 つも含まないディレクトリも拒否されます。ディレクトリはその内部に閉じられます。読み込む対象のファイルの中にあるリンク、またはディレクトリへのリンクのうち、ディレクトリの外に出るものは、何かが読まれる前に拒否されます。ディレクトリへのリンクがたどられることはなく、どのパターンにも選択されないファイルへのリンクは読まれずに飛ばされます。ディレクトリのフォーマットの認識も同じ規則に従います。各シグネチャは、そのパターンが選択するファイルに対して名前順に試され、各ファイルは構文ごとに最大 1 回だけ読まれて解析されます。パターンを宣言していないシグネチャはそのいずれにも適用されません。ホストは何も上限を設けません。インポーターにとって大きすぎるディレクトリは、インポーター自身のランタイム制限によって拒否されます。コンパイラの Langflow、Flowise、n8n、Dify、Agent Framework の各インポーターはいずれも `files` パターンを宣言しないため、それぞれ 1 つのファイルを読みます。MCP インポーターは 4 つのクライアント設定の名前を宣言するため、ディレクトリが含むそれらすべてを読みます。Compose インポーターは 8 つの Compose ファイル名を宣言するため、ディレクトリが含むすべての Compose ファイルを渡され、Compose が読むものをマージします。CrewAI インポーターは CrewAI プロジェクトの宣言が書かれる 6 つの名前を宣言するため、プロジェクトの宣言を渡され、プログラムは一切渡されません。LangGraph インポーターは `langgraph.json` を宣言するため、アプリケーションの設定を渡され、コードや環境ファイルは一切渡されません。環境ファイルは、アタッチメントの `with.sources` の下でのみ渡されます。Google ADK インポーターは `root_agent.yaml` を宣言するため、アプリケーションのルートエージェント設定を渡され、コードや環境ファイルは一切渡されません。サブエージェントが示す設定は、アタッチメントの `with.sources` の下でのみ渡されます。Terraform インポーターは構成のファイル名を宣言するため、ディレクトリの任意の深さにあるそれらのファイルだけを渡され、他のファイルは渡されません。`.terraform/` ディレクトリ配下のその他のファイルは決して開かれません。"
   },
   "745f43a8a57e013c": {
     "at": "2026-10-22T03:12:40.354254+00:00",
@@ -106719,6 +106929,13 @@
     "status": "machine",
     "text": "読み取る設定のほかに、ルートモジュールのそばにある次のものも読み取ります："
   },
+  "88dc495b90ba5538": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "88dc495b90ba5538",
+    "status": "machine",
+    "text": "その種類のスキーマはこのようなマップを受け入れます。これらは名前のオープンなマップだからで、そのため拒否はスキーマがドキュメントを受け入れた後に、同じドキュメントエンベロープのチェックから `E0215` のもとで行われます。エンティティに対する [`aggrega validate`](../cli/aggrega-validate.md) は、これを `schema` ではなく `shape` とラベル付けします。単一のエントリをインポートとして書くこと — `assertions: {guard: {$import: …}}` — は、エントリの値がテキストであるため、同じコードのもとでスキーマ自体によって拒否されます。"
+  },
   "88e030e774315cce": {
     "at": "2026-10-22T04:49:50.527667+00:00",
     "job": "msgbatch_01HwjQt2GEKUPBmjkDpPghCQ",
@@ -109706,6 +109923,17 @@
     "srcHash": "8cad9abbc424e708",
     "status": "machine",
     "text": "**この警告は開発中には想定どおりのものであり、消えることはありません。** この警告は、照合対象となる記録済みのコンテンツダイジェストなしにゲストが実行されたことを示しています。これは 1 分前にビルドしたゲストの実情そのものです。何もそれを公開していないため、記録されたダイジェストは存在しません。また、この警告は、Release を再度解決してもそれが変わらない理由も示しています。カタログディレクトリ内のエンティティの隣から読み込まれたゲストはビルドのたびに新たに読み込まれ、プルがダイジェストを記録するのは transform ロールにアタッチされたガバナンスプラグインに対してのみであり、このゲストはそれに該当しないためです。さらに、何をすれば変わるか、つまりプラグインを公開して公開済みのエンティティを参照することも示しています。この警告は、実行していない検証を主張することをビルドが正しく控えているものと読み取り、ゲストがローカルである限り表示されるものと考えてください。"
+  },
+  "8cae62c6df42eaa0": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "855514d6130a37f3",
+      "reviewed": false
+    },
+    "srcHash": "8cae62c6df42eaa0",
+    "status": "machine",
+    "text": "**送信したディレクトリはインポーターが指定するファイルとして読み込まれ、読めないディレクトリはエラーになります。** `source` がディレクトリを指す場合、インポーターには、そのシグネチャが宣言するファイルパターンが選択するディレクトリ内のファイルが、ワークスペースのビルド出力フォルダー `dist/`、カタログフォルダー、コンテンツキャッシュを除いて、ディレクトリ内のパスで名前付けされ、ソート順で、その `plugins.importer` エントリが `with.sources` の下で指定するファイルと並べて渡されます。ファイルパターンを宣言しないインポーター、パターンが選択するファイルを含まないディレクトリ、同じ名前のディレクトリ内ファイルと `with.sources` ファイル、およびインポートが読むファイルの中にあるリンクやディレクトリへのリンクでディレクトリの外に出るものは、いずれも条件のコードを持つエラーとして返され、何も書き込まれません。"
   },
   "8cb0b6516f8bff70": {
     "at": "2026-10-22T01:28:14.340357+00:00",
@@ -116258,6 +116486,13 @@
     "srcHash": "951f0b06c2c1e144",
     "status": "machine",
     "text": "**予約名前空間。** `aggrega.ai/` と `app.kubernetes.io/` の名前空間は、プラットフォームネイティブの来歴のために予約されています。いずれかのプレフィックスの下に `outputLabels` のキーを宣言した Recipe は、読み込み時に、問題のキーを示す明確なカタログエラーで拒否されます。それ以外のキーはすべて受け入れられます。コアはそれ以外にキーや値を検査しません。ターゲットエンジンのラベルとして有効でないキーや値は作成者の責任であり、下流のランタイムが拒否します。コンパイラは予約名前空間の規則以外には関与しません。"
+  },
+  "952390f0dce3ec9c": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "952390f0dce3ec9c",
+    "status": "machine",
+    "text": "出力されるメッセージで、フィールドと `$import` キーの行・列を示します："
   },
   "9527fe555daabe83": {
     "at": "2026-10-22T05:07:43.448651+00:00",
@@ -123598,6 +123833,17 @@
     "status": "machine",
     "text": "`sources` がない場合、すべてのノードが `default` を受け取ります。"
   },
+  "9e892d6b6c70acfd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "451d1cbd6e65865b",
+      "reviewed": false
+    },
+    "srcHash": "9e892d6b6c70acfd",
+    "status": "machine",
+    "text": "オペレーターの App Service プランで、Release のイメージを Linux カスタムコンテナーとして実行する App Service アプリ 1 つを記述します。`core/public-ingress` がアタッチされていない限り、パブリックネットワークアクセスは無効です"
+  },
   "9e8c63d78c40005e": {
     "at": "2026-10-30T00:21:58.288Z",
     "job": "session-0037-20261030002158",
@@ -127794,6 +128040,17 @@
     "srcHash": "a3a3a2baebb306dd",
     "status": "machine",
     "text": "ビルドではなく、エンティティを公開の慣例に照らしてチェックする際の拒否です。`aggrega.ai/` プレフィックス、および Feature 以外での `feature.aggrega.ai/` はプラットフォームが所有します。その下に書かれたキーはプラットフォームが割り当てる意味を持つため、そこに書き込む独自のエンティティは、自身が保持していない名前空間を主張していることになります。"
+  },
+  "a3a4c7951e5e6ab4": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a19612bf35695ace",
+      "reviewed": false
+    },
+    "srcHash": "a3a4c7951e5e6ab4",
+    "status": "machine",
+    "text": "YAML anchor aliased inside its own content（YAML アンカーが自身の内容の中でエイリアス参照されている）; A field that does not accept `$import:` is written as one（$import: を受け付けないフィールドがインポートとして書かれている）; Divergent Release (extends + aggregate pointer)（分岐した Release（extends と aggregate ポインタの併用））"
   },
   "a3a6a6e374228abe": {
     "at": "2026-10-22T02:30:34.989739+00:00",
@@ -146880,6 +147137,17 @@
     "status": "machine",
     "text": "最初の引用値はアタッチメントが記述された名前であり、警告の冒頭の文はこれについて述べています。続く 2 つは、それが何であるかを示す語に導かれています。アタッチメントが置かれている Component 型と、そのアタッチメントが 1 編集以内にある宣言済みスロットです。"
   },
+  "bb38a7869bd1dcaa": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "b359c4687520e328",
+      "reviewed": false
+    },
+    "srcHash": "bb38a7869bd1dcaa",
+    "status": "machine",
+    "text": "インポーターは各リソースに 1 つのクラスを与えます。クラスは ARM インポーターについて [クラス](#classes) が列挙するとおりで、別のリソースのインスタンスに折り込まれる、基盤、引き継がれない、マッピングされる、ドラフト化される、保留される、のいずれかです。インポーターがオペレーターに委ね、そのため `substrate-left-to-operator` のもとで何もドラフト化しないリソースタイプは、コンポーネントが動作するネットワーク（ホストであるインスタンスと起動テンプレートを除く `AWS::EC2::*`）、アイデンティティとアクセス（`AWS::IAM::*`）、ホストとそのグループ、クラスターとイメージ（`AWS::EC2::Instance`、`AWS::AutoScaling::*`、`AWS::EKS::*`、`AWS::ImageBuilder::*`）、サービスが動作する Amazon ECS クラスター、ロググループ、データベースとキャッシュのサブネットグループ、ロードバランサーとそのリスナー、サービスのスケーリング、関数の呼び出し権限、レコードが書かれるホストゾーンです。ターゲットグループ、リスナールール、アラームは引き継がれません。hub の `public-ingress-ecs` FeatureRecipes は、CloudFormation と Terraform で、アタッチメントから Amazon ECS 向けに `core/public-ingress` を実現しますが、インポートはターゲットグループやリスナールールからそのようなアタッチメントをドラフト化しません。インポートがマッピングできるアラームを実現する Feature もありません。サービスが読むターゲットグループは `value-not-carried` で報告されます。Systems Manager パラメータ、RDS パラメータグループ、REST API は、カタログにそれぞれに近い Recipe があっても、テンプレートが書く内容を実現する Recipe がないため、テンプレートからドラフト化されます。"
+  },
   "bb38c9617b33b9c6": {
     "at": "2026-10-22T04:05:10.557953+00:00",
     "job": "msgbatch_01Pqt8yvyetbk47g1hoiAyit",
@@ -147012,6 +147280,17 @@
     "srcHash": "bb650e6ee5ae28d5",
     "status": "machine",
     "text": "開発者側は `values` を、運用者側は `infra` を提供するため、両者が同じフィールドで競合することはありません。どちらの側からでもロケーターを受け取るクレデンシャルの Feature は、それを柱ごとに 1 つずつ、2 つのフィールドとして宣言し、自身のアサーションによって両方を持つアタッチメントを拒否します。そのため、ここでも優先順位が解決すべき同点は生じません。優先順位が決めるのはフィールドの値だけです。評価の順序は変えず、評価は [10-compilation-pipeline.md](10-compilation-pipeline.md) のカスケード手順に従います。"
+  },
+  "bb69c5799e7a983b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "6d6023324f66eba7",
+      "reviewed": false
+    },
+    "srcHash": "bb69c5799e7a983b",
+    "status": "machine",
+    "text": "既存の API Management インスタンス上に、API、そのチャット補完操作、バックエンド、ポリシーを記述します。インスタンスは作成しません。Recipe はローカルの `native_policy` を宣言し、ゲートウェイにアタッチされた `arm` FeatureRecipes がそのただ 1 つのポリシーに各自の制御を書き込みます。`core/audit-logging` は、ゲートウェイがそれを維持できない理由を挙げて停止する FeatureRecipe にバインドされます"
   },
   "bb6a616f20341e2a": {
     "at": "2026-11-02T15:04:50.607Z",
@@ -164486,6 +164765,13 @@
     "status": "machine",
     "text": "`LogoutParams`"
   },
+  "d10b46feccf7066f": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "d10b46feccf7066f",
+    "status": "machine",
+    "text": "1 つ目は、コンポーネントの `core/referenced-secret` アタッチメントで、`arm/key-vault-secret` にバインドされます。これはコンテナー変数がもう 1 つ増えたものとなり、アタッチメントの `values.key` で名前が付けられ、`secretRef` によってアプリシークレットを読み取ります。このシークレットは、`origin` が指すシークレットへの Key Vault 参照を保持し、下の `infra.overrides.secrets` のエントリと同じ形で書かれます。Container Apps は、`infra.overrides.identity_ids` が最初に挙げるユーザー割り当て ID でこれを読み取ります。この ID はシークレットを読み取れる必要があるため、`infra.overrides.identity_ids` が未設定の間、ビルドは停止します。`arm/server-container-apps` 1.2.0 はこのアタッチメントを読み取ります。公開済みの `arm/server-container-apps` 1.1.0、`arm/worker-container-apps` 1.1.0、`arm/task-container-apps` 1.0.0 は、Release の次回の pull から読み取ります。`core/referenced-secret-set` アタッチメントはビルドを停止させます。Key Vault シークレットは 1 つの値しか保持しないためです。"
+  },
   "d10e419b3b5421b3": {
     "at": "2026-10-22T03:18:41.939034+00:00",
     "job": "msgbatch_01WVZNy6gZ7XHn9XMQG1UFc9",
@@ -165956,6 +166242,17 @@
     "srcHash": "d2be15d00ba9b393",
     "status": "machine",
     "text": "**ティア 1 — 最小限の実用的な範囲**"
+  },
+  "d2c2a645c8d669f5": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "5f028926ef1a7828",
+      "reviewed": false
+    },
+    "srcHash": "d2c2a645c8d669f5",
+    "status": "machine",
+    "text": "**`arm` — リソースグループ、サブスクリプション、管理グループの各スコープで利用できます。** ソースモード(コンパイル済みの ARM テンプレートを入れ子のデプロイメントとしてラップするもの)とアーティファクト(テンプレートのフラグメント)の両方が提供されています。1 つの出力ディレクトリにレンダリングされるすべてのコンポーネントは、1 つの `arm-template.json` に組み立てられます。合成された入力種別は、このプロバイダーには適用されません。カタログの `arm` Recipes と FeatureRecipes は、Azure のマネージドデータベース、キャッシュ、AI サービス、API Management、および Container Apps と App Service のコンピュートをデプロイし、それらにアタッチされる Features を実現します。[カタログサイト](https://aggrega.ai/catalog)はそれらをターゲット別に一覧にしています。[arm → カタログの `arm` Recipes](providers/arm.md#the-arm-recipes-in-the-catalog)を参照してください。2 つの `arm` 境界の間の `uses` エッジは 2 つのテンプレートをリンクし、それぞれが独自のデプロイメントとしてデプロイされます。[arm → デプロイメント間のリンク](providers/arm.md#linking-across-deployments)を参照してください。`aggrega.ai/azure-deployment-scope: subscription` を付与した境界は、そのテンプレートをサブスクリプションスコープでデプロイし、リソースグループの内容は 1 つの入れ子のデプロイメントにまとめます。[arm → サブスクリプションスコープでのデプロイ](providers/arm.md#deploying-at-subscription-scope)を参照してください。`aggrega.ai/azure-deployment-scope: managementGroup` を付与した境界は、そのテンプレートを管理グループスコープでデプロイし、サブスクリプションとリソースグループの内容は 2 つの入れ子のデプロイメントにまとめます。[arm → 管理グループスコープでのデプロイ](providers/arm.md#deploying-at-management-group-scope)を参照してください。リンクは、リソースグループ、サブスクリプション、管理グループのいずれかのスコープでデプロイされるプロデューサーに到達できます。[arm → デプロイメント間のリンク](providers/arm.md#linking-across-deployments)を参照してください。"
   },
   "d2c4cd6570a62d71": {
     "at": "2026-10-22T05:07:43.448651+00:00",
@@ -171636,6 +171933,17 @@
     "srcHash": "da4d1b0eb013914f",
     "status": "machine",
     "text": "深さの上限 10 は、繰り返し検出では捉えられない連鎖を防ぐ最後の歯止めです。各ステップで新しいバージョンとして再公開されるモジュールのように、階層ごとに新しい識別子を示す連鎖がこれにあたります。この上限はグラフビルダーが適用するものと同じであるため、ピン留めできる構成はビルドもできる構成です。"
+  },
+  "da4e91a65b6d960c": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "5f951d74b3e9f2e2",
+      "reviewed": false
+    },
+    "srcHash": "da4e91a65b6d960c",
+    "status": "machine",
+    "text": "1 を超える `infra.replicas`、App Service が設定する、予約する、または受け付けない名前、読み取らない `infra.overrides` のキー；`infra.overrides` が指す証明書のない `core/public-ingress`"
   },
   "da53b50d2930d84b": {
     "at": "2026-11-28T20:37:22.155Z",
@@ -177841,6 +178149,17 @@
     "status": "machine",
     "text": "環境 `development` は、どの宣言型エージェントも環境を指定していないためにインポートが書き込む既定値です。Release を別の場所にデプロイする場合は変更してください。イメージは、インポートが `import-answers.yaml` から読み取った回答です。エージェントはマシンのループバックアドレスのポート 8000 で公開され、そのプログラムが待ち受けるポート `infra.port`（設定しなければ 8000）に転送されます。キーは変数参照 `${OPENAI_API_KEY}` で、宣言型エージェントが読み取る変数にちなんで名付けられており、値になることはありません。MCP サーバーのアドレスは、レビューのために宣言型エージェントが記述しているとおりに書かれ、ほかのどこでも設定されません。Agent Framework は、モデルへのリクエストの中でそれをプロバイダーに渡します。"
   },
+  "e151ab3fe81bc1f1": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "a77bf082195836d9",
+      "reviewed": false
+    },
+    "srcHash": "e151ab3fe81bc1f1",
+    "status": "machine",
+    "text": "`infra.overrides.delegated_subnet_id` の欠落、Key Vault シークレット以外からの管理者パスワード；FeatureRecipe がバインドされていない、または `backup` 以外の名前で `arm/backup-native` にバインドされている `core/backup` アタッチメント"
+  },
   "e152feadfb3f25e3": {
     "at": "2026-10-22T02:02:14.297198+00:00",
     "job": "msgbatch_016CHyieYQChUE1r8UVGktgV",
@@ -182996,6 +183315,17 @@
     "srcHash": "e80be4967dcfe2cc",
     "status": "machine",
     "text": "**RFC 6901 は、Aggrega におけるすべてのドキュメントパスのサーフェスに共通するパス文法の基準です。** Wasm プラグイン契約は RFC 6901 のパッチを受け取ります（[`plugins/plugin-contract.md`](plugins/plugin-contract.md) の `label-transform` ロールの JSONPatch 出力を参照）。URI 文法のフォーマット文字列一覧は、Go テンプレート構文および Sprig ヘルパーと並べて RFC 6901 を挙げています（[`vocabulary/uri-grammar.md`](vocabulary/uri-grammar.md) の「Format-string inventory」を参照）。Recipe ごとの `.locals` エクスポートは RFC 6901 を使い、Wasm Injector プラグインがプラグインパイプライン内で自身のステップの `with` ペイロードを通じて受け取る、合成された Workload 内の位置を指します。文法は 1 つで、それを利用するサーフェスは複数あります。"
+  },
+  "e812d31fc351e41e": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "139c4fc6ef12eaac",
+      "reviewed": false
+    },
+    "srcHash": "e812d31fc351e41e",
+    "status": "machine",
+    "text": "SKU のティアが受け付けないストレージサイズ、サービスが自身のプリンシパル用に確保している管理者ログイン；FeatureRecipe がバインドされていない、または `backup` 以外の名前で `arm/backup-native` にバインドされている `core/backup` アタッチメント"
   },
   "e81350e5e2e37210": {
     "at": "2026-10-29T23:14:13.329Z",
@@ -199893,6 +200223,17 @@
     "srcHash": "fcf4b1a7548cea99",
     "status": "machine",
     "text": "バウンダリー"
+  },
+  "fcf5fc5398ef13c8": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a016b657baa7a033",
+      "reviewed": false
+    },
+    "srcHash": "fcf5fc5398ef13c8",
+    "status": "machine",
+    "text": "このワークスペースはカタログディレクトリを指定していないため、ビルドが検索できるのはロックファイルが固定する FeatureRecipes だけであり、`core/backup` に対して何もバインドしない Manifest は何も固定しません。メッセージは、ハブに何もないと主張するのではなく、そのことを述べます。標準ライブラリカタログのチェックアウトをカタログディレクトリとして指定すると、同じ停止で、カタログ内に `compose` 向けに `core/backup:1.1.0` を実装する FeatureRecipe はないと示され、他のターゲット向けにそれを実装するものが、それぞれ `<capability>/<name>:<version>` の形で列挙されます：`arm`、`cloudformation`、`terraform` 向けの実現で、その中に `arm/backup-native:1.0.0` と `terraform/backup-azure-backup:1.0.0` があります。この一覧はカタログの実現が増えるにつれて増え、[カタログサイト](https://aggrega.ai/catalog)は Recipes をそのビルド対象のターゲットで絞り込みます。"
   },
   "fcf6c42bbc865c5b": {
     "at": "2026-10-22T02:54:42.494843+00:00",

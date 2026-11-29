@@ -459,6 +459,13 @@
     "status": "machine",
     "text": "Sebuah Recipe mengikat provider yang versinya di-pin — `helm:1.0.0`, atau `helm:^1.0.0` — dan tidak ada versi Plugin perender provider yang memenuhi pin tersebut. Pin adalah permintaan eksplisit, sehingga build berhenti alih-alih mengabaikannya dan merender melalui versi apa pun yang kebetulan melayani provider tersebut; mengesampingkan pin secara diam-diam akan menghasilkan keluaran yang menurut deklarasi penulisnya sendiri seharusnya tidak ada."
   },
+  "007eae12677fa589": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "007eae12677fa589",
+    "status": "machine",
+    "text": "Sebuah FeatureRecipe untuk kemampuan milik layanan sendiri tidak merender apa pun dan dibaca oleh Recipe tempat ia dilampirkan. Sebuah Recipe yang mendeklarasikan `native_backup` lokal mengonfigurasi cadangan otomatis layanan dari lampiran `core/backup` bernama `backup`, yang diikat ke `arm/backup-native`, sejauh layanan memiliki pengaturan untuk setiap kunci, dan build berhenti pada host yang tidak mendeklarasikannya. `arm/backup-azure-backup` sebaliknya menulis kebijakan pencadangan dan instans pencadangan ke dalam vault pencadangan Data Protection yang sudah ada yang disebut `infra.vault_id`, untuk server fleksibel PostgreSQL. `arm/shared-config-app-configuration` menulis pengaturan yang dibagikan komponen sebuah batas sebagai satu key-value ke dalam penyimpanan App Configuration yang sudah ada yang disebut `infra.configuration_store_id`. Sebuah Recipe yang mendeklarasikan `native_ingress` lokal menerbitkan `core/public-ingress` dari lampiran ketika lampiran itu diikat ke `arm/public-ingress-native`. [Situs katalog](https://aggrega.ai/catalog) mencantumkan setiap FeatureRecipe `arm`, difilter menurut target yang dibangunnya."
+  },
   "00803539073b675a": {
     "at": "2026-10-23T08:34:04.552030+00:00",
     "job": "msgbatch_01V7s7eyUrCwoDSpkeCSpVQQ",
@@ -1457,6 +1464,13 @@
     "srcHash": "01bfa3192c62c4f2",
     "status": "machine",
     "text": "**Saat lockfile yang hilang justru menyebabkan penolakan.** Ketika editor meminta graf sebuah Release kepada layanan compiler dan workspace sama sekali tidak memiliki lockfile, layanan berhenti dan meminta lockfile alih-alih menggambar graf. Lockfile yang ada tetapi tidak mencatat digest untuk sebuah plugin adalah kasus di atas: plugin tetap berjalan, dan peringatan ini adalah cara Anda mengetahuinya. Graf yang digambar adalah hal yang kemudian menjadi dasar penalaran pembaca, dan graf yang dibangun dari byte yang belum diverifikasi akan terlihat persis sama dengan graf yang telah diperiksa. Lihat [`aggrega serve`](../cli/aggrega-serve.md)."
+  },
+  "01c479da49b7accc": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "01c479da49b7accc",
+    "status": "machine",
+    "text": "Yang kedua adalah `infra.overrides.secrets`, sebuah peta dari nama variabel container ke entri yang berisi `origin` dan `identity`:"
   },
   "01c522618453b861": {
     "at": "2026-10-29T23:52:11.486Z",
@@ -8597,6 +8611,17 @@
     "status": "machine",
     "text": "Cara target yang dipilih dikeluarkan, mencerminkan mode entitas yang dikeluarkan: referensi ke entitas yang sudah ada atau body yang baru dirancang."
   },
+  "0ab7c16cfd058328": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "f81c6ce0e751a734",
+      "reviewed": false
+    },
+    "srcHash": "0ab7c16cfd058328",
+    "status": "machine",
+    "text": "tier Free, ukuran penyimpanan, jumlah shard, atau high availability yang tidak diterima tier, kata sandi administrator dari selain secret Key Vault; lampiran `core/backup` tanpa FeatureRecipe yang terikat, atau terikat ke `arm/backup-native` dengan nama selain `backup`"
+  },
   "0abb0cca071ced42": {
     "at": "2026-10-29T18:53:24.886Z",
     "job": "session-0014-20261029185324",
@@ -9090,6 +9115,13 @@
     "srcHash": "0b60a68476121db4",
     "status": "machine",
     "text": "Gunakan hanya alat Aggrega, dan jangan membuat folder sendiri. Jika folder ruang kerja belum berisi folder `nats-messaging`, panggil alat `draft` sekali dengan `example` diatur ke `nats-messaging` dan tanpa `dir`: alat ini menulis contoh ke folder `nats-messaging` yang baru. Kemudian panggil alat `build` sekali untuk setiap Release, dengan urutan ini — `release-compose.yaml`, `release-helm-synth.yaml`, `release-compose-auth.yaml`, dan `release-helm-synth-auth.yaml` — setiap kali dengan `workspace_root` diatur ke `nats-messaging`, `release` diatur ke file tersebut, `auto_pull` diatur ke true, dan `write` diatur ke true. Beri tahu saya file mana yang ditulis oleh setiap build; file tersebut berada di bawah `nats-messaging/dist/`."
+  },
+  "0b621dd8c1fe6e55": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "0b621dd8c1fe6e55",
+    "status": "machine",
+    "text": "`$import:` mengganti seluruh isi sebuah bidang hanya di tempat bidang tersebut menerimanya: `valuesMapping:`, `workload:` dan setiap entri `artifacts.<name>:` milik Recipe atau FeatureRecipe, `parameters:` milik Release, `schema:` milik Component atau Feature beserta setiap pilarnya, serta `valueSchema:` dan `infraSchema:` dari setiap socket `usesSchema`. Setiap map lain yang ditulis sebuah entitas langsung di bawah `spec` — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, `parameters:` dan `exportedComponents:` milik Aggregate — serta `runtime.configKV:` milik Plugin menyimpan entrinya apa adanya. Kunci `$import` di salah satunya akan dibaca sebagai satu entri lagi dengan nama itu: di `assertions:`, sebuah aturan yang isinya adalah teks referensi dan karena itu tidak pernah gagal; di `provides:`, sebuah kunci yang dipublikasikan bernama `$import`; di `locals:`, sebuah nilai lokal dengan nama itu. Karena itu dokumen ditolak saat dibaca, dengan menyebutkan bidangnya, apakah `$import` satu-satunya kunci map atau salah satu di antara kunci lain, dan apakah ditulis di map itu sendiri atau dibawa oleh kunci gabungan `<<`."
   },
   "0b62b5d9fee8c6bc": {
     "at": "2026-10-23T06:14:11.003127+00:00",
@@ -21201,6 +21233,17 @@
     "status": "machine",
     "text": "CrewAI menyimpan perilaku sebuah crew dalam program dan mendeklarasikan agen serta tugasnya dalam file\nkonfigurasi, dalam salah satu dari dua tata letak, dan importer membaca keduanya:"
   },
+  "1b2c8e6c115ed3e2": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "bb05db2f7454482a",
+      "reviewed": false
+    },
+    "srcHash": "1b2c8e6c115ed3e2",
+    "status": "machine",
+    "text": "`avm/res/app/container-app` 0.23.1: satu aplikasi Container Apps di lingkungan milik operator, dengan ingress internal kecuali `core/public-ingress` dilampirkan, lalu eksternal, dengan `infra.host` milik lampiran diikat sebagai domain kustom yang dilayani dengan sertifikat lingkungan yang disebut `infra.overrides.container_app_environment_certificate_id`"
+  },
   "1b2d4fd4633c326c": {
     "at": "2026-11-12T09:22:17.424Z",
     "job": "session-0008-20261112092217",
@@ -23058,6 +23101,17 @@
     "srcHash": "1d7c47ac538ef802",
     "status": "machine",
     "text": "`--agent` hanya menerima pengidentifikasi dalam tabel di atas, masing-masing adalah pengidentifikasi yang digunakan alat baris perintah skill terbuka untuk asisten yang sama. Pengidentifikasi lain ditolak dengan menyebut namanya, beserta daftar pengidentifikasi yang dikenalnya. Asisten yang tidak tercantum tetap dapat menggunakan Aggrega: hubungkan ke server MCP seperti yang dijelaskan di [Menghubungkan server MCP](../../ai-assistants/mcp-server.md), dan asisten itu menjangkau alat dan materi referensi yang sama yang ditunjuk skill."
+  },
+  "1d7d6de997fa51dc": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "109b6421cbf9d06b",
+      "reviewed": false
+    },
+    "srcHash": "1d7d6de997fa51dc",
+    "status": "machine",
+    "text": "`sources` — sumber bernama, masing-masing memuat nama dan byte-nya, dalam satu daftar yang diurutkan menurut nama: untuk impor sebuah direktori, setiap berkasnya yang dipilih oleh pola berkas yang dideklarasikan importer, kecuali folder keluaran build, folder katalog, dan cache konten workspace, dinamai dengan path berpemisah garis miring di dalam direktori; serta berkas-berkas yang dideklarasikan di bawah `with.sources` oleh entri `plugins.importer` yang memasang importer ini, masing-masing dengan nama dasarnya. Berkas direktori dan berkas `with.sources` dengan nama yang sama menyebabkan impor ditolak, alih-alih yang satu menyembunyikan yang lain. Tidak ada jika tidak ada sumber."
   },
   "1d7e9e18f3911c04": {
     "at": "2026-11-27T17:41:57.149Z",
@@ -25922,6 +25976,17 @@
     "status": "machine",
     "text": "Kedua bentuk menghasilkan objek Workload pascaparsing yang sama; pilihannya hanyalah soal ergonomi penulisan. Sesuai kosakata impor file yang terpadu, `$import:` menerima satu sumber — lihat [../vocabulary/cross-document-ref.md](../vocabulary/cross-document-ref.md) untuk perbedaan `$ref:` / `$import:` yang lebih luas."
   },
+  "20e2a49146beed22": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "9a9881bea9313bf9",
+      "reviewed": false
+    },
+    "srcHash": "20e2a49146beed22",
+    "status": "machine",
+    "text": "**Ke dalam container Container Apps.** Nilai yang dikirim tetangga dan dinyatakan sensitif oleh produsennya menghentikan build pada `arm/server-container-apps`, `arm/worker-container-apps`, dan `arm/task-container-apps`; kredensial semacam itu sebaliknya sampai ke container dari Key Vault, melalui salah satu dari dua rute."
+  },
   "20e7e907ca826707": {
     "at": "2026-10-23T08:19:02.010279+00:00",
     "job": "msgbatch_01HBya4ZW1cPiVLxQRwKg5rx",
@@ -26906,6 +26971,17 @@
     "status": "machine",
     "text": "Endpoint pemantauan forwarder hanya dipublikasikan pada alamat loopback host,\ndi <http://localhost:2020> — endpoint `/api/v1/metrics`-nya melaporkan\nrecord yang diproses dan diteruskan. Endpoint ini tidak memeriksa pemanggil, sehingga tidak\ndipublikasikan pada antarmuka host lainnya kecuali Release menetapkan\n`infra.publish_on_all_interfaces: true` pada forwarder. Hentikan dengan\n`docker compose -f dist/app/compose/docker-compose.yaml down`."
   },
+  "224d5fde49cfd308": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "43d82ae9f64a690f",
+      "reviewed": false
+    },
+    "srcHash": "224d5fde49cfd308",
+    "status": "machine",
+    "text": "Bentuk struktural (apiVersion, kind, metadata, spec tingkat atas), dan kunci `$import` dalam peta yang bidangnya tidak menerima `$import:`"
+  },
   "224d7c9851946fd9": {
     "at": "2026-10-22T11:34:20.013Z",
     "job": "session-0033-20261022113420",
@@ -26972,6 +27048,17 @@
     "srcHash": "2269ab563fa308f6",
     "status": "machine",
     "text": "Setelah klien terhubung kembali, pastikan integrasi aktif: klien seharusnya mencantumkan prompt penulisan Aggrega (satu per peran, ditambah templat per entitas) dan tool penulisan — di antaranya `scaffold`, `validate`, `describe`, dan `get-schema`. Minta asisten membuat kerangka sebuah komponen, dan asisten seharusnya mengembalikan kerangka yang memuat field yang diwajibkan sebuah Component. Jika tidak ada yang muncul, periksa bahwa `aggrega version` berjalan dari terminal dan bahwa `command` klien mengarah ke binary — catatan tentang `PATH` di atas mencakup penyebab yang umum."
+  },
+  "226c2da0cca88fdd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "b759caf7648d0119",
+      "reviewed": false
+    },
+    "srcHash": "226c2da0cca88fdd",
+    "status": "machine",
+    "text": "skrip inisialisasi, berkas konfigurasi, port lain, ukuran penyimpanan yang tidak ditawarkan layanan; kata sandi administrator dari selain secret Key Vault; lampiran `core/backup` tanpa FeatureRecipe yang terikat, atau terikat ke `arm/backup-native` dengan nama selain `backup`"
   },
   "226d5c1f285cbb34": {
     "at": "2026-10-23T06:14:09.798554+00:00",
@@ -30864,6 +30951,17 @@
     "status": "machine",
     "text": "Database PostgreSQL terkelola dan server yang membacanya, ditulis sekali sebagai niat developer dan dirakit menjadi **satu template Azure Resource Manager**. Databasenya adalah server fleksibel Azure Database for PostgreSQL, servernya adalah aplikasi Azure Container Apps, dan kata sandi administrator database adalah secret Key Vault yang sudah ada, sehingga tidak ada kata sandi yang ditulis di mana pun dalam template."
   },
+  "271d1bd28b71582c": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "63a1ec88b29ed79f",
+      "reviewed": false
+    },
+    "srcHash": "271d1bd28b71582c",
+    "status": "machine",
+    "text": "`aggrega/import` — mengubah deskripsi sumber asing menjadi draf file authoring Aggrega, konversi yang sama yang dilakukan [`aggrega import`](aggrega-import.md) di terminal. `source` wajib diisi dan menyebutkan file atau direktori yang akan dikonversi, baik sebagai jalur absolut maupun relatif terhadap root workspace — deskripsi yang diekspor oleh alat lain berada di mana pun Anda menyimpannya, sehingga dibaca di tempat sebenarnya berada, bukan hanya di dalam workspace. Sebuah direktori dibaca sebagaimana [`aggrega import`](aggrega-import.md) membacanya: file di dalamnya yang dipilih oleh pola file yang dideklarasikan importer, kecuali folder output build workspace `dist/`, folder katalog, dan cache konten, dan dibatasi pada dirinya sendiri di mana pun letaknya, sehingga tidak ada tautan di dalamnya yang diikuti ke luar. `outputDir` bersifat opsional dan menyebutkan direktori tempat draf disimpan, dan **tidak** mengikuti kontrak tersebut: direktori ini ditulisi, sehingga berupa jalur di dalam workspace, dan nilai absolut, atau nilai yang teresolusi ke luar root — sebagaimana tertulis, atau melalui tautan, termasuk direktori yang belum dibuat di bawahnya — ditolak. Jika dihilangkan, draf ditempatkan di bawah root workspace, tempat [`aggrega import`](aggrega-import.md) menulisnya ketika tidak menyebutkan tujuan — termasuk di bawah `dryRun`. `format` menyebutkan format sumber secara eksplisit; jika dihilangkan, format dikenali dari tanda tangan yang dideklarasikan importer — baik importer dari katalog workspace maupun [importer inti](../plugins/core-importers.md) compiler — dan sumber yang tidak dikenali oleh importer mana pun, atau dikenali oleh importer dari lebih dari satu format, ditolak dengan meminta `format` alih-alih ditebak. `target` menyebutkan capability provider, seperti `compose` atau `helm` — kata yang diikat oleh `spec.capability` sebuah Recipe — dan membuat draf, di samping draf importer, Manifest yang menjadi acuan build Release yang didraf untuk provider tersebut, persis seperti yang dilakukan `aggrega import --target`: `manifest.yaml`, yang memetakan setiap tipe komponen dan tipe fitur yang dibutuhkan draf — termasuk tipe dari Aggregate katalog yang disusun oleh Aggregate yang didraf — ke Recipe atau resep fitur dengan capability tersebut yang ditawarkan katalog workspace untuknya, berdasarkan nama yang dikualifikasi capability tanpa versi: satu-satunya yang ada, atau, di antara beberapa, yang dinamai sesuai tipe tersebut. `spec.manifest` milik Release diatur ke manifest tersebut; tipe yang tidak memiliki satu pun, atau memiliki beberapa tetapi tidak ada yang dinamai demikian, dibiarkan tidak terpetakan dengan temuan `warn` yang menyebutkannya, dan pemetaan yang didraf sendiri oleh importer dipertahankan jika katalog menawarkannya untuk tipe dan capability tersebut, dan jika tidak, dibuang dengan temuan `warn`. `target` yang tidak diikat oleh Recipe mana pun di katalog ditolak sebelum importer berjalan, dengan menyebutkan target tersebut dan capability yang diikat oleh Recipes di katalog, dan tidak ada yang ditulis; jika dihilangkan, tidak ada Manifest yang didraf — kecuali di bawah `sync`, yang membuat draf untuk target yang disebutkan oleh catatan impor sebelumnya. Importer inti yang belum dimiliki mesin akan diambil oleh impor pertama yang membutuhkannya — lihat [Apa yang disampaikan respons impor kepada Anda](#what-an-import-response-tells-you). `dryRun` melakukan semua yang dilakukan permintaan biasa kecuali menulis, dan menjawab dengan draf sebagai konten, untuk klien yang terlebih dahulu menampilkannya kepada penulis; tidak ada yang dibuat dalam mode ini dan `written` kosong. `sync` memperbarui apa yang didraf oleh impor sebelumnya di `outputDir` agar sesuai dengan sumber, hanya mengubah apa yang ditulis oleh impor tersebut, seperti yang dilakukan `aggrega import --sync`; tanpa opsi ini, permintaan yang drafnya akan menimpa Aggregate yang sudah ada ditolak. Jawaban berisi `format`, `outputDir`, `written`, `files`, `drift`, `diagnostics`, `decisions`, dan `halted`. Lihat [Apa yang disampaikan respons impor kepada Anda](#what-an-import-response-tells-you), karena sumber yang tidak dapat dikonversi sepenuhnya oleh importer merupakan jawaban yang berhasil, bukan error."
+  },
   "2723a7ee769d879a": {
     "at": "2026-11-11T03:22:50.210Z",
     "job": "session-0005-20261111032250",
@@ -31827,6 +31925,17 @@
     "srcHash": "2857306ebf47078b",
     "status": "machine",
     "text": "Tidak ada sumber yang cocok dengan dua di antaranya. Importer Langflow, Flowise, n8n, dan LangGraph membaca sumbernya\nmelalui parser yang melayani `parse:json`, importer MCP membaca konfigurasi yang mencantumkan servernya di bawah\n`servers` melalui parser yang melayani `parse:jsonc` dan setiap sumber lain melalui parser yang melayani\n`parse:json`, importer Compose, Dify, Google ADK, dan Agent Framework melalui parser yang melayani `parse:yaml`, dan\nimporter CrewAI membaca file proyek klasik melalui parser yang melayani `parse:yaml` dan yang lainnya\nmelalui parser yang melayani `parse:jsonc`: yaitu parser yang dilayani katalog\nworkspace Anda, jika katalog melayaninya, dan jika tidak, parser yang dibawa compiler sendiri\nuntuk sintaks tersebut (lihat [Plugin tertanam](embedded-plugins.md)). Jadi impor melalui salah satunya tidak\nmemerlukan parser di katalog Anda, dan tidak ada yang diambil untuknya. Parser yang memang dilayani katalog Anda adalah yang\ndigunakan, dan parser compiler tidak berperan. Importer Langflow, Flowise, n8n, Dify, dan Agent Framework\ntidak mendeklarasikan pola file, sehingga masing-masing membaca satu file dan impor sebuah direktori melalui salah satunya\nditolak; importer\nMCP mendeklarasikan keempat nama file klien, sehingga direktori dibaca melalui konfigurasi\nklien yang dimuatnya; importer Compose mendeklarasikan kedelapan nama file Compose, sehingga\ndirektori dibaca melalui file Compose yang dimuatnya; importer CrewAI mendeklarasikan keenam\nnama deklarasi proyek, sehingga direktori proyek dibaca melalui deklarasinya dan\ntidak ada yang lain; importer LangGraph mendeklarasikan `langgraph.json`, sehingga direktori aplikasi\ndibaca hanya melalui konfigurasinya, dan baik kodenya maupun file environment tidak pernah dibaca; dan\nimporter Google ADK mendeklarasikan `root_agent.yaml`, sehingga direktori aplikasi dibaca hanya melalui\nkonfigurasi akarnya — konfigurasi yang disebutkan sub-agennya baru mencapai importer hanya melalui\n`with.sources` pada lampirannya — dan baik kodenya maupun file environment-nya tidak pernah dibaca. Tanda\npengenal yang tidak menyebutkan file — milik importer Langflow,\nFlowise, dan n8n, milik importer MCP untuk deskripsi server registri, milik importer LangGraph\nuntuk konfigurasi yang menyebutkan skemanya, milik importer Dify dan importer Agent Framework — berlaku untuk setiap file yang diimpor secara tersendiri: impor yang tidak menyebutkan format membaca file tersebut\nsebagai JSON, dan sebagai YAML, untuk mencobanya, untuk importer mana pun file itu ditujukan, melalui parser yang sama —\ncompiler membawa keduanya, sehingga tidak ada yang diambil untuk keduanya. File yang memuat komentar atau koma di akhir\ntidak dapat diurai sebagai JSON, sehingga tidak ada tanda pengenal pembaca JSON yang mengenalinya; tanda pengenal importer CrewAI untuk\n`crew.jsonc`, `agents/<name>.jsonc` dan ejaan `.json`-nya, serta tanda pengenal importer MCP untuk\n`.vscode/mcp.json`, membaca JSON dengan komentar, melalui parser yang dibawa compiler untuk sintaks tersebut\njika katalog Anda tidak melayaninya."
+  },
+  "2858ebf7a281943d": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "76c3ea18a0c56ae1",
+      "reviewed": false
+    },
+    "srcHash": "2858ebf7a281943d",
+    "status": "machine",
+    "text": "**Azure API Management di depan model:** `core/gateway/azure-api-management`, AI gateway dari Azure API Management, sebuah layanan terkelola, melayani satu API model melalui API pada instans API Management yang sudah ada. Recipes terraform dan `arm` miliknya membaca instans tersebut dan menambahkan API, operasi chat completions-nya, backend tujuan penerusannya, dan kebijakan API, yang menghapus kunci langganan pemanggil dari apa yang diteruskannya dan mengautentikasi ke API model sebagaimana disebutkan `infra.backend_authentication`: dengan managed identity instans, dengan kunci penyedia yang disimpan di Key Vault, atau tanpa apa pun. Recipes helm dan compose-nya merujuk ke API yang dikonfigurasi di luar Release dan menghentikan build pada pemasangan apa pun. Dari kontrol yang dijelaskan di bawah, Recipes untuk target yang menulis kebijakan, yaitu terraform dan `arm`, merealisasikan cache semantik, anggaran periode, penyaringan prompt injection, dan kebijakan percobaan ulang, masing-masing ditulis ke dalam kebijakan API; [situs katalog](https://aggrega.ai/catalog) mencantumkan realisasinya menurut target. Ia tidak merealisasikan batas konkurensi, karena Microsoft menyebut batas yang ditegakkan kebijakan konkurensinya tidak pernah sepenuhnya akurat, dan lebih rendah ketika beberapa unit kapasitas berjalan di satu region, maupun rantai fallback, karena API meneruskan ke satu backend dan fallback milik Azure sendiri, yaitu grup prioritas dari backend pool, memindahkan permintaan berikutnya dari backend yang circuit breaker-nya telah terpicu alih-alih mengirim permintaan yang gagal ke model lain. Realisasinya atas `core/audit-logging` menghentikan setiap pemasangan, dengan menyebut apa yang di luar jangkauannya: log itu sendiri, yang diaktifkan oleh pengaturan diagnostik pada instans; biaya suatu permintaan, selama `require_cost` aktif, karena log permintaan model Azure mencatat jumlah token dan model, tetapi tidak mencatat harga; dan masa retensi, jika `retention_days` diberikan, karena sebuah baris bertahan selama ruang kerja Log Analytics tempat ia berada menyimpannya. Bahwa kebijakan diterapkan dan ditegakkan sebagaimana didokumentasikan Microsoft tidak diamati oleh build mana pun."
   },
   "2859b355626cfb1d": {
     "at": "2026-10-23T06:14:09.798554+00:00",
@@ -35792,6 +35901,17 @@
     "status": "machine",
     "text": "`release-terraform-aws-backup.yaml` di-build dari Manifest yang sebagai gantinya mengikat `terraform/backup-aws-backup`. Realisasi ini menulis modul milik lampiran sendiri di samping modul basis data, yang berisi backup vault, sebuah rencana, dan sebuah seleksi yang menyebut instans tersebut:"
   },
+  "2d9d6b14e83024dc": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "e029705900e6b79d",
+      "reviewed": false
+    },
+    "srcHash": "2d9d6b14e83024dc",
+    "status": "machine",
+    "text": "lebih dari 25 kontainer yang berbagi throughput, partition key dengan lebih dari tiga path; lampiran `core/backup` tanpa FeatureRecipe yang terikat, atau terikat ke `arm/backup-native` dengan nama selain `backup`"
+  },
   "2d9f321d37354e47": {
     "at": "2026-11-27T11:10:44.480Z",
     "job": "session-0005-20261127111044",
@@ -39146,6 +39266,13 @@
     "srcHash": "31ddf87a3c6b3d4f",
     "status": "machine",
     "text": "**Image yang dapat direproduksi.** Gateway dan backend sama-sama mematok tag image\n  eksplisit, sehingga manifest yang dirender merujuk ke image yang stabil."
+  },
+  "31e129f61ffa0f08": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "31e129f61ffa0f08",
+    "status": "machine",
+    "text": "`infra.published_port`, sebuah pengiriman yang dinyatakan sensitif oleh produsennya, kata sandi registry yang ditulis sebagai teks; lampiran `core/public-ingress` yang menetapkan `infra.host` tanpa sertifikat lingkungan, sertifikat tanpa `infra.host` atau tanpa lampiran, lampiran `core/public-ingress` kedua, `values.path` padanya selain `/`"
   },
   "31e18351ef1c9248": {
     "at": "2026-11-26T02:49:41.979Z",
@@ -43676,6 +43803,17 @@
     "status": "machine",
     "text": "`aggrega validate` tanpa argumen memuat setiap entitas katalog di bawah direktori katalog yang dikonfigurasi dan memeriksanya secara menyeluruh:"
   },
+  "37f21187ee393560": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "ec199bf4ecdcc517",
+      "reviewed": false
+    },
+    "srcHash": "37f21187ee393560",
+    "status": "machine",
+    "text": "kata sandi administrator dari selain secret Key Vault, pengaturan compute; lampiran `core/backup` tanpa FeatureRecipe yang terikat, atau terikat ke `arm/backup-native` dengan nama selain `backup`"
+  },
   "37f3550789d1035f": {
     "at": "2026-10-23T06:14:09.798554+00:00",
     "job": "msgbatch_0114PSvCA8TYhfY7XN2T8bxB",
@@ -43774,6 +43912,13 @@
     "srcHash": "3817bacb478dd6ac",
     "status": "machine",
     "text": "Social Contracts berikut saat ini ditegakkan melalui konvensi. Setiap entri menyebutkan disiplinnya, tempat konvensi tersebut didokumentasikan, dan mode kegagalannya jika dilanggar."
+  },
+  "38187ef3be80f02b": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "38187ef3be80f02b",
+    "status": "machine",
+    "text": "A field that does not accept `$import:` is written as one (Bidang yang tidak menerima $import: ditulis sebagai impor)"
   },
   "381a23296bc5ce9f": {
     "at": "2026-11-12T08:45:17.034Z",
@@ -43931,6 +44076,17 @@
     "srcHash": "384df8e0b397465c",
     "status": "machine",
     "text": "**Konteks templat lengkap** + `.attachment_name`, `.inject` (entri `inject:` milik lampiran sendiri, jika lampiran menulis blok `inject:`), `.context.render_facts` — apa yang dilaporkan provider host tentang render host — dan `.context.used_by` — komponen-komponen yang menggunakan host, masing-masing membawa render facts-nya sendiri jika FeatureRecipe menetapkan `readsCallerRenderFacts: true`. Setiap koneksi pada `.context.uses` membawa render facts target-nya, di `.render_facts`, jika FeatureRecipe menetapkan `readsTargetRenderFacts: true`. `.context.instance_id` dan `.context.rendered_name` adalah identitas komponen host dan nama yang dilaporkan provider milik host untuknya — nilai yang sama yang dibaca Recipe host, juga pada `locals:` dan `provides:` FeatureRecipe — dan referensi ke `.context.rendered_name` yang ditulis inline menghentikan proses pada host yang provider-nya tidak melaporkan nama semacam itu."
+  },
+  "385211b6ed71895b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "641233880024a782",
+      "reviewed": false
+    },
+    "srcHash": "385211b6ed71895b",
+    "status": "machine",
+    "text": "Setiap Recipe `arm` dalam tabel yang menyebut sebuah modul membungkus salah satu Azure Verified Modules milik Microsoft pada versi yang disematkan, masing-masing diambil pada digest atau commit yang dicatat `entity.lock`, dan masing-masing mengikat `enableTelemetry: false`. Sebuah Recipe yang menulis template-nya sendiri menulis resource-nya langsung, yang menyebut sebuah fragmen tidak mendeklarasikan resource apa pun, dan sebuah FeatureRecipe tidak merender apa pun atau menulis ke template dari Recipe tempat ia dilampirkan. Sebuah Recipe yang membaca `infra.overrides` milik Release mengambil resource milik operator sendiri darinya, dan setiap Recipe berhenti dengan menyebut nama nilai yang tidak dapat diwujudkannya. Tabel menyebut setiap Recipe dan beberapa FeatureRecipes; [situs katalog](https://aggrega.ai/catalog) mencantumkan setiap FeatureRecipe `arm`, difilter menurut target yang dibangunnya."
   },
   "3853ba8cc18e1f94": {
     "at": "2026-10-23T08:19:00.586906+00:00",
@@ -47899,6 +48055,13 @@
     "srcHash": "3d5e30d949718b56",
     "status": "machine",
     "text": "Sebuah tim jarang memulai dari halaman kosong. Arsitektur agennya sering kali sudah ada di tempat lain — flow Langflow atau Flowise, workflow n8n, aplikasi Dify, server MCP yang dikonfigurasi pada sebuah klien, aplikasi Compose, agen yang dideklarasikan oleh konfigurasi sebuah framework. **Socket importer** mengubah sumber asing itu menjadi titik awal yang berjalan untuk authoring Aggrega: socket ini membaca sumber dan menyusun draf pertama entitas `Aggregate` dan `Component`, serta dari konfigurasi MCP, aplikasi Compose, atau konfigurasi framework yang dideklarasikan, sebuah draf `Release`, untuk ditinjau dan diselesaikan oleh penulis, sehingga tim membawa apa yang sudah dimilikinya ke Aggrega alih-alih menulisnya ulang secara manual. Importer dapat menyusun draf entitas katalog — Components dan Recipes — maupun berkas sebuah Aggregate, dan host menulis, menjaga, serta mencatat setiap berkas draf dengan cara yang sama apa pun jenisnya. Importer memetakan *makna* — importer membaca apa sebuah node sumber dan mengusulkan entitas Aggrega yang mewakilinya, atau membiarkannya di dalam flow yang dibawa platform hasil draf; compiler meneruskan entitas yang dihasilkan secara opak, persis sebagaimana ia tetap agnostik terhadap apa pun yang dihasilkan sebuah plugin."
+  },
+  "3d604c5abbc1d92a": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "3d604c5abbc1d92a",
+    "status": "machine",
+    "text": "Pemeriksaan yang sama menolak satu dokumen yang diterima skema, dengan kode yang sama: kunci `$import` yang ditulis dalam sebuah peta yang bidangnya tidak menerima `$import:` — misalnya `assertions:`, `provides:`, atau `locals:` — yang jika tidak akan dibaca sebagai entri bernama `$import`. [`aggrega validate`](../cli/aggrega-validate.md) memberi label penolakan itu `shape` dan bukan `schema`; [A field that does not accept `$import:` is written as one (Bidang yang tidak menerima impor ditulis sebagai impor)](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) menyebutkan bidang-bidangnya."
   },
   "3d629eb242522102": {
     "at": "2026-10-22T13:22:28.626Z",
@@ -51967,6 +52130,13 @@
     "srcHash": "42c31382843ba009",
     "status": "machine",
     "text": "Ini ditolak saat dokumen dibaca, sebelum apa pun diambil: memeriksa Recipe itu sendiri menolaknya, begitu pula setiap Release yang mencapainya. Tidak ada yang dicoba, karena tidak ada yang dapat mencobanya — itulah yang membedakannya dari akuisisi yang berjalan lalu gagal."
+  },
+  "42c40e9103964cbb": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "42c40e9103964cbb",
+    "status": "machine",
+    "text": "document envelope validation failed (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it (validasi envelope dokumen gagal: bidang tidak menerima $import:, sehingga ini dibaca sebagai entri bernama “$import” dan tidak mengimpor apa pun; tulis entri bidang di dokumen itu sendiri, masing-masing dengan namanya sendiri; $import: mengganti seluruh isi bidang hanya di tempat bidang itu menerimanya)"
   },
   "42c78b70901d5f89": {
     "at": "2026-10-29T22:01:23.699Z",
@@ -56884,6 +57054,17 @@
     "srcHash": "48a65ab15abd59c0",
     "status": "machine",
     "text": "Satu efek yang dihasilkan langkah feature-recipe-pipeline di luar mem-patch dokumen yang sudah ada. Kind adalah emit_crd atau emit_file; skema membiarkannya sebagai string terbuka sehingga jenis baru dapat ditambahkan tanpa merusak ABI, dan build berhenti pada jenis lain apa pun. Jika kind adalah emit_crd, crd membawa dokumen CRD dan file dihilangkan; jika kind adalah emit_file, file membawa file yang akan ditulis dan crd dihilangkan."
+  },
+  "48ad9b69d8469dfa": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "f171cf9f241e8ce0",
+      "reviewed": false
+    },
+    "srcHash": "48ad9b69d8469dfa",
+    "status": "machine",
+    "text": "Katalog pustaka standar tidak memiliki FeatureRecipe untuk `core/backup` pada target ini. Masing-masing di antaranya terikat ke target lain, sehingga jika disematkan di sini, ia dirender sebagai output tersendiri di samping file Compose, untuk target yang tidak menjadi tujuan deploy Release ini. Pilihan selanjutnya adalah menghapus lampiran dari Release, sehingga basis data di-deploy di sana tanpa cadangan, atau men-deploy-nya melalui Manifest untuk target yang memiliki produk pencadangan, seperti yang dilakukan Releases lain dalam contoh ini."
   },
   "48ae1022ec85ffec": {
     "at": "2026-10-23T06:14:11.003127+00:00",
@@ -81237,6 +81418,17 @@
     "status": "machine",
     "text": "Gunakan hanya alat Aggrega, dan jangan membuat folder sendiri. Jika folder ruang kerja belum berisi folder `mcp-address-from-secret`, panggil alat `scaffold` sekali dengan `example` diatur ke `mcp-address-from-secret` dan tanpa `dir`: alat ini menulis contoh ke folder `mcp-address-from-secret` yang baru. Kemudian panggil alat `build` sekali untuk setiap Release, dengan urutan ini — `release-helm.yaml` dan `release-compose.yaml` — setiap kali dengan `workspace_root` diatur ke `mcp-address-from-secret`, `release` diatur ke file tersebut, `auto_pull` diatur ke true, dan `write` diatur ke true. Beri tahu saya file mana yang ditulis oleh setiap build; file tersebut berada di bawah `mcp-address-from-secret/dist/`."
   },
+  "6814060e850a7c62": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "270cc698e321ba4b",
+      "reviewed": false
+    },
+    "srcHash": "6814060e850a7c62",
+    "status": "machine",
+    "text": "Pada deklarasi parameter itu sendiri, nama yang sama ditolak satu langkah lebih awal, oleh skema Aggregate, yang `format`-nya hanya menerima nama-nama yang didukung. Penolakan itu adalah dokumen yang gagal memenuhi skema jenisnya, yang dilaporkan oleh pemeriksaan envelope dokumen sebagai kondisi yang berbeda dengan kode singkatnya sendiri, `E0215`, dan `aggrega pull` serta `aggrega validate --release` mencantumkannya setelah melaporkan referensi `aggregate:` milik Release sebagai tidak dapat di-resolve (`E0170`), karena Aggregate yang membawa nama tersebut tidak dimuat:"
+  },
   "6819467b610ddd71": {
     "at": "2026-10-23T08:34:04.552030+00:00",
     "job": "msgbatch_01V7s7eyUrCwoDSpkeCSpVQQ",
@@ -82835,6 +83027,13 @@
     "srcHash": "6a0d25726bbab147",
     "status": "machine",
     "text": "Dalam sebuah Release, `release.yaml`, boundary tempat component mendarat dan pilar `infra` yang diperlukan Recipe, yaitu placement:"
+  },
+  "6a1201f81ec026a7": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "6a1201f81ec026a7",
+    "status": "machine",
+    "text": "**Cara memperbaiki:** tulis entri di dokumen itu sendiri, masing-masing dengan namanya sendiri. Tidak ada pustaka yang menyimpan assertions, provides, atau locals, sehingga map ini ditulis di tempat map itu digunakan. Aturan yang harus berlaku apa pun Recipe yang mengikat sebuah Component menjadi bagian dari `assertions:` milik Component itu sendiri, yang menjadi acuan pemeriksaan setiap pengikatan."
   },
   "6a147a99a46b7c02": {
     "at": "2026-10-23T08:19:00.586906+00:00",
@@ -91114,6 +91313,17 @@
     "srcHash": "745c27bc8ce088da",
     "status": "machine",
     "text": "Langganan Azure tempat templat boundary diterapkan. Referensi lintas boundary membacanya untuk membangun ID sumber daya dari penerapan penghasil, dan boundary yang diterapkan pada lingkup grup manajemen menerapkan konten langganan dan konten grup sumber daya miliknya ke dalamnya."
+  },
+  "745f1958dc2e89c5": {
+    "at": "2026-11-28T23:47:43.245Z",
+    "job": "session-0005-20261128234743",
+    "revision": {
+      "from": "38561306a0c6e947",
+      "reviewed": false
+    },
+    "srcHash": "745f1958dc2e89c5",
+    "status": "machine",
+    "text": "**Apa yang dibaca oleh impor sebuah direktori.** Sumber dapat berupa direktori, dan pola file yang dideklarasikan importer menentukan apa yang dibacanya: host membaca tepat file-file dalam direktori tersebut, pada kedalaman berapa pun, yang dipilih oleh salah satu pola `files` dari signature importer — masing-masing dicocokkan dengan bagian akhir path file yang dipisahkan garis miring di dalam direktori — dan menyerahkannya sebagai `sources` dalam urutan nama, dengan `bytes` kosong dan nama direktori itu sendiri sebagai `name`. Tidak ada file lain dalam direktori yang dibuka. Folder tempat build workspace menulis file hasil render-nya — `dist/` di bawah root workspace — tidak dibaca sebagai bagian dari direktori yang memuatnya, begitu pula folder katalog workspace — yang disebut oleh stack pencarian katalognya, milik workspace sendiri dan milik setiap Release — dan cache kontennya, yaitu folder `artifact_cache_dir`, tempat entitas yang diambil, snapshot katalog, dan sumber modul yang di-pin yang diekstrak oleh build diletakkan: tidak satu pun file di dalamnya diserahkan atau dikenali, dan link yang mengarah ke salah satunya dilewati, sehingga direktori yang telah di-build, atau yang berada di samping sebuah katalog, dibaca sebagai proyek yang dimuatnya, sedangkan direktori yang merupakan salah satu folder tersebut, atau berada di dalam salah satunya, dibaca sebagaimana disebutkan. Signature yang tidak mendeklarasikan pola `files` tidak memilih file apa pun dari sebuah direktori, sehingga importer yang tidak mendeklarasikannya membaca satu file dan menolak direktori, dan direktori yang tidak berisi file yang dipilih oleh polanya juga ditolak. Direktori dibatasi pada dirinya sendiri: link di antara file yang akan dibacanya, atau ke sebuah direktori, yang mengarah ke luar direktori ditolak sebelum apa pun dibaca, link ke direktori tidak pernah dimasuki, dan link ke file yang tidak dipilih oleh pola mana pun dilewati tanpa dibaca. Pengenalan format sebuah direktori mengikuti aturan yang sama — setiap signature dicoba terhadap file yang dipilih oleh polanya, dalam urutan nama, setiap file dibaca dan di-parse paling banyak sekali per sintaks, dan signature yang tidak mendeklarasikan pola tidak berlaku untuk satu pun di antaranya. Host tidak membatasi apa pun: direktori yang terlalu besar bagi importer ditolak oleh batas runtime milik importer itu sendiri. Tidak satu pun importer Langflow, Flowise, n8n, Dify, dan Agent Framework milik compiler yang mendeklarasikan pola `files`, sehingga masing-masing membaca satu file; importer MCP-nya mendeklarasikan nama keempat konfigurasi klien, sehingga ia membaca setiap konfigurasi tersebut yang ada dalam direktori, importer Compose-nya mendeklarasikan delapan nama file Compose, sehingga ia menerima setiap file Compose yang ada dalam direktori dan menggabungkan file yang akan dibaca Compose; dan importer CrewAI-nya mendeklarasikan enam nama tempat deklarasi proyek CrewAI ditulis, sehingga ia menerima deklarasi proyek dan tidak menerima satu pun bagian programnya; dan importer LangGraph-nya mendeklarasikan `langgraph.json`, sehingga ia menerima konfigurasi aplikasi dan tidak menerima kode maupun file environment-nya, dengan file environment hanya sampai kepadanya melalui `with.sources` pada lampirannya; dan importer Google ADK-nya mendeklarasikan `root_agent.yaml`, sehingga ia menerima konfigurasi root agent aplikasi dan tidak menerima kode maupun file environment-nya, dengan konfigurasi yang disebut oleh sub-agent-nya hanya sampai kepadanya melalui `with.sources` pada lampirannya; dan importer Terraform-nya mendeklarasikan nama file sebuah konfigurasi, sehingga ia menerima file-file itu dari sebuah direktori pada kedalaman berapa pun dan tidak ada yang lain, dan file lain di bawah direktori `.terraform/` tidak pernah dibuka."
   },
   "745f43a8a57e013c": {
     "at": "2026-10-23T06:14:11.003127+00:00",
@@ -106892,6 +107102,13 @@
     "status": "machine",
     "text": "Selain konfigurasi yang dibacanya, di samping modul root:"
   },
+  "88dc495b90ba5538": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "88dc495b90ba5538",
+    "status": "machine",
+    "text": "Skema jenis tersebut menerima map semacam itu, karena ini adalah map terbuka berisi nama, sehingga penolakan datang setelah skema menerima dokumen, dari pemeriksaan envelope dokumen yang sama, dengan kode `E0215`; [`aggrega validate`](../cli/aggrega-validate.md) pada entitas melabelinya `shape` alih-alih `schema`. Menulis satu entri sebagai impor — `assertions: {guard: {$import: …}}` — ditolak oleh skema itu sendiri, dengan kode yang sama, karena nilai sebuah entri adalah teks."
+  },
   "88e030e774315cce": {
     "at": "2026-10-23T08:19:02.010279+00:00",
     "job": "msgbatch_01HBya4ZW1cPiVLxQRwKg5rx",
@@ -109873,6 +110090,17 @@
     "srcHash": "8cad9abbc424e708",
     "status": "machine",
     "text": "**Peringatan ini memang diharapkan selama Anda mengembangkan, dan peringatan ini tidak akan hilang.** Peringatan ini menyatakan bahwa guest dijalankan tanpa digest konten tercatat untuk memeriksanya, dan itulah kenyataan sebuah guest yang Anda build semenit yang lalu: tidak ada yang memublikasikannya, sehingga tidak ada digest yang tercatat. Peringatan ini juga menyatakan mengapa me-resolve Release lagi tidak akan mengubah hal itu — guest yang dibaca dari samping entitasnya di direktori katalog dibaca ulang oleh setiap build, dan sebuah pull mencatat digest-nya hanya untuk plugin tata kelola yang dipasang pada peran transform, sedangkan guest ini bukan plugin semacam itu — serta apa yang akan mengubahnya: memublikasikan plugin tersebut dan mereferensikan entitas yang telah dipublikasikan. Pahami peringatan ini sebagai build yang dengan tepat menolak mengklaim verifikasi yang tidak dilakukannya, dan perkirakan peringatan ini akan muncul selama guest masih lokal."
+  },
+  "8cae62c6df42eaa0": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "855514d6130a37f3",
+      "reviewed": false
+    },
+    "srcHash": "8cae62c6df42eaa0",
+    "status": "machine",
+    "text": "**Direktori yang Anda kirim dibaca menjadi file-file yang disebutkan importernya, dan direktori yang tidak dapat dibacanya merupakan error.** Jika `source` menyebutkan sebuah direktori, importer menerima file-file di dalamnya yang dipilih oleh pola file yang dideklarasikan signature-nya, kecuali folder keluaran build workspace `dist/`, folder katalog, dan cache konten, masing-masing dinamai dengan path-nya di dalam direktori, dalam urutan terurut, di samping file-file yang disebutkan entri `plugins.importer`-nya di bawah `with.sources`. Importer yang tidak mendeklarasikan pola file, direktori yang tidak memuat file yang dipilih pola tersebut, file direktori dan file `with.sources` dengan nama yang sama, serta link di antara file yang akan dibaca impor, atau ke sebuah direktori, yang mengarah keluar dari direktori, masing-masing dikembalikan sebagai error yang memuat kode kondisinya, tanpa ada yang ditulis."
   },
   "8cb0b6516f8bff70": {
     "at": "2026-10-22T04:21:58.340Z",
@@ -116419,6 +116647,13 @@
     "srcHash": "951f0b06c2c1e144",
     "status": "machine",
     "text": "**Namespace tercadang.** Namespace `aggrega.ai/` dan `app.kubernetes.io/` dicadangkan untuk provenans bawaan platform. Sebuah Recipe yang mendeklarasikan kunci `outputLabels` di bawah salah satu prefiks tersebut ditolak saat dimuat dengan galat katalog yang jelas yang menyebutkan kunci yang melanggar. Setiap kunci lain diterima. Selain itu, inti tidak mengawasi kunci atau nilai — kunci atau nilai yang tidak valid untuk permukaan label mesin target menjadi tanggung jawab penulis, dan runtime hilir akan menolaknya; compiler tidak ikut campur di luar aturan namespace tercadang."
+  },
+  "952390f0dce3ec9c": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "952390f0dce3ec9c",
+    "status": "machine",
+    "text": "Pesan yang dikeluarkan, menyebutkan bidang serta baris dan kolom kunci `$import`:"
   },
   "9527fe555daabe83": {
     "at": "2026-10-23T08:19:02.010279+00:00",
@@ -123741,6 +123976,17 @@
     "status": "machine",
     "text": "Tanpa `sources`, setiap node mendapat `default`."
   },
+  "9e892d6b6c70acfd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "451d1cbd6e65865b",
+      "reviewed": false
+    },
+    "srcHash": "9e892d6b6c70acfd",
+    "status": "machine",
+    "text": "Menulis satu app App Service yang menjalankan image milik Release sebagai kontainer kustom Linux, pada paket App Service milik operator, dengan akses jaringan publik nonaktif kecuali `core/public-ingress` dilampirkan"
+  },
   "9e8c63d78c40005e": {
     "at": "2026-10-30T00:21:58.288Z",
     "job": "session-0037-20261030002158",
@@ -127951,6 +128197,17 @@
     "srcHash": "a3a3a2baebb306dd",
     "status": "machine",
     "text": "Penolakan saat memeriksa entitas terhadap konvensi publikasi, bukan pada build. Prefiks `aggrega.ai/`, dan `feature.aggrega.ai/` di luar Feature, dimiliki platform: kunci yang ditulis di bawah salah satunya membawa makna yang ditetapkan platform, sehingga entitas milik Anda yang menulis di sana mengklaim namespace yang bukan miliknya."
+  },
+  "a3a4c7951e5e6ab4": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a19612bf35695ace",
+      "reviewed": false
+    },
+    "srcHash": "a3a4c7951e5e6ab4",
+    "status": "machine",
+    "text": "YAML anchor aliased inside its own content (Anchor YAML dialiaskan di dalam kontennya sendiri); A field that does not accept `$import:` is written as one (Bidang yang tidak menerima $import: ditulis sebagai impor); Divergent Release (extends + aggregate pointer) (Release divergen (extends + penunjuk aggregate))"
   },
   "a3a6a6e374228abe": {
     "at": "2026-10-23T06:14:07.765401+00:00",
@@ -147039,6 +147296,17 @@
     "status": "machine",
     "text": "Nilai berkutip pertama adalah nama yang digunakan untuk menulis lampiran, yang menjadi pokok kalimat pembuka peringatan. Dua nilai berikutnya diperkenalkan oleh kata-kata yang menyatakan apa nilai tersebut: tipe Component tempat lampiran berada, dan slot terdeklarasi yang berjarak satu suntingan darinya."
   },
+  "bb38a7869bd1dcaa": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "b359c4687520e328",
+      "reviewed": false
+    },
+    "srcHash": "bb38a7869bd1dcaa",
+    "status": "machine",
+    "text": "Importer memberi setiap resource satu kelas, seperti yang didaftarkan [Kelas](#classes) untuk importer ARM: dilipat ke dalam instans lain, substrat, tidak dibawa, dipetakan, dibuat sebagai draf, atau ditahan. Tipe resource yang diserahkan importer kepada operator, sehingga tidak membuat draf apa pun untuknya di bawah `substrate-left-to-operator`, adalah jaringan tempat komponen berjalan (`AWS::EC2::*` kecuali instans dan launch template, yang merupakan host), identitas dan akses (`AWS::IAM::*`), host beserta grupnya, klaster dan image (`AWS::EC2::Instance`, `AWS::AutoScaling::*`, `AWS::EKS::*`, `AWS::ImageBuilder::*`), klaster Amazon ECS tempat sebuah layanan berjalan, grup log, grup subnet sebuah database dan cache, load balancer beserta listener-nya, penskalaan sebuah layanan, izin pemanggilan sebuah fungsi, dan hosted zone tempat sebuah record ditulis. Target group, aturan listener, dan alarm tidak dibawa. FeatureRecipes `public-ingress-ecs` milik hub, pada CloudFormation dan Terraform, merealisasikan `core/public-ingress` untuk Amazon ECS dari sebuah lampiran, dan impor tidak membuat draf lampiran semacam itu dari target group atau aturan listener; tidak ada Feature yang merealisasikan alarm yang dapat dipetakan impor. Target group yang dibaca sebuah layanan dilaporkan dengan `value-not-carried`. Parameter Systems Manager, grup parameter RDS, dan REST API dibuat sebagai draf dari template, meskipun katalog memiliki Recipe yang mendekati masing-masing, karena tidak ada Recipe yang merealisasikan apa yang ditulis template."
+  },
   "bb38c9617b33b9c6": {
     "at": "2026-10-23T08:19:00.586906+00:00",
     "job": "msgbatch_01FSCygBneA7ASnptBnc4B4p",
@@ -147171,6 +147439,17 @@
     "srcHash": "bb650e6ee5ae28d5",
     "status": "machine",
     "text": "Sisi pengembang menyediakan `values` dan sisi operator menyediakan `infra`, sehingga keduanya tidak pernah memperebutkan field yang sama. Feature kredensial yang mengambil lokatornya dari salah satu sisi mendeklarasikannya sebagai dua field, satu per pilar, dan asersinya sendiri menolak lampiran yang membawa keduanya, sehingga di sana pun prioritas tidak memiliki seri yang harus diputuskan. Prioritas hanya mengatur nilai field; prioritas tidak mengubah urutan evaluasi, yang mengikuti urutan kaskade di [10-compilation-pipeline.md](10-compilation-pipeline.md)."
+  },
+  "bb69c5799e7a983b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "6d6023324f66eba7",
+      "reviewed": false
+    },
+    "srcHash": "bb69c5799e7a983b",
+    "status": "machine",
+    "text": "Menulis sebuah API, operasi chat completions-nya, backend-nya, dan kebijakannya pada instans API Management yang sudah ada; tidak membuat instans. Recipe mendeklarasikan `native_policy` lokal, dan FeatureRecipes `arm` yang dilampirkan ke gateway menulis kontrolnya ke dalam satu kebijakan itu; `core/audit-logging` diikat ke sebuah FeatureRecipe yang berhenti, dengan menyebut alasan gateway tidak dapat mempertahankannya"
   },
   "bb6a616f20341e2a": {
     "at": "2026-11-02T15:04:50.607Z",
@@ -164653,6 +164932,13 @@
     "status": "machine",
     "text": "`LogoutParams`"
   },
+  "d10b46feccf7066f": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "d10b46feccf7066f",
+    "status": "machine",
+    "text": "Yang pertama adalah lampiran `core/referenced-secret` pada komponen, yang diikat ke `arm/key-vault-secret`. Lampiran ini menjadi satu variabel container tambahan, diberi nama oleh `values.key` milik lampiran, yang membaca melalui `secretRef` sebuah secret aplikasi yang menyimpan referensi Key Vault ke secret yang disebut oleh `origin`, ditulis seperti untuk sebuah entri `infra.overrides.secrets` di bawah. Container Apps membacanya dengan identitas yang ditetapkan pengguna yang disebut pertama oleh `infra.overrides.identity_ids`, yang harus dapat membaca secret tersebut, sehingga build berhenti selama `infra.overrides.identity_ids` belum diatur. `arm/server-container-apps` 1.2.0 membaca lampiran tersebut; versi yang telah dipublikasikan `arm/server-container-apps` 1.1.0, `arm/worker-container-apps` 1.1.0, dan `arm/task-container-apps` 1.0.0 membacanya mulai pull berikutnya dari sebuah Release. Lampiran `core/referenced-secret-set` menghentikan build, karena sebuah secret Key Vault menyimpan satu nilai."
+  },
   "d10e419b3b5421b3": {
     "at": "2026-10-23T06:14:11.003127+00:00",
     "job": "msgbatch_01GfwKPWr7pSSTBwm1CiQ1ze",
@@ -166123,6 +166409,17 @@
     "srcHash": "d2be15d00ba9b393",
     "status": "machine",
     "text": "**Tingkat 1 — permukaan minimum yang layak**"
+  },
+  "d2c2a645c8d669f5": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "5f028926ef1a7828",
+      "reviewed": false
+    },
+    "srcHash": "d2c2a645c8d669f5",
+    "status": "machine",
+    "text": "**`arm` — tersedia pada cakupan resource group, subscription, dan management group.** Mode dari sumber (template ARM yang telah dikompilasi, dibungkus sebagai deployment bersarang) dan artefak (fragmen template) sama-sama disertakan; setiap komponen yang dirender ke satu direktori output dirakit menjadi satu `arm-template.json`. Jenis input hasil sintesis tidak berlaku untuk provider ini. Recipes dan FeatureRecipes `arm` milik katalog men-deploy database terkelola, cache, layanan AI, API Management, serta komputasi Container Apps dan App Service milik Azure, dan merealisasikan Features yang dipasang padanya; [situs katalog](https://aggrega.ai/catalog) mencantumkannya menurut target. Lihat [arm → Recipes `arm` di katalog](providers/arm.md#the-arm-recipes-in-the-catalog). Edge `uses` antara dua batas `arm` menautkan kedua template, masing-masing di-deploy sebagai deployment-nya sendiri; lihat [arm → Menautkan antar-deployment](providers/arm.md#linking-across-deployments). Batas yang dianotasi `aggrega.ai/azure-deployment-scope: subscription` men-deploy template-nya pada cakupan subscription, dengan konten resource group-nya dalam satu deployment bersarang; lihat [arm → Men-deploy pada cakupan subscription](providers/arm.md#deploying-at-subscription-scope). Batas yang dianotasi `aggrega.ai/azure-deployment-scope: managementGroup` men-deploy template-nya pada cakupan management group, dengan konten subscription dan resource group-nya dalam dua deployment bersarang; lihat [arm → Men-deploy pada cakupan management group](providers/arm.md#deploying-at-management-group-scope). Tautan menjangkau produser yang di-deploy pada cakupan resource group, subscription, atau management group; lihat [arm → Menautkan antar-deployment](providers/arm.md#linking-across-deployments)."
   },
   "d2c4cd6570a62d71": {
     "at": "2026-10-23T08:19:02.010279+00:00",
@@ -171807,6 +172104,17 @@
     "srcHash": "da4d1b0eb013914f",
     "status": "machine",
     "text": "Batas kedalaman sepuluh menjadi pengaman bagi rantai yang tidak dapat dilihat oleh deteksi pengulangan: rantai yang menampilkan identitas baru di setiap tingkat, seperti modul yang diterbitkan ulang dengan versi baru di setiap langkah. Batas ini sama dengan yang diterapkan pembangun graf, sehingga komposisi yang dapat di-pin adalah komposisi yang juga dapat di-build."
+  },
+  "da4e91a65b6d960c": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "5f951d74b3e9f2e2",
+      "reviewed": false
+    },
+    "srcHash": "da4e91a65b6d960c",
+    "status": "machine",
+    "text": "`infra.replicas` di atas 1, nama yang diatur, dicadangkan, atau tidak diterima App Service, kunci `infra.overrides` yang tidak dibacanya; `core/public-ingress` tanpa sertifikat yang disebut `infra.overrides`"
   },
   "da53b50d2930d84b": {
     "at": "2026-11-28T20:37:22.155Z",
@@ -178014,6 +178322,17 @@
     "status": "machine",
     "text": "Lingkungan, `development`, adalah nilai bawaan yang ditulis impor karena tidak ada agen deklaratif yang menyebutkan lingkungan; ubah nilai itu jika Release di-deploy ke tempat lain. Image adalah jawaban yang dibaca impor dari `import-answers.yaml`. Agen dipublikasikan di alamat loopback mesin Anda, pada port 8000, dan meneruskan ke port tempat programnya mendengarkan, `infra.port`, 8000 kecuali Anda menetapkannya. Kunci adalah referensi variabel `${OPENAI_API_KEY}`, dinamai sesuai variabel yang dibaca agen deklaratif, tidak pernah berupa nilai. Alamat server MCP ditulis sebagaimana dinyatakan agen deklaratif, untuk ditinjau, dan tidak ditetapkan di tempat lain: Agent Framework menyerahkannya kepada penyedia dalam permintaannya ke model."
   },
+  "e151ab3fe81bc1f1": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "a77bf082195836d9",
+      "reviewed": false
+    },
+    "srcHash": "e151ab3fe81bc1f1",
+    "status": "machine",
+    "text": "tidak adanya `infra.overrides.delegated_subnet_id`, kata sandi administrator dari selain secret Key Vault; lampiran `core/backup` tanpa FeatureRecipe yang terikat, atau terikat ke `arm/backup-native` dengan nama selain `backup`"
+  },
   "e152feadfb3f25e3": {
     "at": "2026-10-22T13:57:55.995Z",
     "job": "session-0040-20261022135755",
@@ -183171,6 +183490,17 @@
     "srcHash": "e80be4967dcfe2cc",
     "status": "machine",
     "text": "**RFC 6901 adalah tata bahasa jalur dasar untuk setiap permukaan jalur dokumen di Aggrega.** Kontrak plugin Wasm mengonsumsi patch RFC 6901 (sesuai output JSONPatch peran `label-transform` dalam [`plugins/plugin-contract.md`](plugins/plugin-contract.md)); inventaris format-string tata bahasa URI menyebut RFC 6901 bersama sintaksis template Go dan helper Sprig (sesuai [`vocabulary/uri-grammar.md`](vocabulary/uri-grammar.md) “Format-string inventory”); ekspor `.locals` per Recipe menggunakan RFC 6901 untuk menunjuk ke posisi Workload hasil sintesis yang diterima plugin Wasm Injector dalam pipeline plugin melalui payload `with` dari langkahnya. Satu tata bahasa, beberapa permukaan yang mengonsumsinya."
+  },
+  "e812d31fc351e41e": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "139c4fc6ef12eaac",
+      "reviewed": false
+    },
+    "srcHash": "e812d31fc351e41e",
+    "status": "machine",
+    "text": "ukuran penyimpanan yang tidak diterima tier SKU, login administrator yang disimpan layanan untuk principal miliknya sendiri; lampiran `core/backup` tanpa FeatureRecipe yang terikat, atau terikat ke `arm/backup-native` dengan nama selain `backup`"
   },
   "e81350e5e2e37210": {
     "at": "2026-10-29T23:14:13.329Z",
@@ -200110,6 +200440,17 @@
     "srcHash": "fcf4b1a7548cea99",
     "status": "machine",
     "text": "Batas"
+  },
+  "fcf5fc5398ef13c8": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a016b657baa7a033",
+      "reviewed": false
+    },
+    "srcHash": "fcf5fc5398ef13c8",
+    "status": "machine",
+    "text": "Workspace ini tidak menyebut direktori katalog apa pun, sehingga build hanya dapat mencari di antara FeatureRecipes yang disematkan lockfile-nya, dan Manifest yang tidak mengikat satu pun untuk `core/backup` tidak menyematkan satu pun; pesan menyatakan hal itu alih-alih mengklaim bahwa hub tidak memiliki satu pun. Dengan checkout katalog pustaka standar yang disebut sebagai direktori katalog, penghentian yang sama menyatakan bahwa tidak ada FeatureRecipe di katalog yang mengimplementasikan `core/backup:1.1.0` untuk `compose`, dan mencantumkan yang mengimplementasikannya untuk target lain, masing-masing sebagai `<capability>/<name>:<version>`: realisasi untuk `arm`, `cloudformation`, dan `terraform`, di antaranya `arm/backup-native:1.0.0` dan `terraform/backup-azure-backup:1.0.0`. Daftar ini bertambah seiring bertambahnya realisasi katalog, dan [situs katalog](https://aggrega.ai/catalog) menyaring Recipes berdasarkan target yang menjadi tujuan build-nya."
   },
   "fcf6c42bbc865c5b": {
     "at": "2026-10-23T06:14:09.798554+00:00",

@@ -346,6 +346,13 @@
     "status": "machine",
     "text": "Recipe 繫結了固定版本的提供者——`helm:1.0.0` 或 `helm:^1.0.0`——而沒有任何提供者渲染 Plugin 版本滿足該固定。固定是明確的請求，所以建置會中止，而不是忽略它並透過碰巧提供該提供者的任何版本來渲染；悄悄覆寫固定，會產生作者自己的宣告說不該存在的輸出。"
   },
+  "007eae12677fa589": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "007eae12677fa589",
+    "status": "machine",
+    "text": "服務自身功能的 FeatureRecipe 不渲染任何內容，由其所附加的 Recipe 讀取。宣告本機 `native_backup` 的 Recipe 會依據名為 `backup`、繫結到 `arm/backup-native` 的 `core/backup` 附加項目設定服務的自動備份，只要服務對每個鍵都有對應設定；若主機未宣告任何設定，建置會中止。`arm/backup-azure-backup` 則將備份原則與備份實例寫入由 `infra.vault_id` 指名的現有 Data Protection 備份保存庫，適用於 PostgreSQL 彈性伺服器。`arm/shared-config-app-configuration` 將邊界的元件共用的設定以一個鍵值寫入由 `infra.configuration_store_id` 指名的現有 App Configuration 儲存區。宣告本機 `native_ingress` 的 Recipe 在附加項目繫結到 `arm/public-ingress-native` 時，依據該附加項目發布 `core/public-ingress`。[目錄網站](https://aggrega.ai/catalog)列出每個 `arm` FeatureRecipe，並依其建置所針對的目標篩選。"
+  },
   "00803539073b675a": {
     "at": "2026-11-19T11:47:01.109Z",
     "job": "session-0102-20261119114701",
@@ -1194,6 +1201,13 @@
     "srcHash": "01bfa3192c62c4f2",
     "status": "machine",
     "text": "**缺少鎖定檔時改為拒絕的情形。** 當編輯器向編譯器服務要求某個 Release 的圖，而工作區完全沒有鎖定檔時，服務會停止並要求提供，而不是繪製圖。鎖定檔存在，只是對某個外掛程式沒有記錄摘要，則屬於上述情形：外掛程式照常執行，而這個警告就是讓你得知的方式。繪出的圖是讀者接著據以推論的依據，而根據未驗證位元組建立的圖，看起來會和已檢查過的圖完全一樣。請見 [`aggrega serve`](../cli/aggrega-serve.md)。"
+  },
+  "01c479da49b7accc": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "01c479da49b7accc",
+    "status": "machine",
+    "text": "第二條路線是 `infra.overrides.secrets`，即一個從容器變數名稱對應到含有 `origin` 與 `identity` 之項目的對應表："
   },
   "01c522618453b861": {
     "at": "2026-11-19T07:12:05.895Z",
@@ -7086,6 +7100,17 @@
     "status": "machine",
     "text": "所選目標如何發出，對應所發出實體的模式：對既有實體的參照，或新草擬的本體。"
   },
+  "0ab7c16cfd058328": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "f81c6ce0e751a734",
+      "reviewed": false
+    },
+    "srcHash": "0ab7c16cfd058328",
+    "status": "machine",
+    "text": "Free 層、層級不接受的儲存大小、分片數或高可用性、來自 Key Vault 機密以外的管理員密碼；一個 `core/backup` 附加項目，未繫結任何 FeatureRecipe，或以 `backup` 以外的名稱繫結到 `arm/backup-native`"
+  },
   "0abb0cca071ced42": {
     "at": "2026-11-18T12:38:48.225Z",
     "job": "session-0009-20261118123848",
@@ -7501,6 +7526,13 @@
     "srcHash": "0b60a68476121db4",
     "status": "machine",
     "text": "只使用 Aggrega 工具，並且不要自己建立任何資料夾。若工作區資料夾中尚未有 `nats-messaging` 資料夾，請呼叫一次 `draft` 工具，將 `example` 設為 `nats-messaging`，且不指定 `dir`：它會把範例寫入新的 `nats-messaging` 資料夾。接著依此順序為每個 Release 各呼叫一次 `build` 工具 — `release-compose.yaml`、`release-helm-synth.yaml`、`release-compose-auth.yaml` 與 `release-helm-synth-auth.yaml` — 每次都將 `workspace_root` 設為 `nats-messaging`、`release` 設為該檔案、`auto_pull` 設為 true、`write` 設為 true。告訴我每次建置寫入了哪些檔案；它們位於 `nats-messaging/dist/` 之下。"
+  },
+  "0b621dd8c1fe6e55": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "0b621dd8c1fe6e55",
+    "status": "machine",
+    "text": "`$import:` 只在欄位接受它的地方取代該欄位的全部內容：Recipe 或 FeatureRecipe 的 `valuesMapping:`、`workload:` 和每個 `artifacts.<name>:` 項目，Release 的 `parameters:`，Component 或 Feature 的 `schema:` 及其各個支柱，以及每個 `usesSchema` 插槽的 `valueSchema:` 和 `infraSchema:`。實體直接寫在 `spec` 下的其他所有對應表——`assertions:`、`provides:`、`locals:`、`outputLabels:`、`source:`、`featuresSchema:`、Aggregate 的 `parameters:` 和 `exportedComponents:`——以及 Plugin 的 `runtime.configKV:`，都照原樣保留其項目。其中任何一個裡出現 `$import` 鍵，都會被當作該名稱下多出的一個項目：在 `assertions:` 中，是一條本文為參照文字、因而永遠不會失敗的規則；在 `provides:` 中，是一個名為 `$import` 的已發布鍵；在 `locals:` 中，是同名的一個區域值。因此，文件在讀取時就會被拒絕，並指出欄位，以及 `$import` 是對應表中唯一的鍵還是與其他鍵並列，是寫在對應表本身裡還是透過合併鍵 `<<` 帶入。"
   },
   "0b62b5d9fee8c6bc": {
     "at": "2026-11-19T03:03:07.852Z",
@@ -17707,6 +17739,17 @@
     "status": "machine",
     "text": "CrewAI 把團隊的行為保存在程式中，並在設定檔中宣告它的代理程式與任務，有兩種佈局之一，匯入器兩種都讀："
   },
+  "1b2c8e6c115ed3e2": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "bb05db2f7454482a",
+      "reviewed": false
+    },
+    "srcHash": "1b2c8e6c115ed3e2",
+    "status": "machine",
+    "text": "`avm/res/app/container-app` 0.23.1：操作員環境中的一個 Container Apps 應用程式，其入口為內部，除非附加了 `core/public-ingress`，此時為外部，並將該附加項目的 `infra.host` 繫結為自訂網域，以 `infra.overrides.container_app_environment_certificate_id` 所指名的環境憑證提供服務"
+  },
   "1b2d4fd4633c326c": {
     "at": "2026-11-19T03:33:10.421Z",
     "job": "session-0067-20261119033310",
@@ -19235,6 +19278,17 @@
     "srcHash": "1d7c47ac538ef802",
     "status": "machine",
     "text": "`--agent` 只接受上表中的識別碼，每一個都是開放技能命令列工具為同一個助理所使用的識別碼。任何其他識別碼都會依名稱被拒絕，並附上它所認識的識別碼清單。未列出的助理仍可使用 Aggrega：依[連接 MCP 伺服器](../../ai-assistants/mcp-server.md)所述把它連線到 MCP 伺服器，它就能取得技能所指向的同樣工具與參考資料。"
+  },
+  "1d7d6de997fa51dc": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "109b6421cbf9d06b",
+      "reviewed": false
+    },
+    "srcHash": "1d7d6de997fa51dc",
+    "status": "machine",
+    "text": "`sources`——具名的來源，每個都帶有其名稱與位元組，放在一份依名稱排序的清單中：匯入目錄時，為該匯入器宣告的檔案模式所選取的目錄中每個檔案，不含工作區的建置輸出資料夾、目錄資料夾與內容快取，以其在目錄內以斜線分隔的路徑命名；以及附加此匯入器的 `plugins.importer` 項目在 `with.sources` 之下宣告的檔案，各以其基底名稱命名。同名的目錄檔案與 `with.sources` 檔案會使匯入被拒絕，而不是讓其中一個遮住另一個。沒有時不存在。"
   },
   "1d7e9e18f3911c04": {
     "at": "2026-11-27T17:41:57.149Z",
@@ -21649,6 +21703,17 @@
     "status": "machine",
     "text": "使用端節點的 id——有向 uses 邊的來源端。"
   },
+  "20e2a49146beed22": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "9a9881bea9313bf9",
+      "reviewed": false
+    },
+    "srcHash": "20e2a49146beed22",
+    "status": "machine",
+    "text": "**進入 Container Apps 容器。** 相鄰元件傳遞、且其生產端宣告為敏感的值，會在 `arm/server-container-apps`、`arm/worker-container-apps` 與 `arm/task-container-apps` 中使建置中止；這類認證改為從 Key Vault 進入容器，有兩條路線。"
+  },
   "20e7e907ca826707": {
     "at": "2026-11-19T10:51:44.952Z",
     "job": "session-0094-20261119105144",
@@ -22443,6 +22508,17 @@
     "status": "machine",
     "text": "轉送器的監控端點只發布在主機的回送位址上，位於 <http://localhost:2020>，其 `/api/v1/metrics` 端點會回報已處理與已轉送的記錄。該端點不檢查任何呼叫端，所以除非 Release 在轉送器上設定 `infra.publish_on_all_interfaces: true`，否則它不會發布在主機的其他介面上。以 `docker compose -f dist/app/compose/docker-compose.yaml down` 拆除。"
   },
+  "224d5fde49cfd308": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "revision": {
+      "from": "43d82ae9f64a690f",
+      "reviewed": false
+    },
+    "srcHash": "224d5fde49cfd308",
+    "status": "machine",
+    "text": "結構形狀（apiVersion、kind、metadata、最上層 spec），以及在其欄位不接受 `$import:` 的對應表中寫入的 `$import` 鍵"
+  },
   "224d7c9851946fd9": {
     "at": "2026-11-18T15:49:09.302Z",
     "job": "session-0020-20261118154909",
@@ -22498,6 +22574,17 @@
     "srcHash": "2265c68eed39ca16",
     "status": "machine",
     "text": "結構描述層級的限制"
+  },
+  "226c2da0cca88fdd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "b759caf7648d0119",
+      "reviewed": false
+    },
+    "srcHash": "226c2da0cca88fdd",
+    "status": "machine",
+    "text": "初始化指令碼、設定檔、其他連接埠、服務未提供的儲存大小；來自 Key Vault 機密以外任何來源的管理員密碼；一個 `core/backup` 附加項目，未繫結任何 FeatureRecipe，或以 `backup` 以外的名稱繫結到 `arm/backup-native`"
   },
   "226d5c1f285cbb34": {
     "at": "2026-11-18T18:17:18.645Z",
@@ -25612,6 +25699,17 @@
     "status": "machine",
     "text": "一個受管理的 PostgreSQL 資料庫與讀取它的伺服器，一次撰寫為開發者意圖，並組裝成**一個 Azure Resource Manager 範本**。資料庫是 Azure Database for PostgreSQL 彈性伺服器，伺服器是 Azure Container Apps 應用程式，而資料庫的管理員密碼是已存在的 Key Vault 機密，因此範本中任何地方都不會寫入密碼。"
   },
+  "271d1bd28b71582c": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "63a1ec88b29ed79f",
+      "reviewed": false
+    },
+    "srcHash": "271d1bd28b71582c",
+    "status": "machine",
+    "text": "`aggrega/import` — 將外部來源描述轉換為 Aggrega 撰寫檔案的草稿，與 [`aggrega import`](aggrega-import.md) 在終端機執行的轉換相同。`source` 是必要的，指名要轉換的檔案或目錄，可以是絕對路徑或相對於工作區根目錄——另一個工具匯出的描述位在你儲存它的任何地方，因此這個是在它實際所在之處被讀取，而不只是在工作區內。目錄的讀取方式與 [`aggrega import`](aggrega-import.md) 讀取目錄相同：讀成其中由匯入器所宣告的檔案模式所選取的檔案，工作區的建置輸出資料夾 `dist/`、目錄資料夾與內容快取排除在外，並且不論它位在何處都限制在其自身之內，因此不會跟隨其中任何連結離開它。`outputDir` 是選用的，指名放入草稿的目錄，而且它**不**採用該契約：它是被寫入的，因此它是工作區內的路徑，絕對值或解析後在根目錄之外的值——不論照寫或經由連結，包括尚未建立、位在連結目錄下方的目錄——都會被拒絕。省略它時，草稿會放在工作區根目錄之下，也就是 [`aggrega import`](aggrega-import.md) 在沒有指名目的地時寫入它們之處——`dryRun` 下也一樣。`format` 明確指名來源格式；省略它時，格式由匯入器所宣告的特徵辨識——工作區目錄的與編譯器的[核心匯入器](../plugins/core-importers.md)皆然——沒有任何匯入器辨識、或多於一種格式的匯入器都辨識的來源，會被拒絕並要求提供 `format`，而不是猜測。`target` 指名提供者能力，例如 `compose` 或 `helm`——Recipe 的 `spec.capability` 所繫結的詞——並在匯入器的草稿旁，草擬已草擬的 Release 針對該提供者所建置的 Manifest，完全如同 `aggrega import --target` 所做的：`manifest.yaml`，將草稿所需的每個元件型別與功能型別——包括已草擬的 Aggregate 所組合的目錄 Aggregate 之型別——對應到工作區目錄為它所提供的該能力之 Recipe 或功能配方，以其能力限定名稱且不帶版本：有一個時用那一個，有多個時用以型別命名的那一個。Release 的 `spec.manifest` 會設定為它；沒有對應或有多個而沒有以此命名的型別，會保持未對應並附上指名它的 `warn` 發現，而匯入器自己草擬的對應，在目錄針對該型別與能力提供它時會保留，否則會捨棄並附上 `warn` 發現。沒有任何目錄中的 Recipe 所繫結的 `target`，會在匯入器執行之前被拒絕，指名它以及目錄的 Recipes 所繫結的能力，且不寫入任何東西；省略它則不草擬 Manifest——但 `sync` 下除外，它會為先前匯入的記錄所指名的目標草擬。機器尚未持有的核心匯入器，由第一個需要它的匯入取得——請見 [匯入回應告訴你什麼](#what-an-import-response-tells-you)。`dryRun` 做普通請求所做的一切，除了寫入，並以內容回答草稿，供先將它們呈現在作者面前的用戶端使用；在它之下不建立任何東西，且 `written` 為空。`sync` 讓先前匯入在 `outputDir` 中草擬的內容與來源保持同步，只變更該匯入所寫入的部分，如同 `aggrega import --sync` 所做的；沒有它時，草稿會寫在已經存在的 Aggregate 之上的請求會被拒絕。答案帶有 `format`、`outputDir`、`written`、`files`、`drift`、`diagnostics`、`decisions` 與 `halted`。請見 [匯入回應告訴你什麼](#what-an-import-response-tells-you)，因為匯入器無法完全轉換的來源是成功的答案，而不是錯誤。"
+  },
   "2723a7ee769d879a": {
     "at": "2026-11-18T18:53:29.748Z",
     "job": "session-0054-20261118185329",
@@ -26424,6 +26522,17 @@
     "srcHash": "2855e18678371d75",
     "status": "machine",
     "text": "`entity.yaml`（實體），與 `entity.wasm`（其可執行檔）及 `notices.markdown`（其第三方聲明，隨之發布時）並列"
+  },
+  "2858ebf7a281943d": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "76c3ea18a0c56ae1",
+      "reviewed": false
+    },
+    "srcHash": "2858ebf7a281943d",
+    "status": "machine",
+    "text": "**Azure API Management 在模型之前：** `core/gateway/azure-api-management` 是 Azure API Management 的 AI 閘道，一項代管服務，透過已存在之 API Management 執行個體上的一個 API 提供一個模型 API 的服務。它的 terraform 與 `arm` Recipes 讀取該執行個體，並新增該 API、其聊天補全作業、其轉送的後端，以及該 API 的原則，該原則會從轉送的內容中移除呼叫端的訂閱金鑰，並依 `infra.backend_authentication` 所述向模型 API 進行驗證：使用該執行個體的受控身分、使用保存在 Key Vault 中的提供者金鑰，或不使用任何東西。它的 helm 與 compose Recipes 參照在 Release 之外設定的 API，並在任何附加時中止建置。在下列控制中，寫入該原則之目標的 Recipes，即 terraform 與 `arm`，實現語意快取、期間預算、提示注入篩檢與重試原則，每一項都寫入該 API 的原則；[目錄網站](https://aggrega.ai/catalog)依目標列出這些實現。它不實現並行上限，因為 Microsoft 表示其並行原則所強制的上限永遠不完全精確，且當一個區域中執行多個容量單位時會更低；也不實現備援鏈，因為該 API 只轉送到一個後端，而 Azure 自己的容錯移轉，即後端集區的優先順序群組，是將之後的請求移離斷路器已跳脫的後端，而不是把失敗的請求轉送到另一個模型。它對 `core/audit-logging` 的實現方式會中止每一次附加，並指明哪些超出其能力範圍：記錄本身，這要由該執行個體上的診斷設定開啟；`require_cost` 開啟時一個請求的成本，因為 Azure 的模型請求記錄只記錄 token 數與模型，不記錄價格；以及給定 `retention_days` 時的保留期限，因為一列資料會保留多久，取決於它所寫入的 Log Analytics 工作區保留多久。這些原則是否如 Microsoft 文件所述套用並強制執行，任何建置都未觀察到。"
   },
   "2859b355626cfb1d": {
     "at": "2026-11-18T18:17:18.645Z",
@@ -29761,6 +29870,17 @@
     "status": "machine",
     "text": "`release-terraform-aws-backup.yaml` 是由改為繫結 `terraform/backup-aws-backup` 的 Manifest 所建置。這個實現會在資料庫的模組旁，寫出附加項目自己的模組，其中包含一個備份保存庫、一個計畫，以及一個指名該執行個體的選取項目："
   },
+  "2d9d6b14e83024dc": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "e029705900e6b79d",
+      "reviewed": false
+    },
+    "srcHash": "2d9d6b14e83024dc",
+    "status": "machine",
+    "text": "超過 25 個共用輸送量的容器、超過三條路徑的分割區索引鍵；一個 `core/backup` 附加項目，未繫結任何 FeatureRecipe，或以 `backup` 以外的名稱繫結到 `arm/backup-native`"
+  },
   "2d9f321d37354e47": {
     "at": "2026-11-27T11:10:44.480Z",
     "job": "session-0005-20261127111044",
@@ -32669,6 +32789,13 @@
     "srcHash": "31ddf87a3c6b3d4f",
     "status": "machine",
     "text": "**可重現的映像檔。** 閘道與後端都固定了明確的映像檔標籤，使渲染出的資訊清單參照穩定的映像檔。"
+  },
+  "31e129f61ffa0f08": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "srcHash": "31e129f61ffa0f08",
+    "status": "machine",
+    "text": "`infra.published_port`、其生產端宣告為敏感的傳遞值、以文字寫入的登錄庫密碼；設定了 `infra.host` 卻沒有環境憑證的 `core/public-ingress` 附加項目、沒有 `infra.host` 或沒有該附加項目的憑證、第二個 `core/public-ingress` 附加項目、其上不是 `/` 的 `values.path`"
   },
   "31e18351ef1c9248": {
     "at": "2026-11-26T04:38:23.947Z",
@@ -36302,6 +36429,17 @@
     "status": "machine",
     "text": "Recipe 的公開 API 契約。由 provides 求值填入。可在基底渲染的 valuesMapping 中用於自我參照（例如 {{ .provides.host }}）。在 provides 範本本身內不可用（provides 自我包含不變式）。呼叫端依這些值解析 inject 鍵。"
   },
+  "37f21187ee393560": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "ec199bf4ecdcc517",
+      "reviewed": false
+    },
+    "srcHash": "37f21187ee393560",
+    "status": "machine",
+    "text": "來自 Key Vault 機密以外的管理員密碼、運算設定；一個 `core/backup` 附加項目，未繫結任何 FeatureRecipe，或以 `backup` 以外的名稱繫結到 `arm/backup-native`"
+  },
   "37f3550789d1035f": {
     "at": "2026-11-18T19:19:11.216Z",
     "job": "session-0056-20261118191911",
@@ -36390,6 +36528,13 @@
     "srcHash": "38171495f5d07ea7",
     "status": "machine",
     "text": "有些提供者會把它們的貢獻者合併成每個組裝路徑一份文件：`compose` 合併成一個 `docker-compose.yaml`，`cloudformation` 合併成一個堆疊範本，`arm` 合併成一個 `arm-template.json`。合併後的文件只能攜帶其組裝器所模型化的區段，所以 `artifacts:` 打勾說明的是片段的內容被*放在*何處，而不是片段內的每個鍵都會保留下來。"
+  },
+  "38187ef3be80f02b": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "38187ef3be80f02b",
+    "status": "machine",
+    "text": "A field that does not accept `$import:` is written as one（不接受 $import: 的欄位被寫成了匯入）"
   },
   "381a23296bc5ce9f": {
     "at": "2026-11-19T03:33:10.421Z",
@@ -36521,6 +36666,17 @@
     "srcHash": "3847b009a1cda716",
     "status": "machine",
     "text": "檔案是自成一體的契約；解析是針對 Manifest 繫結進行，透過 `--show-implements` 呈現。"
+  },
+  "385211b6ed71895b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "641233880024a782",
+      "reviewed": false
+    },
+    "srcHash": "385211b6ed71895b",
+    "status": "machine",
+    "text": "表中每個指名模組的 `arm` Recipe，都包裝 Microsoft 的 Azure Verified Modules 之一，位於固定的版本，每個都在 `entity.lock` 所記錄的摘要或 commit 取得，並且每個都繫結 `enableTelemetry: false`。自行撰寫範本的 Recipe 自己撰寫資源，指名片段的 Recipe 不宣告任何資源，FeatureRecipe 不渲染任何內容，或寫入其所附加的 Recipe 的範本。讀取 Release 的 `infra.overrides` 的 Recipe 會從中取得操作員自己的資源，每個 Recipe 都會在遇到它無法實現的值時依名稱中止。表中列出每個 Recipe 與部分 FeatureRecipes；[目錄網站](https://aggrega.ai/catalog)列出每個 `arm` FeatureRecipe，並依其建置所針對的目標篩選。"
   },
   "3853ba8cc18e1f94": {
     "at": "2026-11-19T08:37:17.957Z",
@@ -39824,6 +39980,13 @@
     "srcHash": "3d5e30d949718b56",
     "status": "machine",
     "text": "團隊很少從空白頁開始。它的代理程式架構往往已經存在於別處——Langflow 或 Flowise 的流程、n8n 工作流程、Dify 應用程式、用戶端所設定的 MCP 伺服器、Compose 應用程式、框架設定所宣告的代理程式。**匯入器插槽**將該外來來源轉變為 Aggrega 撰寫的順利起步：它讀取來源並鷹架出 `Aggregate` 與 `Component` 實體的初稿，並從 MCP 設定、Compose 應用程式或框架宣告的設定鷹架出 `Release` 草稿，供作者檢閱並完成，讓團隊把已有的內容帶入 Aggrega，而不必手動重新撰寫。匯入器可以草擬目錄實體——Components 與 Recipes——以及 Aggregate 的檔案，而主機會一視同仁地寫入、把關並記錄每個草擬的檔案，不論其種類為何。匯入器對應的是*意義*——它讀取來源節點是什麼，並提出代表它的 Aggrega 實體，或將它留在所草擬平台攜帶的流程內；編譯器不透明地傳遞所發出的實體，一如它與任何外掛程式產生的內容無關。"
+  },
+  "3d604c5abbc1d92a": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "3d604c5abbc1d92a",
+    "status": "machine",
+    "text": "同一項檢查也會拒絕一種結構描述接受的文件，使用同一個代碼：在其欄位不接受 `$import:` 的對應表中寫入 `$import` 鍵——例如 `assertions:`、`provides:` 或 `locals:`——否則它會被讀成名為 `$import` 的項目。[`aggrega validate`](../cli/aggrega-validate.md) 將這種拒絕標記為 `shape` 而非 `schema`；[A field that does not accept `$import:` is written as one（不接受匯入的欄位被寫成了匯入）](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) 列出了這些欄位。"
   },
   "3d629eb242522102": {
     "at": "2026-11-18T16:02:15.115Z",
@@ -43258,6 +43421,13 @@
     "srcHash": "42c31382843ba009",
     "status": "machine",
     "text": "它在文件被讀取時、任何東西被取得之前就遭拒絕：單獨檢查 Recipe 會拒絕它，每個觸及它的 Release 也會。沒有嘗試任何東西，因為沒有任何東西能夠嘗試——這正是它與已執行但失敗的取得之間的區別。"
+  },
+  "42c40e9103964cbb": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "42c40e9103964cbb",
+    "status": "machine",
+    "text": "document envelope validation failed (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named \"$import\" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it（文件封套驗證失敗：該欄位不接受 $import:，因此它被讀作名為「$import」的項目，什麼也不匯入；請把該欄位的項目寫在文件本身中，每個項目使用各自的名稱；$import: 僅在欄位接受它的地方才取代該欄位的全部內容）"
   },
   "42c78b70901d5f89": {
     "at": "2026-11-19T04:04:26.043Z",
@@ -47398,6 +47568,17 @@
     "srcHash": "48a65ab15abd59c0",
     "status": "machine",
     "text": "功能配方管線步驟在修補既有文件之外所產生的一個效果。Kind 為 emit_crd 或 emit_file；結構描述將它保留為開放字串，使新增種類時不必打破 ABI，而建置遇到任何其他種類即中止。當 kind 為 emit_crd 時，crd 攜帶 CRD 文件並省略 file；當 kind 為 emit_file 時，file 攜帶要寫入的檔案並省略 crd。"
+  },
+  "48ad9b69d8469dfa": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "f171cf9f241e8ce0",
+      "reviewed": false
+    },
+    "srcHash": "48ad9b69d8469dfa",
+    "status": "machine",
+    "text": "標準程式庫目錄中沒有任何 FeatureRecipe 在這個目標上實現 `core/backup`。它們各自繫結到另一個目標，所以在這裡固定之後，會在 Compose 檔案旁渲染成自己的輸出，而那是這個 Release 不部署的目標。可行的做法是從 Release 中移除該附加項目，讓資料庫在那裡部署時沒有備份，或是透過有備份產品的目標所用的 Manifest 來部署，就像範例中的其他 Releases 所做的那樣。"
   },
   "48ae1022ec85ffec": {
     "at": "2026-11-18T18:53:30.310Z",
@@ -67783,6 +67964,17 @@
     "status": "machine",
     "text": "`ArtifactDelimiters`"
   },
+  "6814060e850a7c62": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "270cc698e321ba4b",
+      "reviewed": false
+    },
+    "srcHash": "6814060e850a7c62",
+    "status": "machine",
+    "text": "在參數自己的宣告上，同一個名稱會早一步被 Aggregate 的結構描述拒絕，其 `format` 只接受支援的名稱。那項拒絕是文件未通過其種類的結構描述，文件封套檢查會將它當作不同的條件，以其自己的簡短代碼 `E0215` 回報，而 `aggrega pull` 與 `aggrega validate --release` 會在回報 Release 的 `aggregate:` 參照無法解析（`E0170`）之後才列出它，因為帶有該名稱的 Aggregate 並未載入："
+  },
   "6819467b610ddd71": {
     "at": "2026-11-19T11:21:58.910Z",
     "job": "session-0098-20261119112158",
@@ -69135,6 +69327,13 @@
     "srcHash": "6a0d25726bbab147",
     "status": "machine",
     "text": "在 Release `release.yaml` 中，寫入元件落入的邊界，以及 Recipe 所要求的 `infra` 支柱，也就是放置位置："
+  },
+  "6a1201f81ec026a7": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "6a1201f81ec026a7",
+    "status": "machine",
+    "text": "**修正方式：**把項目寫在文件本身中，每個項目使用各自的名稱。沒有任何程式庫保存 assertions、provides 或 locals，因此這些對應表要寫在使用它們的地方。無論哪個 Recipe 繫結某個 Component，都應成立的規則，屬於該 Component 自己的 `assertions:`，每個繫結都要對照它檢查。"
   },
   "6a147a99a46b7c02": {
     "at": "2026-11-19T04:45:51.548Z",
@@ -76045,6 +76244,17 @@
     "srcHash": "745bcef08af7ab1a",
     "status": "machine",
     "text": "FeatureRecipe 所寫的 `artifacts:` 項目、FeatureRecipe 所寫的 `valuesMapping:` 或 `workload:`，以及每個指向建置看不到的程式庫的參照，都會在參照被解析時回報，形式與上方兩份清單所載相同。"
+  },
+  "745f1958dc2e89c5": {
+    "at": "2026-11-28T23:47:43.245Z",
+    "job": "session-0005-20261128234743",
+    "revision": {
+      "from": "38561306a0c6e947",
+      "reviewed": false
+    },
+    "srcHash": "745f1958dc2e89c5",
+    "status": "machine",
+    "text": "**匯入目錄時讀取什麼。** 來源可以是目錄，由匯入器所宣告的檔案模式決定它讀取什麼：主機只讀取該目錄中、位於任何深度、被匯入器特徵的 `files` 模式之一所選取的檔案——每個都與檔案在目錄內以斜線分隔的路徑結尾比對——並依名稱順序把它們作為 `sources` 交出，其中 `bytes` 為空，而 `name` 為目錄自己的名稱。目錄中的其他檔案一個都不會被開啟。工作區的建置寫出其渲染檔案的資料夾——工作區根目錄下的 `dist/`——不會被當作持有它的目錄的一部分來讀取，工作區的目錄資料夾——其目錄搜尋堆疊所指名的那些，包括工作區自己的和每個 Release 的——以及其內容快取，即 `artifact_cache_dir` 資料夾（其中存放拉取的實體、目錄快照，以及建置所擷取的已固定模組原始碼），同樣不會被讀取：這些資料夾中的檔案不會被交出或辨識，通往其中任何一個的連結也會被略過，因此建置過的目錄，或與某個目錄並列的目錄，會被讀為它所持有的專案，而本身就是這些資料夾之一、或位於其中之一內的目錄，則依其名稱被讀取。未宣告任何 `files` 模式的特徵不會選取目錄中的任何檔案，因此未宣告任何模式的匯入器只讀取一個檔案並拒絕目錄，而其模式未選取任何檔案的目錄也會被拒絕。目錄被限制在其自身之內：在它將讀取的檔案之中、或指向目錄、且通往目錄之外的連結，會在任何內容被讀取之前就被拒絕，指向目錄的連結絕不會被進入，而指向沒有模式選取之檔案的連結則被略過而不讀取。辨識目錄的格式遵循相同的規則——每個特徵都針對其模式所選取的檔案依名稱順序嘗試，每個檔案對每個語法至多讀取並剖析一次，而未宣告任何模式的特徵不適用於其中任何一個。主機不設任何上限：對匯入器而言太大的目錄，會被匯入器自己的執行環境限制所拒絕。編譯器的 Langflow、Flowise、n8n、Dify 與 Agent Framework 匯入器都沒有宣告 `files` 模式，因此各自讀取一個檔案；其 MCP 匯入器宣告了四個用戶端設定的名稱，因此會讀取目錄所持有的每一個；其 Compose 匯入器宣告了八個 Compose 檔名，因此會拿到目錄所持有的每個 Compose 檔案，並合併 Compose 會讀取的那些；其 CrewAI 匯入器宣告了 CrewAI 專案的宣告所寫入的六個名稱，因此會拿到專案的宣告而拿不到它的任何程式；其 LangGraph 匯入器宣告了 `langgraph.json`，因此會拿到應用程式的設定，而拿不到它的任何程式碼或環境檔案，環境檔案只有在其附加項目的 `with.sources` 之下才會抵達它；其 Google ADK 匯入器宣告了 `root_agent.yaml`，因此會拿到應用程式的根代理程式設定，而拿不到它的任何程式碼或環境檔案，其子代理程式所指名的設定只有在其附加項目的 `with.sources` 之下才會抵達它；而其 Terraform 匯入器宣告了設定中各檔案的名稱，因此會拿到目錄中任何深度的這些檔案而拿不到其他檔案，`.terraform/` 目錄之下的其他檔案絕不會被開啟。"
   },
   "745f43a8a57e013c": {
     "at": "2026-11-19T03:15:13.861Z",
@@ -89188,6 +89398,13 @@
     "status": "machine",
     "text": "除它所讀取的設定外，在根模組旁邊："
   },
+  "88dc495b90ba5538": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "88dc495b90ba5538",
+    "status": "machine",
+    "text": "該種類的結構描述接受這樣的對應表，因為它們是由名稱構成的開放對應表，所以拒絕發生在結構描述已接受文件之後，由同一個文件封套檢查給出，代碼為 `E0215`；對實體執行 [`aggrega validate`](../cli/aggrega-validate.md) 時，它被標為 `shape` 而不是 `schema`。把單一項目寫成匯入——`assertions: {guard: {$import: …}}`——則由結構描述本身拒絕，代碼相同，因為項目的值是文字。"
+  },
   "88e030e774315cce": {
     "at": "2026-11-19T08:47:03.101Z",
     "job": "session-0086-20261119084703",
@@ -91777,6 +91994,17 @@
     "srcHash": "8cad9abbc424e708",
     "status": "machine",
     "text": "**開發期間出現警告是預期中的，而且不會消失。** 它說的是客體在執行時，沒有已記錄的內容摘要可以用來檢查，這正是你一分鐘前才建置的客體的真實情況：沒有任何東西發布過它，所以沒有任何摘要記錄。它也說明了為什麼再次解析 Release 不會改變這一點——從目錄資料夾中其實體旁邊讀取的客體，每次建置都會重新讀取，而 pull 只會為附加在轉換角色的治理外掛程式記錄摘要，這個客體不是——以及什麼能改變：發布該外掛程式並參照已發布的實體。請把警告當作建置正確地拒絕宣稱它並未執行的驗證，只要客體還在本機，就預期會看到它。"
+  },
+  "8cae62c6df42eaa0": {
+    "at": "2026-11-28T23:27:44.863Z",
+    "job": "session-0002-20261128232744",
+    "revision": {
+      "from": "855514d6130a37f3",
+      "reviewed": false
+    },
+    "srcHash": "8cae62c6df42eaa0",
+    "status": "machine",
+    "text": "**你送出的目錄會被讀入其匯入器所指名的檔案，無法讀取的則是錯誤。** 當 `source` 指名目錄時，匯入器會取得該目錄中被其簽章所宣告檔案模式選取的檔案，工作區的建置輸出資料夾 `dist/`、目錄資料夾與內容快取不計在內，每個檔案以其在目錄內的路徑命名，依排序順序，並與其 `plugins.importer` 項目在 `with.sources` 下指名的檔案放在一起。未宣告檔案模式的匯入器、沒有任何檔案被它們選取的目錄、同名的目錄檔案與 `with.sources` 檔案，以及匯入會讀取的檔案之中指向目錄外或指向某目錄的連結，各自都會以帶有該情況代碼的錯誤傳回，且不寫入任何東西。"
   },
   "8cb0b6516f8bff70": {
     "at": "2026-11-18T11:36:26.060Z",
@@ -97207,6 +97435,13 @@
     "srcHash": "951f0b06c2c1e144",
     "status": "machine",
     "text": "**保留命名空間。** `aggrega.ai/` 與 `app.kubernetes.io/` 命名空間保留給平台原生出處。宣告任一前綴下的 `outputLabels` 鍵的 Recipe，會在載入時被拒絕，並附上指名該違規鍵的清楚目錄錯誤。其他每個鍵都會被接受。核心不另外管控鍵或值——對目標引擎的標籤介面無效的鍵或值是作者的責任，下游執行環境會拒絕它；除了保留命名空間規則之外，編譯器不干預。"
+  },
+  "952390f0dce3ec9c": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "srcHash": "952390f0dce3ec9c",
+    "status": "machine",
+    "text": "發出的訊息，指明欄位以及 `$import` 鍵所在的行與欄："
   },
   "9527fe555daabe83": {
     "at": "2026-11-19T09:51:55.702Z",
@@ -103298,6 +103533,17 @@
     "status": "machine",
     "text": "沒有 `sources` 時，每個節點都取 `default`。"
   },
+  "9e892d6b6c70acfd": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "451d1cbd6e65865b",
+      "reviewed": false
+    },
+    "srcHash": "9e892d6b6c70acfd",
+    "status": "machine",
+    "text": "撰寫一個 App Service 應用程式，在操作員的 App Service 方案上以 Linux 自訂容器執行 Release 的映像檔，除非附加了 `core/public-ingress`，否則關閉公用網路存取"
+  },
   "9e8cf57892e8ce93": {
     "at": "2026-11-18T18:17:18.156Z",
     "job": "session-0046-20261118181718",
@@ -106765,6 +107011,17 @@
     "srcHash": "a3a3a2baebb306dd",
     "status": "machine",
     "text": "對照發布慣例檢查實體時的拒絕，而不是建置時的拒絕。`aggrega.ai/` 前綴，以及 Feature 之外的 `feature.aggrega.ai/`，由平台擁有：寫在其下的鍵帶有平台指派的意義，因此你自己的實體若寫在那裡，就是宣稱了一個它並不持有的命名空間。"
+  },
+  "a3a4c7951e5e6ab4": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a19612bf35695ace",
+      "reviewed": false
+    },
+    "srcHash": "a3a4c7951e5e6ab4",
+    "status": "machine",
+    "text": "YAML anchor aliased inside its own content（YAML 錨點在其自身內容中被別名參照）; A field that does not accept `$import:` is written as one（不接受 $import: 的欄位被寫成了匯入）; Divergent Release (extends + aggregate pointer)（分歧的 Release（extends 加 aggregate 指標））"
   },
   "a3a6a6e374228abe": {
     "at": "2026-11-18T17:28:02.111Z",
@@ -122797,6 +123054,17 @@
     "status": "machine",
     "text": "第一個被引號括起的值，是附加項目撰寫時使用的名稱，也是警告開頭句子所談的對象。接下來的兩個，則由說明它們是什麼的詞語引出：附加項目所在的 Component 型別，以及它與其只差一次編輯的已宣告槽位。"
   },
+  "bb38a7869bd1dcaa": {
+    "at": "2026-11-28T23:42:58.044Z",
+    "job": "session-0004-20261128234258",
+    "revision": {
+      "from": "b359c4687520e328",
+      "reviewed": false
+    },
+    "srcHash": "bb38a7869bd1dcaa",
+    "status": "machine",
+    "text": "匯入器為每個資源指定一個類別，如 [類別](#classes) 為 ARM 匯入器所列：摺入另一個資源的實例、底層、未帶入、已對應、已草擬或已保留。匯入器留給操作員、因此在 `substrate-left-to-operator` 下不草擬任何內容的資源型別包括：元件運作所在的網路（除作為主機的執行個體與啟動範本之外的 `AWS::EC2::*`）、身分與存取（`AWS::IAM::*`）、主機及其群組、叢集與映像檔（`AWS::EC2::Instance`、`AWS::AutoScaling::*`、`AWS::EKS::*`、`AWS::ImageBuilder::*`）、服務執行所在的 Amazon ECS 叢集、記錄群組、資料庫與快取的子網路群組、負載平衡器及其監聽器、服務的規模調整、函式的叫用權限，以及寫入 DNS 記錄的託管區域。目標群組、監聽器規則與警示不會被帶入。hub 中的 `public-ingress-ecs` FeatureRecipes 在 CloudFormation 與 Terraform 上，依據一個附加項目為 Amazon ECS 實現 `core/public-ingress`，而匯入不會依據目標群組或監聽器規則草擬這樣的附加項目；沒有任何 Feature 實現匯入可以對應的警示。服務所讀取的目標群組會以 `value-not-carried` 回報。Systems Manager 參數、RDS 參數群組與 REST API 會依據範本草擬，儘管目錄中每一種附近都有一個 Recipe，因為沒有任何 Recipe 實現範本所寫的內容。"
+  },
   "bb38c9617b33b9c6": {
     "at": "2026-11-19T07:12:05.895Z",
     "job": "session-0076-20261119071205",
@@ -122941,6 +123209,17 @@
     "srcHash": "bb650e6ee5ae28d5",
     "status": "machine",
     "text": "開發者這一側提供 `values`，操作員這一側提供 `infra`，所以兩者從不爭奪同一個欄位。從任一側取得定位器的認證 Feature，會把它宣告成兩個欄位，每個支柱一個，並且它自己的斷言會拒絕同時帶有兩者的附加項目，所以優先順序在那裡也沒有平手需要打破。優先順序只管轄欄位值；它不會重新排序評估，評估依循 [10-compilation-pipeline.md](10-compilation-pipeline.md) 中的串接順序。"
+  },
+  "bb69c5799e7a983b": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "6d6023324f66eba7",
+      "reviewed": false
+    },
+    "srcHash": "bb69c5799e7a983b",
+    "status": "machine",
+    "text": "在已存在的 API Management 執行個體上撰寫 API、其聊天補全操作、其後端與其原則；它不會建立執行個體。該 Recipe 宣告本機的 `native_policy`，附加到閘道的 `arm` FeatureRecipes 將各自的控制寫入這唯一的原則；`core/audit-logging` 繫結到一個會中止的 FeatureRecipe，並指名閘道無法保留它的原因"
   },
   "bb6a616f20341e2a": {
     "at": "2026-11-19T09:10:01.152Z",
@@ -137797,6 +138076,13 @@
     "status": "machine",
     "text": "`LogoutParams`"
   },
+  "d10b46feccf7066f": {
+    "at": "2026-11-29T00:01:52.935Z",
+    "job": "session-0007-20261129000152",
+    "srcHash": "d10b46feccf7066f",
+    "status": "machine",
+    "text": "第一條路線是元件上的 `core/referenced-secret` 附加項目，繫結到 `arm/key-vault-secret`。它會成為多出的一個容器變數，由該附加項目的 `values.key` 命名，並透過 `secretRef` 讀取一個應用程式機密，其中持有指向 `origin` 所指機密的 Key Vault 參照，寫法與下文 `infra.overrides.secrets` 的項目相同。Container Apps 以 `infra.overrides.identity_ids` 最先列出的使用者指派身分讀取它，該身分必須能夠讀取該機密，因此在 `infra.overrides.identity_ids` 未設定時，建置會中止。`arm/server-container-apps` 1.2.0 會讀取該附加項目；已發布的 `arm/server-container-apps` 1.1.0、`arm/worker-container-apps` 1.1.0 與 `arm/task-container-apps` 1.0.0 會在 Release 下一次 pull 時讀取它。`core/referenced-secret-set` 附加項目會使建置中止，因為一個 Key Vault 機密只保存一個值。"
+  },
   "d10e419b3b5421b3": {
     "at": "2026-11-19T03:23:28.993Z",
     "job": "session-0065-20261119032328",
@@ -138963,6 +139249,17 @@
     "srcHash": "d2be15d00ba9b393",
     "status": "machine",
     "text": "**第 1 階層——最小可行介面**"
+  },
+  "d2c2a645c8d669f5": {
+    "at": "2026-11-28T23:22:40.069Z",
+    "job": "session-0001-20261128232240",
+    "revision": {
+      "from": "5f028926ef1a7828",
+      "reviewed": false
+    },
+    "srcHash": "d2c2a645c8d669f5",
+    "status": "machine",
+    "text": "**`arm`——在資源群組、訂用帳戶與管理群組範圍可用。**來源模式（編譯後的 ARM 範本，包裝為巢狀部署）與成品（範本片段）皆已隨附；渲染到同一個輸出目錄的每個元件會組裝成一份 `arm-template.json`。合成輸入種類不適用於此提供者。目錄中的 `arm` Recipes 與 FeatureRecipes 部署 Azure 的受管理資料庫、快取、AI 服務、API Management，以及 Container Apps 與 App Service 運算，並實現附加於其上的 Features；[目錄網站](https://aggrega.ai/catalog)依目標列出這些項目。請見 [arm → 目錄中的 `arm` Recipes](providers/arm.md#the-arm-recipes-in-the-catalog)。兩個 `arm` 邊界之間的 `uses` 邊會連結兩份範本，各自作為獨立的部署；請見 [arm → 跨部署連結](providers/arm.md#linking-across-deployments)。標註 `aggrega.ai/azure-deployment-scope: subscription` 的邊界會在訂用帳戶範圍部署其範本，其資源群組內容放在一個巢狀部署中；請見 [arm → 在訂用帳戶範圍部署](providers/arm.md#deploying-at-subscription-scope)。標註 `aggrega.ai/azure-deployment-scope: managementGroup` 的邊界會在管理群組範圍部署其範本，其訂用帳戶與資源群組內容放在兩個巢狀部署中；請見 [arm → 在管理群組範圍部署](providers/arm.md#deploying-at-management-group-scope)。連結可抵達部署在資源群組、訂用帳戶或管理群組範圍的生產端；請見 [arm → 跨部署連結](providers/arm.md#linking-across-deployments)。"
   },
   "d2c4cd6570a62d71": {
     "at": "2026-11-19T09:43:54.120Z",
@@ -143738,6 +144035,17 @@
     "srcHash": "da4d1b0eb013914f",
     "status": "machine",
     "text": "深度上限 10 防範重複偵測無法看到的鏈：在每一層都呈現新身分的鏈，就像模組在每一步都以新版本重新發布那樣。這個上限與圖建構器所套用的相同，所以能固定的組合，也是能建置的組合。"
+  },
+  "da4e91a65b6d960c": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "5f951d74b3e9f2e2",
+      "reviewed": false
+    },
+    "srcHash": "da4e91a65b6d960c",
+    "status": "machine",
+    "text": "高於 1 的 `infra.replicas`、App Service 設定、保留或不接受的名稱、其不讀取的 `infra.overrides` 鍵；沒有 `infra.overrides` 所指名憑證的 `core/public-ingress`"
   },
   "da53b50d2930d84b": {
     "at": "2026-11-28T20:37:22.155Z",
@@ -149063,6 +149371,17 @@
     "status": "machine",
     "text": "環境 `development` 是匯入寫入的預設值，因為沒有任何宣告式代理程式指名環境；若 Release 要部署到別處，請更改它。映像檔是匯入從 `import-answers.yaml` 讀取的答案。代理程式發布在你機器的回送位址上，連接埠為 8000，轉送到它的程式所監聽的連接埠 `infra.port`，除非你另外設定，否則為 8000。金鑰是變數參照 `${OPENAI_API_KEY}`，以宣告式代理程式所讀取的變數命名，絕不是值。MCP 伺服器的位址照宣告式代理程式所陳述的寫入，供檢閱，且不設定在其他任何地方：Agent Framework 會在它對模型的請求中把它交給提供者。"
   },
+  "e151ab3fe81bc1f1": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "a77bf082195836d9",
+      "reviewed": false
+    },
+    "srcHash": "e151ab3fe81bc1f1",
+    "status": "machine",
+    "text": "缺少 `infra.overrides.delegated_subnet_id`、來自 Key Vault 機密以外的管理員密碼；一個 `core/backup` 附加項目，未繫結任何 FeatureRecipe，或以 `backup` 以外的名稱繫結到 `arm/backup-native`"
+  },
   "e152feadfb3f25e3": {
     "at": "2026-11-18T16:06:03.597Z",
     "job": "session-0024-20261118160603",
@@ -153361,6 +153680,17 @@
     "srcHash": "e80aec21c42d91a6",
     "status": "machine",
     "text": "請將「沒有 `inject:` 允許清單」讀成缺少限制，而不是黑箱宣告，因為兩者看起來相似，行為卻相反。經由臨時插槽的邊可以自由指定傳遞方式：沒有允許清單可讓某種機制落在外面，也沒有任何實體承諾要在內部處理這些值。上述黑箱拒絕適用於實體**確實**宣告、且未帶 `inject:` 允許清單的插槽——那樣的省略，是對實體所預期連線的陳述，而臨時插槽並不做這樣的陳述。"
+  },
+  "e812d31fc351e41e": {
+    "at": "2026-11-28T23:56:30.230Z",
+    "job": "session-0006-20261128235630",
+    "revision": {
+      "from": "139c4fc6ef12eaac",
+      "reviewed": false
+    },
+    "srcHash": "e812d31fc351e41e",
+    "status": "machine",
+    "text": "SKU 的層級不接受的儲存大小、服務為其自身主體保留的管理員登入名稱；一個 `core/backup` 附加項目，未繫結任何 FeatureRecipe，或以 `backup` 以外的名稱繫結到 `arm/backup-native`"
   },
   "e81721d1a100163e": {
     "at": "2026-11-19T07:35:31.572Z",
@@ -167682,6 +168012,17 @@
     "srcHash": "fcf4b1a7548cea99",
     "status": "machine",
     "text": "邊界"
+  },
+  "fcf5fc5398ef13c8": {
+    "at": "2026-11-28T23:38:49.976Z",
+    "job": "session-0003-20261128233849",
+    "revision": {
+      "from": "a016b657baa7a033",
+      "reviewed": false
+    },
+    "srcHash": "fcf5fc5398ef13c8",
+    "status": "machine",
+    "text": "工作區沒有指定目錄資料夾，所以建置只有其鎖定檔所固定的 FeatureRecipes 可供搜尋，而沒有為 `core/backup` 繫結任何項目的 Manifest 也就沒有固定任何項目；訊息會如實說明這一點，而不是宣稱 hub 沒有任何項目。若以目錄資料夾的形式指定標準程式庫目錄的簽出內容，同樣的中止會說明目錄中沒有任何 FeatureRecipe 為 `compose` 實作 `core/backup:1.1.0`，並列出為其他目標實作它的那些項目，每個都寫成 `<capability>/<name>:<version>`：為 `arm`、`cloudformation` 與 `terraform` 提供的實作，其中有 `arm/backup-native:1.0.0` 與 `terraform/backup-azure-backup:1.0.0`。該清單會隨目錄中實作的增加而增長，[目錄網站](https://aggrega.ai/catalog)會依 Recipes 所面向的目標進行篩選。"
   },
   "fcf762c7cc5493b0": {
     "at": "2026-11-18T12:54:50.695Z",
