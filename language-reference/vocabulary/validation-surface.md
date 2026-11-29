@@ -21,7 +21,7 @@ This page documents the four layers, their pipeline placement, the error-shape c
 
 Required-field omissions and type mismatches surface in the same shape — `spec.capability: missing required property: capability`, `metadata.version: type: 1 has type "integer", want "string"`.
 
-The same check refuses one document the schema accepts, under the same code: a `$import` key written in a map whose field does not accept `$import:` — `assertions:`, `provides:` or `locals:`, say — which would otherwise be read as an entry named `$import`. [`aggrega validate`](../cli/aggrega-validate.md) labels that refusal `shape` rather than `schema`; [A field that does not accept `$import:` is written as one](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) names the fields.
+The same check refuses one document the schema accepts, under a code of its own, `E0383`: a `$import` key written in a map whose field does not accept `$import:` — `assertions:`, `provides:` or `locals:`, say — which would otherwise be read as an entry named `$import`. [`aggrega validate`](../cli/aggrega-validate.md) labels that refusal `shape` rather than `schema`; [A field that does not accept `$import:` is written as one](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) names the fields.
 
 ### Layer 2 — Pillar schemas (`schema:` / `featuresSchema` / `usesSchema`)
 
@@ -79,7 +79,7 @@ The same authored field can be governed by more than one layer. A Workload's `co
 
 | Layer | Scope | Runs at | Error prefix |
 | --- | --- | --- | --- |
-| 1 — JSON Schema envelope | Structural shape (apiVersion, kind, metadata, top-level spec), and a `$import` key in a map whose field does not accept `$import:` | Resolution (load) | the document's category with `E0215` — `[CATALOG_ERROR E0215]` for a catalog entity |
+| 1 — JSON Schema envelope | Structural shape (apiVersion, kind, metadata, top-level spec), and a `$import` key in a map whose field does not accept `$import:` | Resolution (load) | the document's category with `E0215` — `[CATALOG_ERROR E0215]` for a catalog entity — or with `E0383` for that `$import` key |
 | 2 — Pillar schemas (`schema:` / `featuresSchema` / `usesSchema`) | Per-pillar data validation (values, infra, secrets, uses) | Resolution (after envelope) | the authoring document's category with the condition's short code — `[DEVELOPER_ERROR E0168]` for an Aggregate value |
 | 3 — Provider-capability gate | Synthesized-mode support (provider capability) | Base rendering | `[CATALOG_ERROR]` |
 | 4 — Annotation-binding value validation | Annotation-value contributions routed into the target Feature's `spec.schema` via the Manifest binding's `maps` paths | The annotation-expansion sub-phase of resolution, alongside Layer 2 | schema-validation error; side-vs-pillar / ambiguous-routing surfaces open the authoring document's own domain — `[DEVELOPER_ERROR]` from an Aggregate, `[OPS_ERROR]` from a Release |

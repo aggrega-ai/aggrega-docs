@@ -793,14 +793,14 @@ Any of the three fields can report any of those endings; a value that is neither
 
 ### A field that does not accept `$import:` is written as one
 
-<!-- covers: pkg/validator/envelope.ErrEntityEnvelope -->
+<!-- covers: pkg/validator/envelope.ErrImportKeyWhereNothingImports -->
 
-`$import:` replaces a field's whole content only where the field accepts it: a Recipe's or FeatureRecipe's `valuesMapping:`, `workload:` and each `artifacts.<name>:` entry, a Release's `parameters:`, a Component's or Feature's `schema:` and each of its pillars, and the `valueSchema:` and `infraSchema:` of each `usesSchema` socket. Every other map an entity writes directly under `spec` — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, an Aggregate's `parameters:` and `exportedComponents:` — and a Plugin's `runtime.configKV:` hold their entries as written. A `$import` key in one of them would be read as one more entry under that name: in `assertions:`, a rule whose body is the reference text, which therefore never fails; in `provides:`, a published key named `$import`; in `locals:`, a local of that name. So the document is refused as it is read, naming the field, whether `$import` is the map's only key or one beside others, and whether it is written in the map itself or brought in by a merge key `<<`.
+`$import:` replaces a field's whole content only where the field accepts it: a Recipe's or FeatureRecipe's `valuesMapping:`, `workload:` and each `artifacts.<name>:` entry, a Release's `parameters:`, a Component's or Feature's `schema:` and each of its pillars, and the `valueSchema:` and `infraSchema:` of each `usesSchema` socket. Every other map an entity writes directly under `spec` — `assertions:`, `provides:`, `locals:`, `outputLabels:`, `source:`, `featuresSchema:`, an Aggregate's `parameters:` and `exportedComponents:` — and a Plugin's `runtime.configKV:` hold their entries as written. A `$import` key in one of them would be read as one more entry under that name: in `assertions:`, a rule whose body is the reference text, which therefore never fails; in `provides:`, a published key named `$import`; in `locals:`, a local of that name. So the document is refused as it is read, naming the field, whether `$import` is the map's only key or one beside others. A merge key `<<` that brings `$import` into a map read with its merged keys, as `outputLabels:` is, counts the same.
 
-The kind's schema admits such a map, because these are open maps of names, so the refusal comes after the schema has accepted the document, from the same document envelope check, under `E0215`; [`aggrega validate`](../cli/aggrega-validate.md) on the entity labels it `shape` rather than `schema`. Writing a single entry as an import — `assertions: {guard: {$import: …}}` — is refused by the schema itself, under the same code, because an entry's value is text.
+The kind's schema admits such a map, because these are open maps of names, so the refusal comes after the schema has accepted the document, from the same document envelope check, under a code of its own, `E0383`; [`aggrega validate`](../cli/aggrega-validate.md) on the entity labels it `shape` rather than `schema`. Writing a single entry as an import — `assertions: {guard: {$import: …}}` — is a different refusal: the schema refuses it, under `E0215`, because an entry's value is text.
 
 Emitted message, naming the field and the line and column of the `$import` key:
-> document envelope validation failed (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named "$import" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it
+> a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place (`<Kind>`, at `<path>`); `<line>`:`<column>`: spec.`<field>`.$import: spec.`<field>` does not accept `$import:`, so this is read as an entry named "$import" and imports nothing. write the field's entries in the document itself, each under its own name; `$import:` replaces a field's whole content only where that field accepts it
 
 **How to fix:** write the entries in the document itself, each under its own name. No library holds assertions, provides or locals, so these maps are written where they are used. A rule that should hold whichever Recipe binds a Component belongs in that Component's own `assertions:`, which every binding is checked against.
 
@@ -6451,7 +6451,9 @@ An advisory raised when an entity is checked against the publishing conventions,
 Its message opens:
 > the Recipe publishes a provides key the Component it implements does not declare, so a consumer wiring that key is refused
 
-**How to fix:** declare the key on the Component, so the contract a consumer reads includes what the Recipe emits — or stop publishing it from the Recipe where nothing is meant to consume it. The opt-out is under "The discipline rules" in [aggrega-lint.md](../cli/aggrega-lint.md).
+A key spelled `$import` is the exception. `provides:` does not accept `$import:`, so validating or building the Recipe refuses it, as [A field that does not accept `$import:` is written as one](#a-field-that-does-not-accept-import-is-written-as-one) explains, and declaring it on the Component would fix nothing: the finding on that key says the build refuses it and tells you to write the provides keys in place.
+
+**How to fix:** declare the key on the Component, so the contract a consumer reads includes what the Recipe emits — or stop publishing it from the Recipe where nothing is meant to consume it. For a key spelled `$import`, write the provides keys in place, each under its own name. The opt-out is under "The discipline rules" in [aggrega-lint.md](../cli/aggrega-lint.md).
 
 ### A Component's metrics annotation and its provides key disagree
 
@@ -6856,7 +6858,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0212` | `workload attachment slot is not referenceable` | A Workload references a slot whose fill publishes no locator |
 | `E0213` | `workload featuresSchema cross-check failed` | A Workload attachment names a slot the entity does not declare, or a delivery the slot forbids |
 | `E0214` | `workload validation failed` | A Workload does not satisfy the Workload schema |
-| `E0215` | `document envelope validation failed` | YAML anchor aliased inside its own content; A field that does not accept `$import:` is written as one; Divergent Release (extends + aggregate pointer) |
+| `E0215` | `document envelope validation failed` | YAML anchor aliased inside its own content; Divergent Release (extends + aggregate pointer) |
 | `E0216` | `validator/jsonschema: x-aggrega extension evaluation failed` | An `x-aggrega-when:` or `x-aggrega-validate:` predicate cannot be evaluated |
 | `E0218` | `validator/jsonschema: schema resolution failed` | A declared schema cannot be resolved |
 | `E0220` | `extends chain exceeds maximum depth` | An `extends:` chain runs past the depth bound |
@@ -7003,6 +7005,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0380` | `oci: the registry answered with a server error` | A registry answered with a server error |
 | `E0381` | `oci: the transfer from the registry broke off` | A transfer from a registry broke off |
 | `E0382` | `no version of a component or feature type satisfies every constraint declared on the instance` | No version of a component or feature type satisfies every constraint on an instance |
+| `E0383` | ``a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place`` | A field that does not accept `$import:` is written as one |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)
