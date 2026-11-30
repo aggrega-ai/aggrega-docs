@@ -5782,6 +5782,8 @@ Emitted message. The condition leads, then the root and, for each input, the com
 
 Where no edge reaches a component of that name, the clause after the input reads `no module of that name is declared in this root`.
 
+Where the input belongs to something the build composed in beside a component, such as an attached Feature's module, it is named as `the contributor whose files sit in "<directory>"`, the directory its module sits in. A reference an input reads more than once is named once.
+
 **How to fix:** render both components in one directory, so the one root declares both modules, or deliver nothing that reads the other root's module: a literal the producer publishes, or a value the consumer's own root can resolve. See [terraform → A reference reaches only the modules of its own root configuration](../providers/terraform.md#a-reference-reaches-only-the-modules-of-its-own-root-configuration).
 
 ### A cross-boundary reference has no consuming stack to be written into
