@@ -21,7 +21,7 @@ This page documents the four layers, their pipeline placement, the error-shape c
 
 Required-field omissions and type mismatches surface in the same shape — `spec.capability: missing required property: capability`, `metadata.version: type: 1 has type "integer", want "string"`.
 
-The same check refuses one document the schema accepts, under a code of its own, `E0383`: a `$import` key written in a map whose field does not accept `$import:` — `assertions:`, `provides:` or `locals:`, say — which would otherwise be read as an entry named `$import`. [`aggrega validate`](../cli/aggrega-validate.md) labels that refusal `shape` rather than `schema`; [A field that does not accept `$import:` is written as one](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) names the fields.
+The same check refuses one document the schema accepts, under a code of its own, `E0383`: a `$import` key written in a map whose field does not accept `$import:` — `assertions:`, `provides:` or `locals:`, or the `values:`, `infra:` or `annotations:` block of one component, attachment or connection, say — which would otherwise be read as an entry named `$import`. [`aggrega validate`](../cli/aggrega-validate.md) labels that refusal `shape` rather than `schema`; [A field that does not accept `$import:` is written as one](../errors/fatal-halts.md#a-field-that-does-not-accept-import-is-written-as-one) names the fields.
 
 ### Layer 2 — Pillar schemas (`schema:` / `featuresSchema` / `usesSchema`)
 
