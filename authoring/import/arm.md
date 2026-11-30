@@ -256,7 +256,7 @@ mapped notes-site (Microsoft.Web/staticSites) to imported/compute/microsoft-web-
 made no choice for vnet-notes (Microsoft.Network/virtualNetworks)
 mapped notes-api (Microsoft.Web/sites) to core/compute/server as a reference, HIGH at 0.9
 made no choice for resourceId('Microsoft.Network/virtualNetworks/subnets', 'vnet-notes', 'snet-app') ()
-[… omitted: what the pull could not render yet, a stop of the App Service Recipe's assertion that the Release names the subnet, which the sections below explain]
+[… omitted: what the pull could not render yet, a stop of the App Service Recipe's assertion that the Release names the site's image, which the sections below explain]
   external inputs: dependency pins were written and are complete; 0 external input(s) pinned, and any this Release also needs are still unpinned
   external inputs: a build of this Release halts naming the unpinned URL; fixing what stopped the render and resolving again pins it
 Pull complete: <workspace>/release.lock (entities=8, source_artifacts=0, external_inputs=0)
@@ -282,16 +282,48 @@ External inputs were not fully discovered: dependency pins are complete, externa
   instance of the generic server, `core/compute/server`, each matched in the high
   tier and referenced. `notes-site` matches no Component, so it is a draft, with
   no match. The `made no choice` lines name what the draft decides nothing for:
-  the virtual network, and the subnet pointer the Release leaves empty.
+  the virtual network, and the subnet pointer the Release leaves for you.
 - **The pull** is the import fetching what the drafted Release depends on, as
   [`aggrega pull`](../../language-reference/cli/aggrega-pull.md) does, into
   `release.lock`. The Recipes the Manifest names for the namespace and the site
   write their resources themselves and source nothing, so `source_artifacts` is
   `0` and the pull reaches outside the catalog for nothing. The import then tries
   to render the Release to find the inputs the build would fetch, and the App
-  Service Recipe stops it: the draft names no subnet yet. The import still ends,
-  with the lockfile written, and says that the external inputs were not fully
-  discovered; the stop is the one validation reports next.
+  Service Recipe stops it: the draft names no image for the site yet. The import
+  still ends, with the lockfile written, and says that the external inputs were
+  not fully discovered; the stop is the one validation reports next.
+
+## Answer what the import owes
+
+One value no template can hold is owed: the subnet the site joins, as the
+literal `/subscriptions/…` identifier the App Service Recipe takes. The template
+names the subnet by a `resourceId` expression over a resource of its own, which
+is no identifier the Recipe can take, so the draft leaves the key empty for you.
+Where nothing can answer a question, the import writes the values it owes into
+`import-answers.yaml`, inside the folder it imports, each with its key and an
+empty answer, lists them, and exits with status 1. Importing the template without
+that file says, after the lines above:
+
+```text
+warn: release.yaml: spec.components.notes-api.infra.overrides.virtual_network_subnet_id is still empty: Left for the Release, since the source cannot supply it: infra.overrides.virtual_network_subnet_id, the pointer to the resource "resourceId('Microsoft.Network/virtualNetworks/subnets', 'vnet-notes', 'snet-app')", which the draft leaves to the operator and the source names as "[resourceId('Microsoft.Network/virtualNetworks/subnets', 'vnet-notes', 'snet-app')]"; the catalog Recipe takes the resource's literal identifier: write it
+1 value the drafts leave empty is still owed, listed in the answers file <workspace>/notes/import-answers.yaml: write it beside its key there, then run the import again
+```
+
+The example keeps the file with the subnet answered, an identifier that is a
+placeholder for the subnet of your own network the site joins:
+
+<!-- quotes: source/notes/import-answers.yaml -->
+```yaml
+release.yaml:
+[… omitted: the comment the draft writes above the subnet, naming the resource and the expression the template writes]
+  spec.components.notes-api.infra.overrides.virtual_network_subnet_id: "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/notes-network/providers/Microsoft.Network/virtualNetworks/vnet-notes/subnets/snet-app"
+```
+
+The import reads the file, writes the answer into the Release, and goes on to
+pull; the run quoted above is that run. A later import and `--sync` read the same
+file, so the answer is given once.
+[The import answers file](../../language-reference/import-answers.md) describes
+it in full.
 
 ## What it writes
 
@@ -372,7 +404,7 @@ spec:
           # From the template parameter location, the value the parameters file supplies.
           location: "northeurope"
           # Left for the Release, since the source cannot supply it: infra.overrides.virtual_network_subnet_id, the pointer to the resource "resourceId('Microsoft.Network/virtualNetworks/subnets', 'vnet-notes', 'snet-app')", which the draft leaves to the operator and the source names as "[resourceId('Microsoft.Network/virtualNetworks/subnets', 'vnet-notes', 'snet-app')]"; the catalog Recipe takes the resource's literal identifier: write it
-          virtual_network_subnet_id: ""
+          virtual_network_subnet_id: "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/notes-network/providers/Microsoft.Network/virtualNetworks/vnet-notes/subnets/snet-app"
 ```
 
 The environment, `development`, is a default the import writes because no
@@ -382,13 +414,15 @@ app's and the site's entries as the value the parameters file supplies,
 the template writes. The namespace's entry is empty, and the comment above it
 lists the module parameters the draft does not translate.
 
-One key is empty, and its comment says why: `virtual_network_subnet_id` is a
-pointer to a resource, which the standard library's Recipes for Azure Resource
-Manager take as the literal `/subscriptions/…` identifier of the resource. The
-template writes the site's subnet as a `resourceId` expression naming a resource
-of the template itself, and an expression is not an identifier the Recipe can
-take, so the draft leaves the key empty and names the expression in a comment. A
-drafted resource, by contrast, keeps every expression of the template whole.
+One key holds the answer from the answers file, and its comment says why the
+draft could not write it: `virtual_network_subnet_id` is a pointer to a resource,
+which the standard library's Recipes for Azure Resource Manager take as the
+literal `/subscriptions/…` identifier of the resource. The template writes the
+site's subnet as a `resourceId` expression naming a resource of the template
+itself, and an expression is not an identifier the Recipe can take, so the draft
+leaves the key for you, names the expression in a comment, and asks for it in the
+answers file. A drafted resource, by contrast, keeps every expression of the
+template whole.
 
 The container image is not in the entry. The template writes it inside
 `linuxFxVersion`, a property the draft places nowhere, and the comment above the
@@ -471,22 +505,21 @@ spec:
 aggrega validate --release release.yaml
 ```
 
-The validation stops. The draft names no subnet for the site, and the App Service
-Recipe joins a site to a subnet of your own network only by its identifier:
+The validation stops. The draft names no image for the site, and the generic
+server's Recipe for App Service holds no image of its own:
 
 ```text
   [CATALOG_ERROR E0033]
     Recipe/FeatureRecipe assertions
-[… omitted: the line beginning "caused by: Recipe "server-app-service" instance "notes-api" assertion "placement_supplied"", which ends with the Recipe's message: … infra.overrides.virtual_network_subnet_id is "", and this Recipe takes the subnet the app joins by virtual network integration as the subnet's resource ID: set it to /subscriptions/<subscription>/resourceGroups/<group>/providers/Microsoft.Network/virtualNetworks/<network>/subnets/<subnet>, a subnet delegated to Microsoft.Web/serverFarms, or remove it]
+[… omitted: the line beginning "caused by: Recipe "server-app-service" instance "notes-api" assertion "image_and_ports"", which ends with the Recipe's message: … the component "notes-api" has no image to run: the Release sets no infra.image, and this Recipe holds no default image, as a Recipe running the Release's own code holds none; set infra.image in the Release to the container image it runs]
 release dependency validation failed: 1 diagnostic(s)
 ```
 
 A refusal names what to change and where, in the document you change. Here it is
-the `notes-api` entry of `release.yaml`, and after the subnet the build names a
-second value: the container image. The template writes it in `linuxFxVersion`,
-which the draft does not place, and the generic server's Recipe for App Service
-holds no image of its own, so the build stops with a message saying the Release
-sets no `infra.image`. The image is yours to supply in the Release.
+the `notes-api` entry of `release.yaml`: the template writes the image in
+`linuxFxVersion`, which the draft does not place, so the image is yours to supply
+in the Release, as `infra.image`. The subnet the validation would otherwise stop
+at is in the entry already, from the answers file.
 
 The namespace's comment lists `skuName`, `skuCapacity` and `location`, which the
 module takes from the template and the draft does not place either. Without
@@ -837,9 +870,10 @@ says where it stopped. For a template it leaves these:
   `vnet-notes` and its subnet exist in the template for the site. The draft
   creates no network: a Component of the catalog takes the network it runs in by
   its resource ID, under `infra.overrides`, and the network is yours. The `warn`
-  line names each such resource, and the pointers that referred to it are the
-  empty keys of the Release. Where the Release deploys, the network and the subnet
-  exist already, or you deploy them with the template you imported.
+  line names each such resource, and the pointers that referred to it are the keys
+  of the Release the import asks for in the answers file. Where the Release
+  deploys, the network and the subnet exist already, or you deploy them with the
+  template you imported.
 - **Values the draft does not place.** Each Release entry's comment lists the
   module parameters and the resource properties the draft does not place, among
   them here the namespace's tier, throughput units, region and name, and the

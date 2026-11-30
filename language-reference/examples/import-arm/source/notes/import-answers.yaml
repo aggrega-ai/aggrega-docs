@@ -1,0 +1,11 @@
+# Values the import could not draft from the source, keyed by the drafted file and the key path inside
+# it. Write each one beside its key; an import of the same source, and a sync, read them from here and
+# ask nothing. A secret is never written here: its key asks where the secret comes from — a variable
+# name, ${NAME}, or the name of a Kubernetes Secret.
+release.yaml:
+  # Left for the Release, since the source cannot supply it: infra.overrides.virtual_network_subnet_id,
+  # the pointer to the resource "resourceId('Microsoft.Network/virtualNetworks/subnets', 'vnet-notes',
+  # 'snet-app')", which the draft leaves to the operator and the source names as
+  # "[resourceId('Microsoft.Network/virtualNetworks/subnets', 'vnet-notes', 'snet-app')]"; the catalog
+  # Recipe takes the resource's literal identifier: write it
+  spec.components.notes-api.infra.overrides.virtual_network_subnet_id: "/subscriptions/00000000-0000-0000-0000-000000000000/resourceGroups/notes-network/providers/Microsoft.Network/virtualNetworks/vnet-notes/subnets/snet-app"

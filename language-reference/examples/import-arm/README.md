@@ -26,8 +26,8 @@ writes. This folder holds each stage of that walkthrough:
 
 | folder or file | what it holds |
 |---|---|
-| `source/` | the `.aggrega-config.yaml` that makes the folder a workspace, and `notes/`, the template `main.json` and the parameters file `main.parameters.json` beside it |
-| `draft/` | the files `aggrega import notes` wrote, unchanged, `release.lock` left out, and what it printed: `stdout.txt` on standard output, `import.txt` on standard error. Its Release stops at validation, as the walkthrough shows |
+| `source/` | the `.aggrega-config.yaml` that makes the folder a workspace, and `notes/`: the template `main.json`, the parameters file `main.parameters.json` beside it, and `import-answers.yaml`, which answers the one value the import owes, the subnet the site joins |
+| `draft/` | the files `aggrega import notes` wrote, unchanged, `release.lock` left out, and what it printed: `stdout.txt` on standard output, `import.txt` on standard error. Its Release holds the answered subnet and stops at validation naming the site's image, as the walkthrough shows |
 | `reviewed/` | the draft with the Release's values the draft leaves for you written: the site's subnet and image, and the namespace's tier, throughput units and region. A workspace that validates and builds |
 
 In a checkout of the documentation repository, `check.sh` runs the import
@@ -68,10 +68,10 @@ cd source
 aggrega import notes
 ```
 
-The draft's Release stops at validation, naming the subnet the site joins, and a
-build of it stops there too. `reviewed/` holds the Release with that subnet, the
-site's image and the namespace's tier, throughput units and region written, which
-builds:
+The import reads the subnet the site joins from `notes/import-answers.yaml`. The
+draft's Release stops at validation, naming the site's image, and a build of it
+stops there too. `reviewed/` holds the Release with that image, the subnet and the
+namespace's tier, throughput units and region written, which builds:
 
 ```sh
 cd ../reviewed
