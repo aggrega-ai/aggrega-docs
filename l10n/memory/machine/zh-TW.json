@@ -28762,6 +28762,13 @@
     "status": "machine",
     "text": "`aggrega build` 與 `aggrega pull` 在終端機上每個步驟只顯示一次，並以單數計為「1 file」。"
   },
+  "2bb6dd0c6725608d": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "srcHash": "2bb6dd0c6725608d",
+    "status": "machine",
+    "text": "A Terraform module input reads a module another root configuration declares（Terraform 模組輸入讀取了另一個根設定宣告的模組）"
+  },
   "2bba27e94324c41d": {
     "at": "2026-11-26T04:46:40.192Z",
     "job": "session-0022-20261126044640",
@@ -38857,6 +38864,13 @@
     "status": "machine",
     "text": "來自名稱訊號的分數貢獻。"
   },
+  "3ba7da0e157a8f91": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "srcHash": "3ba7da0e157a8f91",
+    "status": "machine",
+    "text": "每個邊界的 `directory:` 都是一個獨立的根設定，Terraform 只會針對自己的設定所宣告的 module 區塊來解析 `module.<name>`。生產端的 Recipe 以 `${module.<name>.<output>}` 的形式發布其輸出，此形式僅在宣告了生產端模組的根設定內有效。當透過 `uses` 使用該生產端的元件被渲染到另一個目錄時，它的某個模組輸入會把這個參照帶進一個沒有同名模組的根設定，OpenTofu 與 Terraform 在驗證時會拒絕它。建置會更早中止：當該元件的某條 `uses` 邊連到另一個根設定中渲染的同名元件時，建置就會中止，並列出每一個這樣的輸入，而不只是第一個。對同一個根設定所宣告模組的參照、字面值、讀取變數、資料來源或資源的插值，以及對沒有任何 `uses` 邊將其置於另一個根設定中的模組的參照，都不會使建置中止；最後一種留給 Terraform 處理，因為根設定自己的檔案，例如 Recipe 的 `boundary.artifacts`，可以宣告建置不會讀取的 module 區塊。同一個輸入多次讀取的參照只會被列出一次。"
+  },
   "3ba907eb2c81a2f6": {
     "at": "2026-11-19T09:43:54.120Z",
     "job": "session-0092-20261119094354",
@@ -41954,6 +41968,13 @@
     "srcHash": "40276cfdbbe73451",
     "status": "machine",
     "text": "在 Compose 路徑上，認證是注入值的機密（`aggregate-auth.yaml`）：它的值透過元件的環境管道傳遞，並成為 `GF_SECURITY_ADMIN_PASSWORD` 服務環境變數。"
+  },
+  "402800e64707fd66": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "srcHash": "402800e64707fd66",
+    "status": "machine",
+    "text": "發出的訊息。先列出條件，接著是根設定，以及針對每個輸入的元件、參照與它所循的 `uses` 邊；輸入所含的其他內容一概不引用："
   },
   "40298b866dc0521a": {
     "at": "2026-11-19T11:38:44.163Z",
@@ -63238,6 +63259,13 @@
     "srcHash": "6084c93827e81059",
     "status": "machine",
     "text": "ADK 從根代理程式提供應用程式服務，所以草稿為每個代理程式樹保存一個實例，以其根代理程式命名。代理程式的 `instruction` 不會被帶入：應用程式從映像檔所保存的自身設定中讀取它。"
+  },
+  "60854ea60048daec": {
+    "at": "2026-11-30T21:45:40.156Z",
+    "job": "session-0002-20261130214540",
+    "srcHash": "60854ea60048daec",
+    "status": "machine",
+    "text": "**修正方式：** 將兩個元件渲染到同一個目錄，或不要傳遞任何會讀取另一個根的模組的內容：生產端發布的字面值，或使用端自己的根可以解析的值。參閱 [A Terraform module input reads a module another root configuration declares（Terraform 模組輸入讀取了另一個根設定所宣告的模組）](../errors/fatal-halts.md#a-terraform-module-input-reads-a-module-another-root-configuration-declares)。"
   },
   "60871828805e4c8a": {
     "at": "2026-11-18T16:18:33.706Z",
@@ -112819,6 +112847,13 @@
     "status": "machine",
     "text": "`aggregate.yaml` — AI 閘道控制器，唯一的元件；每個 Release 都相同。"
   },
+  "ac266e4c2248a9c4": {
+    "at": "2026-11-30T21:45:40.156Z",
+    "job": "session-0002-20261130214540",
+    "srcHash": "ac266e4c2248a9c4",
+    "status": "machine",
+    "text": "參照只會到達其自身根設定中的模組"
+  },
   "ac29987289b3d073": {
     "at": "2026-11-18T13:54:14.793Z",
     "job": "session-0017-20261118135414",
@@ -140416,6 +140451,13 @@
     "status": "machine",
     "text": "**使用端讀取什麼。** 儲存體發布 `bucket`、`endpoint`（Kubernetes 上為 `http://store-default:8333`，Compose 上為 `http://store:8333`）、`host`、`port` `8333`、`protocol` `s3` 與 `region` `us-east-1`，也就是 S3 用戶端在伺服器未回報區域時所讀取的區域。連接到它的使用端，會把自己的 S3 用戶端指向該端點，並在自己的連線上出示金鑰組。"
   },
+  "d43f2e0d44549134": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "srcHash": "d43f2e0d44549134",
+    "status": "machine",
+    "text": "**修正方式：**把兩個元件渲染到同一個目錄，讓同一個根設定宣告這兩個模組，或是不要傳遞任何讀取另一個根設定之模組的內容：生產端發布的字面值，或使用端自身的根設定能夠解析的值。請參閱 [terraform → 參照只能到達其自身根設定中的模組](../providers/terraform.md#a-reference-reaches-only-the-modules-of-its-own-root-configuration)。"
+  },
   "d4411f5b75397c1c": {
     "at": "2026-11-19T07:28:26.849Z",
     "job": "session-0078-20261119072826",
@@ -142872,6 +142914,13 @@
     "srcHash": "d839fedbc6b21e39",
     "status": "machine",
     "text": "[wasm-cli](plugins/wasm-cli.md)"
+  },
+  "d83ab736423d6c6c": {
+    "at": "2026-11-30T21:45:40.156Z",
+    "job": "session-0002-20261130214540",
+    "srcHash": "d83ab736423d6c6c",
+    "status": "machine",
+    "text": "每個邊界的 `directory:` 都是各自獨立的根設定，而根設定只讀取它自己宣告的模組，不讀取其他模組。生產端的 Recipe 發布的 `${module.<name>.<output>}` 參照指向生產端的模組區塊，因此只會在宣告該區塊的根中解析。渲染到另一個目錄的使用端會收到相同的文字，而它被寫入的根中沒有該名稱的模組。"
   },
   "d83bc62617fde450": {
     "at": "2026-11-19T11:47:01.109Z",
@@ -161340,6 +161389,17 @@
     "status": "machine",
     "text": "當工作區目錄沒有持有該平台名稱的 Component 時，草稿仍會指名該平台，並且不把任何部件連接到它：每個原本會成為部件的節點都留在流程中並被回報，而匯入會警告目錄沒有持有這樣的 Component。"
   },
+  "f310558ac8991da7": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "revision": {
+      "from": "b8aa42e2d2298899",
+      "reviewed": false
+    },
+    "srcHash": "f310558ac8991da7",
+    "status": "machine",
+    "text": "A health probe cannot be turned into a compose healthcheck（健康探測無法轉換為 compose healthcheck）; A configmap volume has no file behind it（configmap 磁碟區背後沒有檔案）; What an omits entry left out is still named by the compose file（omits 項目所省略的內容仍被 compose 檔案指名）; What an omits entry left out is still named by a CloudFormation template（omits 項目所省略的內容仍被 CloudFormation 範本指名）; A valuesMapping key names no parameter of a sourced CloudFormation template（valuesMapping 的鍵未指名來源式 CloudFormation 範本的任何參數）; Another component references a CloudFormation parameter a sourced template's binding filled（另一個元件參照了來源式範本的繫結所填入的 CloudFormation 參數）; Two components order one pair of transforms oppositely（兩個元件以相反順序排列同一對轉換）; An ARM reference names nothing in its template level（ARM 參照在其範本層級中指不到任何東西）; A sourced ARM template's required parameter is left unbound（來源式 ARM 範本的必要參數未繫結）; A Terraform module input reads a module another root configuration declares（Terraform 模組輸入讀取了另一個根設定宣告的模組）; A cross-boundary reference has no consuming stack to be written into（跨邊界參照沒有可寫入的使用端堆疊）; A synthesized StatefulSet has no single service to govern it（合成式 StatefulSet 沒有單一的管理服務）"
+  },
   "f3108b93053206e9": {
     "at": "2026-11-19T09:43:54.120Z",
     "job": "session-0092-20261119094354",
@@ -166280,6 +166340,13 @@
     "status": "machine",
     "text": "在原則把關建置之前先測試原則"
   },
+  "fa135482b06c6f0e": {
+    "at": "2026-11-30T21:45:40.156Z",
+    "job": "session-0002-20261130214540",
+    "srcHash": "fa135482b06c6f0e",
+    "status": "machine",
+    "text": "當 `uses` 邊指向這類元件時，建置會中止：使用端的某個模組輸入針對該邊所指向的元件讀取 `module.<name>`，而該元件渲染在另一個根中。中止訊息會指出使用端、攜帶該參照的模組輸入、以 `module.<name>.<output>` 表示的參照、該根，以及 `uses` 邊。除此之外，它不引用該輸入所含的任何其他內容，因為其中可能帶有其他值。對同一個根所宣告模組的參照可以正常建置，不含 `module.` 參照的值也可以，例如生產端以字面值發布、並傳遞給另一個目錄中使用端的端點。其他任何參照都留給 Terraform，由它在驗證該根時判斷：根自己的檔案，例如 Recipe 的 `boundary.artifacts`，可以宣告建置不會讀取的模組區塊。"
+  },
   "fa1718661f404f49": {
     "at": "2026-11-19T09:43:54.120Z",
     "job": "session-0092-20261119094354",
@@ -168835,6 +168902,13 @@
     "srcHash": "fdc060a3a1ce9fc8",
     "status": "machine",
     "text": "CronJob 需要排程，而 `0 0 30 2 *` 指的是 2 月 30 日，這是任何一年都沒有的日期：暫停時，CronJob 不會啟動任何執行，恢復之後，它仍然沒有可以啟動一次執行的時間。沒有附加項目時，沒有排程的任務會是 Job，部署後就立即執行。"
+  },
+  "fdc2a88fadb3c3ad": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "srcHash": "fdc2a88fadb3c3ad",
+    "status": "machine",
+    "text": "a plugin could not resolve something it requires to exactly one value（外掛程式無法將其所需的某項內容解析為唯一的值） > terraform-provider: the root configuration at `\"<root>\"` reads a module it does not declare: component `\"<component>\"` reads `module.<name>.<output>` through module input `\"<input>\"`; the edge `<component> -> <target>` points at a component rendered in another root configuration; Terraform refuses a reference to a module its configuration does not declare, and one root configuration reads none of another's outputs: render both components in one directory, or deliver nothing that reads the other root's module（terraform-provider：根設定讀取了一個它未宣告的模組：元件透過模組輸入讀取某個模組輸出；從該元件到其目標的邊指向在另一個根設定中渲染的元件；Terraform 會拒絕對其設定未宣告之模組的參照，而且一個根設定不會讀取另一個根設定的任何輸出：把兩個元件渲染到同一個目錄，或是不要傳遞任何讀取另一個根設定之模組的內容）"
   },
   "fdc432b04c2ddaa8": {
     "at": "2026-11-19T03:23:28.993Z",

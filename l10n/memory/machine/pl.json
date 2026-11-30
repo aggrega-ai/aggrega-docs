@@ -34485,6 +34485,13 @@
     "status": "machine",
     "text": "![Folder source wygenerowanego przykładu otwarty w Visual Studio Code, pokazujący jego konfigurację MCP z trzema serwerami: github, fetch i docs-search.](../../images/editor/import/mcp/scaffold.png)"
   },
+  "2bb6dd0c6725608d": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "srcHash": "2bb6dd0c6725608d",
+    "status": "machine",
+    "text": "A Terraform module input reads a module another root configuration declares (Wejście modułu Terraform odczytuje moduł deklarowany przez inną konfigurację główną)"
+  },
   "2bb8938497faf7fa": {
     "at": "2026-10-22T13:26:34.362950+00:00",
     "job": "msgbatch_01Q5gtSmr46XeuJqbi2oFY3W",
@@ -46640,6 +46647,13 @@
     "status": "machine",
     "text": "Wkład do wyniku z sygnału nazwy."
   },
+  "3ba7da0e157a8f91": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "srcHash": "3ba7da0e157a8f91",
+    "status": "machine",
+    "text": "`directory:` każdej granicy jest osobną konfiguracją główną, a Terraform rozwiązuje `module.<name>` wyłącznie względem bloków module, które deklaruje jego własna konfiguracja. Recipe producenta publikuje swoje wyjścia jako `${module.<name>.<output>}`, co jest poprawne wewnątrz konfiguracji głównej, która deklaruje moduł producenta. Gdy komponent, który `uses` producenta, jest renderowany do innego katalogu, jedno z jego wejść modułu przenosi to odwołanie do konfiguracji głównej bez modułu o takiej nazwie, a OpenTofu i Terraform odrzucają je podczas walidacji. Budowanie zatrzymuje się wcześniej, w miejscu, w którym krawędź `uses` komponentu sięga komponentu o tej nazwie renderowanego w innej konfiguracji głównej, i wymienia każde takie wejście, nie tylko pierwsze. Nie zatrzymuje go odwołanie do modułu, który deklaruje ta sama konfiguracja główna, literał, interpolacja odczytująca zmienną, źródło danych lub zasób, ani odwołanie do modułu, którego żadna krawędź `uses` nie umieszcza w innej konfiguracji głównej; to ostatnie jest pozostawione narzędziu Terraform, ponieważ własne pliki konfiguracji głównej, takie jak `boundary.artifacts` encji Recipe, mogą deklarować bloki module, których budowanie nie odczytuje. Odwołanie, które wejście odczytuje więcej niż raz, jest wymieniane tylko raz."
+  },
   "3ba907eb2c81a2f6": {
     "at": "2026-11-17T14:58:15.697Z",
     "job": "session-0020-20261117145815",
@@ -50251,6 +50265,13 @@
     "srcHash": "40276cfdbbe73451",
     "status": "machine",
     "text": "W ścieżce Compose poświadczenie jest sekretem typu inject-value\n(`aggregate-auth.yaml`): jego wartość jest dostarczana kanałem środowiskowym komponentu\ni staje się zmienną środowiskową usługi `GF_SECURITY_ADMIN_PASSWORD`."
+  },
+  "402800e64707fd66": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "srcHash": "402800e64707fd66",
+    "status": "machine",
+    "text": "Wyemitowany komunikat. Najpierw stoi warunek, potem konfiguracja główna i, dla każdego wejścia, komponent, odwołanie i krawędź `uses`, po której biegnie odwołanie; nic poza tym, co wejście zawiera, nie jest cytowane:"
   },
   "40298b866dc0521a": {
     "at": "2026-10-23T00:02:43.446982+00:00",
@@ -75507,6 +75528,13 @@
     "srcHash": "6084c93827e81059",
     "status": "machine",
     "text": "ADK udostępnia aplikację od jej agenta głównego, więc szkic zawiera jedną instancję na drzewo agentów, nazwaną od jego agenta głównego. `instruction` agenta nie jest przenoszona: aplikacja odczytuje ją z własnej konfiguracji, którą zawiera obraz."
+  },
+  "60854ea60048daec": {
+    "at": "2026-11-30T21:45:40.156Z",
+    "job": "session-0002-20261130214540",
+    "srcHash": "60854ea60048daec",
+    "status": "machine",
+    "text": "**Jak naprawić:** należy renderować oba komponenty w jednym katalogu albo nie dostarczać niczego, co odczytuje moduł innej konfiguracji głównej: literału publikowanego przez producenta lub wartości, którą może rozwiązać konfiguracja główna samego konsumenta. Zobacz [A Terraform module input reads a module another root configuration declares (Wejście modułu Terraform odczytuje moduł, który deklaruje inna konfiguracja główna)](../errors/fatal-halts.md#a-terraform-module-input-reads-a-module-another-root-configuration-declares)."
   },
   "60871828805e4c8a": {
     "at": "2026-10-22T09:26:23.460774+00:00",
@@ -134851,6 +134879,13 @@
     "status": "machine",
     "text": "`aggregate.yaml` — kontroler bramy AI, jedyny komponent; taki sam dla\n  każdej encji Release."
   },
+  "ac266e4c2248a9c4": {
+    "at": "2026-11-30T21:45:40.156Z",
+    "job": "session-0002-20261130214540",
+    "srcHash": "ac266e4c2248a9c4",
+    "status": "machine",
+    "text": "Odwołanie sięga tylko modułów własnej konfiguracji głównej"
+  },
   "ac29987289b3d073": {
     "at": "2026-11-14T23:40:44.716Z",
     "job": "session-0014-20261114234044",
@@ -167531,6 +167566,13 @@
     "status": "machine",
     "text": "**Co odczytuje konsument.** Magazyn publikuje `bucket`, `endpoint` (`http://store-default:8333` na Kubernetes, `http://store:8333` w Compose), `host`, `port` `8333`, `protocol` `s3` i `region` `us-east-1` — region, który klienci S3 odczytują z serwera niezgłaszającego żadnego. Konsument z nim połączony kieruje swojego klienta S3 na ten punkt końcowy i przedstawia parę kluczy na własnym połączeniu."
   },
+  "d43f2e0d44549134": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "srcHash": "d43f2e0d44549134",
+    "status": "machine",
+    "text": "**Jak naprawić:** należy wyrenderować oba komponenty w jednym katalogu, tak aby jedna konfiguracja główna deklarowała oba moduły, albo nie dostarczać niczego, co odczytuje moduł drugiej konfiguracji głównej: literału publikowanego przez producenta lub wartości, którą może rozwiązać własna konfiguracja główna konsumenta. Zobacz [terraform → Odwołanie sięga tylko modułów własnej konfiguracji głównej](../providers/terraform.md#a-reference-reaches-only-the-modules-of-its-own-root-configuration)."
+  },
   "d4411f5b75397c1c": {
     "at": "2026-10-22T23:16:15.323655+00:00",
     "job": "msgbatch_01WVATwUq8stCTbJGJnupwwy",
@@ -170409,6 +170451,13 @@
     "srcHash": "d839fedbc6b21e39",
     "status": "machine",
     "text": "[wasm-cli](plugins/wasm-cli.md)"
+  },
+  "d83ab736423d6c6c": {
+    "at": "2026-11-30T21:45:40.156Z",
+    "job": "session-0002-20261130214540",
+    "srcHash": "d83ab736423d6c6c",
+    "status": "machine",
+    "text": "`directory:` każdej granicy jest jej własną konfiguracją główną, a konfiguracja główna odczytuje moduły, które sama deklaruje, i żadnych innych. Odwołanie `${module.<name>.<output>}`, które publikuje Recipe producenta, wskazuje blok modułu producenta, więc rozwiązuje się tylko w konfiguracji głównej, która ten blok deklaruje. Konsument renderowany do innego katalogu otrzymuje ten sam tekst, a konfiguracja główna, do której jest zapisywany, nie ma modułu o takiej nazwie."
   },
   "d83bc62617fde450": {
     "at": "2026-10-23T00:02:43.446982+00:00",
@@ -192256,6 +192305,17 @@
     "status": "machine",
     "text": "Jeśli katalog przestrzeni roboczej nie zawiera encji Component o nazwie platformy, szkic mimo to wskazuje platformę,\nale nie łączy z nią żadnej części: każdy węzeł, który byłby częścią, pozostaje w przepływie\ni zostaje zgłoszony, a import ostrzega, że katalog nie zawiera takiej encji Component."
   },
+  "f310558ac8991da7": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "revision": {
+      "from": "b8aa42e2d2298899",
+      "reviewed": false
+    },
+    "srcHash": "f310558ac8991da7",
+    "status": "machine",
+    "text": "A health probe cannot be turned into a compose healthcheck (Sondy kondycji nie można przekształcić w healthcheck compose); A configmap volume has no file behind it (Za woluminem configmap nie stoi żaden plik); What an omits entry left out is still named by the compose file (To, co pominął wpis omits, jest nadal wskazywane przez plik compose); What an omits entry left out is still named by a CloudFormation template (To, co pominął wpis omits, jest nadal wskazywane przez szablon CloudFormation); A valuesMapping key names no parameter of a sourced CloudFormation template (Klucz valuesMapping nie wskazuje żadnego parametru pozyskanego szablonu CloudFormation); Another component references a CloudFormation parameter a sourced template's binding filled (Inny komponent odwołuje się do parametru CloudFormation wypełnionego przez powiązanie pozyskanego szablonu); Two components order one pair of transforms oppositely (Dwa komponenty porządkują jedną parę transformacji w przeciwnej kolejności); An ARM reference names nothing in its template level (Odwołanie ARM nie wskazuje niczego na poziomie swojego szablonu); A sourced ARM template's required parameter is left unbound (Wymagany parametr źródłowego szablonu ARM pozostaje niepowiązany); A Terraform module input reads a module another root configuration declares (Wejście modułu Terraform odczytuje moduł deklarowany przez inną konfigurację główną); A cross-boundary reference has no consuming stack to be written into (Odwołanie między granicami nie ma stosu konsumującego, do którego można je zapisać); A synthesized StatefulSet has no single service to govern it (Zsyntetyzowany StatefulSet nie ma jednej usługi, która by nim zarządzała)"
+  },
   "f3108b93053206e9": {
     "at": "2026-10-22T23:44:16.479857+00:00",
     "job": "msgbatch_01EAGuW4hKxXTyUyLvxe4k5v",
@@ -198020,6 +198080,13 @@
     "status": "machine",
     "text": "Testowanie polityki, zanim zacznie blokować kompilację"
   },
+  "fa135482b06c6f0e": {
+    "at": "2026-11-30T21:45:40.156Z",
+    "job": "session-0002-20261130214540",
+    "srcHash": "fa135482b06c6f0e",
+    "status": "machine",
+    "text": "Build zatrzymuje się tam, gdzie krawędź `uses` sięga do takiego komponentu: wejście modułu konsumenta odczytuje `module.<name>` dla komponentu, na który wskazuje krawędź, a ten komponent jest renderowany w innej konfiguracji głównej. Zatrzymanie wskazuje konsumenta, wejście modułu niosące odwołanie, odwołanie w postaci `module.<name>.<output>`, konfigurację główną oraz krawędź `uses`. Nie cytuje niczego więcej z zawartości wejścia, które może nieść inne wartości. Odwołanie do modułu deklarowanego w tej samej konfiguracji głównej buduje się poprawnie, podobnie jak wartość niezawierająca odwołania `module.`, na przykład punkt końcowy, który producent publikuje jako literał i który jest dostarczany konsumentowi w innym katalogu. Każde inne odwołanie jest pozostawione narzędziu Terraform, które ocenia je podczas walidacji konfiguracji głównej: własne pliki konfiguracji głównej, takie jak `boundary.artifacts` w Recipe, mogą deklarować bloki modułów, których build nie odczytuje."
+  },
   "fa1718661f404f49": {
     "at": "2026-11-01T00:38:27.292Z",
     "job": "session-0005-20261101003827",
@@ -200954,6 +201021,13 @@
     "srcHash": "fdc060a3a1ce9fc8",
     "status": "machine",
     "text": "CronJob wymaga harmonogramu, a `0 0 30 2 *` wskazuje 30 lutego, datę, której nie ma żaden rok: wstrzymany CronJob nie uruchamia przebiegu, a wznowiony nadal nie ma chwili, w której mógłby go uruchomić. Bez dołączenia zadanie bez harmonogramu byłoby obiektem Job, który działa natychmiast po wdrożeniu."
+  },
+  "fdc2a88fadb3c3ad": {
+    "at": "2026-11-30T21:40:40.995Z",
+    "job": "session-0001-20261130214040",
+    "srcHash": "fdc2a88fadb3c3ad",
+    "status": "machine",
+    "text": "a plugin could not resolve something it requires to exactly one value (wtyczka nie mogła rozstrzygnąć do dokładnie jednej wartości czegoś, czego wymaga) > terraform-provider: the root configuration at `\"<root>\"` reads a module it does not declare: component `\"<component>\"` reads `module.<name>.<output>` through module input `\"<input>\"`; the edge `<component> -> <target>` points at a component rendered in another root configuration; Terraform refuses a reference to a module its configuration does not declare, and one root configuration reads none of another's outputs: render both components in one directory, or deliver nothing that reads the other root's module (terraform-provider: konfiguracja główna odczytuje moduł, którego nie deklaruje: komponent odczytuje wyjście modułu przez wejście modułu; krawędź od komponentu do jego celu wskazuje komponent renderowany w innej konfiguracji głównej; Terraform odrzuca odwołanie do modułu, którego jego konfiguracja nie deklaruje, a jedna konfiguracja główna nie odczytuje żadnego wyjścia innej: należy wyrenderować oba komponenty w jednym katalogu albo nie dostarczać niczego, co odczytuje moduł drugiej konfiguracji głównej)"
   },
   "fdc432b04c2ddaa8": {
     "at": "2026-10-22T22:51:15.481474+00:00",
