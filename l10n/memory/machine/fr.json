@@ -3950,6 +3950,17 @@
     "status": "machine",
     "text": "Les requêtes d’un agent passent par la passerelle à laquelle son socket `model` est relié, de sorte que chaque contrôle attaché à la passerelle se place entre l’agent et le modèle. Les trois dessinés ici sont les Features `core/period-budget`, `core/semantic-caching` et `core/prompt-injection-shield`, montrées côte à côte pour l’endroit où elles se placent et non comme la configuration d’une seule passerelle : les entrées ci-dessous indiquent quelle passerelle réalise chaque contrôle et ce qui arrête la compilation."
   },
+  "054d8bf29d246d0d": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "4762c75a5d9bb280",
+      "reviewed": false
+    },
+    "srcHash": "054d8bf29d246d0d",
+    "status": "machine",
+    "text": "En mode hors ligne — la clé de premier niveau `offline` dans un fichier de configuration, `AGGREGA_OFFLINE` dans l’environnement, ou [`--offline`](global-flags.md#--offline) sur la ligne de commande — `aggrega pull` refuse l’accès au réseau. Le refus se produit avant toute tentative de connexion plutôt que sous la forme d’un délai expiré au milieu d’une récupération, donc un pull hors ligne n’atteint aucun registry et aucune source distante : une `source:` distante que le lockfile épingle et que le cache détient est lue depuis le cache. Lorsqu’un fichier committé ou une variable exportée a activé le mode et que vous voulez le contourner pour une commande, `--offline=false` autorise le réseau pour cette seule exécution."
+  },
   "0555e04828849831": {
     "at": "2026-11-03T22:29:52.482Z",
     "job": "session-0167-20261103222952",
@@ -12765,6 +12776,17 @@
     "srcHash": "118b6529e3122b7f",
     "status": "machine",
     "text": "Les brouillons diffèrent là où la cible diffère. Le Manifest mappe la plateforme vers `helm/n8n`, le modèle vers `helm/openai` et la clé vers `helm/k8s-existing-secret`, qui la lit depuis un Secret déjà présent dans le namespace. La Release attache la clé en tant que `core/referenced-secret`, en nommant ce Secret, `openai-api-key`, d’après le fichier de réponses."
+  },
+  "118c3702656a89d8": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "fbac4eed8edc1e42",
+      "reviewed": false
+    },
+    "srcHash": "118c3702656a89d8",
+    "status": "machine",
+    "text": "**Hors ligne.** En mode hors ligne, `aggrega build` n’utilise que ce que la machine détient déjà et refuse l’accès au réseau avant toute tentative de connexion. Une référence dont le cache ne détient pas le contenu arrête le build au lieu d’échouer au milieu d’un téléchargement, et un build sans lockfile auquel il n’est pas demandé d’en remplir un s’arrête en nommant le pull qui le remplirait, exactement comme en ligne. `--auto-pull` n’est pas refusé : le remplissage qu’il demande est le pull que décrit cette page, de sorte que, pour des entités de catalogue déjà en cache ou présentes dans un catalogue local, il écrit le lockfile sans contacter de registre — une Recipe dont le chart est récupéré depuis une source distante est lue depuis le cache lorsqu’un lockfile l’épingle et que le cache le détient, et s’arrête sinon —, et une référence qu’aucun des deux ne détient — ou une référence en cache dont le lockfile n’enregistre pas la signature requise, ou dont un build n’accepte pas la signature enregistrée — l’arrête avec le refus propre au pull, qui nomme cette référence. `--upgrade` est refusé, pour la raison qu’indique [Hors ligne](#offline)."
   },
   "118d550d653d2fff": {
     "at": "2026-11-03T08:18:31.909Z",
@@ -173210,6 +173232,17 @@
     "srcHash": "ef529f632a2e0c56",
     "status": "machine",
     "text": "Installer le binaire"
+  },
+  "ef542c76d5b224ff": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "52eb589f38d5529b",
+      "reviewed": false
+    },
+    "srcHash": "ef542c76d5b224ff",
+    "status": "machine",
+    "text": "Une `source:` distante interrompt le pull, en nommant la source et en vous indiquant soit d’autoriser l’accès au réseau, soit de remplir le cache depuis un environnement connecté, lorsque le lockfile n’enregistre aucun pin pour elle ou que le cache ne détient pas l’archive épinglée. Une source que le lockfile épingle et que le cache détient est lue depuis le cache, une fois l’archive vérifiée par rapport au digest que le lockfile enregistre ; une archive qui ne correspond pas à ce digest interrompt le pull."
   },
   "ef56502d325ba6aa": {
     "at": "2026-11-03T19:28:15.304Z",

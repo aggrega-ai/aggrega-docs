@@ -4353,6 +4353,17 @@
     "status": "machine",
     "text": "代理的请求会经过其 `model` 插槽所连接的网关，因此挂接到网关上的每个控制项都位于代理和模型之间。这里画出的三个是 Features `core/period-budget`、`core/semantic-caching` 和 `core/prompt-injection-shield`，并排显示是为了说明它们所处的位置，而不是作为某一个网关的配置：下面的条目说明哪个网关实现每个控制项，以及什么会使构建停止。"
   },
+  "054d8bf29d246d0d": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "4762c75a5d9bb280",
+      "reviewed": false
+    },
+    "srcHash": "054d8bf29d246d0d",
+    "status": "machine",
+    "text": "在离线模式下——即配置文件中的顶层 `offline` 键、环境中的 `AGGREGA_OFFLINE`，或命令行上的 [`--offline`](global-flags.md#--offline)——`aggrega pull` 会拒绝网络访问。拒绝发生在尝试任何连接之前，而不是在获取过程中途超时，因此离线 pull 不会访问任何注册表或远程来源：lockfile 已固定且缓存中已有的远程 `source:` 会从缓存读取。如果离线模式由已提交的文件或导出的变量设置，而你想让某一条命令绕过它，`--offline=false` 仅在该次运行中允许网络访问。"
+  },
   "0555e04828849831": {
     "at": "2026-10-22T04:49:50.527667+00:00",
     "job": "msgbatch_01HwjQt2GEKUPBmjkDpPghCQ",
@@ -14031,6 +14042,17 @@
     "srcHash": "118b6529e3122b7f",
     "status": "machine",
     "text": "草稿在目标不同之处有所不同。Manifest 将平台映射到 `helm/n8n`，将模型映射到 `helm/openai`，将密钥映射到 `helm/k8s-existing-secret`，后者从命名空间中已有的 Secret 读取密钥。Release 将密钥附加为 `core/referenced-secret`，并根据答案文件指定该 Secret，即 `openai-api-key`。"
+  },
+  "118c3702656a89d8": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "fbac4eed8edc1e42",
+      "reviewed": false
+    },
+    "srcHash": "118c3702656a89d8",
+    "status": "machine",
+    "text": "**离线。**在离线模式下，`aggrega build` 只使用机器上已有的内容，并在尝试任何连接之前拒绝网络访问。缓存中没有其内容的引用会使 build 停止，而不是在获取过程中途失败；没有 lockfile 且未被要求填充它的 build 会停止并指出能填充它的 pull，与在线时完全一样。`--auto-pull` 不会被拒绝：它要求的填充就是本页描述的 pull，因此对于已缓存或存在于本地目录中的目录实体，它无需访问注册表即可写入 lockfile——chart 从远程源获取的 Recipe，在 lockfile 已固定它且缓存中有它时会从缓存读取，否则会停止——而两者都没有的引用（或已缓存但 lockfile 未记录其所需签名、或其记录的签名不被 build 接受的引用）会使它以 pull 自身的拒绝信息停止，并指出该引用。`--upgrade` 会被拒绝，原因见 [离线](#offline)。"
   },
   "118d550d653d2fff": {
     "at": "2026-10-22T03:06:36.769432+00:00",
@@ -190217,6 +190239,17 @@
     "srcHash": "ef529f632a2e0c56",
     "status": "machine",
     "text": "安装二进制文件"
+  },
+  "ef542c76d5b224ff": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "52eb589f38d5529b",
+      "reviewed": false
+    },
+    "srcHash": "ef542c76d5b224ff",
+    "status": "machine",
+    "text": "远程 `source:` 会使 pull 中止，指出该来源，并提示你允许网络访问，或从联网环境填充缓存；这发生在 lockfile 没有记录其固定项，或缓存中没有已固定的归档时。lockfile 已固定且缓存中已有的来源会从缓存读取，读取前会按 lockfile 记录的摘要校验归档；与之不符的归档会使 pull 中止。"
   },
   "ef56502d325ba6aa": {
     "at": "2026-10-22T04:31:59.273856+00:00",

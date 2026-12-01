@@ -3602,6 +3602,17 @@
     "status": "machine",
     "text": "代理的請求會通過其 `model` 插槽所連接的閘道，所以附加到閘道的每項控制都位於代理與模型之間。這裡畫出的三項是 Features `core/period-budget`、`core/semantic-caching` 與 `core/prompt-injection-shield`，並排顯示是為了呈現它們所在的位置，而不是作為某個閘道的設定：下方各條目說明哪個閘道實現每項控制，以及什麼會中止建置。"
   },
+  "054d8bf29d246d0d": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "4762c75a5d9bb280",
+      "reviewed": false
+    },
+    "srcHash": "054d8bf29d246d0d",
+    "status": "machine",
+    "text": "在離線態勢下——設定檔中最上層的 `offline` 鍵、環境中的 `AGGREGA_OFFLINE`，或命令列上的 [`--offline`](global-flags.md#--offline)——`aggrega pull` 會拒絕網路存取。拒絕發生在任何連線被嘗試之前，而不是在擷取中途逾時，所以離線的 pull 不會連到任何登錄庫，也不會連到任何遠端來源：鎖定檔已固定且快取持有的遠端 `source:` 會從快取讀取。當已提交的檔案或已匯出的變數設定了該態勢，而你想在某個命令中略過它時，`--offline=false` 只在那次執行中允許網路。"
+  },
   "0558e559b7f38c2b": {
     "at": "2026-11-18T17:53:15.721Z",
     "job": "session-0040-20261118175315",
@@ -11731,6 +11742,17 @@
     "srcHash": "118b6529e3122b7f",
     "status": "machine",
     "text": "草稿在目標不同之處有所差異。Manifest 把平台對應到 `helm/n8n`，把模型對應到 `helm/openai`，把金鑰對應到 `helm/k8s-existing-secret`，它從命名空間中已存在的 Secret 讀取金鑰。Release 以 `core/referenced-secret` 附加金鑰，並從答案檔指名該 Secret，即 `openai-api-key`。"
+  },
+  "118c3702656a89d8": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "fbac4eed8edc1e42",
+      "reviewed": false
+    },
+    "srcHash": "118c3702656a89d8",
+    "status": "machine",
+    "text": "**離線。** 在離線態勢下，`aggrega build` 只使用機器已持有的內容，並在任何連線被嘗試之前拒絕網路存取。快取不持有其內容的參照會讓建置中止，而不是在擷取中途失敗；沒有鎖定檔、又沒有被要求填入它的建置，會中止並指名會填入它的 pull，與在線上時完全相同。`--auto-pull` 不會被拒絕：它所要求的填入就是此頁所描述的 pull，所以針對已快取或存在於本機目錄的目錄實體，它不連到登錄庫就寫出鎖定檔——chart 從遠端來源擷取的 Recipe，在鎖定檔已固定它且快取持有它時會從快取讀取，否則會中止——而兩者都未持有的參照，或鎖定檔沒有記錄其必要簽章、或其所記錄簽章建置不接受的已快取參照，會讓它以 pull 自己的拒絕中止，並指名該參照。`--upgrade` 會被拒絕，理由見[離線](#offline)。"
   },
   "118d550d653d2fff": {
     "at": "2026-11-19T04:10:48.635Z",
@@ -158874,6 +158896,17 @@
     "srcHash": "ef529f632a2e0c56",
     "status": "machine",
     "text": "安裝二進位檔"
+  },
+  "ef542c76d5b224ff": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "52eb589f38d5529b",
+      "reviewed": false
+    },
+    "srcHash": "ef542c76d5b224ff",
+    "status": "machine",
+    "text": "遠端 `source:` 會讓 pull 中止，指名該來源，並告訴你要允許網路存取，或從已連線的環境填入快取；這發生在鎖定檔沒有記錄其固定項目，或快取不持有已固定的封存檔時。鎖定檔已固定且快取持有的來源會從快取讀取，讀取前會先依鎖定檔所記錄的摘要檢查封存檔；與之不符的封存檔會讓 pull 中止。"
   },
   "ef56502d325ba6aa": {
     "at": "2026-11-19T08:12:17.812Z",

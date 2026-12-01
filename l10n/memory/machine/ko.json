@@ -4347,6 +4347,17 @@
     "status": "machine",
     "text": "에이전트의 요청은 `model` 소켓이 연결된 게이트웨이를 거치므로, 게이트웨이에 연결된 모든 컨트롤은 에이전트와 모델 사이에 위치합니다. 여기에 그려진 세 가지는 Features `core/period-budget`, `core/semantic-caching`, `core/prompt-injection-shield`이며, 하나의 게이트웨이 구성이 아니라 각각의 위치를 보여 주기 위해 나란히 표시했습니다. 어떤 게이트웨이가 각 컨트롤을 구현하고 무엇이 빌드를 중단시키는지는 아래 항목에서 설명합니다."
   },
+  "054d8bf29d246d0d": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "4762c75a5d9bb280",
+      "reviewed": false
+    },
+    "srcHash": "054d8bf29d246d0d",
+    "status": "machine",
+    "text": "오프라인 모드에서는 — 구성 파일의 최상위 `offline` 키, 환경의 `AGGREGA_OFFLINE`, 또는 명령줄의 [`--offline`](global-flags.md#--offline) — `aggrega pull`이 네트워크 접근을 거부합니다. 거부는 가져오기 도중의 타임아웃이 아니라 어떤 연결도 시도하기 전에 일어나므로, 오프라인 pull은 어떤 레지스트리나 원격 소스에도 접근하지 않습니다. lockfile이 고정하고 캐시가 보유한 원격 `source:`는 캐시에서 읽습니다. 커밋된 파일이나 내보낸 변수가 이 모드를 설정했고 한 명령에 대해서만 이를 해제하려면, `--offline=false`로 해당 실행에 한해 네트워크를 허용합니다."
+  },
   "0555e04828849831": {
     "at": "2026-10-22T04:49:50.527667+00:00",
     "job": "msgbatch_01HwjQt2GEKUPBmjkDpPghCQ",
@@ -14013,6 +14024,17 @@
     "srcHash": "118b6529e3122b7f",
     "status": "machine",
     "text": "초안은 대상이 다른 부분에서 달라집니다. Manifest는 플랫폼을 `helm/n8n`에, 모델을 `helm/openai`에, 키를 `helm/k8s-existing-secret`에 매핑하며, 후자는 네임스페이스에 이미 있는 Secret에서 키를 읽습니다. Release는 키를 `core/referenced-secret`으로 첨부하고, 답변 파일에서 가져온 그 Secret의 이름 `openai-api-key`를 지정합니다."
+  },
+  "118c3702656a89d8": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "fbac4eed8edc1e42",
+      "reviewed": false
+    },
+    "srcHash": "118c3702656a89d8",
+    "status": "machine",
+    "text": "**오프라인.** 오프라인 설정에서 `aggrega build`는 머신에 이미 있는 것만 사용하며, 연결을 시도하기 전에 네트워크 접근을 거부합니다. 캐시에 내용이 없는 참조는 가져오기 도중 실패하는 대신 빌드를 중단시키며, lockfile이 없고 채우라는 요청도 받지 않은 빌드는 온라인에서와 똑같이 lockfile을 채울 pull을 안내하며 중단됩니다. `--auto-pull`은 거부되지 않습니다. 이것이 요청하는 채우기는 이 페이지에서 설명하는 pull이므로, 이미 캐시되었거나 로컬 카탈로그에 있는 카탈로그 엔터티에 대해서는 레지스트리에 접근하지 않고 lockfile을 씁니다. 단, 차트를 원격 소스에서 가져오는 Recipe는 lockfile이 고정하고 캐시가 보유한 경우 캐시에서 읽으며, 그렇지 않으면 중단됩니다. 그리고 어느 쪽에도 없는 참조, 또는 캐시에 있지만 필요한 서명을 lockfile이 기록하지 않았거나 기록된 서명을 빌드가 받아들이지 않는 참조는 해당 참조를 명시하는 pull 자체의 거부로 빌드를 중단시킵니다. `--upgrade`는 [Offline](#offline)에서 설명한 이유로 거부됩니다."
   },
   "118d550d653d2fff": {
     "at": "2026-10-22T03:06:36.769432+00:00",
@@ -189737,6 +189759,17 @@
     "srcHash": "ef529f632a2e0c56",
     "status": "machine",
     "text": "바이너리 설치"
+  },
+  "ef542c76d5b224ff": {
+    "at": "2026-12-01T05:37:18.715Z",
+    "job": "session-0001-20261201053718",
+    "revision": {
+      "from": "52eb589f38d5529b",
+      "reviewed": false
+    },
+    "srcHash": "ef542c76d5b224ff",
+    "status": "machine",
+    "text": "원격 `source:`는 lockfile에 해당 핀이 기록되어 있지 않거나 캐시에 고정된 아카이브가 없는 경우, 해당 소스를 명시하고 네트워크 접근을 허용하거나 연결된 환경에서 캐시를 채우라고 안내하며 pull을 중단시킵니다. lockfile이 고정하고 캐시가 보유한 소스는 아카이브를 lockfile에 기록된 다이제스트와 대조한 뒤 캐시에서 읽으며, 이와 일치하지 않는 아카이브는 pull을 중단시킵니다."
   },
   "ef56502d325ba6aa": {
     "at": "2026-10-22T04:31:59.273856+00:00",
