@@ -139,6 +139,27 @@ It exists because some targets accept only letters and digits in the names they 
 
 **Per-surface availability.** `capitalizedWords` is registered wherever `optional` is: every surface the renderer evaluates, and the resolution of a structured `source:` coordinate. It is not available in Aggregate parameter interpolation, which offers the Sprig set alone.
 
+### `declaredSensitive` — ask whether a datum is declared sensitive
+
+`declaredSensitive <root> <path>...` answers `true` when the entity that produces a datum declares it sensitive, and `false` otherwise. It reads the declaration, never the value, so a template can refuse to place a datum where it would be written as plain text without ever seeing what the datum holds. Three shapes read a datum, each spelled as a template reads it:
+
+```yaml
+# a key a connection's target publishes: the alias of the connection, then the key
+{{ declaredSensitive "uses" $alias "provides" $key }}
+
+# one of the component's own values, by the flat dotted path of the leaf
+{{ declaredSensitive "values" "database.password" }}
+
+# one of the component's own infra leaves
+{{ declaredSensitive "infra" "token" }}
+```
+
+An alias, key or leaf the declarations do not name answers `false`: the target declares nothing there, the socket has no connection, or the connection's published keys come from a FeatureRecipe at boundary scope, whose declarations the function does not cover. A call that is not one of the three shapes — an unknown first argument, a wrong number of arguments, an argument that is not text — halts the build naming the call, so a misspelled root never answers `false` in silence.
+
+The CloudFormation container-service and function libraries use it to refuse a sensitive key or own value they would otherwise write into a container's or function's environment as plain text. A key an `inject` block dictates is written as that block says, and the function is not asked of it.
+
+**Per-surface availability.** `declaredSensitive` answers only in the text of an artifact a Recipe or library emits. Every other surface that evaluates a template accepts the name and halts if the template reaches it, since a surface that holds no declarations cannot answer, and an answer of `false` from it would read as "not sensitive".
+
 ### `index` — a key the map must hold
 
 `index <collection> <key>...` reads a collection by position or by key, as Go's own `index` does — with one difference. When the collection is a map and the map does not hold the key, `index` halts the build and names the key, where Go's answers with an empty value that prints as the literal text `<no value>`.
@@ -171,12 +192,12 @@ Helm extends Go's `text/template` with chart-template helpers that are commonly 
 
 MappingLibrary fragments can target either of two consumption sites:
 
-- **Aggrega-side consumption** (Recipe `valuesMapping:`, FeatureRecipe `injectMapping:`, etc., evaluated by Aggrega's renderer). The available helpers are: full Sprig v3 (`default`, `coalesce`, `quote`, `nindent`, `indent`, `b64enc`, etc.) **plus** Aggrega's own (`optional`, `capitalizedWords`), and `index` halts on a map key the map does not hold. The chart-template helpers (`include`, `tpl`, `required`, `warn`) are NOT available.
+- **Aggrega-side consumption** (Recipe `valuesMapping:`, FeatureRecipe `injectMapping:`, etc., evaluated by Aggrega's renderer). The available helpers are: full Sprig v3 (`default`, `coalesce`, `quote`, `nindent`, `indent`, `b64enc`, etc.) **plus** Aggrega's own (`optional`, `capitalizedWords`, and in artifact text `declaredSensitive`), and `index` halts on a map key the map does not hold. The chart-template helpers (`include`, `tpl`, `required`, `warn`) are NOT available.
 - **Helm chart-internal consumption** (chart `values.yaml` content or chart `templates/*.yaml` rendered downstream by Helm's own template engine). The available helpers are: full Sprig v3 **plus** Helm's chart-template helpers (`include`, `tpl`, `required`, `warn`). Aggrega's own helpers are NOT available, and `index` there is Go's own, which answers an absent key with an empty value rather than halting.
 
 The two helper sets share the Sprig surface but diverge on the engine-specific extensions. MappingLibrary entries that target Helm chart-internal consumption use Helm conventions (`.Values.<key>` capital-V root, `| default`, `include`-based composition); entries that target Aggrega-side consumption use Aggrega conventions (lowercase `.values.<key>`, `optional` for presence-aware fallback). The library entity stores fragments verbatim; the authoring shape follows where the fragment is meant to render.
 
-Aggrega's custom helpers on top of Sprig are `optional` and `capitalizedWords`, both documented above, and its `index` replaces Go's, as documented above. The remainder of the helper surface is exactly the Sprig v3 set.
+Aggrega's custom helpers on top of Sprig are `optional`, `capitalizedWords` and `declaredSensitive`, each documented above, and its `index` replaces Go's, as documented above. The remainder of the helper surface is exactly the Sprig v3 set.
 
 ## Cross-references
 
