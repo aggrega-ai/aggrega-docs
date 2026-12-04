@@ -826,3 +826,10 @@ More words:
 - The English in parentheses at a named mechanism's first occurrence applies in a bold run-in label too: “**অনাবৃত বেস (Naked Base):**”.
 
 A native speaker who finds a default here wrong corrects this file; every translation made after the correction follows it.
+- An answer, the reply a server or a tool gives to what it was asked, is উত্তর: “সার্ভারের উত্তর”, “টুলের উত্তর”. Never প্রতিক্রিয়া for it, which stays the word for a response.
+- Recorded is “রেকর্ড করা” (“রেকর্ড করা হয়”), never “লিপিবদ্ধ”.
+- A summary is “সারাংশ”, never “সারসংক্ষেপ”.
+- The caller, the program that calls a tool or a server, is “কলার”, never “কলকারী”.
+- A reading, a read operation, is “পড়া”, and reading a value is “মান পড়া”: “ফাইল পড়া”, “পড়ার অনুরোধ”. Never “তথ্য”, which is information.
+- To ask, and a query, is জিজ্ঞাসা: “জিজ্ঞাসা করে”, “জিজ্ঞাসার ফলাফল”. Never “জিজ্ঞেস”.
+- A case ending or a definite marker on a Bengali word joins the word directly, with no hyphen and no space: “কীর”, “সেটিংয়ে”, “ট্রির”, never “কী-এর”, “সেটিং-এ”, “ট্রি-র”. The hyphen follows only a Latin term or a code span, as the case-ending section says, and a code span takes the ending its English final sound gives: `aggrega` ends in a vowel sound and takes -র, “`aggrega`-র”.
