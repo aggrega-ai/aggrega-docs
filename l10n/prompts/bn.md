@@ -782,7 +782,7 @@ More words:
 - A capability, as in capability-agnostic, is ক্ষমতা: “ক্ষমতা-নিরপেক্ষ”. A capacity, as in Abstract Capacity, is “সামর্থ্য”. The two never share a word.
 - To translate one format or source into another, as a compiler or a tool does, is “রূপান্তর করা”. “অনুবাদ” is only translation between languages.
 - To express a rule or a constraint is “লেখা” or “ব্যক্ত করা”: never “প্রকাশ করা”, which is to publish.
-- To carry, said of a file, a line, a block, a leaf, a message or a package that holds something, is ধারণ করা, as the Vocabulary gives it. Never “বহন করা”.
+- To carry, said of a file, a line, a block, a leaf, a message, a package, a label, a locator or a delivery key that holds something, is ধারণ করা, as the Vocabulary gives it. Never “বহন করা”.
 - Absolute, said of a path, is পূর্ণ (“পূর্ণ পাথ”), set against “আপেক্ষিক”. Never “অ্যাবসলিউট”.
 - Exact, said of a version, a pin or a match, is সুনির্দিষ্ট (“সুনির্দিষ্ট ভার্সন”): “নির্ভুল” means error-free.
 - Otherwise is অন্যথায়, never “নইলে”. Already is “ইতিমধ্যে”, in that one spelling.
@@ -797,5 +797,15 @@ More words:
 - Restricted, said of data or access, is বিধিনিষেধযুক্ত; “সীমিত” is limited. Dedicated is “স্বতন্ত্র”, never “নিবেদিত”.
 - power, Kiro's installable unit, stays power in Latin letters, with its ending after a hyphen: “power-এর”.
 - `escape hatch`, জরুরি বহির্গমন পথ, is a way out the author takes on purpose, never a fault state.
+- A domain name or a named mechanism takes its English in parentheses at its first occurrence in the text you are given at one time, whether that text is a whole page or only one later part of it: treat the part as if it opened its page. A later part of the same page repeats the English once, at its own first occurrence.
+- A link text, or a heading of another page quoted in running text, whose Bengali you are not given is translated like a heading, by the Vocabulary and these terms, never left in English: “Status of the Language” is “ভাষার অবস্থা”. Where the Bengali title is given with the text, copy it exactly. Only a heading on an error or warnings page, and the links to it, keep the English first; a command and a file name or path stay as written.
+- A line that is a bold run-in label, or starts with one (**The Solution:**, **Architectural Note:**), stays on its own line where the source starts a new line, and is never joined to the line before or after it.
+- A thing that is singular (the compiler, Aggrega, a plugin, an entity, a configuration, a consumer component, a system) is “এটি”, “এটিকে” or “এর”, never “সে” nor “তাকে”, which are for persons; a role or a team of persons takes the honorific “তাঁরা”.
+- Against, said of evaluating, validating, matching or running something on a target, is “সাপেক্ষে” or “ওপর”: “লেবেলের সাপেক্ষে মূল্যায়ন করে”, “গ্রাফের ওপর চালায়”. Never “বিপরীতে”, which means opposite to.
+- Material, said of secret content (secret material, a value that must not be fetched), is “সিক্রেট ডেটা”: never উপাদান, which is a component, nor “আসল মান”.
+- To fetch is আনা (“ক্যাশে আনে”), never “ফেচ করা”. Dynamic is ডায়নামিক (“ডায়নামিকভাবে”), never “ডাইনামিক” nor “গতিশীল”. Topological is “টপোলজিক্যাল”. Architecture is আর্কিটেকচার, never “স্থাপত্য”. Type safety is “টাইপ নিরাপত্তা”, never “সুরক্ষা”. Explicitly is “সুস্পষ্টভাবে”, never “স্পষ্টভাবে”.
+- The governance socket and a governance role are “গভর্নেন্স সকেট” and “গভর্নেন্স ভূমিকা”; only the plugin type before প্লাগইন stays in Latin letters, “governance প্লাগইন”. A verdict role is “রায় ভূমিকা” and “রায় ভূমিকায়”, never “রায়ের ভূমিকা”. The Static Analyzer is “স্ট্যাটিক বিশ্লেষক”, and static analysis is “স্ট্যাটিক বিশ্লেষণ”.
+- A kind always takes the genitive before ধরন: “এনটিটির ধরন”, “Workload-এর ধরন”, “ইনপুটের ধরন”, never a bare “এনটিটি ধরন” nor “Workload ধরন”.
+- To resolve X into Y is “X-কে Y-এ নির্ণয় করা”, a conversion, and never a range with “থেকে … পর্যন্ত”. To bridge, as a verb, is “যোগসূত্র তৈরি করা”, never “সেতু গড়া”.
 
 A native speaker who finds a default here wrong corrects this file; every translation made after the correction follows it.
