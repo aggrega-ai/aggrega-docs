@@ -178,6 +178,13 @@ code in lower case (`/docs/ja/`, `/docs/zh-cn/`). The list names the languages
 whose translation is complete; adding one is one line in that file. Every part of
 the site reads the list through `src/translations.mjs`, and a language on it that
 the translation configuration does not translate stops the build, naming it.
+A language Starlight does not translate gets its interface (the skip link, the
+table of contents and search labels, the theme and language pickers) from a file
+`src/interface-strings/<lang>.json` holding exactly the keys of Starlight's
+`translations/en.json`, which the build gives Starlight beside the language's
+search-dialog messages (`src/interface-strings.mjs`). A language Starlight
+translates takes no file. A language on the list with neither, or a file holding
+a key Starlight lacks or lacking one it has, stops the build, naming it.
 A list entry may carry `dir`: `"rtl"` for a language written right to left
 (`{ "lang": "ar", "label": "العربية", "dir": "rtl" }`); an entry without it is
 left to right. Starlight sets the page's direction from it, and the header, the

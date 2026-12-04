@@ -13,6 +13,7 @@ import {
   translationPackage,
 } from "./translations.mjs";
 import { pagefindStrings } from "./pagefind-strings.mjs";
+import { interfaceStrings } from "./interface-strings.mjs";
 
 // The documentation corpus is authored as plain Markdown, and no page sets its
 // title in front matter, so each page's title is its first level-one heading.
@@ -109,14 +110,18 @@ const pages = [
 ];
 const excluded = ["!**/.aggrega/**", "!**/examples/**/charts/**", "!**/examples/**/dist/**"];
 
-// The search dialog's own messages, one entry for each published language: the
-// `pagefind.*` strings Starlight hands the dialog (src/pagefind-strings.mjs).
+// The interface strings of each published language: the `pagefind.*` strings
+// Starlight hands the search dialog (src/pagefind-strings.mjs), and, for a
+// language Starlight has no translation of, the docs' own file of the other
+// interface strings (src/interface-strings.mjs).
 function searchMessagesLoader(): Loader {
   return {
     name: "aggrega-docs-search-messages",
     load: async ({ store, parseData }: LoaderContext) => {
       store.clear();
-      for (const [lang, data] of pagefindStrings()) {
+      const own = new Map(interfaceStrings());
+      for (const [lang, search] of pagefindStrings()) {
+        const data = { ...own.get(lang), ...search };
         store.set({ id: lang, data: await parseData({ id: lang, data }) });
       }
     },
