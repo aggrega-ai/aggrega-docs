@@ -770,5 +770,32 @@ More words:
 - In a Release's terms is “Release-এর পরিভাষায়”.
 - A closing colon, where a sentence introduces a code block, a list or a table, stays directly after the last Bengali word: “নিচের কমান্ড চালান:”.
 - The words kept in Latin letters (pull, push, sync, lint, linter, sentinel, chart, shell, sidecar, vendored and the rest) are listed under English terms kept as they are, with how they stand as verbs.
+- A pronoun that stands for things in the plural (tools, clients, Recipes, plugins) is “সেগুলো”, “এগুলো” or “যেগুলো”, and in the genitive “সেগুলোর”: never “তারা”, “তাদের” nor “যাদের”, which are for persons.
+- Semantic, in every phrase, is অর্থভিত্তিক: “অর্থভিত্তিক লেবেল”, “অর্থভিত্তিক ক্যাশ”, “অর্থভিত্তিক ওয়্যারিং”. Never “অর্থগত” nor “অর্থবহ”.
+- Security, in every phrase, is নিরাপত্তা: “নিরাপত্তা প্রক্সি”, “নিরাপত্তা পলিসি”. Never “সিকিউরিটি”.
+- A policy is পলিসি in every phrase and a policy engine is “পলিসি ইঞ্জিন”. Never “নীতি”, which reads as a principle.
+- A standard, the noun for a published norm (Kubernetes standards, industry standards), is মানদণ্ড; standard as an adjective, and in standard input, is “স্ট্যান্ডার্ড”. “মান” is only a value.
+- A team is টিম and a group is গ্রুপ: never “দল” for either.
+- A goal or an objective, what someone sets out to achieve, is “উদ্দেশ্য”. “লক্ষ্য” is only a target.
+- Hardcoded is হার্ডকোডেড in every use, before a noun too: “হার্ডকোডেড অবকাঠামো-নির্ভরতা”. Hardcoding, the act, is “হার্ডকোড করা”.
+- Governed is “গভর্নেন্সের অধীন”: “গভর্নেন্সের অধীন পছন্দ”. Never “নিয়ন্ত্রিত”, which is controlled.
+- A capability, as in capability-agnostic, is ক্ষমতা: “ক্ষমতা-নিরপেক্ষ”. A capacity, as in Abstract Capacity, is “সামর্থ্য”. The two never share a word.
+- To translate one format or source into another, as a compiler or a tool does, is “রূপান্তর করা”. “অনুবাদ” is only translation between languages.
+- To express a rule or a constraint is “লেখা” or “ব্যক্ত করা”: never “প্রকাশ করা”, which is to publish.
+- To carry, said of a file, a line, a block, a leaf, a message or a package that holds something, is ধারণ করা, as the Vocabulary gives it. Never “বহন করা”.
+- Absolute, said of a path, is পূর্ণ (“পূর্ণ পাথ”), set against “আপেক্ষিক”. Never “অ্যাবসলিউট”.
+- Exact, said of a version, a pin or a match, is সুনির্দিষ্ট (“সুনির্দিষ্ট ভার্সন”): “নির্ভুল” means error-free.
+- Otherwise is অন্যথায়, never “নইলে”. Already is “ইতিমধ্যে”, in that one spelling.
+- A number and a version are read aloud in English, and the ending follows the last sound. A number ending in zero, two or three, in twenty to ninety, and a version read ending in zero or oh (`1.0.0`, 2.0) end in a vowel sound and take -র and -তে: “স্তর 3-র”, “Version 2.0-র”, “`1.0.0`-র সঙ্গে”. The other numbers take -এর and -এ: “2020-12-এর”, “ধাপ 4-এ”. A file name or path read letter by letter ends in its last letter's name: “plugin.md-তে”.
+- “Written against X”, said of a Recipe or a template that follows a base, is “X-এর ওপর ভিত্তি করে লেখা”: never “বিপরীতে”, which means opposite to.
+- A key or a field named in plain text (name, email, url) stays in Latin letters wherever it stands, not only inside error text.
+- A quoted English message stays as the source writes it, with no Bengali rendering added after it unless the source gives one. A gloss never drops the backticks of a code span.
+- Where the source puts a named mechanism in parentheses after another, the Bengali keeps both: the first name, then one pair of parentheses holding its English, a semicolon, the Bengali of the second and a comma and its English: “বিলম্বিত বাইন্ডিং (Late Binding; নির্ভরতার বিপরীতকরণ, Dependency Inversion)”. A name alone in the source's parentheses takes its Bengali, a comma and its English: “(বিলম্বিত বাইন্ডিং, Late Binding)”. A parenthetical that is not a named mechanism has no English: “AOT বিশুদ্ধতা (AOT Purity; লাইভ ক্লাউড থেকে কিছু আনা হয় না)”.
+- Content, the noun, is কনটেন্ট and content-addressed is “কনটেন্ট-অ্যাড্রেসড”; “বিষয়বস্তু” stays only in the qualifier content-neutral.
+- State, said of what a system holds or a tool reconciles, is স্টেট: “সার্ভার-স্টেট”, “কাঙ্ক্ষিত স্টেট”. To reconcile is “রিকনসাইল করা”, and to converge on a state is “কাঙ্ক্ষিত স্টেটে মিলিয়ে আনা”.
+- Version and release: ভার্সন is the version label of anything (a package, a Component, a schema, an executable, a Recipe, the `version` key, a version contract, a version bump); সংস্করণ is a published release of the product, the thing downloaded and installed: “সর্বশেষ সংস্করণ”. The label of a release reads “যে সংস্করণ থেকে এসেছে তার ভার্সন”.
+- Restricted, said of data or access, is বিধিনিষেধযুক্ত; “সীমিত” is limited. Dedicated is “স্বতন্ত্র”, never “নিবেদিত”.
+- power, Kiro's installable unit, stays power in Latin letters, with its ending after a hyphen: “power-এর”.
+- `escape hatch`, জরুরি বহির্গমন পথ, is a way out the author takes on purpose, never a fault state.
 
 A native speaker who finds a default here wrong corrects this file; every translation made after the correction follows it.
