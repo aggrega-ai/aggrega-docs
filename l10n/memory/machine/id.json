@@ -8754,6 +8754,17 @@
     "status": "machine",
     "text": "**Mengapa `provides:` merupakan pilar.** String output adalah permukaan publik kanonis dari setiap Recipe; konsumen hilir (`uses[].inject` milik pemanggil, blok `injectMapping` pada FeatureRecipe yang membaca provides target yang telah di-resolve melalui `.context.uses`) memperlakukan kamus tersebut sebagai kontrak bertipe. Menyebut `provides:` sebagai pilar mengakui statusnya sebagai kelas utama bersama `values` / `infra` / `uses` / `features`. Memperlakukannya sebagai “sekadar internal Recipe” meremehkan perannya sebagai sumber data utama pipa topologi."
   },
+  "0adf962b1226bcef": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "7f102fbbb6dbd917",
+      "reviewed": false
+    },
+    "srcHash": "0adf962b1226bcef",
+    "status": "machine",
+    "text": "**Konsumsi sisi Aggrega** (Recipe `valuesMapping:`, FeatureRecipe `injectMapping:`, dll., dievaluasi oleh renderer Aggrega). Helper yang tersedia adalah: Sprig v3 lengkap (`default`, `coalesce`, `quote`, `nindent`, `indent`, `b64enc`, dll.) **ditambah** helper milik Aggrega sendiri (`optional`, `capitalizedWords`, dan dalam teks artefak `declaredSensitive`), dan `index` berhenti pada kunci map yang tidak dimiliki map tersebut. Helper chart-template (`include`, `tpl`, `required`, `warn`) TIDAK tersedia."
+  },
   "0ae402f50402bdee": {
     "at": "2026-11-14T23:40:29.533Z",
     "job": "session-0013-20261114234029",
@@ -42429,6 +42440,17 @@
     "status": "machine",
     "text": "digabungkan per kunci, dengan prioritas yang sama — itulah sebabnya mandat kehadiran milik dasar menjangkau setiap Component yang memperluasnya"
   },
+  "35fa5beeb0b1a2e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "9ca8e1fea08696cd",
+      "reviewed": false
+    },
+    "srcHash": "35fa5beeb0b1a2e1",
+    "status": "machine",
+    "text": "**Pembacaan daun yang tepat.** `valuesMapping` milik Recipe ditandai sensitif hanya jika apa yang ditulisnya bergantung pada nilai yang dideklarasikan sensitif: templatnya membaca nilai semacam itu, atau seluruh objek atau map yang memuatnya, dan mengevaluasinya lagi dengan setiap nilai semacam itu diganti, dua kali dengan teks yang berbeda, gagal atau mengubah keluarannya. Sebuah Recipe yang membaca lampiran dan pipa inject melalui daun yang tepat — `.features.password.provides.name`, `.features.password.type` — tetap berada di luar evaluasi tersebut. Menelusuri `.features` menandai pemetaan hanya jika apa yang ditulisnya bergantung pada nilai yang dideklarasikan, baik ia membawa nilai tersebut, mencetak panjangnya, maupun bercabang berdasarkan nilai itu; demikian pula membaca `.features.password` secara utuh atau `default dict .features` dan menuliskan hasilnya. Daun yang dipublikasikan oleh `provides.name` milik sebuah Feature adalah pencari lokasi, bukan rahasia, sehingga membacanya membiarkan pemetaan tidak ditandai, dan literal Recipe lainnya — SKU, `enableTelemetry: false` — diikat secara normal. `valuesMapping` milik Recipe sendiri membaca lampiran melalui daun yang tepat agar pembaca melihat dari mana setiap nilai berasal; entri MappingLibrary yang diimpornya boleh menelusuri lampiran untuk menolak suatu kombinasi atau untuk melabeli apa yang dilampirkan. Sebuah Recipe yang meneruskan seluruh pipa apa adanya, seperti Container Apps Recipes, ditandai setiap kali sebuah pengiriman padanya dideklarasikan sensitif; lihat [Rute Key Vault](#key-vault-routes)."
+  },
   "35fbd68c5d6dc1d6": {
     "at": "2026-10-22T11:13:35.211Z",
     "job": "session-0032-20261022111335",
@@ -51125,6 +51147,17 @@
     "srcHash": "4126af71514e3c41",
     "status": "machine",
     "text": "label ada (nilai apa pun)"
+  },
+  "412848d77270f092": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "e74e681889cc2ad4",
+      "reviewed": false
+    },
+    "srcHash": "412848d77270f092",
+    "status": "machine",
+    "text": "Helper kustom Aggrega di atas Sprig adalah `optional`, `capitalizedWords`, dan `declaredSensitive`, masing-masing didokumentasikan di atas, dan `index` miliknya menggantikan milik Go, sebagaimana didokumentasikan di atas. Sisa permukaan helper persis sama dengan set Sprig v3."
   },
   "4128d45ccb8a44d1": {
     "at": "2026-10-23T06:14:09.798554+00:00",
@@ -71081,6 +71114,13 @@
     "status": "machine",
     "text": "Anotasi boundary mengalir ke bawah ke setiap komponen yang dikandungnya; `infra` tetap sepenuhnya lokal pada komponen yang ditargetkannya. Map `boundaries` yang rekursif memungkinkan penyarangan sembarang (boundary di dalam boundary di dalam boundary) sementara invarian aliran anotasi dan infra lokal tetap berlaku di setiap tingkat."
   },
+  "5ab10c46e5d218ab": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "5ab10c46e5d218ab",
+    "status": "machine",
+    "text": "`declaredSensitive` — menanyakan apakah suatu data dideklarasikan sensitif"
+  },
   "5ab1f65503a3c542": {
     "at": "2026-10-23T08:18:59.335953+00:00",
     "job": "msgbatch_01EKdV7ig6aK2QwC1Z8ktVoJ",
@@ -80250,6 +80290,13 @@
     "srcHash": "6642598703fd0fb6",
     "status": "machine",
     "text": "satu file di bawah `components/` untuk setiap node yang dibuat drafnya — draf Component bernama\n  `<target_namespace>/<category>/<name>`, dengan nama yang diambil dari tipe node, pada versi `0.1.0`, bidang\n  nilainya sebagai bidang string dari objek `values` tertutup dan bidang kredensialnya sebagai slot kredensial\n  wajib yang cara pengirimannya ditentukan oleh Recipe."
+  },
+  "6645c9a79c2c9242": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "6645c9a79c2c9242",
+    "status": "machine",
+    "text": "`declaredSensitive <root> <path>...` menjawab `true` ketika entitas yang menghasilkan suatu data mendeklarasikannya sensitif, dan `false` jika tidak. Fungsi ini membaca deklarasi, bukan nilainya, sehingga sebuah template dapat menolak menempatkan data di tempat ia akan ditulis sebagai teks biasa tanpa pernah melihat isi data tersebut. Tiga bentuk membaca sebuah data, masing-masing ditulis seperti template membacanya:"
   },
   "6646983160ed2e1e": {
     "at": "2026-10-22T12:20:05.813Z",
@@ -138572,6 +138619,13 @@
     "status": "machine",
     "text": "Juga menulis graf IR yang dihitung run ini ke stdout, sebagai JSON, sebagai tambahan atas semua yang sudah dihasilkan perintah ini. Nilai yang dinyatakan sensitif oleh penulis disembunyikan di dalamnya; berikan --unredacted untuk mencetaknya. Berlaku untuk sebuah Release, satu-satunya jenis yang di-resolve menjadi graf; jenis lain menolak permintaan alih-alih diam-diam mengabaikannya"
   },
+  "b0314903745cba96": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "b0314903745cba96",
+    "status": "machine",
+    "text": "**Ketersediaan per permukaan.** `declaredSensitive` hanya menjawab dalam teks artefak yang dikeluarkan sebuah Recipe atau pustaka. Setiap permukaan lain yang mengevaluasi template menerima nama itu dan menghentikan build jika template mencapainya, karena permukaan yang tidak menyimpan deklarasi tidak dapat menjawab, dan jawaban `false` darinya akan terbaca sebagai “tidak sensitif”."
+  },
   "b0317c755910a878": {
     "at": "2026-10-23T06:14:11.003127+00:00",
     "job": "msgbatch_01GfwKPWr7pSSTBwm1CiQ1ze",
@@ -150820,6 +150874,13 @@
     "srcHash": "bf72282a2a8a8747",
     "status": "machine",
     "text": "FieldProvenance"
+  },
+  "bf7795e5788aba23": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "bf7795e5788aba23",
+    "status": "machine",
+    "text": "Pustaka CloudFormation untuk layanan kontainer dan fungsi menggunakannya untuk menolak kunci sensitif atau nilai milik sendiri yang jika tidak akan mereka tulis sebagai teks biasa ke lingkungan sebuah kontainer atau fungsi. Kunci yang ditentukan oleh blok `inject` ditulis seperti yang dikatakan blok itu, dan fungsi tersebut tidak ditanyai mengenainya."
   },
   "bf77aae97dc1639c": {
     "at": "2026-10-23T08:34:04.552030+00:00",
@@ -176561,6 +176622,13 @@
     "srcHash": "df09591f3bc84e4b",
     "status": "machine",
     "text": "**Deskripsi `aggrega plugin run-local`**"
+  },
+  "df0cc75c9ffb79e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "df0cc75c9ffb79e1",
+    "status": "machine",
+    "text": "Alias, kunci, atau daun yang tidak disebut oleh deklarasi dijawab `false`: target tidak mendeklarasikan apa pun di sana, socket tidak memiliki koneksi, atau kunci yang dipublikasikan koneksi berasal dari sebuah FeatureRecipe pada cakupan batas, yang deklarasinya tidak dicakup oleh fungsi ini. Pemanggilan yang bukan salah satu dari ketiga bentuk — argumen pertama yang tidak dikenal, jumlah argumen yang salah, argumen yang bukan teks — menghentikan build dengan menyebut pemanggilan tersebut, sehingga root yang salah eja tidak pernah menjawab `false` secara diam-diam."
   },
   "df0dcb2724ac04bf": {
     "at": "2026-11-14T10:24:15.801Z",

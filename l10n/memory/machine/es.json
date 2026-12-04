@@ -8005,6 +8005,17 @@
     "status": "machine",
     "text": "**Por qué `provides:` es un pilar.** Las cadenas de salida son la superficie pública canónica de cada Recipe; los consumidores posteriores (`uses[].inject` del llamador, bloques `injectMapping` de FeatureRecipe que leen los provides resueltos del destino mediante `.context.uses`) tratan el diccionario como un contrato tipado. Nombrar `provides:` como pilar reconoce su estatus de primera clase junto a `values` / `infra` / `uses` / `features`. Tratarlo como «un mero detalle interno de la Recipe» subestima su papel como fuente de datos principal de la tubería topológica."
   },
+  "0adf962b1226bcef": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "7f102fbbb6dbd917",
+      "reviewed": false
+    },
+    "srcHash": "0adf962b1226bcef",
+    "status": "machine",
+    "text": "**Consumo del lado de Aggrega** (`valuesMapping:` de la Recipe, `injectMapping:` de la FeatureRecipe, etc., evaluados por el renderizador de Aggrega). Los helpers disponibles son: Sprig v3 completo (`default`, `coalesce`, `quote`, `nindent`, `indent`, `b64enc`, etc.) **más** los propios de Aggrega (`optional`, `capitalizedWords` y, en el texto de un artefacto, `declaredSensitive`), y `index` detiene la compilación ante una clave que el mapa no contiene. Los helpers de plantillas de chart (`include`, `tpl`, `required`, `warn`) NO están disponibles."
+  },
   "0ae402f50402bdee": {
     "at": "2026-11-14T23:40:29.533Z",
     "job": "session-0013-20261114234029",
@@ -38640,6 +38651,17 @@
     "status": "machine",
     "text": "fusión clave por clave, con la misma precedencia; por eso el mandato de presencia de una base alcanza a todo Component que la extiende"
   },
+  "35fa5beeb0b1a2e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "9ca8e1fea08696cd",
+      "reviewed": false
+    },
+    "srcHash": "35fa5beeb0b1a2e1",
+    "status": "machine",
+    "text": "**Lecturas de hoja exacta.** El `valuesMapping` de una Recipe se marca como sensible solo donde lo que escribe depende de un valor declarado sensible: su plantilla lee uno, o un objeto o mapa completo que contenga uno, y evaluarla de nuevo con cada uno de esos valores sustituido, dos veces con textos distintos, falla o cambia su salida. Una Recipe que lee un adjunto y la tubería de inyección por hoja exacta —`.features.password.provides.name`, `.features.password.type`— queda fuera de esa evaluación. Recorrer `.features` marca la asignación solo donde lo que escribe depende de un valor declarado, ya lleve el valor, imprima su longitud o se ramifique según él; lo mismo ocurre al leer `.features.password` completo o `default dict .features` y escribir el resultado. La hoja que publica el `provides.name` de una Feature es un localizador, no un secreto, así que leerla deja la asignación sin marcar y los demás literales de la Recipe —SKU, `enableTelemetry: false`— se enlazan con normalidad. El `valuesMapping` de una Recipe lee los adjuntos por hoja exacta para que quien lo lea vea de dónde viene cada valor; una entrada de MappingLibrary que importa puede recorrer los adjuntos para rechazar una combinación o para etiquetar lo adjuntado. Una Recipe que pasa la tubería completa tal cual, como hacen las Recipes de Container Apps, queda marcada siempre que se declara sensible una entrega sobre ella; consulta [Rutas de Key Vault](#key-vault-routes)."
+  },
   "35fbd68c5d6dc1d6": {
     "at": "2026-10-22T11:13:35.211Z",
     "job": "session-0032-20261022111335",
@@ -46595,6 +46617,17 @@
     "srcHash": "4126af71514e3c41",
     "status": "machine",
     "text": "la etiqueta existe (cualquier valor)"
+  },
+  "412848d77270f092": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "e74e681889cc2ad4",
+      "reviewed": false
+    },
+    "srcHash": "412848d77270f092",
+    "status": "machine",
+    "text": "Los helpers personalizados de Aggrega además de Sprig son `optional`, `capitalizedWords` y `declaredSensitive`, cada uno documentado más arriba, y su `index` sustituye al de Go, como se documentó más arriba. El resto de la superficie de helpers es exactamente el conjunto de Sprig v3."
   },
   "4128d45ccb8a44d1": {
     "at": "2026-11-03T03:37:30.908Z",
@@ -64885,6 +64918,13 @@
     "status": "machine",
     "text": "Las anotaciones de límite descienden en cascada a cada componente contenido; `infra` permanece estrictamente localizado en el componente al que se dirige. El mapa recursivo `boundaries` permite un anidamiento arbitrario (límite dentro de límite dentro de límite), mientras los invariantes de la cascada de anotaciones y del infra local se mantienen en cada nivel."
   },
+  "5ab10c46e5d218ab": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "5ab10c46e5d218ab",
+    "status": "machine",
+    "text": "`declaredSensitive` — preguntar si un dato está declarado sensible"
+  },
   "5ab1f65503a3c542": {
     "at": "2026-11-03T14:05:29.072Z",
     "job": "session-0115-20261103140529",
@@ -73065,6 +73105,13 @@
     "srcHash": "6642598703fd0fb6",
     "status": "machine",
     "text": "un archivo bajo `components/` por cada nodo que genera como borrador — un Component de borrador llamado `<target_namespace>/<category>/<name>`, con el nombre tomado del tipo del nodo, en la versión `0.1.0`, con sus campos de valor como campos de cadena de un objeto `values` cerrado y sus campos de credencial como ranuras de credencial obligatorias cuya entrega decide una Recipe."
+  },
+  "6645c9a79c2c9242": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "6645c9a79c2c9242",
+    "status": "machine",
+    "text": "`declaredSensitive <root> <path>...` responde `true` cuando la entidad que produce un dato lo declara sensible, y `false` en caso contrario. Lee la declaración, nunca el valor, de modo que una plantilla puede negarse a colocar un dato donde se escribiría como texto plano sin llegar a ver qué contiene. Tres formas leen un dato, cada una escrita como la lee una plantilla:"
   },
   "6646983160ed2e1e": {
     "at": "2026-10-22T12:20:05.813Z",
@@ -126364,6 +126411,13 @@
     "status": "machine",
     "text": "Escribir también en stdout, como JSON, el grafo IR que calculó esta ejecución, además de todo lo que este comando ya produce. Los valores que un autor declaró sensibles se ocultan en él; pasa --unredacted para imprimirlos en su lugar. Se aplica a una Release, el único tipo que se resuelve a un grafo; cualquier otro tipo rechaza la solicitud en lugar de descartarla silenciosamente"
   },
+  "b0314903745cba96": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "b0314903745cba96",
+    "status": "machine",
+    "text": "**Disponibilidad por superficie.** `declaredSensitive` solo responde en el texto de un artefacto que emite una Recipe o una biblioteca. Cualquier otra superficie que evalúa una plantilla acepta el nombre y detiene la compilación si la plantilla lo alcanza, ya que una superficie que no tiene declaraciones no puede responder, y una respuesta `false` suya se leería como «no sensible»."
+  },
   "b0317c755910a878": {
     "at": "2026-11-03T11:51:14.962Z",
     "job": "session-0101-20261103115114",
@@ -137654,6 +137708,13 @@
     "srcHash": "bf72282a2a8a8747",
     "status": "machine",
     "text": "FieldProvenance"
+  },
+  "bf7795e5788aba23": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "bf7795e5788aba23",
+    "status": "machine",
+    "text": "Las bibliotecas de CloudFormation para servicios de contenedores y funciones la usan para rechazar una clave sensible o un valor propio que de otro modo escribirían como texto plano en el entorno de un contenedor o de una función. Una clave que dicta un bloque `inject` se escribe como dice ese bloque, y no se consulta a la función sobre ella."
   },
   "bf77aae97dc1639c": {
     "at": "2026-11-04T09:43:30.291Z",
@@ -161090,6 +161151,13 @@
     "srcHash": "df09591f3bc84e4b",
     "status": "machine",
     "text": "**Descripción de `aggrega plugin run-local`**"
+  },
+  "df0cc75c9ffb79e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "df0cc75c9ffb79e1",
+    "status": "machine",
+    "text": "Un alias, una clave o una hoja que las declaraciones no nombran responde `false`: el destino no declara nada ahí, el socket no tiene conexión, o las claves publicadas de la conexión provienen de una FeatureRecipe de ámbito de frontera, cuyas declaraciones la función no cubre. Una llamada que no es una de las tres formas —un primer argumento desconocido, un número incorrecto de argumentos, un argumento que no es texto— detiene la compilación nombrando la llamada, de modo que una raíz mal escrita nunca responde `false` en silencio."
   },
   "df0dcb2724ac04bf": {
     "at": "2026-11-14T10:24:15.801Z",

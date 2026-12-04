@@ -8744,6 +8744,17 @@
     "status": "machine",
     "text": "**`provides:` がピラーである理由。** 出力文字列はすべての Recipe の正規の公開サーフェスです。下流の消費者（呼び出し側の `uses[].inject`、`.context.uses` を通じてターゲットの解決済み provides を読む FeatureRecipe の `injectMapping` ブロック）は、この辞書を型付きの契約として扱います。`provides:` をピラーと呼ぶことで、`values` / `infra` / `uses` / `features` と並ぶ第一級の地位を認めることになります。これを「単なる Recipe の内部」として扱うと、トポロジーパイプの主要なデータソースとしての役割を過小評価することになります。"
   },
+  "0adf962b1226bcef": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "7f102fbbb6dbd917",
+      "reviewed": false
+    },
+    "srcHash": "0adf962b1226bcef",
+    "status": "machine",
+    "text": "**Aggrega 側での利用**（Recipe の `valuesMapping:`、FeatureRecipe の `injectMapping:` など、Aggrega のレンダラーが評価するもの）。利用できるヘルパーは、Sprig v3 の全機能（`default`、`coalesce`、`quote`、`nindent`、`indent`、`b64enc` など）**に加えて** Aggrega 独自のヘルパー（`optional`、`capitalizedWords`、およびアーティファクトのテキストでは `declaredSensitive`）であり、`index` はマップが保持していないキーに対してビルドを停止します。チャートテンプレート用のヘルパー（`include`、`tpl`、`required`、`warn`）は利用できません。"
+  },
   "0ae402f50402bdee": {
     "at": "2026-11-14T23:40:29.533Z",
     "job": "session-0013-20261114234029",
@@ -42362,6 +42373,17 @@
     "status": "machine",
     "text": "キーごとにマージされ、優先順位も同じです。そのため、ベースの存在の要求はそれを拡張するすべての Component に届きます"
   },
+  "35fa5beeb0b1a2e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "9ca8e1fea08696cd",
+      "reviewed": false
+    },
+    "srcHash": "35fa5beeb0b1a2e1",
+    "status": "machine",
+    "text": "**厳密なリーフの読み取り。** Recipe の `valuesMapping` が機密とマークされるのは、それが書き出すものが機密と宣言された値に依存する場合だけです。つまり、そのテンプレートがそうした値、またはそれを含むオブジェクト全体やマップ全体を読み取り、かつ各値を置き換えて、異なるテキストで 2 回再評価すると、評価が失敗するか出力が変わる場合です。アタッチメントと inject パイプを厳密なリーフ (`.features.password.provides.name`、`.features.password.type`) で読み取る Recipe は、この評価の対象になりません。`.features` を走査しても、マッピングがマークされるのは、書き出すものが宣言された値に依存する場合だけです。値をそのまま運ぶか、その長さを出力するか、それによって分岐するかは問いません。`.features.password` を丸ごと読み取ったり `default dict .features` を読み取ったりして、その結果を書き出す場合も同様です。Feature の `provides.name` が公開するリーフはシークレットではなくロケーターであるため、それを読み取ってもマッピングは機密になりません。Recipe のその他のリテラル (SKU や `enableTelemetry: false`) は通常どおりバインドされます。Recipe 自身の `valuesMapping` はアタッチメントを厳密なリーフで読み取るため、読み手は各値の出どころを確認できます。Recipe がインポートする MappingLibrary のエントリは、組み合わせを拒否したり、アタッチされているものにラベルを付けたりするために、アタッチメントを走査してもかまいません。Container Apps Recipes のように、パイプ全体をそのまま渡す Recipe は、それに対する配信が機密と宣言されるたびに機密になります。[Key Vault のルート](#key-vault-routes)を参照してください。"
+  },
   "35fbd68c5d6dc1d6": {
     "at": "2026-10-22T01:50:22.319444+00:00",
     "job": "msgbatch_01VwQyd4vfmNKqBKVTg2vP5W",
@@ -51045,6 +51067,17 @@
     "srcHash": "4126af71514e3c41",
     "status": "machine",
     "text": "ラベルが存在する（値は任意）"
+  },
+  "412848d77270f092": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "e74e681889cc2ad4",
+      "reviewed": false
+    },
+    "srcHash": "412848d77270f092",
+    "status": "machine",
+    "text": "Sprig に加えて Aggrega が独自に提供するヘルパーは `optional`、`capitalizedWords`、`declaredSensitive` で、いずれも上で説明したとおりです。また、上で説明したとおり、Aggrega の `index` は Go のものを置き換えます。それ以外のヘルパーは、Sprig v3 のセットとまったく同じです。"
   },
   "4128d45ccb8a44d1": {
     "at": "2026-10-22T02:54:42.494843+00:00",
@@ -70980,6 +71013,13 @@
     "status": "machine",
     "text": "boundary の annotation は、含まれるすべての component へ下方向にカスケードします。`infra` は、それを対象とする component に厳密に局所化されたままです。再帰的な `boundaries` マップでは任意の入れ子(boundary の中の boundary の中の boundary)が可能で、annotation のカスケードと infra の局所性という不変条件はすべての階層で保たれます。"
   },
+  "5ab10c46e5d218ab": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "5ab10c46e5d218ab",
+    "status": "machine",
+    "text": "`declaredSensitive` — データが機密と宣言されているかどうかを問い合わせる"
+  },
   "5ab1f65503a3c542": {
     "at": "2026-10-22T03:31:15.615761+00:00",
     "job": "msgbatch_011cmDQ3j2qXo4wRgZxr6pvJ",
@@ -80134,6 +80174,13 @@
     "srcHash": "6642598703fd0fb6",
     "status": "machine",
     "text": "ドラフトする各ノードについて `components/` 下に 1 つのファイル。\n  `<target_namespace>/<category>/<name>` という名前(name はノードの型から取られます)、バージョン `0.1.0` のドラフト Component で、値フィールドは閉じた `values` オブジェクトの文字列フィールドとして、資格情報フィールドは配信方法を Recipe が決める必須の資格情報スロットとして書かれます。"
+  },
+  "6645c9a79c2c9242": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "6645c9a79c2c9242",
+    "status": "machine",
+    "text": "`declaredSensitive <root> <path>...` は、データを生成するエンティティがそれを機密と宣言している場合は `true` を、そうでない場合は `false` を返します。読み取るのは宣言であって値ではないため、テンプレートは、データの中身を見ることなく、そのデータが平文で書き出される場所に置くことを拒否できます。データを読み取る形は 3 つあり、それぞれテンプレートが読み取るとおりに綴ります。"
   },
   "6646983160ed2e1e": {
     "at": "2026-10-22T01:56:20.260469+00:00",
@@ -138433,6 +138480,13 @@
     "status": "machine",
     "text": "このコマンドがすでに出力するすべてに加えて、この実行で計算された IR グラフを JSON として stdout にも書き出します。作成者が sensitive と宣言した値はそこから秘匿されます。代わりに表示するには --unredacted を渡します。グラフに解決される唯一の種類である Release に適用されます。それ以外の種類は、要求を黙って無視するのではなく拒否します"
   },
+  "b0314903745cba96": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "b0314903745cba96",
+    "status": "machine",
+    "text": "**サーフェスごとの可用性。** `declaredSensitive` が答えを返すのは、Recipe またはライブラリが出力するアーティファクトのテキスト内だけです。テンプレートを評価するそれ以外のサーフェスはこの名前を受け付け、テンプレートがそこに到達するとビルドを停止します。宣言を持たないサーフェスは答えを返せず、そこから返る `false` は「機密ではない」と読めてしまうためです。"
+  },
   "b0317c755910a878": {
     "at": "2026-10-22T03:24:54.319294+00:00",
     "job": "msgbatch_01Quwt1bUbFp43kX3BAncRfN",
@@ -150661,6 +150715,13 @@
     "srcHash": "bf72282a2a8a8747",
     "status": "machine",
     "text": "FieldProvenance"
+  },
+  "bf7795e5788aba23": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "bf7795e5788aba23",
+    "status": "machine",
+    "text": "CloudFormation のコンテナーサービス用ライブラリと関数用ライブラリは、これを使って、そのままではコンテナーや関数の環境に平文で書き込んでしまう機密のキーや自身の値を拒否します。`inject` ブロックが指定するキーはそのブロックが述べるとおりに書き出され、それについて関数への問い合わせは行われません。"
   },
   "bf77aae97dc1639c": {
     "at": "2026-10-22T08:03:58.541373+00:00",
@@ -176388,6 +176449,13 @@
     "srcHash": "df09591f3bc84e4b",
     "status": "machine",
     "text": "**`aggrega plugin run-local` の説明**"
+  },
+  "df0cc75c9ffb79e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "df0cc75c9ffb79e1",
+    "status": "machine",
+    "text": "宣言が名前を挙げていないエイリアス、キー、リーフは `false` を返します。ターゲットがそこで何も宣言していない場合、ソケットに接続がない場合、または接続が公開するキーが境界スコープの FeatureRecipe に由来し、その宣言をこの関数が対象としない場合です。3 つの形のいずれでもない呼び出し (未知の第 1 引数、引数の数の誤り、テキストでない引数) は、その呼び出しを示してビルドを停止するため、綴りを誤ったルートが黙って `false` を返すことはありません。"
   },
   "df0dcb2724ac04bf": {
     "at": "2026-11-14T10:24:15.801Z",

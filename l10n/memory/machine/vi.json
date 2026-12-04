@@ -8744,6 +8744,17 @@
     "status": "machine",
     "text": "**Tại sao `provides:` là một trụ cột.** Các chuỗi đầu ra là bề mặt công khai chuẩn của mọi Recipe; các bên tiêu thụ phía sau (`uses[].inject` của bên gọi, các khối `injectMapping` của FeatureRecipe đọc provides đã phân giải của đích qua `.context.uses`) coi từ điển này như một hợp đồng có kiểu. Việc gọi `provides:` là một trụ cột thừa nhận vị thế hạng nhất của nó bên cạnh `values` / `infra` / `uses` / `features`. Coi nó là “chỉ là phần nội bộ của Recipe” sẽ đánh giá thấp vai trò của nó như nguồn dữ liệu chính của đường ống topology."
   },
+  "0adf962b1226bcef": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "7f102fbbb6dbd917",
+      "reviewed": false
+    },
+    "srcHash": "0adf962b1226bcef",
+    "status": "machine",
+    "text": "**Tiêu thụ phía Aggrega** (Recipe `valuesMapping:`, FeatureRecipe `injectMapping:`, v.v., được renderer của Aggrega đánh giá). Các helper có sẵn là: toàn bộ Sprig v3 (`default`, `coalesce`, `quote`, `nindent`, `indent`, `b64enc`, v.v.) **cộng với** các helper riêng của Aggrega (`optional`, `capitalizedWords`, và trong văn bản artifact là `declaredSensitive`), và `index` dừng lại khi gặp một khóa mà map không chứa. Các helper chart-template (`include`, `tpl`, `required`, `warn`) KHÔNG có sẵn."
+  },
   "0ae402f50402bdee": {
     "at": "2026-11-14T23:40:29.533Z",
     "job": "session-0013-20261114234029",
@@ -42369,6 +42380,17 @@
     "status": "machine",
     "text": "hợp nhất theo từng khóa, cùng thứ tự ưu tiên — đó là lý do yêu cầu hiện diện của một cơ sở đến được mọi Component mở rộng nó"
   },
+  "35fa5beeb0b1a2e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "9ca8e1fea08696cd",
+      "reviewed": false
+    },
+    "srcHash": "35fa5beeb0b1a2e1",
+    "status": "machine",
+    "text": "**Đọc đúng lá.** `valuesMapping` của Recipe chỉ bị đánh dấu là nhạy cảm khi những gì nó ghi ra phụ thuộc vào một giá trị được khai báo là nhạy cảm: template của nó đọc một giá trị như vậy, hoặc cả một đối tượng hay map chứa giá trị đó, và việc đánh giá lại nó với mỗi giá trị như vậy được thay thế, hai lần bằng các văn bản khác nhau, thất bại hoặc làm thay đổi đầu ra của nó. Một Recipe đọc một tệp đính kèm và đường ống inject theo đúng lá — `.features.password.provides.name`, `.features.password.type` — nằm ngoài lần đánh giá đó. Việc duyệt qua `.features` chỉ đánh dấu ánh xạ khi những gì nó ghi ra phụ thuộc vào một giá trị đã khai báo, dù nó mang giá trị đó, in độ dài của giá trị hay rẽ nhánh theo giá trị; việc đọc toàn bộ `.features.password` hay `default dict .features` rồi ghi kết quả ra cũng vậy. Lá mà `provides.name` của một Feature công bố là một bộ định vị, không phải bí mật, nên đọc nó để ánh xạ không bị đánh dấu, và các literal khác của Recipe — SKU, `enableTelemetry: false` — được liên kết bình thường. `valuesMapping` của chính một Recipe đọc các tệp đính kèm theo đúng lá để người đọc thấy mỗi giá trị đến từ đâu; một mục MappingLibrary mà Recipe nhập vào có thể duyệt qua các tệp đính kèm để từ chối một tổ hợp hoặc để gắn nhãn cho những gì được đính kèm. Một Recipe truyền nguyên cả đường ống như cách các Container Apps Recipes làm sẽ bị đánh dấu bất cứ khi nào một lần chuyển giao trên nó được khai báo là nhạy cảm; xem [Các tuyến Key Vault](#key-vault-routes)."
+  },
   "35fbd68c5d6dc1d6": {
     "at": "2026-10-22T10:27:55.857345+00:00",
     "job": "msgbatch_01St5AJWD4JFUsFvC38dR1rN",
@@ -51045,6 +51067,17 @@
     "srcHash": "4126af71514e3c41",
     "status": "machine",
     "text": "nhãn tồn tại (giá trị bất kỳ)"
+  },
+  "412848d77270f092": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "e74e681889cc2ad4",
+      "reviewed": false
+    },
+    "srcHash": "412848d77270f092",
+    "status": "machine",
+    "text": "Các helper tùy chỉnh mà Aggrega bổ sung trên Sprig là `optional`, `capitalizedWords` và `declaredSensitive`, mỗi helper đều được mô tả ở trên, và `index` của nó thay thế hàm index của Go, như đã mô tả ở trên. Phần còn lại của bề mặt helper đúng là bộ Sprig v3."
   },
   "4128d45ccb8a44d1": {
     "at": "2026-10-22T12:39:32.286242+00:00",
@@ -70993,6 +71026,13 @@
     "status": "machine",
     "text": "Annotation của boundary lan truyền xuống mọi component chứa trong nó; `infra` được giữ cục bộ nghiêm ngặt cho component mà nó nhắm tới. Map `boundaries` đệ quy cho phép lồng nhau tùy ý (boundary trong boundary trong boundary) trong khi các bất biến về lan truyền annotation và infra cục bộ được giữ ở mọi cấp."
   },
+  "5ab10c46e5d218ab": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "5ab10c46e5d218ab",
+    "status": "machine",
+    "text": "`declaredSensitive` — hỏi xem một dữ liệu có được khai báo là nhạy cảm hay không"
+  },
   "5ab1f65503a3c542": {
     "at": "2026-10-22T23:05:21.167953+00:00",
     "job": "msgbatch_01QARKgDN6UE6a836HboFjBV",
@@ -80138,6 +80178,13 @@
     "srcHash": "6642598703fd0fb6",
     "status": "machine",
     "text": "một tệp dưới `components/` cho mỗi node được tạo nháp — một Component nháp tên\n  `<target_namespace>/<category>/<name>`, tên lấy từ kiểu của node, ở phiên bản `0.1.0`, các\n  trường giá trị của nó là các trường chuỗi của một đối tượng `values` đóng và các trường thông tin xác thực của nó là các\n  slot thông tin xác thực bắt buộc mà cách chuyển giao do một Recipe quyết định."
+  },
+  "6645c9a79c2c9242": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "6645c9a79c2c9242",
+    "status": "machine",
+    "text": "`declaredSensitive <root> <path>...` trả lời `true` khi thực thể tạo ra một dữ liệu khai báo nó là nhạy cảm, và `false` trong trường hợp còn lại. Nó đọc phần khai báo chứ không bao giờ đọc giá trị, nhờ đó một template có thể từ chối đặt một dữ liệu vào nơi nó sẽ bị ghi dưới dạng văn bản thuần mà không cần thấy dữ liệu đó chứa gì. Có ba dạng đọc một dữ liệu, mỗi dạng được viết đúng như cách một template đọc nó:"
   },
   "6646983160ed2e1e": {
     "at": "2026-10-22T10:27:55.857345+00:00",
@@ -138380,6 +138427,13 @@
     "status": "machine",
     "text": "Ghi thêm đồ thị IR mà lần chạy này tính ra vào stdout, dưới dạng JSON, ngoài mọi thứ lệnh này vốn đã tạo ra. Các giá trị mà tác giả khai báo là nhạy cảm được giữ lại khỏi nó; truyền --unredacted để in chúng ra. Áp dụng cho một Release, loại duy nhất phân giải thành một đồ thị; mọi loại khác từ chối yêu cầu thay vì lặng lẽ bỏ qua nó"
   },
+  "b0314903745cba96": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "b0314903745cba96",
+    "status": "machine",
+    "text": "**Khả năng áp dụng theo từng bề mặt.** `declaredSensitive` chỉ trả lời trong văn bản của một artifact mà một Recipe hoặc thư viện phát ra. Mọi bề mặt khác đánh giá một template đều chấp nhận tên này và dừng bản build nếu template chạm tới nó, vì một bề mặt không nắm giữ khai báo nào thì không thể trả lời, và một câu trả lời `false` từ nó sẽ bị hiểu là “không nhạy cảm”."
+  },
   "b0317c755910a878": {
     "at": "2026-10-22T22:51:17.853388+00:00",
     "job": "msgbatch_01TQWjohL4SQN2SRjSV4rs3v",
@@ -150614,6 +150668,13 @@
     "srcHash": "bf72282a2a8a8747",
     "status": "machine",
     "text": "FieldProvenance"
+  },
+  "bf7795e5788aba23": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "bf7795e5788aba23",
+    "status": "machine",
+    "text": "Các thư viện CloudFormation cho dịch vụ container và hàm dùng nó để từ chối một khóa nhạy cảm hoặc giá trị riêng mà nếu không chúng sẽ ghi dưới dạng văn bản thuần vào môi trường của một container hay một hàm. Một khóa do khối `inject` quy định được ghi đúng như khối đó nói, và hàm không được hỏi về nó."
   },
   "bf77aae97dc1639c": {
     "at": "2026-10-23T00:02:43.446982+00:00",
@@ -176347,6 +176408,13 @@
     "srcHash": "df09591f3bc84e4b",
     "status": "machine",
     "text": "**Mô tả `aggrega plugin run-local`**"
+  },
+  "df0cc75c9ffb79e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "df0cc75c9ffb79e1",
+    "status": "machine",
+    "text": "Một alias, khóa hoặc lá mà các khai báo không nêu tên sẽ trả lời `false`: đích không khai báo gì ở đó, socket không có kết nối, hoặc các khóa mà kết nối công bố đến từ một FeatureRecipe ở phạm vi ranh giới, mà hàm không bao quát các khai báo của nó. Một lệnh gọi không thuộc ba dạng đó — đối số đầu tiên không xác định, sai số lượng đối số, đối số không phải văn bản — sẽ dừng bản build và nêu tên lệnh gọi, nên một gốc bị viết sai chính tả sẽ không bao giờ trả lời `false` một cách im lặng."
   },
   "df0dcb2724ac04bf": {
     "at": "2026-11-14T10:24:15.801Z",

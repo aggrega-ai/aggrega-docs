@@ -7240,6 +7240,17 @@
     "status": "machine",
     "text": "**為什麼 `provides:` 是支柱。** 這些輸出字串是每個 Recipe 標準的公開介面；下游的使用端（呼叫端的 `uses[].inject`、透過 `.context.uses` 讀取目標已解析 provides 的 FeatureRecipe `injectMapping` 區塊）把這份字典視為具型別的契約。把 `provides:` 稱為支柱，承認了它與 `values` / `infra` / `uses` / `features` 並列的一級地位。把它當成「只是 Recipe 內部」，低估了它作為拓撲管道主要資料來源的角色。"
   },
+  "0adf962b1226bcef": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "7f102fbbb6dbd917",
+      "reviewed": false
+    },
+    "srcHash": "0adf962b1226bcef",
+    "status": "machine",
+    "text": "**Aggrega 端取用**（Recipe `valuesMapping:`、FeatureRecipe `injectMapping:` 等，由 Aggrega 的渲染器評估）。可用的輔助函式有：完整的 Sprig v3（`default`、`coalesce`、`quote`、`nindent`、`indent`、`b64enc` 等）**加上** Aggrega 自己的（`optional`、`capitalizedWords`，以及在產物文字中的 `declaredSensitive`），且 `index` 在對應表不包含該鍵時會中止。chart 範本輔助函式（`include`、`tpl`、`required`、`warn`）不可用。"
+  },
   "0ae402f50402bdee": {
     "at": "2026-11-18T12:59:22.923Z",
     "job": "session-0013-20261118125922",
@@ -35352,6 +35363,17 @@
     "status": "machine",
     "text": "依鍵合併，優先順序相同——這就是基底的存在強制要求會延伸到每個擴充它的 Component 的原因"
   },
+  "35fa5beeb0b1a2e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "9ca8e1fea08696cd",
+      "reviewed": false
+    },
+    "srcHash": "35fa5beeb0b1a2e1",
+    "status": "machine",
+    "text": "**精確葉層讀取。** Recipe 的 `valuesMapping` 只有在其寫出的內容取決於被宣告為敏感的值時，才會被標記為敏感：也就是其範本讀取了這種值，或持有這種值的整個物件或對應表，而且把每個這類值替換後再求值兩次（兩次使用不同的文字）會失敗或改變其輸出。以精確的葉層讀取附加項目和注入管道——`.features.password.provides.name`、`.features.password.type`——的 Recipe 不會進入這種求值。遍歷 `.features` 只有在其寫出的內容取決於已宣告的值時才會標記該對應，不論它是帶有該值、印出其長度，還是依其分支；讀取整個 `.features.password` 或讀取 `default dict .features` 並把結果寫出，也是如此。Feature 的 `provides.name` 所發布的葉層是定位符，不是機密，所以讀取它不會標記對應，而 Recipe 的其他字面值——SKU、`enableTelemetry: false`——會正常繫結。Recipe 自身的 `valuesMapping` 以精確的葉層讀取附加項目，讓讀者看清每個值的來源；它所匯入的 MappingLibrary 項目可以遍歷這些附加項目，以拒絕某種組合或標註所附加的內容。像 Container Apps Recipes 那樣把整個管道傳遞出去的 Recipe，只要其上宣告的某個傳遞被宣告為敏感，就會被標記；請參閱 [Key Vault 路由](#key-vault-routes)。"
+  },
   "36012806b388a7f1": {
     "at": "2026-11-28T19:10:31.192Z",
     "job": "session-0003-20261128191031",
@@ -42624,6 +42646,17 @@
     "srcHash": "4126af71514e3c41",
     "status": "machine",
     "text": "標籤存在（任何值）"
+  },
+  "412848d77270f092": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "e74e681889cc2ad4",
+      "reviewed": false
+    },
+    "srcHash": "412848d77270f092",
+    "status": "machine",
+    "text": "Aggrega 在 Sprig 之上的自訂輔助函式是 `optional`、`capitalizedWords` 與 `declaredSensitive`，三者都已在上文記載，而它的 `index` 取代 Go 的，如上文所記載。其餘的輔助函式介面恰好就是 Sprig v3 集合。"
   },
   "4128d45ccb8a44d1": {
     "at": "2026-11-18T18:45:12.510Z",
@@ -59510,6 +59543,13 @@
     "status": "machine",
     "text": "邊界註記會向下串接至每個所含的元件；`infra` 嚴格只限於以它為目標的元件。遞迴的 `boundaries` 對應表允許任意巢狀（邊界內有邊界，再有邊界），而註記串接與局部 infra 不變式在每一層都成立。"
   },
+  "5ab10c46e5d218ab": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "5ab10c46e5d218ab",
+    "status": "machine",
+    "text": "`declaredSensitive` — 查詢某個資料是否被宣告為敏感"
+  },
   "5ab1f65503a3c542": {
     "at": "2026-11-19T04:25:53.489Z",
     "job": "session-0072-20261119042553",
@@ -66975,6 +67015,13 @@
     "srcHash": "6642598703fd0fb6",
     "status": "machine",
     "text": "`components/` 之下，每個它草擬的節點一個檔案：一個草稿 Component，名為 `<target_namespace>/<category>/<name>`，名稱取自節點的型別，版本為 `0.1.0`，其值欄位為封閉的 `values` 物件的字串欄位，而其認證欄位為必要的認證槽位，其傳遞方式由 Recipe 決定。"
+  },
+  "6645c9a79c2c9242": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "6645c9a79c2c9242",
+    "status": "machine",
+    "text": "`declaredSensitive <root> <path>...` 在產生某個資料的實體將其宣告為敏感時回答 `true`，否則回答 `false`。它讀取的是宣告，而不是值，因此範本可以拒絕把某個資料放到會以純文字寫出的位置，而無需看到該資料的內容。有三種形式可以讀取資料，每一種都依範本讀取它的方式書寫："
   },
   "6646983160ed2e1e": {
     "at": "2026-11-18T15:53:57.460Z",
@@ -115824,6 +115871,13 @@
     "status": "machine",
     "text": "除了此命令已產生的所有內容之外，另將本次執行計算出的 IR 圖以 JSON 寫到 stdout。作者宣告為敏感的值會被遮蔽；傳入 --unredacted 則改為印出。適用於 Release，這是唯一會解析為圖的種類；其他種類會拒絕此請求，而不是默默忽略"
   },
+  "b0314903745cba96": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "b0314903745cba96",
+    "status": "machine",
+    "text": "**依介面區分的可用性。** `declaredSensitive` 只在 Recipe 或程式庫所產生的產物文字中回答。其他所有對範本求值的介面都接受這個名稱，並在範本用到它時中止，因為不持有任何宣告的介面無法作答，而它給出的 `false` 會被理解為「非敏感」。"
+  },
   "b035d14cde83a3b1": {
     "at": "2026-11-19T09:10:01.152Z",
     "job": "session-0089-20261119091001",
@@ -126215,6 +126269,13 @@
     "srcHash": "bf72282a2a8a8747",
     "status": "machine",
     "text": "FieldProvenance"
+  },
+  "bf7795e5788aba23": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "bf7795e5788aba23",
+    "status": "machine",
+    "text": "CloudFormation 的容器服務程式庫與函式程式庫用它來拒絕敏感的鍵或自有值，否則它們會把這些內容以純文字寫入容器或函式的環境中。由 `inject` 區塊指定的鍵會依該區塊所述寫出，不會就它向該函式發出查詢。"
   },
   "bf77aae97dc1639c": {
     "at": "2026-11-19T11:38:44.163Z",
@@ -147935,6 +147996,13 @@
     "srcHash": "df09591f3bc84e4b",
     "status": "machine",
     "text": "**`aggrega plugin run-local` 說明**"
+  },
+  "df0cc75c9ffb79e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "df0cc75c9ffb79e1",
+    "status": "machine",
+    "text": "宣告中沒有提到的別名、鍵或葉層會回答 `false`：目標在那裡沒有宣告任何內容、插槽沒有連線，或者連線所發布的鍵來自邊界範圍的 FeatureRecipe，而該函式並未涵蓋它的宣告。不屬於這三種形式的呼叫——未知的第一個引數、引數數量錯誤、引數不是文字——會中止建置並指出該呼叫，因此拼錯的根永遠不會悄無聲息地回答 `false`。"
   },
   "df0dcb2724ac04bf": {
     "at": "2026-11-19T04:17:55.611Z",

@@ -8017,6 +8017,17 @@
     "status": "machine",
     "text": "**Pourquoi `provides:` est un pilier.** Les chaînes de sortie sont la surface publique canonique de chaque Recipe ; les consommateurs en aval (`uses[].inject` de l’appelant, blocs `injectMapping` de FeatureRecipe lisant les provides résolus de la cible via `.context.uses`) traitent le dictionnaire comme un contrat typé. Nommer `provides:` comme pilier reconnaît son statut de premier ordre aux côtés de `values` / `infra` / `uses` / `features`. Le traiter comme « un simple détail interne de la Recipe » sous-estime son rôle de source de données principale du pipe topologique."
   },
+  "0adf962b1226bcef": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "7f102fbbb6dbd917",
+      "reviewed": false
+    },
+    "srcHash": "0adf962b1226bcef",
+    "status": "machine",
+    "text": "**Consommation côté Aggrega** (`valuesMapping:` de la Recipe, `injectMapping:` de la FeatureRecipe, etc., évalués par le moteur de rendu d’Aggrega). Les helpers disponibles sont : Sprig v3 complet (`default`, `coalesce`, `quote`, `nindent`, `indent`, `b64enc`, etc.) **plus** ceux propres à Aggrega (`optional`, `capitalizedWords` et, dans le texte d’un artefact, `declaredSensitive`), et `index` interrompt la compilation sur une clé que la map ne contient pas. Les helpers de modèles de chart (`include`, `tpl`, `required`, `warn`) ne sont PAS disponibles."
+  },
   "0ae402f50402bdee": {
     "at": "2026-11-14T23:40:29.533Z",
     "job": "session-0013-20261114234029",
@@ -38670,6 +38681,17 @@
     "status": "machine",
     "text": "fusion clé par clé, même priorité — c’est pourquoi le mandat de présence d’une base atteint chaque Component qui l’étend"
   },
+  "35fa5beeb0b1a2e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "9ca8e1fea08696cd",
+      "reviewed": false
+    },
+    "srcHash": "35fa5beeb0b1a2e1",
+    "status": "machine",
+    "text": "**Lectures de feuille exacte.** Le `valuesMapping` d’une Recipe n’est marqué comme sensible que là où ce qu’il écrit dépend d’une valeur déclarée sensible : son modèle en lit une, ou un objet ou une map entière qui en contient une, et l’évaluer à nouveau en remplaçant chacune de ces valeurs, deux fois avec des textes différents, échoue ou modifie sa sortie. Une Recipe qui lit un rattachement et le tube d’injection par feuille exacte — `.features.password.provides.name`, `.features.password.type` — reste hors de cette évaluation. Parcourir `.features` ne marque le mappage que là où ce qu’il écrit dépend d’une valeur déclarée, qu’il transporte la valeur, affiche sa longueur ou effectue un branchement selon elle ; il en va de même pour la lecture de `.features.password` en entier ou de `default dict .features` suivie de l’écriture du résultat. La feuille que publie le `provides.name` d’une Feature est un localisateur, non un secret : la lire laisse donc le mappage non marqué, et les autres littéraux de la Recipe — SKU, `enableTelemetry: false` — se lient normalement. Le `valuesMapping` d’une Recipe lit les rattachements par feuille exacte afin que le lecteur voie d’où vient chaque valeur ; une entrée de MappingLibrary qu’elle importe peut parcourir les rattachements pour refuser une combinaison ou pour étiqueter ce qui est rattaché. Une Recipe qui transmet le tube entier tel quel, comme le font les Recipes Container Apps, est marquée dès qu’une livraison sur elle est déclarée sensible ; voir [Routes Key Vault](#key-vault-routes)."
+  },
   "35fbd68c5d6dc1d6": {
     "at": "2026-10-22T11:13:35.211Z",
     "job": "session-0032-20261022111335",
@@ -46625,6 +46647,17 @@
     "srcHash": "4126af71514e3c41",
     "status": "machine",
     "text": "le label existe (n’importe quelle valeur)"
+  },
+  "412848d77270f092": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "revision": {
+      "from": "e74e681889cc2ad4",
+      "reviewed": false
+    },
+    "srcHash": "412848d77270f092",
+    "status": "machine",
+    "text": "Les helpers personnalisés d’Aggrega en plus de Sprig sont `optional`, `capitalizedWords` et `declaredSensitive`, chacun documenté ci-dessus, et son `index` remplace celui de Go, comme documenté ci-dessus. Le reste de la surface des helpers est exactement l’ensemble Sprig v3."
   },
   "4128d45ccb8a44d1": {
     "at": "2026-11-03T03:37:30.908Z",
@@ -64921,6 +64954,13 @@
     "status": "machine",
     "text": "Les annotations de frontière descendent en cascade vers chaque composant contenu ; `infra` reste strictement local au composant qui le cible. Le mappage récursif `boundaries` permet une imbrication arbitraire (frontière dans une frontière dans une frontière), tandis que les invariants de la cascade d’annotations et de l’infra local tiennent à chaque niveau."
   },
+  "5ab10c46e5d218ab": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "5ab10c46e5d218ab",
+    "status": "machine",
+    "text": "`declaredSensitive` — demander si une donnée est déclarée sensible"
+  },
   "5ab1f65503a3c542": {
     "at": "2026-11-03T14:05:29.072Z",
     "job": "session-0115-20261103140529",
@@ -73089,6 +73129,13 @@
     "srcHash": "6642598703fd0fb6",
     "status": "machine",
     "text": "un fichier sous `components/` pour chaque nœud qu’elle produit en brouillon — un Component en brouillon nommé `<target_namespace>/<category>/<name>`, le nom étant tiré du type du nœud, à la version `0.1.0`, ses champs de valeur comme des champs de type chaîne d’un objet `values` fermé et ses champs d’identifiants comme des emplacements d’identifiants requis dont une Recipe décide de la livraison."
+  },
+  "6645c9a79c2c9242": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "6645c9a79c2c9242",
+    "status": "machine",
+    "text": "`declaredSensitive <root> <path>...` répond `true` lorsque l’entité qui produit une donnée la déclare sensible, et `false` dans le cas contraire. Elle lit la déclaration, jamais la valeur, si bien qu’un modèle peut refuser de placer une donnée là où elle serait écrite en clair sans jamais voir ce qu’elle contient. Trois formes lisent une donnée, chacune écrite comme un modèle la lit :"
   },
   "6646983160ed2e1e": {
     "at": "2026-10-22T12:20:05.813Z",
@@ -126424,6 +126471,13 @@
     "status": "machine",
     "text": "Écrire aussi sur stdout, en JSON, le graphe IR que cette exécution a calculé, en plus de tout ce que cette commande produit déjà. Les valeurs qu’un auteur a déclarées sensibles y sont masquées ; passez --unredacted pour les afficher à la place. S’applique à une Release, le seul type qui se résout en un graphe ; tout autre type refuse la demande au lieu de l’abandonner silencieusement"
   },
+  "b0314903745cba96": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "b0314903745cba96",
+    "status": "machine",
+    "text": "**Disponibilité par surface.** `declaredSensitive` ne répond que dans le texte d’un artefact qu’émet une Recipe ou une bibliothèque. Toute autre surface qui évalue un modèle accepte le nom et interrompt la compilation si le modèle l’atteint, car une surface qui ne détient aucune déclaration ne peut pas répondre, et une réponse `false` de sa part se lirait comme « non sensible »."
+  },
   "b0317c755910a878": {
     "at": "2026-11-03T11:51:14.962Z",
     "job": "session-0101-20261103115114",
@@ -137726,6 +137780,13 @@
     "srcHash": "bf72282a2a8a8747",
     "status": "machine",
     "text": "FieldProvenance"
+  },
+  "bf7795e5788aba23": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "bf7795e5788aba23",
+    "status": "machine",
+    "text": "Les bibliothèques CloudFormation de services de conteneurs et de fonctions l’utilisent pour refuser une clé sensible ou une valeur propre qu’elles écriraient sinon en clair dans l’environnement d’un conteneur ou d’une fonction. Une clé dictée par un bloc `inject` est écrite comme ce bloc le dit, et la fonction n’est pas interrogée à son sujet."
   },
   "bf77aae97dc1639c": {
     "at": "2026-11-04T09:43:30.291Z",
@@ -161184,6 +161245,13 @@
     "srcHash": "df09591f3bc84e4b",
     "status": "machine",
     "text": "**Description de `aggrega plugin run-local`**"
+  },
+  "df0cc75c9ffb79e1": {
+    "at": "2026-12-04T07:17:41.310Z",
+    "job": "session-0001-20261204071741",
+    "srcHash": "df0cc75c9ffb79e1",
+    "status": "machine",
+    "text": "Un alias, une clé ou une feuille que les déclarations ne nomment pas répond `false` : la cible ne déclare rien à cet endroit, le socket n’a aucune connexion, ou les clés publiées de la connexion proviennent d’une FeatureRecipe à portée de frontière, dont la fonction ne couvre pas les déclarations. Un appel qui n’est pas l’une des trois formes — un premier argument inconnu, un nombre d’arguments incorrect, un argument qui n’est pas du texte — interrompt la compilation en nommant l’appel, de sorte qu’une racine mal orthographiée ne répond jamais `false` en silence."
   },
   "df0dcb2724ac04bf": {
     "at": "2026-11-14T10:24:15.801Z",
