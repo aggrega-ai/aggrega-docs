@@ -848,3 +848,5 @@ A native speaker who finds a default here wrong corrects this file; every transl
 - Keyed by, said of a map or a list, is a relative clause that names the key: “কন্টেইনারের নাম যার কী, এমন একটি ক্রমযুক্ত ম্যাপ”, “নোডগুলো, যেগুলোর কী নোডের id”. Keyed as a name is “সেই নামের কীর অধীনে থাকা”: “`ledger` কীর অধীনে থাকে”. Never “… অনুযায়ী কী করা” nor “কী করা হয়”, which read as what to do.
 - A connection or an edge is drawn with “আঁকা”: “Release যে সংযোগ আঁকে”, “সংযোগ আঁকতে পারে এমন প্রতিটি সারফেস”. Never “টানা”.
 - To commit to a digest, said of a manifest, a signature, a lockfile or a pin that binds itself to that digest, is “আবদ্ধ করা”: “যে ম্যানিফেস্ট কনটেন্টের ডাইজেস্টে আবদ্ধ”, “সেগুলোর জন্য আবদ্ধ ডাইজেস্ট”. Never “প্রতিশ্রুতি দেওয়া”, “প্রতিশ্রুতিবদ্ধ” nor “প্রতিশ্রুত”, which are a promise; a git commit stays “কমিট”.
+- A rule, of a lint check, a policy, a gateway or a route, is “নিয়ম”: “নিয়মটি যে প্রতিটি নোডের সঙ্গে মেলে”. Never “রুল”.
+- To wire a model, a service, a socket or a connection is “ওয়্যার করা”: “প্রতিটি ওয়্যার করা মডেলের রাউট”, “গেটওয়ের সকেটে ওয়্যার করা সার্ভিস”. Never “সংযুক্ত” for it, which is the verb of an attachment.
