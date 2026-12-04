@@ -833,3 +833,8 @@ A native speaker who finds a default here wrong corrects this file; every transl
 - A reading, a read operation, is “পড়া”, and reading a value is “মান পড়া”: “ফাইল পড়া”, “পড়ার অনুরোধ”. Never “তথ্য”, which is information.
 - To ask, and a query, is জিজ্ঞাসা: “জিজ্ঞাসা করে”, “জিজ্ঞাসার ফলাফল”. Never “জিজ্ঞেস”.
 - A case ending or a definite marker on a Bengali word joins the word directly, with no hyphen and no space: “কীর”, “সেটিংয়ে”, “ট্রির”, never “কী-এর”, “সেটিং-এ”, “ট্রি-র”. The hyphen follows only a Latin term or a code span, as the case-ending section says, and a code span takes the ending its English final sound gives: `aggrega` ends in a vowel sound and takes -র, “`aggrega`-র”.
+- A case ending is never set apart from its word by a space: “কলের”, never “কল এর”. After a Latin term or a code span the ending follows a hyphen: “Manifest-এর”, “`candidates`-এর”, “`source:`-এর”.
+- After a link whose text ends in a Bengali word, the ending joins no hyphen to the link, and “[ভাষার অবস্থা](x.md)-এর” is never written. Either a Bengali noun follows the link and carries the ending, “[ভাষার অবস্থা](x.md) পৃষ্ঠার তালিকা”, or the sentence is rephrased so that the link needs none.
+- Coordinates, said of positions in a layout or on a canvas, is “স্থানাঙ্ক”: “নোডের স্থানাঙ্ক”.
+- Well-formed, said of a file or a value whose structure is valid, is “সুগঠিত”: “সুগঠিত YAML”.
+- A count of kinds of a kept term puts the genitive before ধরন and the term in the genitive, with its ending after a hyphen: “3টি Component-এর ধরন”, “দুটি Feature-এর ধরন”, never “3 ধরনের Component” nor “Component ধরন”.
