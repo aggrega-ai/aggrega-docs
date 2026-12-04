@@ -831,7 +831,7 @@ A native speaker who finds a default here wrong corrects this file; every transl
 - A summary is “সারাংশ”, never “সারসংক্ষেপ”.
 - The caller, the program that calls a tool or a server, is “কলার”, never “কলকারী”.
 - A reading, a read operation, is “পড়া”, and reading a value is “মান পড়া”: “ফাইল পড়া”, “পড়ার অনুরোধ”. Never “তথ্য”, which is information.
-- To ask, and a query, is জিজ্ঞাসা: “জিজ্ঞাসা করে”, “জিজ্ঞাসার ফলাফল”. Never “জিজ্ঞেস”.
+- To ask, and a query, is জিজ্ঞাসা: “জিজ্ঞাসা করে”, “জিজ্ঞাসার ফলাফল”. Never “জিজ্ঞেস”. To ask for a thing, to request it, is “চাওয়া”: “কন্টেইনারটি চেয়ে নিন”, never “কন্টেইনারটি জিজ্ঞাসা করুন”, which asks the container a question.
 - A case ending or a definite marker on a Bengali word joins the word directly, with no hyphen and no space: “কীর”, “সেটিংয়ে”, “ট্রির”, never “কী-এর”, “সেটিং-এ”, “ট্রি-র”. The hyphen follows only a Latin term or a code span, as the case-ending section says, and a code span takes the ending its English final sound gives: `aggrega` ends in a vowel sound and takes -র, “`aggrega`-র”.
 - A case ending is never set apart from its word by a space: “কলের”, never “কল এর”. After a Latin term or a code span the ending follows a hyphen: “Manifest-এর”, “`candidates`-এর”, “`source:`-এর”.
 - After a link whose text ends in a Bengali word, the ending joins no hyphen to the link, and “[ভাষার অবস্থা](x.md)-এর” is never written. Either a Bengali noun follows the link and carries the ending, “[ভাষার অবস্থা](x.md) পৃষ্ঠার তালিকা”, or the sentence is rephrased so that the link needs none.
@@ -844,3 +844,6 @@ A native speaker who finds a default here wrong corrects this file; every transl
 - Foreign, said of a format, a source or content that comes from outside Aggrega, is “বহিরাগত”: “বহিরাগত সোর্স ফরম্যাট”, “বহিরাগত কনটেন্ট”. Never “বিদেশি”, which means from another country.
 - Delivery, of a credential, a secret or a key, is “ডেলিভারি”: “ডেলিভারি কী”, “ডেলিভারি চুক্তি”, “ক্রেডেনশিয়াল ডেলিভারির দুটি আকৃতি”. Never “সরবরাহ” for it, which is supply.
 - An assembly, what a provider builds a boundary's output into, is “অ্যাসেম্বলি”, to assemble is “অ্যাসেম্বল করা” and the assembled output is “অ্যাসেম্বল করা আউটপুট”: “প্রদানকারীর নিজস্ব অ্যাসেম্বলি”, “সীমানার অ্যাসেম্বল করা আউটপুট”. Never “সংযোজিত”, “একত্র করা” nor “সংকলিত” for it.
+- Cross-, joining several things of one kind, is “আন্তঃ-”, as cross-Recipe is “আন্তঃ-Recipe”: “আন্তঃ-নোড”, “আন্তঃ-ডকুমেন্ট”, “আন্তঃ-ফিল্ড”, “আন্তঃ-টুল”, “আন্তঃ-এনটিটি”, “আন্তঃ-উপাদান”. Never “ক্রস-নোড” or the like; ক্রস- stays only in the loanwords “ক্রস-রেফারেন্স”, “ক্রস-কাটিং”, “ক্রস-চেক” and “ক্রস-কম্পাইল”.
+- Keyed by, said of a map or a list, is a relative clause that names the key: “কন্টেইনারের নাম যার কী, এমন একটি ক্রমযুক্ত ম্যাপ”, “নোডগুলো, যেগুলোর কী নোডের id”. Keyed as a name is “সেই নামের কীর অধীনে থাকা”: “`ledger` কীর অধীনে থাকে”. Never “… অনুযায়ী কী করা” nor “কী করা হয়”, which read as what to do.
+- A connection or an edge is drawn with “আঁকা”: “Release যে সংযোগ আঁকে”, “সংযোগ আঁকতে পারে এমন প্রতিটি সারফেস”. Never “টানা”.
