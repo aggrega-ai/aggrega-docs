@@ -826,7 +826,7 @@ More words:
 - The English in parentheses at a named mechanism's first occurrence applies in a bold run-in label too: “**অনাবৃত বেস (Naked Base):**”.
 
 A native speaker who finds a default here wrong corrects this file; every translation made after the correction follows it.
-- An answer, the reply a server or a tool gives to what it was asked, is উত্তর: “সার্ভারের উত্তর”, “টুলের উত্তর”. Never প্রতিক্রিয়া for it, which stays the word for a response.
+- An answer, the reply a server, a tool or a model gives to what it was asked, is উত্তর: “সার্ভারের উত্তর”, “টুলের উত্তর”, “মডেলের উত্তর সম্পূর্ণ হলে”. Never প্রতিক্রিয়া for it, which stays the word for a response, the HTTP response a server or a gateway sends: “প্রতিক্রিয়াটি গেটওয়ের নিজস্ব হেডার ধারণ করে”.
 - Recorded is “রেকর্ড করা” (“রেকর্ড করা হয়”), never “লিপিবদ্ধ”.
 - A summary is “সারাংশ”, never “সারসংক্ষেপ”.
 - The caller, the program that calls a tool or a server, is “কলার”, never “কলকারী”.
@@ -842,3 +842,5 @@ A native speaker who finds a default here wrong corrects this file; every transl
 - Its, of it and of this, as a pronoun, is “এটির”, “সেটির” or, for several things, “এসবের”, never a bare এর right after a noun, a kept term or a code span, where it reads as that word's case ending set apart by a space: “যে ম্যানিফেস্ট ফাইলটির নাম দেয়”, “`aggrega pull --dry-run` এসবের কিছুই জানায় না”, “সার্ভার সেটির মেটাডেটা পড়ে”.
 - An English word that is neither a kept term nor a name is never left in Latin letters: a host is “হোস্ট” (“অন্য হোস্টে”), to redirect is “রিডাইরেক্ট করা”, undo is “আনডু” (“আনডু ইতিহাস”) and a schedule is “শিডিউল” (“cron শিডিউল”). A word the source quotes from a field's value stays inline code where the source writes it so, and is translated where it stands as a plain word: the recurring form of a `form: scheduled` workload is its “পুনরাবৃত্ত রূপ”.
 - Foreign, said of a format, a source or content that comes from outside Aggrega, is “বহিরাগত”: “বহিরাগত সোর্স ফরম্যাট”, “বহিরাগত কনটেন্ট”. Never “বিদেশি”, which means from another country.
+- Delivery, of a credential, a secret or a key, is “ডেলিভারি”: “ডেলিভারি কী”, “ডেলিভারি চুক্তি”, “ক্রেডেনশিয়াল ডেলিভারির দুটি আকৃতি”. Never “সরবরাহ” for it, which is supply.
+- An assembly, what a provider builds a boundary's output into, is “অ্যাসেম্বলি”, to assemble is “অ্যাসেম্বল করা” and the assembled output is “অ্যাসেম্বল করা আউটপুট”: “প্রদানকারীর নিজস্ব অ্যাসেম্বলি”, “সীমানার অ্যাসেম্বল করা আউটপুট”. Never “সংযোজিত”, “একত্র করা” nor “সংকলিত” for it.
