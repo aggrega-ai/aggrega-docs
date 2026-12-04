@@ -468,7 +468,7 @@ More words:
 | notification | বিজ্ঞপ্তি (a notice is নোটিশ) |
 | welcome page | স্বাগত পৃষ্ঠা |
 | preference (a user preference) | পছন্দ |
-| topology | টপোলজি |
+| topology | টপোলজি (topological: টপোলজিক্যাল) |
 | subsystem | সাবসিস্টেম |
 | wave (a sync wave) | ওয়েভ (a sync-wave annotation: ওয়েভ অ্যানোটেশন) |
 | applicability (a Feature's declared applicability) | প্রযোজ্যতা |
@@ -808,7 +808,7 @@ More words:
 - A kind always takes the genitive before ধরন: “এনটিটির ধরন”, “Workload-এর ধরন”, “ইনপুটের ধরন”, never a bare “এনটিটি ধরন” nor “Workload ধরন”.
 - To resolve X into Y is “X-কে Y-এ নির্ণয় করা”, a conversion, and never a range with “থেকে … পর্যন্ত”. To bridge, as a verb, is “যোগসূত্র তৈরি করা”, never “সেতু গড়া”.
 - A code span or Latin token whose last sound is unclear takes its ending by how an English reader says it aloud, in this order. A path or a file name is read by its last segment. An abbreviation, or a token that is not an English word, is read letter by letter, so the ending follows the last letter's name: A, B, C, D, E, G, I, J, K, O, P, Q, T, U, V, W, Y and Z end in a vowel sound and take -র and -তে; F, H, L, M, N, R, S and X end in a consonant sound and take the endings -এর and -এ, as in these examples: “`/mcp`-তে”, “`core/datastore/documentdb`-র”, “`core/datastore/postgres`-এর”. A random string, a hash or an identifier takes the ending of its last character, a digit read as in the number rule above. A token that ends in a symbol or a punctuation mark (`~/…`, `${userHome}`, `+`) takes no ending: a Bengali noun in the genitive follows it instead, “`${userHome}` মানের”, “`+` চিহ্নের”.
-- A thing is never সে, তাকে, তারা, তাদের nor যাদের, whether as subject, as the subject of a relative clause or as possessor: a flag, a line, a row, an entity, a configuration, a provider, a page, a grid, a FeatureRecipe are “এটি”, “এগুলো”, “এর” and “এগুলোর”: “এটি যে লেবেল ঘোষণা করে”, “এগুলোর মধ্যে `--answers`”.
+- A thing is never সে, তাকে, তারা, তাদের, যাকে nor যাদের, and two or more things are never কেউ, whether as subject, as the subject of a relative clause or as possessor: a flag, a line, a row, an entity, a configuration, a provider, a page, a grid, a FeatureRecipe are “এটি”, “এগুলো”, “এর” and “এগুলোর”: “এটি যে লেবেল ঘোষণা করে”, “এগুলোর মধ্যে `--answers`”, “যেটিকে কল করা হচ্ছে”, “কম্পাইলার বা প্রদানকারী কোনোটিই”.
 - A word ending in a vowel sound takes -র also when it is a product or a name read as a word: “OpenAI-র”, “Langflow-র”, “crew-র”, “flow-র”, “Draft entity-র”, “Add folder to this window…-র”.
 - To weigh a candidate or a resource against the catalog, said of what an importer does, is “মিলিয়ে দেখা”: “ক্যাটালগের সঙ্গে প্রতিটি রিসোর্স মিলিয়ে দেখে”. Never “ওজন করা” nor “বিবেচনা করা”. Against, said of evaluating or validating, stays সাপেক্ষে as above.
 - Carried, said of what an import brings from its source into a draft (a value not carried, a function's code not carried), is “আনা”: “খসড়ায় আনা হয় না”. ধারণ করা is only to hold, as the Vocabulary gives it.
@@ -847,3 +847,4 @@ A native speaker who finds a default here wrong corrects this file; every transl
 - Cross-, joining several things of one kind, is “আন্তঃ-”, as cross-Recipe is “আন্তঃ-Recipe”: “আন্তঃ-নোড”, “আন্তঃ-ডকুমেন্ট”, “আন্তঃ-ফিল্ড”, “আন্তঃ-টুল”, “আন্তঃ-এনটিটি”, “আন্তঃ-উপাদান”. Never “ক্রস-নোড” or the like; ক্রস- stays only in the loanwords “ক্রস-রেফারেন্স”, “ক্রস-কাটিং”, “ক্রস-চেক” and “ক্রস-কম্পাইল”.
 - Keyed by, said of a map or a list, is a relative clause that names the key: “কন্টেইনারের নাম যার কী, এমন একটি ক্রমযুক্ত ম্যাপ”, “নোডগুলো, যেগুলোর কী নোডের id”. Keyed as a name is “সেই নামের কীর অধীনে থাকা”: “`ledger` কীর অধীনে থাকে”. Never “… অনুযায়ী কী করা” nor “কী করা হয়”, which read as what to do.
 - A connection or an edge is drawn with “আঁকা”: “Release যে সংযোগ আঁকে”, “সংযোগ আঁকতে পারে এমন প্রতিটি সারফেস”. Never “টানা”.
+- To commit to a digest, said of a manifest, a signature, a lockfile or a pin that binds itself to that digest, is “আবদ্ধ করা”: “যে ম্যানিফেস্ট কনটেন্টের ডাইজেস্টে আবদ্ধ”, “সেগুলোর জন্য আবদ্ধ ডাইজেস্ট”. Never “প্রতিশ্রুতি দেওয়া”, “প্রতিশ্রুতিবদ্ধ” nor “প্রতিশ্রুত”, which are a promise; a git commit stays “কমিট”.
