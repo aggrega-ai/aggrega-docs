@@ -41,6 +41,16 @@ describe("interfaceStringsFor", () => {
     assert.throws(() => interfaceStringsFor("ex", dir), /holds "extra\.key", which Starlight does not have/);
   });
 
+  it("accepts the search dialog's pagefind keys beside Starlight's", () => {
+    write("sd", { ...full(), "pagefind.load_more": "x" });
+    assert.equal(interfaceStringsFor("sd", dir)["pagefind.load_more"], "x");
+  });
+
+  it("stops, naming the key, when the file holds a pagefind key the dialog lacks", () => {
+    write("sf", { ...full(), "pagefind.nope": "x" });
+    assert.throws(() => interfaceStringsFor("sf", dir), /holds "pagefind\.nope"/);
+  });
+
   it("stops, naming the key, when the file lacks one Starlight has", () => {
     const data = full();
     delete data["skipLink.label"];

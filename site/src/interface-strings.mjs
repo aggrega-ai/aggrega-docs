@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { KEYS } from "./pagefind-strings.mjs";
 import { publishedLanguages } from "./translations.mjs";
 
 // The site's interface strings ("Skip to content", "On this page", the
@@ -18,7 +19,9 @@ import { publishedLanguages } from "./translations.mjs";
 // by the same lookup Starlight applies: the full code, then the code without
 // its region. A published language that has neither a Starlight dictionary nor
 // a file stops the build, naming it, and so does a file whose keys differ from
-// Starlight's, naming the key.
+// Starlight's, naming the key. The file may also carry the search dialog's
+// messages as `pagefind.*` keys, which a language Pagefind does not translate
+// needs (src/pagefind-strings.mjs checks them).
 
 const require = createRequire(import.meta.url);
 
@@ -77,7 +80,8 @@ export function interfaceStringsFor(lang, dir = DEFAULT_DIR) {
   }
   const data = JSON.parse(readFileSync(file, "utf-8"));
   const wanted = starlightKeys();
-  const extra = Object.keys(data).filter((key) => !wanted.includes(key));
+  const searchKeys = KEYS.map((key) => `pagefind.${key}`);
+  const extra = Object.keys(data).filter((key) => !wanted.includes(key) && !searchKeys.includes(key));
   const missing = wanted.filter((key) => !(key in data));
   if (extra.length > 0 || missing.length > 0) {
     const parts = [];

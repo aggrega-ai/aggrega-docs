@@ -16,13 +16,17 @@ import { publishedLanguages } from "./translations.mjs";
 // and region, then region, then language), and hands them to Starlight as the
 // language's `pagefind.*` strings (src/content.config.ts). No text is written
 // or translated here. A published language Pagefind has no translation for
-// stops the build, naming it.
+// brings the ten messages in its own interface-strings file, as the
+// `pagefind.*` keys beside Starlight's (src/interface-strings.mjs); without
+// them the build stops, naming the language. The same holds for a message
+// that drops a bracketed placeholder (`[COUNT]`) of Pagefind's English one.
+// A language Pagefind translates takes no `pagefind.*` key in its file.
 
 const require = createRequire(import.meta.url);
 
 // The Starlight keys of the strings the dialog takes, each the Pagefind key
 // with the `pagefind.` prefix.
-const KEYS = [
+export const KEYS = [
   "clear_search",
   "load_more",
   "search_label",
@@ -68,18 +72,66 @@ export function pagefindTableFor(lang) {
   return undefined;
 }
 
+const PREFIX = "pagefind.";
+
+// The bracketed tokens of one message.
+const placeholders = (text) => text.match(/\[[A-Z_]+\]/g) ?? [];
+
+/**
+ * The docs' own `pagefind.*` messages of a language Pagefind has no table for,
+ * checked: all ten present and non-empty, each keeping the placeholders of
+ * Pagefind's English message. Returns undefined when the file holds none of
+ * them. Stops with an error naming the language and the key.
+ */
+function ownMessages(lang, strings) {
+  const present = Object.keys(strings ?? {}).filter((key) => key.startsWith(PREFIX));
+  if (present.length === 0) return undefined;
+  const english = pagefindTables().get("en");
+  const data = {};
+  for (const key of KEYS) {
+    const value = strings[`${PREFIX}${key}`];
+    if (typeof value !== "string" || value === "") {
+      throw new Error(`The search messages of ${lang} lack "${PREFIX}${key}": give all ${KEYS.length} or none.`);
+    }
+    for (const token of placeholders(english[key] ?? "")) {
+      if (!value.includes(token)) {
+        throw new Error(`The search message "${PREFIX}${key}" of ${lang} drops ${token}, which Pagefind's English message has.`);
+      }
+    }
+    data[`${PREFIX}${key}`] = value;
+  }
+  return data;
+}
+
 /**
  * Starlight's `pagefind.*` strings for every published language, keyed by the
- * language code. Stops with an error naming each published language whose
- * dialog messages Pagefind has no translation for.
+ * language code. `own` maps a language code to the docs' interface-strings
+ * file of that language; a language Pagefind has no table for takes the ten
+ * messages from it. Stops with an error naming each published language with
+ * neither, and the key of a file that holds `pagefind.*` for a language
+ * Pagefind translates, lacks one of the ten, or drops a placeholder.
  */
-export function pagefindStrings(languages = publishedLanguages) {
+export function pagefindStrings(languages = publishedLanguages, own = new Map()) {
   const missing = [];
   const entries = [];
   for (const { lang } of languages) {
     const table = pagefindTableFor(lang);
-    const data = table && Object.fromEntries(KEYS.map((key) => [`pagefind.${key}`, table[key]]));
-    if (!data || Object.values(data).some((value) => typeof value !== "string" || value === "")) {
+    const strings = own.get(lang);
+    let data;
+    if (table) {
+      const stray = Object.keys(strings ?? {}).filter((key) => key.startsWith(PREFIX));
+      if (stray.length > 0) {
+        throw new Error(
+          `The interface strings of ${lang} hold ${stray.map((k) => `"${k}"`).join(", ")}, ` +
+            `but Pagefind translates ${lang} itself: remove them.`,
+        );
+      }
+      data = Object.fromEntries(KEYS.map((key) => [`${PREFIX}${key}`, table[key]]));
+      if (Object.values(data).some((value) => typeof value !== "string" || value === "")) data = undefined;
+    } else {
+      data = ownMessages(lang, strings);
+    }
+    if (!data) {
       missing.push(lang);
       continue;
     }
@@ -88,7 +140,8 @@ export function pagefindStrings(languages = publishedLanguages) {
   if (missing.length > 0) {
     throw new Error(
       `The search dialog has no translated messages for ${missing.join(", ")}: Pagefind carries none for ` +
-        `${missing.length === 1 ? "that language" : "those languages"}, so the dialog would show English on its pages.`,
+        `${missing.length === 1 ? "that language" : "those languages"} and its interface-strings file ` +
+        `does not hold the ${KEYS.length} "${PREFIX}*" messages, so the dialog would show English on its pages.`,
     );
   }
   return entries;
