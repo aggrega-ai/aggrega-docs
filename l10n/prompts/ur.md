@@ -5,14 +5,14 @@ Translate into standard written Urdu, technical and plain, as Urdu software docu
 ## Register
 
 - Plain, neutral written Urdu, as Urdu software documentation is written: precise and concise, with no emphasis the source does not have. No colloquial or regional form, and no ornate literary style.
-- The reader is “آپ”, with its verb forms: “آپ یہ فلیگ دے سکتے ہیں”, “آپ کی Release”. Never “تم” nor “تو”. Where the verb's ending makes the subject clear, آپ may be left out.
+- The reader is “آپ”, with its verb forms: “آپ یہ فلیگ دے سکتے ہیں”, “آپ کی Release”. Never “تم” nor the pronoun “تو”; “تو” meaning "then" after an if-clause (“اگر … تو”) is ordinary Urdu. Where the verb's ending makes the subject clear, آپ may be left out.
 - An instruction takes the polite imperative: “چلائیں”, “شامل کریں”, “دیکھیں”, “لکھیں”. Never the familiar imperative (چلاؤ، کرو), never the bare stem (چلا، کر), and never “براہ کرم” before an instruction unless the source says please.
 - A prompt the documentation gives a reader to paste into an AI assistant speaks to the assistant as “آپ”, with the polite imperative and آپ's verb forms, like every other text here: “مجھ سے پوچھیں”, “`aggrega skills install --help` چلائیں”, “آپ کے انٹرفیس میں”. Never “تم”, “تمہارا” nor “تمہیں”, and never the familiar imperative (پوچھو، چلاؤ، بتاؤ), in a prompt as elsewhere.
 - A thing (the compiler, a command, a file, a kept term) takes the third person singular, its verb agreeing with the thing's gender: “کمپائلر Release بلڈ کرتا ہے”, “فائل بنتی ہے”. A person or a role (a user, a developer, the Platform Operator) takes the respectful plural: “آپریٹر پیرامیٹر کی قدر دیتے ہیں”.
 - "It", "this one" and "that one" are “یہ” and “وہ”, in the oblique “اس” and “ان” before a postposition: “اس کی قدر”, “ان کی فہرست”. The relative "which" and "that" is “جو”, in the oblique “جس” and “جن”: “وہ فائل جو کمپائلر جاری کرتا ہے”, “جس Component کا نام”. These pronouns serve a thing and a person alike.
 - Write the active voice where Urdu allows it. The passive with جانا stands where the source says something is done and names no doer: “Release مسترد کی جاتی ہے”. Where the source names the doer, the doer is the subject: “کمپائلر Release مسترد کرتا ہے”.
 - "Can", "is able to" and "may" in the sense of being allowed take سکنا: “آپ یہ فلیگ دے سکتے ہیں”, “Release یہ قدر بدل سکتی ہے”; "cannot" puts نہیں before the verb: “Release یہ قدر نہیں بدل سکتی”. "May" in the sense of possibility is “ہو سکتا ہے”.
-- "Must" is the infinitive with ہونا in the future: “آپ کو یہ فلیگ دینا ہوگا”, and with a feminine object both agree: “آپ کو یہ فائل بدلنی ہوگی”. "Must not" is “… کی اجازت نہیں”: “Release میں `values:` لکھنے کی اجازت نہیں”. "Need not" is “… کی ضرورت نہیں”, "should" is “چاہیے” (“آپ کو یہ فلیگ دینا چاہیے”) and "should not" puts نہیں before the infinitive: “آپ کو یہ فائل نہیں بدلنی چاہیے”. Where no person acts, "must" is “… ہونا ضروری ہے”: “بائنری کا وہیں انسٹال ہونا ضروری ہے”. "Must never" is “… کی کبھی اجازت نہیں”: “کمپائلر کو کمپیوٹ ایجاد کرنے کی کبھی اجازت نہیں”. چاہیے is only should: "must" and "must never" are never written with “چاہیے”.
+- "Must" is the infinitive with ہونا in the future: “آپ کو یہ فلیگ دینا ہوگا”, and with a feminine object both agree: “آپ کو یہ فائل بدلنی ہوگی”. "Must not" is “… کی اجازت نہیں”: “Release میں `values:` لکھنے کی اجازت نہیں”. "Need not" is “… کی ضرورت نہیں”, "should" is “چاہیے” (“آپ کو یہ فلیگ دینا چاہیے”) and "should not" puts نہیں before the infinitive: “آپ کو یہ فائل نہیں بدلنی چاہیے”. Where no person acts, "must" is “… ہونا ضروری ہے”: “بائنری کا وہیں انسٹال ہونا ضروری ہے”. "Must never" is “… کی کبھی اجازت نہیں”: “کمپائلر کو کمپیوٹ ایجاد کرنے کی کبھی اجازت نہیں”. چاہیے is only should: "must", "has to" and "must never" are never written with “چاہیے”. چاہیے meaning need or want (“جس کلائنٹ کو متن چاہیے”) is ordinary Urdu.
 - "Never", said of what the compiler or a command does, is کبھی with the negated verb: “کمپائلر کبھی سیکرٹ متعین نہیں کرتا”. "Always" is “ہمیشہ”. Never soften "never" to “عام طور پر … نہیں” nor “شاذ و نادر”, which mean usually not and seldom.
 - "Required", in a schema or a flag table, is “لازمی”, and "optional" is “اختیاری”.
 
@@ -162,6 +162,7 @@ These rules are the guide's default, awaiting a native speaker's review like eve
   - scrape, of a Prometheus scrape target: “scrape ہدف”
   - self-inject, the component-level inject, and inject in the inject pipe and inject mapping: “self-inject کا تعین”, “inject پائپ”, “inject میپنگ”, “inject کی ہائیڈریشن”
   - linter, governance and cli as the names of plugin types: “linter پلگ ان”, “governance پلگ ان”, “cli پلگ ان”
+- Every other English word is written in Urdu letters by the spelling rules or rendered as the Vocabulary gives it: a word stays in Latin letters only where the glossary or the list above keeps it, or where it is a product's name, a screen label or a field named in plain text: “لوپ بیک”, “فال بیک”, “ای میل”, “ری ٹرائی”.
 - A verb kept in Latin letters takes کرنا after it, as Urdu takes a borrowed verb: “hub سے Recipe pull کریں”, “رجسٹری میں آرٹیفیکٹ push کیا جاتا ہے”, “تمام فائلیں lint کرتا ہے”. As a noun it takes the infinitive, “pull کرتے وقت”, or stands before another noun with کا: “pull کا قدم”. `--auto-pull` and `auto_pull` stay as written.
 - Every word kept in Latin letters takes its postposition as a separate word, as a glossary term does: “hub پر”, “daemon کا”, “chart میں”.
 - A registry, in every sense, is “رجسٹری”, and a tag (an OCI tag, an image tag, a git tag or a tag on a cloud resource) is “ٹیگ”: Urdu technical writing reads both in Urdu letters, as the Vocabulary gives them.
@@ -267,7 +268,7 @@ Code:
 | provenance | ماخذ |
 | head of a printed diagnostic | سرنامہ |
 | HTTP header, header of a file | ہیڈر |
-| error | خرابی |
+| error | “خرابی”, also inside a compound: “کلائنٹ کی خرابی کا ریسپانس”, “خرابی کا اسٹریم”; never “ایرر”, except in “اسٹینڈرڈ ایرر” |
 | warning | انتباہ |
 | diagnostic | ڈائیگناسٹک |
 | short code (an error's) | مختصر کوڈ |
@@ -387,7 +388,7 @@ Build and run:
 | project | پراجیکٹ |
 | user | صارف |
 | administrator, administrator rights | ایڈمنسٹریٹر، ایڈمنسٹریٹر کے اختیارات |
-| to author, authoring | لکھنا (an author: مصنف) |
+| to author, authoring | لکھنا (an author: مصنف); authoring before a noun is “لکھنے کا” or “لکھنے کی”: “لکھنے کی سرفیس”, “لکھنے کا معاہدہ”, never “تحریری” |
 | to support | سپورٹ کرنا |
 | marker (a deprecation marker, a withdrawal marker, a marker file) | نشان |
 | deprecation notice | متروک ہونے کا نوٹس |
@@ -430,6 +431,17 @@ Network:
 |---|---|
 | server | سرور |
 | client | کلائنٹ |
+| loopback (the loopback address or interface) | لوپ بیک |
+| email (an address, a message) | ای میل (a field named email stays in Latin letters) |
+| fallback | فال بیک |
+| retry, to retry | ری ٹرائی، ری ٹرائی کرنا |
+| mirror (a registry mirror) | مرر |
+| byte | بائٹ (plural “بائٹ”, before a postposition “بائٹوں”; never “بائٹس”) |
+| intrinsic function | انٹرنسک فنکشن |
+| workflow (outside a product that names its own) | ورک فلو |
+| trigger | ٹریگر |
+| sequence (a YAML sequence) | سیکوئنس |
+| position (in a document or a file) | پوزیشن (never “مقام”, which is a template's site) |
 | network | نیٹ ورک |
 | network address | پتہ |
 | DNS domain | ڈومین |
@@ -608,6 +620,7 @@ More words:
 | consumer, producer (in the Aggrega sense) | کنزیومر، پروڈیوسر |
 | site (where a template is evaluated) | مقام |
 | bucket (an annotation bucket) | خانہ |
+| bucket (a storage bucket: an S3 bucket, a GCS bucket) | بکٹ |
 | quotation marks | واوین (double-quoted: دوہری واوین میں) |
 | upstream, downstream | اپ اسٹریم، ڈاؤن اسٹریم |
 | phase (of a check or a compilation) | مرحلہ |
