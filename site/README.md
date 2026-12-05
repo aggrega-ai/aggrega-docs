@@ -185,9 +185,9 @@ table of contents and search labels, the theme and language pickers) from a file
 search-dialog messages (`src/interface-strings.mjs`). A language Starlight
 translates takes no file. A language on the list with neither, or a file holding
 a key Starlight lacks or lacking one it has, stops the build, naming it.
-A language whose search dialog Pagefind does not translate carries the dialog's
-ten messages in the same file, as the `pagefind.*` keys (`src/pagefind-strings.mjs`);
-a language Pagefind translates takes none.
+A language that neither Starlight nor Pagefind translates carries the search
+dialog's ten messages in the same file, as the `pagefind.*` keys
+(`src/pagefind-strings.mjs`); a language Pagefind translates takes none.
 A list entry may carry `dir`: `"rtl"` for a language written right to left
 (`{ "lang": "ar", "label": "العربية", "dir": "rtl" }`); an entry without it is
 left to right. Starlight sets the page's direction from it, and the header, the

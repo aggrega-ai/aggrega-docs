@@ -15,10 +15,11 @@ import { publishedLanguages } from "./translations.mjs";
 // package, chooses each published language's the way the dialog would (script
 // and region, then region, then language), and hands them to Starlight as the
 // language's `pagefind.*` strings (src/content.config.ts). No text is written
-// or translated here. A published language Pagefind has no translation for
-// brings the ten messages in its own interface-strings file, as the
+// or translated here. A published language that neither Pagefind nor Starlight
+// translates brings the ten messages in its own interface-strings file, as the
 // `pagefind.*` keys beside Starlight's (src/interface-strings.mjs); without
-// them the build stops, naming the language. The same holds for a message
+// them the build stops, naming the language. The docs read that file only for
+// a language Starlight does not translate. The same holds for a message
 // that drops a bracketed placeholder (`[COUNT]`) of Pagefind's English one.
 // A language Pagefind translates takes no `pagefind.*` key in its file.
 
@@ -141,7 +142,8 @@ export function pagefindStrings(languages = publishedLanguages, own = new Map())
     throw new Error(
       `The search dialog has no translated messages for ${missing.join(", ")}: Pagefind carries none for ` +
         `${missing.length === 1 ? "that language" : "those languages"} and its interface-strings file ` +
-        `does not hold the ${KEYS.length} "${PREFIX}*" messages, so the dialog would show English on its pages.`,
+        `does not hold the ${KEYS.length} "${PREFIX}*" messages (the docs read that file only for a language ` +
+        `Starlight does not translate), so the dialog would show English on its pages.`,
     );
   }
   return entries;

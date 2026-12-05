@@ -20,8 +20,8 @@ import { publishedLanguages } from "./translations.mjs";
 // its region. A published language that has neither a Starlight dictionary nor
 // a file stops the build, naming it, and so does a file whose keys differ from
 // Starlight's, naming the key. The file may also carry the search dialog's
-// messages as `pagefind.*` keys, which a language Pagefind does not translate
-// needs (src/pagefind-strings.mjs checks them).
+// messages as `pagefind.*` keys, which a language that neither Starlight nor
+// Pagefind translates needs (src/pagefind-strings.mjs checks them).
 
 const require = createRequire(import.meta.url);
 

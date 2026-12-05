@@ -113,8 +113,9 @@ const excluded = ["!**/.aggrega/**", "!**/examples/**/charts/**", "!**/examples/
 // The interface strings of each published language: the `pagefind.*` strings
 // Starlight hands the search dialog (src/pagefind-strings.mjs), and, for a
 // language Starlight has no translation of, the docs' own file of the other
-// interface strings (src/interface-strings.mjs). A language Pagefind does not
-// translate takes the dialog's messages from that same file.
+// interface strings (src/interface-strings.mjs). A language that neither
+// Starlight nor Pagefind translates takes the dialog's messages from that
+// same file.
 function searchMessagesLoader(): Loader {
   return {
     name: "aggrega-docs-search-messages",
