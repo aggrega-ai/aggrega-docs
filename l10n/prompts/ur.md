@@ -301,6 +301,7 @@ Code:
 | queue | کیو |
 | loop (an authoring, agent or feedback loop, a loop in code) | لوپ (a loop in a graph or in YAML anchors, a cycle, is چکر) |
 | dependency | انحصار (plural: انحصارات) |
+| transitive, transitively (through intermediaries: transitive trust, a transitive chain, resolved transitively) | “بالواسطہ”, and the adverb “بالواسطہ طور پر”: “بالواسطہ اعتماد”, “بالواسطہ طور پر حل کرتا ہے”; never “عبوری”, which means interim |
 | node (of a graph or a Release) | نوڈ |
 | edge (of a graph, a `uses` edge) | ایج |
 | version | ورژن |
