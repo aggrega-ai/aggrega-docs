@@ -103,10 +103,11 @@ These rules are the guide's default, awaiting a native speaker's review like eve
 | Wasm | masculine | “Wasm چلتا ہے” |
 | Studio, Studios | masculine | “آپ کا Studio” |
 
-- A word kept in Latin letters (listed under English terms kept as they are) is masculine, “daemon رک جاتا ہے”, except release (a Helm release), Service (a headless Service), space, id, governance and skill, which are feminine: “chart کی release”.
+- A word kept in Latin letters (listed under English terms kept as they are) is masculine, “daemon رک جاتا ہے”, except release (a Helm release), Service (a headless Service), space, id, governance and skill, which are feminine: “chart کی release”. So assertion, guard, harness, predicate and closure are masculine too: “assertion چلتا ہے”, “ایسا assertion”.
 - A loanword written in Urdu letters takes the gender of this list, which holds every loanword of the Vocabulary; a word of Urdu, Arabic or Persian origin takes the gender the Urdu dictionary gives it. A loanword the list does not hold is feminine when it ends in “یشن”, in “نگ” or in the sound “ی”, as “کنفیگریشن”, “میپنگ” and “پالیسی” are, and masculine otherwise, as “ٹول” is; “آپریشن”, which the list holds, is masculine.
   - masculine: آبجیکٹ، اپ اسٹریم، آپریٹر، آپریشن، آپس، آپشن، آرٹیفیکٹ، آرکائیو، آرکسٹریٹر، آرکیٹیکٹ، آرکیٹیکچر، آرگیومنٹ، ارے، اسٹور، اسٹیٹس بار، اسٹیک، اسسٹنٹ، اسکیلر، اسکیما، اسنیپ شاٹ، امپورٹ، امپورٹر، ان پٹ، ان پٹ موڈ، انٹرفیس، انجن، انجینئر، انڈر اسکور، انڈو، انڈیکس، انسٹینس، انفراسٹرکچر، انویریئنٹ، اوور رائیڈ، اوورلے، آؤٹ پٹ، آؤٹ پٹ چینل، ایج، ایجنٹ، ایڈمنسٹریٹر، ایڈیٹر، ایکسپورٹ، ایکسیس ٹوکن، ایکو سسٹم، ایگزٹ اسٹیٹس، ایگزٹ کوڈ، ایلیاس، اینٹری پوائنٹ، اینڈ پوائنٹ، اینکر، بٹن، براؤن فیلڈ، بریج، بلاک، بلڈ، بنڈل، بولین، بیس، بیک اپ، پاتھ، پارسر، پراجیکٹ، پرامپٹ، پرسونا، پروب، پروٹوکول، پروڈیوسر، پروسیس، پروگرام، پروویژنر، پریمیٹو، پریویو، پلگ ان، پلیٹ فارم، پلیس ہولڈر، پوائنٹر، پورٹ، پیٹرن، پیچ، پیرامیٹر، پیکیج، پینل، پیئر، پے لوڈ، تھریڈ، ٹائپ، ٹرانسپورٹ، ٹرمینل، ٹوکن، ٹول، ٹیبل، ٹیگ، ٹیمپلیٹ، چیک آؤٹ، چینج لاگ، چینل، ڈاٹ، ڈاؤن اسٹریم، ڈائجسٹ، ڈائیگناسٹک، ڈرائی رن، ڈسپیچ گروپ، ڈومین، ڈویلپر، ڈیپارٹمنٹ، ڈیٹا، ڈیٹا بیس، ڈیٹا ماڈل، ڈیفالٹ، راؤٹ، راؤٹر، رن ٹائم، رنر، روٹ، ریپلیکا، ریسپانس، ریسورس، ریکارڈ، سافٹ ویئر، ساکٹ، سب سسٹم، سرٹیفکیٹ، سرور، سگنل، سلاٹ، سلیش، سلیکٹر، سمبولک لنک، سورس، سورس کوڈ، سیکرٹ، سینڈ باکس، شیڈول، شیوران، فارمیٹ، فرنٹ اینڈ، فریم، فلو، فلیگ، فنکشن، فولڈر، فیکٹ، فیلڈ، کال بیک، کالم، کریڈینشل، کلاؤڈ، کلائنٹ، کلسٹر، کمپائلر، کمٹ، کنٹرول، کنٹرولر، کنٹینر، کنزیومر، کنکشن، کوڈ، کور، کیٹلاگ، کیریٹ، کیریکٹر، کیس، کیش، گراف، گروپ، گرین فیلڈ، گیٹ، گیٹ وے، گیسٹ، لاک، لاگ، لائسنس، لائف سائیکل، لسنر، لنک، لوپ، لیبل، لیف، ماڈل، ماڈیول، مڈل ویئر، موڈ، میپ، میتھڈ، میٹا ڈیٹا، میٹرکس، میکانزم، مینو، مینی فیسٹ، نوٹس، نوڈ، نیٹ ورک، والیوم، ورژن، ورک لوڈ، ورکر، ویریئنٹ، ویکٹر اسٹور، ہارڈ ویئر، ہائفن، ہوسٹ، ہوور، ہیڈر، ہیش، ہیلتھ پروب
   - feminine: آتھنٹیکیشن، آتھورائزیشن، آرکسٹریشن، اسٹرنگ، اسٹیٹ، اسمبلی، امپلیمنٹیشن، امیج، انٹرپولیشن، انٹرسیپشن، آنٹولوجی، ایپلیکیشن، ایکسٹینشن، ایگزیکیوٹیبل فائل، ایمبیڈنگ، اینٹیٹی، اینوٹیشن، باڈی، باؤنڈری، بائنڈنگ، بائنری، پارسنگ، پالیسی، پائپ لائن، پراپرٹی، پراکسی، پروجیکشن، پروویژننگ، پوزیشننگ، ٹری، ٹوپولوجی، ٹول ٹپ، ٹیگنگ، ٹیم، جنریشن، ڈاکیومنٹیشن، ڈائریکٹری، ڈک ٹائپنگ، ڈیپلائمنٹ، ڈیلیوری، رجسٹری، ریپوزیٹری، ریلیز، رینڈرنگ، سرفیس، سروس، سیٹنگ، سیکیورٹی، فارمیٹ اسٹرنگ، فائل، کٹ، کمانڈ، کمانڈ لائن، کمپائلیشن، کمپلیشن، کمپوزیشن، کنٹینر امیج، کنفیگریشن، کنفیگریشن فائل، کوئری، کیو، گارڈ ریل، گورننس، لاک فائل، لائبریری، لائن، لمٹ، لوکل مشین، ماسکنگ، میپنگ، نیم اسپیس، وائرنگ، ورژننگ، ورک اسپیس، ورکنگ ٹری، ویلیڈیشن، ہائیڈریشن
+- “فیلڈ” is masculine: “Recipe کا فیلڈ”, “ایسا فیلڈ”, “ہر فیلڈ کیا قبول کرتا ہے”, plural with no ending, “دو فیلڈ”, before a postposition “فیلڈوں میں”; “کی فیلڈ” and “فیلڈیں” are defects.
 - A compound this list does not hold takes the gender of its last word: “ڈیٹا اسٹور” is masculine like “اسٹور”, and “میموری لمٹ” feminine like “لمٹ”. The rendering of attachment, “منسلکہ”, is masculine: “Feature کا منسلکہ”.
 - A kept term keeps the source's singular or plural, `Component` and `Components` being two distinct terms, also after a number or a quantifier, and takes no Urdu plural ending: “تمام Components”, “3 Releases”, “Components کی فہرست”.
 - An Urdu noun takes its plural where Urdu needs one, also after a number greater than one: “ایک فائل”, “3 فائلیں”, “دو سرور”, “تمام فائلیں”, “ڈویلپروں کے لیے”. A loanword in Urdu letters takes the Urdu plural of its gender, never the English s or es: “ٹولز”, “سیٹنگز”, “آرٹیفیکٹس”, “کنفیگریشنز” and “اینٹیٹیز” are defects.
@@ -136,6 +137,7 @@ These rules are the guide's default, awaiting a native speaker's review like eve
   - sidecar
   - vendored, vendors and to vendor, in the form the source writes (a vendor, a company, is “فروخت کنندہ”)
   - pod, webhook, span, rail and jailbreak, and a headless Service
+  - init, in an init container: “init کنٹینر”
   - hub, the hub written lowercase: the official hub is “آفیشل hub”
   - referrer, in the OCI sense
   - runner, a CI runner
@@ -451,7 +453,7 @@ Network:
 | response | ریسپانس |
 | socket | ساکٹ |
 | slot | سلاٹ |
-| namespace | نیم اسپیس |
+| namespace | نیم اسپیس (the scope of a patch target, beside its key, is “دائرۂ کار”) |
 | collision | ٹکراؤ (to collide: ٹکرانا) |
 | surface (the places a command or a tool reaches) | سرفیس |
 | connection, between two nodes of a Release | کنکشن |
@@ -501,6 +503,23 @@ More words:
 
 | English | Urdu |
 |---|---|
+| halt, as a noun (a halting condition, a fatal halt) | رکاوٹ (plural “رکاوٹیں”): “مہلک رکاوٹ”; never “رکاؤ”, never left in Latin letters; `halt` as a value in inline code stays as written |
+| supported (a format, a set, an input kind), unsupported | سپورٹ شدہ، غیر سپورٹ شدہ |
+| supporting, auxiliary (supporting files, resources, templates, helpers) | ضمنی (never “معاون”, which is a contributor) |
+| to compose, composed (parts into a whole) | کمپوز کرنا، کمپوز شدہ (never “ترتیب دینا”, which is to order) |
+| flat (a flat map, a flat mapping, a flat output), to flatten | ہموار، ہموار کرنا (never “فلیٹ”) |
+| construct, as a noun (a language construct) | ساخت (never “تعمیر”, which is building) |
+| to bind, as to oblige (a contract binds a Component) | پابند کرنا: “معاہدہ Component کو پابند کرتا ہے”; never “… کا پابند ہے”, which turns the subject round |
+| belongs in X, belongs to X (where a thing is written, kept or declared) | “X میں ہوتا ہے”, “X میں رکھا جاتا ہے” or “X کا حصہ ہے”; never “X میں ہونا چاہیے”, which is advice |
+| to document, documented | ڈاکیومنٹیشن میں درج ہونا: “… ڈاکیومنٹیشن میں درج ہے”; never “دستاویز کیا گیا” |
+| nested | نیسٹڈ |
+| locator | لوکیٹر |
+| accessor | ایکسیسر |
+| to iterate (over a list or a map) | ایٹریٹ کرنا |
+| hook | ہک |
+| retention | ریٹینشن |
+| global | عالمی (never “گلوبل”) |
+| to degrade (to work with less) | ڈاؤن گریڈ کرنا |
 | page | صفحہ |
 | heading | عنوان |
 | section (of a page) | حصہ |
