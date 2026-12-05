@@ -7,11 +7,12 @@ Translate into standard written Urdu, technical and plain, as Urdu software docu
 - Plain, neutral written Urdu, as Urdu software documentation is written: precise and concise, with no emphasis the source does not have. No colloquial or regional form, and no ornate literary style.
 - The reader is “آپ”, with its verb forms: “آپ یہ فلیگ دے سکتے ہیں”, “آپ کی Release”. Never “تم” nor “تو”. Where the verb's ending makes the subject clear, آپ may be left out.
 - An instruction takes the polite imperative: “چلائیں”, “شامل کریں”, “دیکھیں”, “لکھیں”. Never the familiar imperative (چلاؤ، کرو), never the bare stem (چلا، کر), and never “براہ کرم” before an instruction unless the source says please.
+- A prompt the documentation gives a reader to paste into an AI assistant speaks to the assistant as “آپ”, with the polite imperative and آپ's verb forms, like every other text here: “مجھ سے پوچھیں”, “`aggrega skills install --help` چلائیں”, “آپ کے انٹرفیس میں”. Never “تم”, “تمہارا” nor “تمہیں”, and never the familiar imperative (پوچھو، چلاؤ، بتاؤ), in a prompt as elsewhere.
 - A thing (the compiler, a command, a file, a kept term) takes the third person singular, its verb agreeing with the thing's gender: “کمپائلر Release بلڈ کرتا ہے”, “فائل بنتی ہے”. A person or a role (a user, a developer, the Platform Operator) takes the respectful plural: “آپریٹر پیرامیٹر کی قدر دیتے ہیں”.
 - "It", "this one" and "that one" are “یہ” and “وہ”, in the oblique “اس” and “ان” before a postposition: “اس کی قدر”, “ان کی فہرست”. The relative "which" and "that" is “جو”, in the oblique “جس” and “جن”: “وہ فائل جو کمپائلر جاری کرتا ہے”, “جس Component کا نام”. These pronouns serve a thing and a person alike.
 - Write the active voice where Urdu allows it. The passive with جانا stands where the source says something is done and names no doer: “Release مسترد کی جاتی ہے”. Where the source names the doer, the doer is the subject: “کمپائلر Release مسترد کرتا ہے”.
 - "Can", "is able to" and "may" in the sense of being allowed take سکنا: “آپ یہ فلیگ دے سکتے ہیں”, “Release یہ قدر بدل سکتی ہے”; "cannot" puts نہیں before the verb: “Release یہ قدر نہیں بدل سکتی”. "May" in the sense of possibility is “ہو سکتا ہے”.
-- "Must" is the infinitive with ہونا in the future: “آپ کو یہ فلیگ دینا ہوگا”, and with a feminine object both agree: “آپ کو یہ فائل بدلنی ہوگی”. "Must not" is “… کی اجازت نہیں”: “Release میں `values:` لکھنے کی اجازت نہیں”. "Need not" is “… کی ضرورت نہیں”, "should" is “چاہیے” (“آپ کو یہ فلیگ دینا چاہیے”) and "should not" puts نہیں before the infinitive: “آپ کو یہ فائل نہیں بدلنی چاہیے”.
+- "Must" is the infinitive with ہونا in the future: “آپ کو یہ فلیگ دینا ہوگا”, and with a feminine object both agree: “آپ کو یہ فائل بدلنی ہوگی”. "Must not" is “… کی اجازت نہیں”: “Release میں `values:` لکھنے کی اجازت نہیں”. "Need not" is “… کی ضرورت نہیں”, "should" is “چاہیے” (“آپ کو یہ فلیگ دینا چاہیے”) and "should not" puts نہیں before the infinitive: “آپ کو یہ فائل نہیں بدلنی چاہیے”. Where no person acts, "must" is “… ہونا ضروری ہے”: “بائنری کا وہیں انسٹال ہونا ضروری ہے”. "Must never" is “… کی کبھی اجازت نہیں”: “کمپائلر کو کمپیوٹ ایجاد کرنے کی کبھی اجازت نہیں”. چاہیے is only should: "must" and "must never" are never written with “چاہیے”.
 - "Never", said of what the compiler or a command does, is کبھی with the negated verb: “کمپائلر کبھی سیکرٹ متعین نہیں کرتا”. "Always" is “ہمیشہ”. Never soften "never" to “عام طور پر … نہیں” nor “شاذ و نادر”, which mean usually not and seldom.
 - "Required", in a schema or a flag table, is “لازمی”, and "optional" is “اختیاری”.
 
@@ -34,7 +35,7 @@ Translate into standard written Urdu, technical and plain, as Urdu software docu
   - an Arabic word that ends in the teh marbuta in Arabic ends in ہ or ت in Urdu, as the Urdu dictionary writes it: “طریقہ”, “اجازت”. Never the Arabic teh marbuta (U+0629), the heh with yeh above (U+06C0) nor the Arabic letter ae (U+06D5). An izafat after a word ending in ہ is the heh goal with hamza above, ۂ (U+06C2): “دائرۂ کار”.
   - the letter with hamza is one character, the yeh with hamza above ئ (U+0626): “کمپائلر”, “گئی”, “جائزہ”. Never the Urdu yeh followed by a separate hamza above (U+0654), which looks the same.
   - the noon ghunna ں (U+06BA) ends a word with a nasal vowel, “میں”, “فائلیں”; inside a word the nasal is ن: “پانچ”.
-- These common words take one spelling each: “لیے” (never “لئے”), “کیے”, “دیے”, “چاہیے”, “گئے” and “گئی”, “ہوئے” and “ہوئی”, “نئے” and “نئی”, “ذریعے” in “کے ذریعے”, “اس لیے”, “کیونکہ”, “تاکہ”, “یعنی”, “بجائے”, “ہمیشہ”, “کبھی”, “یہاں”, “وہاں”, “پہلے”, “بعد”.
+- These common words take one spelling each: “لیے” (never “لئے”), “کیے”, “دیے”, “چاہیے”, “گئے” and “گئی”, “ہوئے” and “ہوئی”, “نئے” and “نئی”, “ذریعے” in “کے ذریعے”, “اس لیے”, “کیونکہ”, “تاکہ”, “یعنی”, “بجائے” in “کے بجائے” (never “کی بجائے”), “ہمیشہ”, “کبھی”, “یہاں”, “وہاں”, “پہلے”, “بعد”.
 
 ## Punctuation, spacing and digits
 
@@ -44,7 +45,7 @@ Translate into standard written Urdu, technical and plain, as Urdu software docu
 - Words are separated by a single space, as in English; never two spaces in a row. A Latin term, a number, inline code and link text stand with a space on each side, unless a punctuation mark follows directly: “`aggrega build` چلانے سے پہلے”, “Component کا نام”.
 - Parentheses are the ordinary ( ), with a space before the opening one and after the closing one, and none inside. An English name given in parentheses takes them too, and a postposition follows the closing parenthesis as a word of its own: “بھوتیا انفراسٹرکچر (Ghost Infrastructure) کی کوئی گنجائش نہیں”.
 - A list puts ، after each item but the last two and joins the last one with “اور”, or with “یا” where the source says or, with no comma before “اور” or “یا”: “فائل، فولڈر اور ڈائریکٹری”, “Components، Features اور Recipes”, “`values`، `parameters` یا `provides`”. Two clauses are joined with “اور”.
-- A quoted phrase takes the quotation marks “ ” and a quotation inside it takes ‘ ’, written in their Unicode order: the opening mark U+201C before the quoted words and the closing mark U+201D after them, as in “فائل”, and the page draws them for right-to-left text. These are the inverted commas Urdu print uses, the “واوین”; the guillemets « » are the marks of Arabic and Persian print, and an Urdu reader meets them as foreign. A heading name quoted in running Urdu text takes “ ” too. The straight double quotes that belong to a quoted English message stay as the source writes them.
+- A quoted phrase takes the quotation marks “ ” and a quotation inside it takes ‘ ’, written in their Unicode order: the opening mark U+201C before the quoted words and the closing mark U+201D after them, as in “فائل”, and the page draws them for right-to-left text. These are the inverted commas Urdu print uses, the “واوین”; the guillemets « » are the marks of Arabic and Persian print, and an Urdu reader meets them as foreign. The source's straight double quotes " " become “ ” wherever the quoted words are translated, and also around a kept term, a name or a number the source quotes inside a sentence that is translated: the source's "programmer" is “پروگرامر”, its "Day 0" is “Day 0” and its "Confused Deputy" is “Confused Deputy”. A straight double quote beside an Urdu word is a defect. Straight double quotes stay only inside inline code and code blocks, and around a quoted English message that stays in English. A heading name quoted in running Urdu text takes “ ” too.
 - A dash, a slash and an ellipsis stay as the source writes them.
 - No abbreviation written with full stops: write the word in full. "E.g." is “مثلاً”, "i.e." is “یعنی”, and "etc." and "and so on" are “وغیرہ”.
 - Numbers take Western digits 0–9, always: never the Arabic-Indic digits (U+0660 to U+0669) nor the extended Arabic-Indic digits (U+06F0 to U+06F9), in a count, a version, a date, a heading or a table. A number keeps the decimal point `.`, the thousands separator `,` and the percent sign `%` the source writes (21,867 and 99.9%), grouped in thousands as the source groups them, never regrouped in lakhs and crores: never the Arabic decimal separator (U+066B), the Arabic thousands separator (U+066C), the Arabic percent sign (U+066A), and never ، inside a number.
@@ -103,12 +104,15 @@ These rules are the guide's default, awaiting a native speaker's review like eve
 | Studio, Studios | masculine | “آپ کا Studio” |
 
 - A word kept in Latin letters (listed under English terms kept as they are) is masculine, “daemon رک جاتا ہے”, except release (a Helm release), Service (a headless Service), space, id, governance and skill, which are feminine: “chart کی release”.
-- A loanword written in Urdu letters takes the gender of this list, which holds every loanword of the Vocabulary; a word of Urdu, Arabic or Persian origin takes the gender the Urdu dictionary gives it.
-  - masculine: آبجیکٹ، اپ اسٹریم، آپریٹر، آپس، آپشن، آرٹیفیکٹ، آرکائیو، آرکیٹیکٹ، آرکیٹیکچر، آرگیومنٹ، ارے، اسٹور، اسٹیٹس بار، اسٹیک، اسسٹنٹ، اسکیلر، اسکیما، اسنیپ شاٹ، امپورٹ، امپورٹر، ان پٹ، ان پٹ موڈ، انٹرفیس، انجن، انجینئر، انڈر اسکور، انڈو، انڈیکس، انسٹینس، انفراسٹرکچر، انویریئنٹ، اوور رائیڈ، اوورلے، آؤٹ پٹ، آؤٹ پٹ چینل، ایج، ایجنٹ، ایڈیٹر، ایکسپورٹ، ایکسیس ٹوکن، ایگزٹ اسٹیٹس، ایگزٹ کوڈ، ایلیاس، اینٹری پوائنٹ، اینڈ پوائنٹ، اینکر، بٹن، بریج، بلاک، بلڈ، بنڈل، بولین، بیس، بیک اپ، پاتھ، پارسر، پراجیکٹ، پرامپٹ، پرسونا، پروب، پروٹوکول، پروڈیوسر، پروسیس، پروگرام، پریمیٹو، پریویو، پلگ ان، پلیٹ فارم، پلیس ہولڈر، پوائنٹر، پورٹ، پیٹرن، پیچ، پیرامیٹر، پیکیج، پینل، پیئر، پے لوڈ، تھریڈ، ٹائپ، ٹرانسپورٹ، ٹرمینل، ٹوکن، ٹول، ٹیبل، ٹیگ، ٹیمپلیٹ، چیک آؤٹ، چینج لاگ، چینل، ڈاٹ، ڈاؤن اسٹریم، ڈائجسٹ، ڈائیگناسٹک، ڈرائی رن، ڈسپیچ گروپ، ڈومین، ڈویلپر، ڈیٹا، ڈیٹا بیس، ڈیٹا ماڈل، ڈیفالٹ، راؤٹ، راؤٹر، رن ٹائم، رنر، روٹ، ریپلیکا، ریسپانس، ریسورس، ریکارڈ، سافٹ ویئر، ساکٹ، سب سسٹم، سرٹیفکیٹ، سرور، سگنل، سلاٹ، سلیش، سلیکٹر، سمبولک لنک، سورس، سورس کوڈ، سیکرٹ، سینڈ باکس، شیڈول، شیوران، فارمیٹ، فرنٹ اینڈ، فریم، فلیگ، فنکشن، فولڈر، فیکٹ، فیلڈ، کال بیک، کالم، کریڈینشل، کلاؤڈ، کلائنٹ، کلسٹر، کمپائلر، کمٹ، کنٹرول، کنٹرولر، کنٹینر، کنزیومر، کنکشن، کوڈ، کور، کیٹلاگ، کیریٹ، کیریکٹر، کیس، کیش، گراف، گروپ، گیٹ، گیٹ وے، گیسٹ، لاک، لاگ، لائسنس، لائف سائیکل، لسنر، لنک، لیبل، لیف، ماڈل، ماڈیول، مڈل ویئر، موڈ، میپ، میتھڈ، میٹا ڈیٹا، میٹرکس، میکانزم، مینو، مینی فیسٹ، نوٹس، نوڈ، نیٹ ورک، والیوم، ورژن، ورک لوڈ، ویریئنٹ، ویکٹر اسٹور، ہارڈ ویئر، ہائفن، ہوسٹ، ہوور، ہیڈر، ہیش، ہیلتھ پروب
-  - feminine: آتھنٹیکیشن، اسٹرنگ، اسٹیٹ، اسمبلی، امیج، انٹرپولیشن، انٹرسیپشن، ایپلیکیشن، ایکسٹینشن، ایگزیکیوٹیبل فائل، اینٹیٹی، اینوٹیشن، باڈی، باؤنڈری، بائنڈنگ، بائنری، پارسنگ، پالیسی، پائپ لائن، پراپرٹی، پراکسی، پروجیکشن، ٹری، ٹوپولوجی، ٹول ٹپ، ٹیگنگ، ٹیم، جنریشن، ڈاکیومنٹیشن، ڈائریکٹری، ڈیلیوری، رجسٹری، ریپوزیٹری، ریلیز، رینڈرنگ، سرفیس، سروس، سیٹنگ، سیکیورٹی، فارمیٹ اسٹرنگ، فائل، کٹ، کمانڈ، کمانڈ لائن، کمپائلیشن، کمپلیشن، کمپوزیشن، کنٹینر امیج، کنفیگریشن، کنفیگریشن فائل، کوئری، کیو، گارڈ ریل، گورننس، لاک فائل، لائبریری، لائن، لمٹ، لوکل مشین، ماسکنگ، میپنگ، نیم اسپیس، وائرنگ، ورژننگ، ورک اسپیس، ورکنگ ٹری، ویلیڈیشن، ہائیڈریشن
+- A loanword written in Urdu letters takes the gender of this list, which holds every loanword of the Vocabulary; a word of Urdu, Arabic or Persian origin takes the gender the Urdu dictionary gives it. A loanword the list does not hold is feminine when it ends in “یشن”, in “نگ” or in the sound “ی”, as “کنفیگریشن”, “میپنگ” and “پالیسی” are, and masculine otherwise, as “ٹول” is; “آپریشن”, which the list holds, is masculine.
+  - masculine: آبجیکٹ، اپ اسٹریم، آپریٹر، آپریشن، آپس، آپشن، آرٹیفیکٹ، آرکائیو، آرکسٹریٹر، آرکیٹیکٹ، آرکیٹیکچر، آرگیومنٹ، ارے، اسٹور، اسٹیٹس بار، اسٹیک، اسسٹنٹ، اسکیلر، اسکیما، اسنیپ شاٹ، امپورٹ، امپورٹر، ان پٹ، ان پٹ موڈ، انٹرفیس، انجن، انجینئر، انڈر اسکور، انڈو، انڈیکس، انسٹینس، انفراسٹرکچر، انویریئنٹ، اوور رائیڈ، اوورلے، آؤٹ پٹ، آؤٹ پٹ چینل، ایج، ایجنٹ، ایڈمنسٹریٹر، ایڈیٹر، ایکسپورٹ، ایکسیس ٹوکن، ایکو سسٹم، ایگزٹ اسٹیٹس، ایگزٹ کوڈ، ایلیاس، اینٹری پوائنٹ، اینڈ پوائنٹ، اینکر، بٹن، براؤن فیلڈ، بریج، بلاک، بلڈ، بنڈل، بولین، بیس، بیک اپ، پاتھ، پارسر، پراجیکٹ، پرامپٹ، پرسونا، پروب، پروٹوکول، پروڈیوسر، پروسیس، پروگرام، پروویژنر، پریمیٹو، پریویو، پلگ ان، پلیٹ فارم، پلیس ہولڈر، پوائنٹر، پورٹ، پیٹرن، پیچ، پیرامیٹر، پیکیج، پینل، پیئر، پے لوڈ، تھریڈ، ٹائپ، ٹرانسپورٹ، ٹرمینل، ٹوکن، ٹول، ٹیبل، ٹیگ، ٹیمپلیٹ، چیک آؤٹ، چینج لاگ، چینل، ڈاٹ، ڈاؤن اسٹریم، ڈائجسٹ، ڈائیگناسٹک، ڈرائی رن، ڈسپیچ گروپ، ڈومین، ڈویلپر، ڈیپارٹمنٹ، ڈیٹا، ڈیٹا بیس، ڈیٹا ماڈل، ڈیفالٹ، راؤٹ، راؤٹر، رن ٹائم، رنر، روٹ، ریپلیکا، ریسپانس، ریسورس، ریکارڈ، سافٹ ویئر، ساکٹ، سب سسٹم، سرٹیفکیٹ، سرور، سگنل، سلاٹ، سلیش، سلیکٹر، سمبولک لنک، سورس، سورس کوڈ، سیکرٹ، سینڈ باکس، شیڈول، شیوران، فارمیٹ، فرنٹ اینڈ، فریم، فلو، فلیگ، فنکشن، فولڈر، فیکٹ، فیلڈ، کال بیک، کالم، کریڈینشل، کلاؤڈ، کلائنٹ، کلسٹر، کمپائلر، کمٹ، کنٹرول، کنٹرولر، کنٹینر، کنزیومر، کنکشن، کوڈ، کور، کیٹلاگ، کیریٹ، کیریکٹر، کیس، کیش، گراف، گروپ، گرین فیلڈ، گیٹ، گیٹ وے، گیسٹ، لاک، لاگ، لائسنس، لائف سائیکل، لسنر، لنک، لوپ، لیبل، لیف، ماڈل، ماڈیول، مڈل ویئر، موڈ، میپ، میتھڈ، میٹا ڈیٹا، میٹرکس، میکانزم، مینو، مینی فیسٹ، نوٹس، نوڈ، نیٹ ورک، والیوم، ورژن، ورک لوڈ، ورکر، ویریئنٹ، ویکٹر اسٹور، ہارڈ ویئر، ہائفن، ہوسٹ، ہوور، ہیڈر، ہیش، ہیلتھ پروب
+  - feminine: آتھنٹیکیشن، آتھورائزیشن، آرکسٹریشن، اسٹرنگ، اسٹیٹ، اسمبلی، امپلیمنٹیشن، امیج، انٹرپولیشن، انٹرسیپشن، آنٹولوجی، ایپلیکیشن، ایکسٹینشن، ایگزیکیوٹیبل فائل، ایمبیڈنگ، اینٹیٹی، اینوٹیشن، باڈی، باؤنڈری، بائنڈنگ، بائنری، پارسنگ، پالیسی، پائپ لائن، پراپرٹی، پراکسی، پروجیکشن، پروویژننگ، پوزیشننگ، ٹری، ٹوپولوجی، ٹول ٹپ، ٹیگنگ، ٹیم، جنریشن، ڈاکیومنٹیشن، ڈائریکٹری، ڈک ٹائپنگ، ڈیپلائمنٹ، ڈیلیوری، رجسٹری، ریپوزیٹری، ریلیز، رینڈرنگ، سرفیس، سروس، سیٹنگ، سیکیورٹی، فارمیٹ اسٹرنگ، فائل، کٹ، کمانڈ، کمانڈ لائن، کمپائلیشن، کمپلیشن، کمپوزیشن، کنٹینر امیج، کنفیگریشن، کنفیگریشن فائل، کوئری، کیو، گارڈ ریل، گورننس، لاک فائل، لائبریری، لائن، لمٹ، لوکل مشین، ماسکنگ، میپنگ، نیم اسپیس، وائرنگ، ورژننگ، ورک اسپیس، ورکنگ ٹری، ویلیڈیشن، ہائیڈریشن
 - A compound this list does not hold takes the gender of its last word: “ڈیٹا اسٹور” is masculine like “اسٹور”, and “میموری لمٹ” feminine like “لمٹ”. The rendering of attachment, “منسلکہ”, is masculine: “Feature کا منسلکہ”.
 - A kept term keeps the source's singular or plural, `Component` and `Components` being two distinct terms, also after a number or a quantifier, and takes no Urdu plural ending: “تمام Components”, “3 Releases”, “Components کی فہرست”.
-- An Urdu noun takes its plural where Urdu needs one, also after a number greater than one: “ایک فائل”, “3 فائلیں”, “دو سرور”, “تمام فائلیں”, “ڈویلپروں کے لیے”. A loanword in Urdu letters takes the Urdu plural, never the English s: “فائلیں”, never “فائلز”.
+- An Urdu noun takes its plural where Urdu needs one, also after a number greater than one: “ایک فائل”, “3 فائلیں”, “دو سرور”, “تمام فائلیں”, “ڈویلپروں کے لیے”. A loanword in Urdu letters takes the Urdu plural of its gender, never the English s or es: “ٹولز”, “سیٹنگز”, “آرٹیفیکٹس”, “کنفیگریشنز” and “اینٹیٹیز” are defects.
+  - A masculine loanword takes no ending in the plain plural and “وں” before a postposition: “دو ٹول”, “تمام آرٹیفیکٹ”, “کئی پلگ ان”, “یہ ریسورس”, “ٹولوں کی فہرست”, “آرٹیفیکٹوں میں”. A word such as “تمام”, “کئی”, “متعدد”, “یہ” or a number shows the plural where the noun does not.
+  - A feminine loanword takes “یں” in the plain plural and “وں” before a postposition: “سیٹنگیں”, “کمانڈیں”, “کنفیگریشنیں”, “سیٹنگوں میں”. One that ends in ی takes “اں” and “وں”: “پالیسیاں”, “اینٹیٹیاں”, “لائبریریوں میں”.
+  - A word whose singular ends in س or ز keeps that letter and follows the same rule: “تمام ریسورس”, “دو انٹرفیس”, “سروسیں”, “سرفیسیں”.
 - A count is the number, then the noun, with no word between them: “3 فائلیں”, “دو گروپ”. A number the source writes in digits stays in digits; a number the source writes as a word becomes the Urdu number word: "two files" is “دو فائلیں”, never “2 فائلیں”. An ordinal written as a word is the Urdu ordinal, which agrees like an adjective: “پہلا”, “دوسرا”, “تیسرا”, “پہلی فائل”. A numbered name keeps its number after the noun: "Domain 2" is “شعبہ 2”.
 - "A" or "an" that only marks a single thing is left out where Urdu reads clearly without it: "create a file" is “فائل بنائیں”. “ایک” stands where the source counts one thing or sets one apart from others: “ایک Release دو Aggregates استعمال کرتی ہے”.
 - "Each" and "every" are ہر before the noun, which stays singular: “ہر فائل”, “ہر Component”. "All" is تمام before the plural: “تمام فائلیں”.
@@ -118,7 +122,7 @@ These rules are the guide's default, awaiting a native speaker's review like eve
 - The glossary's do-not-translate terms, in Latin letters and as the glossary writes them, capital letter included; never translated, never written in Urdu letters: “ہر Component”, “Release فائل”.
 - A kept term's singular and plural are two distinct terms: `Component` and `Components`, `Release` and `Releases`. Write the form the source writes, a plural where the source has the plural and a singular where it has the singular.
 - Everything in inline code, and every YAML key, CLI command and flag, entity kind, file name and path.
-- The names of other products and standards: Kubernetes, Helm, Docker Compose, Terraform, CloudFormation, WebAssembly, JSON Schema, YAML, OCI.
+- The names of other products, standards, published methods and named security problems: Kubernetes, Helm, Docker Compose, Terraform, CloudFormation, WebAssembly, JSON Schema, YAML, OCI, Model Context Protocol, Team Topologies, Confused Deputy. A Kubernetes resource kind the source capitalizes (Deployment, StatefulSet, Ingress) stays as written.
 - Abbreviations such as AOT, IR, CLI and ABI stay; their expansion is translated where the source spells it out.
 - These stay in Latin letters, as the source writes them:
   - pull and push, the `aggrega pull` and `aggrega push` operations, and a person or a step that pulls or pushes an entity, in prose too; a server pushing diagnostics is the ordinary verb “بھیجنا”
@@ -126,6 +130,8 @@ These rules are the guide's default, awaiting a native speaker's review like eve
   - lint, the check, and linter
   - sentinel, an error sentinel
   - chart, a Helm chart, in every phrase; never “چارٹ” nor “نقشہ”
+  - playbook, an Ansible playbook, as chart is for Helm
+  - streamable HTTP and event-stream, the names of the two HTTP transports an MCP client speaks: “streamable HTTP ٹرانسپورٹ”
   - shell
   - sidecar
   - vendored, vendors and to vendor, in the form the source writes (a vendor, a company, is “فروخت کنندہ”)
@@ -143,7 +149,7 @@ These rules are the guide's default, awaiting a native speaker's review like eve
   - an SSH agent, as written
   - wire, a plugin's wire types, shapes and encodings: “wire ٹائپ”, “wire انکوڈنگ”
   - language server, the editor's language server, never “زبان کا سرور”; a server alone is “سرور”
-  - challenge, the HTTP authentication challenge; handshake, the protocol's initialize exchange; envelope, the error or entity envelope (a schema envelope is “اسکیما کا envelope”); origin, the browser Origin value; issuer, the token issuer's address
+  - challenge, the HTTP authentication challenge; handshake, the protocol's initialize exchange; envelope, the error or entity envelope (a schema envelope is “اسکیما کا envelope”); origin, the browser Origin value (the origin of an edge, a value or a label, said in prose, is “ماخذ”); issuer, the token issuer's address
   - keyless, of keyless signing: “keyless دستخط”
   - skill, the assistant skill
   - closure, a Release's dependency closure; assertion, a Recipe or FeatureRecipe assertion; harness, the synthesized harness a single entity is validated in; predicate, a `validate:` predicate; guard, a guard condition or a guard clause
@@ -240,6 +246,7 @@ Code:
 | parameter | پیرامیٹر |
 | argument | آرگیومنٹ |
 | type | ٹائپ |
+| duck typing | ڈک ٹائپنگ |
 | array | ارے |
 | object | آبجیکٹ |
 | map (a YAML map, the type) | میپ |
@@ -269,6 +276,7 @@ Code:
 | failure, as a noun | ناکامی (to fail: ناکام ہونا) |
 | structured (a tree, an object, a map, a value) | منظم |
 | opaque (a body, a patch target, metadata or a map the compiler does not read) | غیر شفاف |
+| reserved (a key, a prefix, a namespace or a label set aside) | مختص (reserved for: “کے لیے مختص”; never “مخصوص”, which is specific, nor “محفوظ”, which is secure or saved) |
 | pillar (`values`, `infra`, `parameters`, `provides`) | ستون |
 | scalar (a single value) | اسکیلر |
 | block (a YAML block, a code block) | بلاک |
@@ -285,10 +293,13 @@ Code:
 | tagging (the built-in tagging plugins, the selector tagger) | ٹیگنگ |
 | markings (what a sensitivity declaration puts on a value) | نشان دہی (marked: نشان زدہ) |
 | to implement | امپلیمنٹ کرنا |
+| implementation | امپلیمنٹیشن |
 | to optimize | آپٹمائز کرنا |
 | thread | تھریڈ |
 | process | پروسیس (a procedure, a series of steps, is طریقۂ کار) |
+| operation (what an API, a tool or a command performs) | آپریشن |
 | queue | کیو |
+| loop (an authoring, agent or feedback loop, a loop in code) | لوپ (a loop in a graph or in YAML anchors, a cycle, is چکر) |
 | dependency | انحصار (plural: انحصارات) |
 | node (of a graph or a Release) | نوڈ |
 | edge (of a graph, a `uses` edge) | ایج |
@@ -321,12 +332,15 @@ Build and run:
 | prompt (what is sent to a model) | پرامپٹ |
 | model (a language model, the onion model) | ماڈل |
 | to deploy | ڈیپلائے کرنا |
+| deploying, as a noun (the act, a deployed instance) | ڈیپلائمنٹ (a Kubernetes Deployment, capitalized, stays Deployment) |
+| to provision, provisioning, a provisioner | پروویژن کرنا، پروویژننگ، پروویژنر (never “فراہم کرنا”, the provider's word) |
 | to publish | شائع کرنا |
 | to apply | لاگو کرنا |
 | to resolve, resolution (dependencies, references, a Release, a catalog) | متعین کرنا، تعین (resolved: متعین) |
 | to parse, parsing | پارس کرنا، پارسنگ |
 | to evaluate (an expression, a local) | ایویلیوایٹ کرنا |
 | a pass (one run through a check or a build) | دور |
+| step (of a procedure, a pipeline or a walkthrough) | قدم (plural “قدم”, before a postposition “قدموں”; never “اقدامات”, which are measures) |
 | dry run | ڈرائی رن |
 | exit code | ایگزٹ کوڈ |
 | exit status | ایگزٹ اسٹیٹس |
@@ -351,6 +365,7 @@ Build and run:
 | local machine | لوکل مشین |
 | remote | ریموٹ |
 | cloud | کلاؤڈ |
+| serverless | سرور لیس |
 | platform | پلیٹ فارم |
 | native (provider-native) | نیٹیو |
 | environment | ماحول |
@@ -367,8 +382,10 @@ Build and run:
 | to configure, configuration | کنفیگر کرنا، کنفیگریشن |
 | template | ٹیمپلیٹ |
 | example | مثال |
+| runnable (an example, a workspace) | چلانے کے قابل (“چلانے کے قابل مثال”; never “قابل اجرا”) |
 | project | پراجیکٹ |
 | user | صارف |
+| administrator, administrator rights | ایڈمنسٹریٹر، ایڈمنسٹریٹر کے اختیارات |
 | to author, authoring | لکھنا (an author: مصنف) |
 | to support | سپورٹ کرنا |
 | marker (a deprecation marker, a withdrawal marker, a marker file) | نشان |
@@ -378,8 +395,10 @@ Build and run:
 | interface | انٹرفیس |
 | router | راؤٹر |
 | pipeline | پائپ لائن |
+| orchestrator, orchestration, to orchestrate | آرکسٹریٹر، آرکسٹریشن، آرکسٹریٹ کرنا (never “ترتیب”, which is an order) |
 | proxy | پراکسی |
 | agent | ایجنٹ |
+| worker (a worker process, node, pool or tier) | ورکر |
 | middleware | مڈل ویئر |
 | to wire, wiring | وائر کرنا، وائرنگ |
 | to bind, binding | بائنڈ کرنا، بائنڈنگ |
@@ -437,6 +456,8 @@ Security:
 | token | ٹوکن |
 | an access token | ایکسیس ٹوکن |
 | identity | شناخت |
+| authorization, step-up authorization | آتھورائزیشن، اسٹیپ اپ آتھورائزیشن |
+| flow (an authentication, authorization or OIDC flow) | فلو (“آتھورائزیشن فلو”; a Langflow or Flowise flow stays flow) |
 | digest | ڈائجسٹ |
 | hash | ہیش |
 | policy | پالیسی |
@@ -489,6 +510,7 @@ More words:
 | shape (of a schema, an entity or a drawing) | شکل (a size is سائز) |
 | concern (a role's concern) | ذمہ داری |
 | variant (of one entity) | ویریئنٹ |
+| trait (an intrinsic or operational trait) | خاصیت (plural “خاصیتیں”; never “خصوصیت”, which is a feature) |
 | hover (the editor's) | ہوور |
 | completion (the editor's code completion) | کوڈ کمپلیشن |
 | shell completion | shell کمپلیشن |
@@ -526,9 +548,9 @@ More words:
 | ambient (an ambient OIDC endpoint) | ماحولی |
 | held to (a plugin held to its recorded digest) | پابند |
 | fix, the noun (what must change to resolve a failure) | تدارک |
-| frame, framed (a diagnostic's frame, a nested context frame) | فریم، فریم شدہ |
+| frame, framed (a diagnostic's frame, a nested context frame) | فریم، فریم شدہ (to frame someone as a role: کے طور پر پیش کرنا) |
 | to raise (a condition or a failure) | اٹھانا |
-| to ship (what a catalog or a build delivers) | پہنچانا |
+| to ship (what a release, a catalog or a build delivers) | کے ساتھ آنا (what ships is its subject: “Aggrega کے ساتھ آنے والے رینڈرر پلگ ان”) |
 | overlay (a source overlay), to overlay | اوورلے، اوورلے کرنا |
 | probe, health probe | پروب، ہیلتھ پروب |
 | cycle (a loop in a graph or in YAML anchors) | چکر |
@@ -599,9 +621,11 @@ More words:
 | load-bearing | اہم |
 | to escape (a brace, a character) | ایسکیپ کرنا |
 | taxonomy | درجہ بندی |
+| ontology | آنٹولوجی (taxonomy stays درجہ بندی) |
 | tier (of the onion model, an entity, a resolution) | پرت (a support tier: معاونت کی سطح) |
 | execution (of a step, a pipeline or a model) | چلانا |
 | abstraction | تجرید |
+| abstract (an abstract component, interface, intent or capacity) | تجریدی |
 | intelligence | ذہانت |
 | reality | حقیقت |
 | end-to-end | شروع سے آخر تک |
@@ -625,6 +649,7 @@ More words:
 | to extend, built on (a Release or a Manifest built on another) | توسیع کرنا |
 | to carry (a platform or a draft that holds a flow) | رکھنا |
 | reuse, reusable | دوبارہ استعمال، قابل دوبارہ استعمال |
+| pluggable | پلگ ایبل |
 | data model | ڈیٹا ماڈل |
 | primitive (a cloud, structural or operational primitive) | پریمیٹو |
 | to interpolate, interpolation | انٹرپولیٹ کرنا، انٹرپولیشن |
@@ -633,6 +658,13 @@ More words:
 | persona | پرسونا |
 | deterministic | ڈیٹرمنسٹک |
 | cloud-native | کلاؤڈ نیٹیو |
+| ecosystem | ایکو سسٹم (never “ماحولیاتی نظام”, which reads as ecology) |
+| positioning (where a product sits among others) | پوزیشننگ (never “مقام”, which is a template's site) |
+| greenfield, brownfield | گرین فیلڈ، براؤن فیلڈ |
+| field, problem domain (the subject a tool works on) | میدان (a problem domain: “مسئلے کا میدان”; a schema field stays “فیلڈ”) |
+| department (of a company) | ڈیپارٹمنٹ |
+| fleet (of servers or machines) | بیڑا (“سروروں کا بیڑا”; never “فلیٹ”, which reads as an apartment) |
+| embedding (a vector embedding) | ایمبیڈنگ |
 
 ## Tables
 
@@ -655,7 +687,7 @@ More words:
   - Platform Architect: پلیٹ فارم آرکیٹیکٹ (the Architect alone, and the architect role: آرکیٹیکٹ)
   - Platform Ops: پلیٹ فارم آپس
   - Platform Operator: پلیٹ فارم آپریٹر
-- Domain, said of the four domains and of Domain 1 to 4, is شعبہ: “شعبہ 2”, “چار شعبے”. Domain-specific, and domain intelligence, the knowledge of one field, take خصوصی: “خصوصی منطق”, “خصوصی ذہانت”. A DNS domain or sub-domain is “ڈومین”. The three never share a word.
+- Domain, said of the four domains and of Domain 1 to 4, is شعبہ: “شعبہ 2”, “چار شعبے”. Domain-specific, and domain intelligence, the knowledge of one field, take خصوصی: “خصوصی منطق”, “خصوصی ذہانت”. A DNS domain or sub-domain is “ڈومین”. A problem domain or a field, the subject a tool works on, is “میدان” (“مسئلے کا ایک مختلف میدان”), and a department of a company is “ڈیپارٹمنٹ”: “الگ الگ ڈیپارٹمنٹ”, never “شعبہ جات”. None of these words stands for another.
 - The named mechanisms are translated, with the English in parentheses at a page's first occurrence:
   - Ghost Infrastructure: بھوتیا انفراسٹرکچر
   - Loud Guardrails: بلند آہنگ گارڈ ریل
@@ -743,7 +775,7 @@ More words:
 - An advisory, said of the findings a build raises without halting, is “مشورہ”, and the adjective is “مشاورتی”. Never “انتباہ” for an advisory, which is a warning.
 - A limit, a resource limit (a CPU limit, a memory limit) or any other (a concurrency limit, a rate limit, a budget limit), is “لمٹ”, and a cap, a ceiling on a count, a size or a number of results, is بالائی حد (“سائز کی بالائی حد”). Scope is “دائرۂ کار”. A name inside inline code stays as written.
 - A boundary of a Release (a boundary attachment, a boundary annotation, a boundary path, a cross-boundary reference, a stack's or a template's boundary, and the word boundary in prose about a Release's `boundaries`) is “باؤنڈری”. A boundary in the general sense (an ahead-of-time, trust, security, ABI or domain boundary) is حد: “اعتماد کی حد”, “ABI کی حد”, “پیشگی کمپائلیشن (ahead-of-time) کی حد”. “باؤنڈری”, the bare “حد”, “لمٹ”, “بالائی حد” and “دائرۂ کار” never stand for one another, and the field name `boundaries` is a code span that stays as written. The spelled-out ahead-of-time is “پیشگی”.
-- A lowercase release or aggregate that names a Release or an Aggregate entity (the release resolves to, a release file, `--release <release>`, a sub-aggregate) is written as the entity's name in Latin letters, Release or Aggregate (“ذیلی Aggregate”). ریلیز is only a release of the product, such as the compiler's.
+- A lowercase release, aggregate or recipe that names a Release, an Aggregate or a Recipe entity (the release resolves to, a release file, `--release <release>`, a sub-aggregate, a Docker Compose recipe, the `aws-rds` recipe) is written as the entity's name in Latin letters, Release, Aggregate or Recipe (“ذیلی Aggregate”, “Docker Compose کی Recipe”, “`aws-rds` Recipe”). ریلیز is only a release of the product, such as the compiler's.
 - A lowercase plural of an entity name keeps its number: releases is Releases, and three releases is “تین Releases”.
 - A plural kept term stays plural wherever the source writes it, also when two are joined: “Components اور Features”.
 - Lowercase component, feature, workload, manifest, plugin, provider and operator are ordinary words, translated as the vocabulary gives them, also beside a kept term and inside a compound (“ورک لوڈ کی ترکیب” for workload synthesis). A provider-native manifest is “فراہم کنندہ کا نیٹیو مینی فیسٹ”, never “میٹا ڈیٹا”.
@@ -816,7 +848,7 @@ More words:
 - Hardcoded is ہارڈ کوڈڈ in every use, before a noun too: “ہارڈ کوڈڈ انفراسٹرکچر انحصار”. Hardcoding, the act, is “ہارڈ کوڈ کرنا”.
 - Governed is “گورننس کے تحت”: “گورننس کے تحت انتخاب”. Never “کنٹرول شدہ”, which is controlled.
 - A capability, as in capability-agnostic, is صلاحیت: “صلاحیت سے غیر وابستہ”. A capacity, as in Abstract Capacity, is “گنجائش”. The two never share a word.
-- To translate one format or source into another, as a compiler or a tool does, is “تبدیل کرنا”. “ترجمہ” is only translation between languages.
+- To translate one format or source into another, as a compiler or a tool does, is “تبدیل کرنا”, and a translator, the compiler or tool that does it, is “تبدیل کرنے والا”. “ترجمہ” and “مترجم” are only translation between languages.
 - To express a rule or a constraint is “لکھنا” or “بیان کرنا”: never “شائع کرنا”, which is to publish.
 - To carry, said of a file, a line, a block, a leaf, a message, a package, a label, a locator or a delivery key that holds something, is “رکھنا”, as the Vocabulary gives it. Never “لے جانا”.
 - Absolute, said of a path, is مطلق (“مطلق پاتھ”), set against “نسبتی”. Never “ایبسولیوٹ”.
@@ -833,7 +865,7 @@ More words:
 - Restricted, said of data or access, is “پابندیوں والا”; “محدود” is limited. Dedicated is “علیحدہ”, never “وقف”.
 - power, Kiro's installable unit, stays power in Latin letters, with its postposition after it: “power کا”.
 - `escape hatch`, “ہنگامی راستہ”, is a way out the author takes on purpose, never a fault state.
-- A domain name or a named mechanism takes its English in parentheses at its first occurrence in the text you are given at one time, whether that text is a whole page or only one later part of it: treat the part as if it opened its page. A later part of the same page repeats the English once, at its own first occurrence.
+- A domain name or a named mechanism takes its English in parentheses at its first occurrence in the text you are given at one time, whether that text is a whole page, only one later part of it or a single heading: treat the part as if it opened its page. A heading given alone that names a mechanism carries its English: “2. حقیقی کنٹرول کی معکوسیت (Control Inversion) اور معنوی وائرنگ (Semantic Wiring)”. A later part of the same page repeats the English once, at its own first occurrence.
 - A link text, or a heading of another page quoted in running text, whose Urdu you are not given is translated like a heading, by the Vocabulary and these terms, never left in English: “Status of the Language” is “زبان کی صورت حال”. Where the Urdu title is given with the text, copy it exactly. Only a heading on an error or warnings page, and the links to it, keep the English first; a command and a file name or path stay as written.
 - A line that is a bold run-in label, or starts with one (**The Solution:**, **Architectural Note:**), stays on its own line where the source starts a new line, and is never joined to the line before or after it.
 - A thing that is singular (the compiler, Aggrega, a plugin, an entity, a configuration, a consumer component, a system) is “یہ” or “وہ”, in the oblique “اس”, and its verb takes the thing's gender in the singular: “یہ چلتا ہے”, “وہ بنتی ہے”. A role or a team of persons takes the respectful plural: “وہ لکھتے ہیں”.
@@ -888,5 +920,8 @@ More words:
 - To edit and an edit are “ترمیم کرنا” and “ترمیم”: “ہر ترمیم میں”, “ایک محدود ترمیم”. Never “ایڈٹ”; an editor stays “ایڈیٹر”.
 - A lifecycle is “لائف سائیکل”; composition is “کمپوزیشن”, never “امتزاج” nor “ترتیب”, which is an order; a decision is “فیصلہ”, the word of a verdict; a self-report is “خود رپورٹ”; mechanism and mechanics are “میکانزم”, never “طریقۂ کار”, which is a procedure; a category is “زمرہ”, never “کیٹیگری”; a changelog is “چینج لاگ”.
 - A YAML anchor is “اینکر” and a YAML alias “ایلیاس”. A plugin runner, the program that runs plugins, is “رنر”; runner stays in Latin letters only for a CI runner.
+- To reach, said of a client, an assistant or a change that gets to a server, a tool or a person, is “تک پہنچنا” in the active voice: “اسسٹنٹ Aggrega کے ٹولز تک پہنچتا ہے”. Reached or reachable over a protocol or a network is “… کے ذریعے قابل رسائی”, and as a clause “جس تک … کے ذریعے رسائی ہوتی ہے”. The heading A server reached over HTTPS is “HTTPS کے ذریعے قابل رسائی سرور”, and every link to it carries the same words. Never the passive of پہنچنا (“پہنچا جانے والا”, “پہنچا جاتا ہے”), and never “HTTPS پر” for over HTTPS.
+- Anti-goals, what the platform deliberately does not set out to do, are “وہ باتیں جو مقصد نہیں”, and one anti-goal is “ایسی بات جو مقصد نہیں”. In a heading, what qualifies them comes first with کی: “آپریشنل اور لائف سائیکل کی وہ باتیں جو مقصد نہیں”. Never the coinage “غیر مقاصد”.
+- A borrowed verb that qualifies a noun takes its participle in full: “انسٹال شدہ `aggrega`”, “اسٹینڈرڈ ان پٹ اور آؤٹ پٹ کے ذریعے کنیکٹ ہونے والا اسسٹنٹ”. Never the bare stem beside the noun (“انسٹال `aggrega`”, “کنیکٹ اسسٹنٹ”).
 
 A native speaker who finds a default here wrong corrects this file; every translation made after the correction follows it.
