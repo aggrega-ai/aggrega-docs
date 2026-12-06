@@ -128,6 +128,14 @@ dist/
 The attachment adds one file, the policy. Every other file is byte-for-byte
 what the same Release renders without it.
 
+The gateway lives in `edge` and the model server's Service in `models`. The
+gateway's `proxy_pass` carries the Service name as the model server publishes
+it, `model-default`, and a bare name resolves only inside its own namespace. A
+consumer in another namespace qualifies the provided host on its own side: here
+the gateway reaches the model server at `model-default.models`. The `from: host`
+injection pipes the provided string as it is and does not add the namespace, so
+this example leaves the render as it is.
+
 ## What can reach the model server
 
 `dist/models/helm/model--allowlist--networkpolicy.yaml`, from its `spec` on:
