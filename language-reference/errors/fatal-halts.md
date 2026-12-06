@@ -4794,8 +4794,13 @@ A library `$import:` names its library by identity, never by the registry it hap
 
 **Where such a reference can still reach this halt is narrower than it looks.** A Recipe's and a FeatureRecipe's own `$import:` fields are refused earlier, by their schema, which admits no registry prefix at any of the three positions. What remains is the reference no schema describes: one read out of a library entry's own body, which the entity consuming it did not write and cannot see until the body is resolved.
 
-Emitted message, from the `valuesMapping:` and `workload:` surfaces, where the resolver reports the value alone:
+Emitted message, from the resolver that follows a `valuesMapping:` or `workload:` reference into a library entry's body, where the resolver reports the value alone and the remedy follows a semicolon:
 > library $import: carries a registry host: `"<the value as written>"`; reference the library by bare-name identity
+
+and from the surfaces that read the entity's own `valuesMapping:` or `workload:` field, or an `artifacts:` entry, where the entity is named in parentheses and the remedy follows a full stop:
+> library $import: carries a registry host (Recipe `"<name>"`, valuesMapping $import `"<the value as written>"`). reference the library by bare-name identity
+
+The parentheses name what the surface was reading: `Recipe "<name>"` or the entity kind, then `workload $import "<value>"`, or the artifact entry's key and its `$import` value.
 
 An `artifacts:` entry does not reach this halt, and the reason is worth knowing if you are looking for it there. Its own reference is refused with the rest of the document, like every other position; and unlike the other two surfaces, a bundle file whose body is itself an import is rejected rather than followed — so there is no body a host-bearing reference could arrive from.
 
