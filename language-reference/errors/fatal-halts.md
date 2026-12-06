@@ -1073,11 +1073,18 @@ A Component's or Feature's `spec.schema` carries one body under each pillar it d
 
 It judges whether the body compiles at all. Which rule the body broke is the line beneath it: the same diagnostic names the compact-form condition that rule raised, with the schema path and line inside the body, so you correct the fragment rather than search the file. A key that names no pillar at all is a different condition, reported above, and is settled before any body is compiled.
 
-The diagnostic opens with the fixed sentence, then names the entity, the pillar and the compile failure:
+The head carries the category, this condition's short code, `E0387`, and the file and line the pillar's body is written at. The sentence beneath it names the entity and the pillar, and beneath that come this condition's sentence and the compact-form failure:
 
-> a schema pillar body does not compile to JSON Schema (`<Kind>` `<name>`: spec.schema.`<pillar>` body failed to compile to JSON Schema 2020-12: `<the compact-form failure>`)
+```text
+[CATALOG_ERROR E0387] <file>:<line>
+  <Kind> "<name>": spec.schema.<pillar> body failed to compile to JSON Schema 2020-12
+  caused by (2):
+    a schema pillar body does not compile to JSON Schema
+  ---
+    <the compact-form failure>
+```
 
-The head carries the category and this condition's short code, `E0387`; [the table of every condition](./sentinels.md#every-condition-by-short-code) resolves it.
+[The table of every condition](./sentinels.md#every-condition-by-short-code) resolves the short code.
 
 **How to fix:** read the compact-form failure the diagnostic carries, and correct the body it locates, for instance a constraint written on a type it does not apply to. The body is then compiled again on the next load.
 
