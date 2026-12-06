@@ -1071,17 +1071,13 @@ The head carries the category and this condition's short code, `E0267`, which is
 
 A Component's or Feature's `spec.schema` carries one body under each pillar it declares: `values`, `infra` or `provides`. Each body is compiled to a JSON Schema 2020-12 contract when the entity is loaded, and this condition is what happens when one of them cannot be compiled. The contract you meant to declare does not exist yet, so nothing that reads the entity could be measured against it.
 
-It judges whether the body compiles at all. Which rule the body broke is the line beneath it: the same diagnostic names the compact-form condition that rule raised, with the schema path and line inside the body, so you correct the fragment rather than search the file. A key that names no pillar at all is a different condition, reported above, and is settled before any body is compiled.
+It judges whether the body compiles at all. Which rule the body broke is the end of that sentence: the same diagnostic names the compact-form condition that rule raised, with the schema path and line inside the body, so you correct the fragment rather than search the file. A key that names no pillar at all is a different condition, reported above, and is settled before any body is compiled.
 
-The head carries the category, this condition's short code, `E0387`, and the file and line the pillar's body is written at. The sentence beneath it names the entity and the pillar, and beneath that come this condition's sentence and the compact-form failure:
+The head carries the category, this condition's short code, `E0387`, and the file and line the pillar's body is written at. The sentence beneath it names the entity and the pillar and ends in the compact-form failure that says which rule the body broke:
 
 ```text
 [CATALOG_ERROR E0387] <file>:<line>
-  <Kind> "<name>": spec.schema.<pillar> body failed to compile to JSON Schema 2020-12
-  caused by (2):
-    a schema pillar body does not compile to JSON Schema
-  ---
-    <the compact-form failure>
+  <Kind> "<name>": spec.schema.<pillar> body failed to compile to JSON Schema 2020-12: <the compact-form failure>
 ```
 
 [The table of every condition](./sentinels.md#every-condition-by-short-code) resolves the short code.
