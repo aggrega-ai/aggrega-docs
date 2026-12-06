@@ -481,8 +481,11 @@ the wire gives it.
 verdict over the graph receives the whole graph document, so its nodes are at
 `input.graph.spec.nodes`; the label-shaping role receives a projection of the nodes,
 so its nodes are at `input.graph.nodes`. A rule moved between those two roles is
-therefore edited, not copied — and the symptom of forgetting is a rule that never
-fires rather than an error, because a path that is not there is simply undefined.
+therefore edited, not copied: rewrite `input.graph.spec.nodes` to `input.graph.nodes`
+when it moves to the label-shaping role, and back when it moves to a verdict. The
+symptom of forgetting is a rule that never fires rather than an error, because a
+path that is not there is simply undefined, so a policy that has stopped matching
+reads like a policy with nothing to report.
 
 | Role | What a policy reads |
 | --- | --- |
