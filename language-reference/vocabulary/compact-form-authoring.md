@@ -605,7 +605,6 @@ values:
   some_complex_field:
     $jsonschema: |
       type: object
-      unevaluatedProperties: false
       allOf:
         - $ref: "#/$defs/Foo"
         - not:
@@ -625,7 +624,7 @@ A `not:` branch may carry a `description:` saying why the shape it excludes is r
 
 Every node inside the block is read as JSON Schema, and a compact-form keyword written there keeps its compact meaning (`min: 3` on a string is still a minimum length). A `$ref` in the block resolves as one outside it does: `#/$defs/Foo` names an entry of the pillar's `$defs:`, so the example declares `Foo` there, and a reference naming an entry nobody declared is refused when the entity loads. `$dynamicRef` resolves against a `$dynamicAnchor`, so a recursive shape can be written; a value failing deep inside the recursion is reported at the field that holds it — `tree.children`, for a bad `name` two levels down a tree whose `children` items are `{ $dynamicRef: "#node" }`.
 
-**One bound applies to `unevaluatedProperties` and `unevaluatedItems`.** Written at a node that also carries a reference, a composition keyword (`allOf`, `anyOf`, `oneOf`), a conditional or a dependent schema, either loads but is not enforced — and `unevaluatedItems` is not enforced beside `contains` either. In the example above, `unevaluatedProperties: false` sits beside `allOf`, so `{ name: n, extra: 1 }` is accepted although neither `Foo` nor `patternProperties` declares `extra`.
+**One bound applies to `unevaluatedProperties` and `unevaluatedItems`.** Either is enforced where everything it counts as already evaluated is declared beside it: `properties`, `patternProperties` and `additionalProperties` for `unevaluatedProperties`; `prefixItems` and `items` for `unevaluatedItems`. Written at a node that also carries a reference, a composition keyword (`allOf`, `anyOf`, `oneOf`, `not`), a conditional or a dependent schema, or `unevaluatedItems` beside `contains`, either is refused when the entity loads, with an error naming the keyword and the node. In the example above, adding `unevaluatedProperties: false` to `some_complex_field` is refused, because it would sit beside `allOf`; to close an object, write the keyword where its properties are declared beside it.
 
 The `$jsonschema:` escape is per-node, not per-document. A schema can use compact form for the simple parts, JSON Schema escape for the one complex field, and `$ref:` for shared shapes — all in one document.
 
