@@ -1050,7 +1050,7 @@ A path is resolved against the directory holding the entity file, the same base 
 
 <!-- covers: pkg/validator.ErrUnknownSchemaPillar -->
 
-A Component's or Feature's `spec.schema` block carries the entity's data pillars, and three keys are the whole of what it admits: `values`, the shape the developer fills per instance; `infra`, the physical sizing the operator supplies; and `provides`, the keys the entity exposes to whatever consumes it. This condition is what happens when the block carries some other key at its top level.
+A Component's or Feature's `spec.schema` block carries the entity's data pillars, and three keys are the whole of what it admits (values / infra / provides): `values`, the shape the developer fills per instance; `infra`, the physical sizing the operator supplies; and `provides`, the keys the entity exposes to whatever consumes it. This condition is what happens when the block carries some other key at its top level.
 
 The set is closed rather than open, for the same reason each pillar's own content is validated closed: a block that enumerates a legal surface makes anything outside that surface an error. A key nothing recognises would carry a contract nothing ever compiles, validates against, or hands to a consumer — so what you wrote beneath it would look declared and be inert. That is harder to notice than a contract you never wrote at all, which is why the block is refused rather than the stray key ignored.
 
@@ -1063,6 +1063,23 @@ The head carries the category and this condition's short code, `E0267`, which is
 **Two things written at that position are not keys of this set, and neither reports here.** A `$import:` naming a file beside the entity is replaced by that file's content before the block is read, so what this condition inspects is the imported document's own top level — a stray key *inside* the imported file reports here, and the directive itself never does. And a Component that declares `extends` writes the bare string `inherited` in place of the block, which is a scalar carrying no keys at all.
 
 **How to fix:** the sentence names the key it met and the three it admits, so the commonest cause — a misspelling, or a singular where the pillar name is plural — is visible from the diagnostic alone. Where the content beneath the stray key belongs to a pillar, move it under `values:`, `infra:` or `provides:` as its ownership dictates; [`data-pillars.md`](../vocabulary/data-pillars.md) says which pillar owns what. Where it was meant as schema content in its own right, it belongs one level deeper, inside a pillar, rather than beside them. A shape published by a SchemaLibrary is reached with `$ref: <Library>#/schemas/<Entry>` written inside a pillar, not at the block.
+
+
+### A schema pillar body does not compile
+
+<!-- covers: pkg/validator.ErrSchemaPillarBodyCompile -->
+
+A Component's or Feature's `spec.schema` carries one body under each pillar it declares: `values`, `infra` or `provides`. Each body is compiled to a JSON Schema 2020-12 contract when the entity is loaded, and this condition is what happens when one of them cannot be compiled. The contract you meant to declare does not exist yet, so nothing that reads the entity could be measured against it.
+
+It judges whether the body compiles at all. Which rule the body broke is the line beneath it: the same diagnostic names the compact-form condition that rule raised, with the schema path and line inside the body, so you correct the fragment rather than search the file. A key that names no pillar at all is a different condition, reported above, and is settled before any body is compiled.
+
+The diagnostic opens with the fixed sentence, then names the entity, the pillar and the compile failure:
+
+> a schema pillar body does not compile to JSON Schema (`<Kind>` `<name>`: spec.schema.`<pillar>` body failed to compile to JSON Schema 2020-12: `<the compact-form failure>`)
+
+The head carries the category and this condition's short code, `E0387`; [the table of every condition](./sentinels.md#every-condition-by-short-code) resolves it.
+
+**How to fix:** read the compact-form failure the diagnostic carries, and correct the body it locates, for instance a constraint written on a type it does not apply to. The body is then compiled again on the next load.
 
 ### A plugin asks the host to parse a source while a parse is already running for it
 
@@ -6273,6 +6290,19 @@ and a source that produced nothing:
 
 **How to fix:** the fix is the operator's, in how the publish is run. In an automated pipeline the identity comes from the pipeline's own credentials, so this usually means the job was not granted the permission that issues them. Run interactively and the identity comes from signing in, which the command will prompt for. Where you do not want a live identity at all, sign with a held key instead — that path needs none of these services, and it is what to use from an environment that cannot reach them.
 
+### Keyless signing found no identity token
+
+<!-- covers: pkg/signing.ErrNoIdentityToken -->
+
+A refusal on signing while publishing, not on a build. Keyless signing starts from an identity token, and the compiler looks for one in a fixed order: a token passed explicitly, the exported environment variables `AGGREGA_IDENTITY_TOKEN` and `SIGSTORE_ID_TOKEN`, the ambient GitHub Actions OIDC endpoint, and, where the caller offers one, an interactive sign-in. This condition reports that every one of them declined, so no identity exists to have a certificate issued for. It is a separate condition from the one above: that one says the services keyless signing needs were not configured, this one says the identity the flow starts from was not supplied. Nothing is signed and nothing is published.
+
+The sentence names the inputs that would have satisfied the lookup for the caller that ran, and leaves out an input that caller never consulted: a caller that never reads the environment is not sent to arrange one.
+
+**Emitted message** from the command line, where an interactive sign-in is offered (the clauses a caller does not have are omitted, and a caller that takes the token another way names that way in place of `--identity-token`):
+> signing: keyless signing needs an identity token: no --identity-token was passed, no AGGREGA_IDENTITY_TOKEN or SIGSTORE_ID_TOKEN is exported, no ambient GitHub Actions OIDC endpoint is available, and stdin is not an interactive terminal; on GitHub Actions the workflow OIDC token is used automatically, otherwise export one of those variables (for example a CI workflow OIDC token) or pass --identity-token
+
+**How to fix:** supply an identity token through one of the inputs the sentence names. In a GitHub Actions job, grant the job the permission that issues its OIDC token and it is used automatically; elsewhere, export the token in one of the variables or pass it the way the sentence says. Where you do not want a live identity at all, sign with a held key instead.
+
 ### An unsigned publish targets a registry or a policy that requires a signature
 
 <!-- covers: pkg/signing.ErrUnsignedPushRefused -->
@@ -6290,19 +6320,6 @@ The signature is produced before the upload rather than after, so a signing fail
 > aggrega push: registry `"<host>"` requires signatures; re-run signing the artifact (there is no flag to push unsigned content here): signing: registry requires signatures; refusing to push unsigned content
 
 the workspace policy's, which names the kind that brought the artifact into scope:
-### Keyless signing found no identity token
-
-<!-- covers: pkg/signing.ErrNoIdentityToken -->
-
-A refusal on signing while publishing, not on a build. Keyless signing starts from an identity token, and the compiler looks for one in a fixed order: a token passed explicitly, the exported environment variables `AGGREGA_IDENTITY_TOKEN` and `SIGSTORE_ID_TOKEN`, the ambient GitHub Actions OIDC endpoint, and, where the caller offers one, an interactive sign-in. This condition reports that every one of them declined, so no identity exists to have a certificate issued for. It is a separate condition from the one above: that one says the services keyless signing needs were not configured, this one says the identity the flow starts from was not supplied. Nothing is signed and nothing is published.
-
-The sentence names the inputs that would have satisfied the lookup for the caller that ran, and leaves out an input that caller never consulted: a caller that never reads the environment is not sent to arrange one.
-
-**Emitted message** from the command line, where an interactive sign-in is offered (the clauses a caller does not have are omitted, and a caller that takes the token another way names that way in place of `--identity-token`):
-> signing: keyless signing needs an identity token: no --identity-token was passed, no AGGREGA_IDENTITY_TOKEN or SIGSTORE_ID_TOKEN is exported, no ambient GitHub Actions OIDC endpoint is available, and stdin is not an interactive terminal; on GitHub Actions the workflow OIDC token is used automatically, otherwise export one of those variables (for example a CI workflow OIDC token) or pass --identity-token
-
-**How to fix:** supply an identity token through one of the inputs the sentence names. In a GitHub Actions job, grant the job the permission that issues its OIDC token and it is used automatically; elsewhere, export the token in one of the variables or pass it the way the sentence says. Where you do not want a live identity at all, sign with a held key instead.
-
 > aggrega push: the signing policy requires a signature for kind `"<kind>"`; re-run signing the artifact (there is no flag to push unsigned content here): signing: signing policy requires a signature for this artifact kind; refusing to push unsigned content
 
 and a signature that could not be produced, which reports under the registry's condition and quotes the underlying failure:
@@ -6456,6 +6473,17 @@ Its message opens:
 
 **How to fix:** change whichever of the two is wrong so they agree — either move the file under the directory its label names, or correct the label to the category the directory names. The closed set of categories, and the opt-out, are under "The discipline rules" in [aggrega-lint.md](../cli/aggrega-lint.md).
 
+### A Recipe, FeatureRecipe or Plugin's name or version and its directories differ
+
+<!-- covers: internal/lintops.ErrNameMatchesDirectory -->
+
+A refusal on checking an entity against the publishing conventions, not on a build. The standard catalog files a Recipe, a FeatureRecipe or a Plugin as `<kind directory>/<group>/<name>/<version>/<file>.yaml`, the name directory mirroring `metadata.name` and the version directory mirroring `metadata.version`. When the entity declares a name or a version that differs from the directory it is filed under, the directory a reader browses and the identity a reference resolves disagree. Each of the two is reported on its own, so an entity that differs in both carries two findings. A file whose path does not end in that shape, or is not filed in a catalog tree, passes.
+
+Its message opens:
+> the entity's name or version does not match the name or version directory the entity is filed under
+
+**How to fix:** change whichever of the two is wrong so they agree — rename the directory to the declared `metadata.name` or `metadata.version`, or correct the declaration to the directory it is filed under.
+
 ### A schema extension is written directly into schema content
 
 <!-- covers: internal/lintops.ErrXAggregaDiscouragement -->
@@ -6472,17 +6500,6 @@ Its message opens:
 ### A Plugin pins neither runtime cap, so the platform's own apply
 
 <!-- covers: internal/lintops.ErrPluginDefaultLimits -->
-
-### A Recipe, FeatureRecipe or Plugin's name or version and its directories differ
-
-<!-- covers: internal/lintops.ErrNameMatchesDirectory -->
-
-A refusal on checking an entity against the publishing conventions, not on a build. The standard catalog files a Recipe, a FeatureRecipe or a Plugin as `<kind directory>/<group>/<name>/<version>/<file>.yaml`, the name directory mirroring `metadata.name` and the version directory mirroring `metadata.version`. When the entity declares a name or a version that differs from the directory it is filed under, the directory a reader browses and the identity a reference resolves disagree. Each of the two is reported on its own, so an entity that differs in both carries two findings. A file whose path does not end in that shape, or is not filed in a catalog tree, passes.
-
-Its message opens:
-> the entity's name or version does not match the name or version directory the entity is filed under
-
-**How to fix:** change whichever of the two is wrong so they agree — rename the directory to the declared `metadata.name` or `metadata.version`, or correct the declaration to the directory it is filed under.
 
 An advisory raised when an entity is checked against the publishing conventions, while you author and at the publish gate alike; it never stops anything, and a build does not raise it. A Plugin declares the memory ceiling and the time limit the host applies when it loads and runs the plugin. One declaring neither runs under the platform's defaults, which is a supported outcome rather than a mistake — so what this reports is that the defaults are in effect and that pinning them explicitly is available.
 
@@ -7068,7 +7085,10 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0381` | `oci: the transfer from the registry broke off` | A transfer from a registry broke off |
 | `E0382` | `no version of a component or feature type satisfies every constraint declared on the instance` | No version of a component or feature type satisfies every constraint on an instance |
 | `E0383` | ``a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place`` | A field that does not accept `$import:` is written as one |
+| `E0384` | `the entity's name or version does not match the name or version directory the entity is filed under` | A Recipe, FeatureRecipe or Plugin's name or version and its directories differ |
 | `E0385` | `annotation-transform plugin output was rejected: two injections set one annotation on one component` | An annotation-transform plugin sets one annotation twice on one component |
+| `E0386` | `signing: keyless signing needs an identity token` | Keyless signing found no identity token |
+| `E0387` | `a schema pillar body does not compile to JSON Schema` | A schema pillar body does not compile |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)
@@ -7078,5 +7098,3 @@ The compiler is strictly unopinionated about *execution*. It never halts the bui
 ### Orphaned credentials
 
 A credential Feature attached without an `inject:` delivery contract is not a compile error. The core compiler preserves the declaration in the IR graph and emits no warning. Enterprise linter plugins may detect and warn on this pattern; enterprise renderers may also choose to mount orphaned secrets implicitly under their own Black-Box conventions. Because both interpretations are valid, the core compiler takes neither side.
-| `E0384` | `the entity's name or version does not match the name or version directory the entity is filed under` | A Recipe, FeatureRecipe or Plugin's name or version and its directories differ |
-| `E0386` | `signing: keyless signing needs an identity token` | Keyless signing found no identity token |

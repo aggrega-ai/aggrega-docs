@@ -20,6 +20,8 @@ Aggrega entities carry seven named data pillars. Five participate in the IR data
 
 Pillars are **signposts**, not walls: the template engine permits cross-pillar reads at every site unless explicitly forbidden by self-containment rules (Recipe `provides:` and Recipe `source:` block reading `.context.inject` / `.context.uses`; documented at [`templates/expansion-matrix.md`](../templates/expansion-matrix.md)). Pillar boundaries are authoring discipline, not language enforcement.
 
+A Component's or Feature's `spec.schema` block admits exactly the free-form pillars values / infra / provides as its top-level keys; any other key halts the catalog load.
+
 ## Pillar boundaries and authoring discipline
 
 Cross-pillar reads from a Recipe template are unrestricted at every site that allows the full template context. Authoring discipline expects authors to:
