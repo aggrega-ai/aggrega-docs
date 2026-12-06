@@ -89,6 +89,7 @@ Tier `authoring`: writes a Component, a Feature or a Recipe of its own, or shows
 - [mcp-address-from-secret](mcp-address-from-secret/README.md) (`authoring`) — Some Model Context Protocol servers that someone else runs read their key from their own address — `https://mcp.example.com/mcp?api_key=<key>` — rather than from a request header.
 - [chart-from-git-repository](chart-from-git-repository/README.md) (`authoring`) — A Helm chart does not have to come from a chart registry.
 - [extends-wrapper](extends-wrapper/README.md) (`authoring`) — This example teaches one thing: a Component that `extends` another inherits that base's whole data contract, so every Recipe written for the base already implements the extending Component.
+- [offline-structured-source](offline-structured-source/README.md) (`authoring`) — A Recipe's `source:` can be a structured block instead of a single path.
 
 ### Advanced
 
@@ -773,6 +774,7 @@ a Component, Feature or Recipe written for the example, kept beside it or publis
 - [mariadb-bitnami-credential-set](mariadb-bitnami-credential-set/README.md) (`authoring`) — A single MariaDB database realized by the **Bitnami Helm chart**, whose passwords are supplied by **one multi-key referenceable secret** (`core/referenced-secret-set`).
 - [mcp-address-from-secret](mcp-address-from-secret/README.md) (`authoring`) — Some Model Context Protocol servers that someone else runs read their key from their own address — `https://mcp.example.com/mcp?api_key=<key>` — rather than from a request header.
 - [multikey-secret-synth](multikey-secret-synth/README.md) (`authoring`) — A single stateless app rendered on Kubernetes by the helm provider's Workload synthesis — no external chart.
+- [offline-structured-source](offline-structured-source/README.md) (`authoring`) — A Recipe's `source:` can be a structured block instead of a single path.
 - [policy-data-class-route](policy-data-class-route/README.md) (`advanced`) — An estate runs a claims assistant that handles restricted customer data, and a helpdesk assistant that handles none.
 - [postgres-three-realizations](postgres-three-realizations/README.md) (`authoring`) — A PostgreSQL database and the application that reads it, deployed **three different ways from one unchanged Aggregate**: PostgreSQL running in the cluster, PostgreSQL as a managed cloud instance, and a PostgreSQL server that already existed before this Release was deployed.
 - [workload-identity-binding](workload-identity-binding/README.md) (`authoring`) — A single stateless app rendered on Kubernetes by the helm provider's Workload synthesis — no external chart.
@@ -814,6 +816,7 @@ a Recipe that fetches what it renders: an upstream chart, a git repository or a 
 - [loki-logging](loki-logging/README.md) (`start`) — This example compiles a small, real stack — a **Grafana Loki** log-aggregation server — from one Developer-authored `Aggregate` to Kubernetes, backed by the **official Grafana Loki Helm chart** in its single-binary shape.
 - [mariadb-adminer](mariadb-adminer/README.md) (`authoring`) — This example compiles a small, real stack — a **MariaDB** database with an **Adminer** web UI in front of it — from a single Developer-authored `Aggregate` to **two platforms**.
 - [mariadb-bitnami-credential-set](mariadb-bitnami-credential-set/README.md) (`authoring`) — A single MariaDB database realized by the **Bitnami Helm chart**, whose passwords are supplied by **one multi-key referenceable secret** (`core/referenced-secret-set`).
+- [offline-structured-source](offline-structured-source/README.md) (`authoring`) — A Recipe's `source:` can be a structured block instead of a single path.
 - [openbao-secrets](openbao-secrets/README.md) (`start`) — This example compiles a small, real stack — a single **OpenBao** secrets server — from one Developer-authored `Aggregate` to Kubernetes, backed by the **official OpenBao Helm chart**.
 - [quickstart-web](quickstart-web/README.md) (`start`) — A small web application that keeps notes in PostgreSQL, grown in four steps: it starts with its database on your machine, gains a Redis cache, moves to AWS with the database on Amazon RDS, and finally gets its backups.
 - [sealed-secrets-controller](sealed-secrets-controller/README.md) (`start`) — This example compiles a small, real stack — the **sealed-secrets** controller — from one Developer-authored `Aggregate` to Kubernetes, backed by the **official sealed-secrets Helm chart** served from an HTTPS chart repository.

@@ -1,0 +1,53 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Recipe
+metadata:
+  name: web-from-file
+  version: 1.0.0
+  description: >
+    The generic long-running server realized by a Compose file kept beside this
+    Recipe. The source is a structured block: its url names the file, and its
+    other field is written as a template that reads a local computed from the
+    Release's image.
+  maintainers:
+    - name: "Massimiliano Ferrero"
+      email: "m.ferrero@cognitio.it"
+spec:
+  capability: compose
+  implements: core/compute/server:1.1.0
+
+  locals:
+    # The tag half of the image the Release names.
+    image_tag: '{{ last (splitList ":" .infra.image) }}'
+
+  source:
+    # A url that carries no transport scheme names a path inside this Recipe's
+    # directory: nothing is fetched, and the build needs no network.
+    url: ./compose.base.yaml
+    # Every other field of the block reaches the Recipe's templates as
+    # .source.*, after its own template has been evaluated against the locals.
+    image_tag: "{{ .locals.image_tag }}"
+
+  provides: {}
+
+  valuesMapping: |
+    {{- /*
+      This realization runs one container and takes the sizing of the file it
+      reads. A Release that asks for more halts here, naming the key, rather than
+      having it dropped without a word.
+    */}}
+    {{- if gt (int .infra.replicas) 1 }}
+    {{- fail "infra.replicas is above one: this realization runs one Docker Compose service, which keeps no replica count" }}
+    {{- end }}
+    {{- if or (ne .infra.compute.cpu "100m") (ne .infra.compute.memory "128Mi") }}
+    {{- fail "infra.compute is set: this realization takes its sizing from the Compose file beside it, so leave infra.compute at the component's defaults" }}
+    {{- end }}
+    services:
+      {{ .context.instance_id }}:
+        image: "{{ .infra.image }}"
+        healthcheck:
+          test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://localhost:{{ .infra.port }}/"]
+        labels:
+          example.source-image-tag: "{{ .source.image_tag }}"
