@@ -57,6 +57,14 @@ aggrega pull --release release.yaml
 aggrega build --release release.yaml
 ```
 
+## The database image tag
+
+The rendered database image is `registry-1.docker.io/bitnami/mariadb:latest`.
+Bitnami's free repository publishes only the `latest` tag, so this sourced
+Recipe has no pinned tag to name. To render a pinned image, use the hub's
+official-image Recipe `helm/mariadb`, which renders `mariadb:<engine_version>`
+from the `engine_version` the Aggregate sets.
+
 ## Draft the example
 
 You can build this example with the commands below, or [have your AI assistant build it for you](#with-an-ai-assistant).
