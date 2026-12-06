@@ -235,7 +235,7 @@ The ordering the authoring contract promises — the init containers run to comp
 
 - Each init service after the first waits on its predecessor with `condition: service_completed_successfully`.
 - The main service, and every sidecar service, waits on the **last** init service with the same condition. Waiting on the last one is sufficient because the init services form a chain.
-- Each init service carries `restart: "no"`. An init service runs once; a service that came back up would never reach the completed state its dependents are waiting on, so a `restartPolicy` authored on an init container does not change this.
+- Each init service carries `restart: "no"`. An init service runs once; a service that came back up would never reach the completed state its dependents are waiting on, so a `restartPolicy` authored on an init container does not change this. An init container authored with `restartPolicy: Always` or `OnFailure` raises an `unsupported-field` warning at its `initContainers[<index>].restartPolicy` coordinate, because compose ignores the policy; `Never` and an empty policy raise nothing.
 
 ```yaml
 services:
