@@ -92,7 +92,9 @@ The template in `APP_VERSION`'s `value:` opens with `{{"{{"}}` rather than `{{`:
 **Provider-specific note (compose).** When `uses:` edges resolve between compose-targeted nodes, the compose provider derives `depends_on` entries from those edges. Those entries always use `service_started` semantics regardless of any target's `health:` block; gating them on the target's health is not implemented. See [providers/compose.md](../providers/compose.md) for the full inference rules.
 
 **The Inject Key Collision Rule:**
-A developer requesting the same delivery key (e.g., the same env var name) from two different sources is a fatal error, not a merge. The compiler detects the collision and halts the build:
+A developer requesting the same delivery key (e.g., the same env var name) from two different sources is a fatal error, not a merge. The compiler detects the collision and halts the build.
+
+A delivery key is compared within one mechanism: a key under `env` and the same text under `file` are different keys, because each mechanism is its own keyed space. Every row below is read that way, for the sources it names and for any pair of sources it does not list. One place compares across mechanisms: a Component's own `inject:` block refuses a key it claims under two mechanisms at once, because one block states a single value for that key and cannot deliver it from two places. A key under `env` in a Component's own block and under `file` on one of its connections, or on an attached Feature, is two keys and builds.
 
 | Source A | Source B | Result |
 | :--- | :--- | :--- |
@@ -102,6 +104,7 @@ A developer requesting the same delivery key (e.g., the same env var name) from 
 | `uses[].inject` | `features[<name>].inject` | ❌ fatal halt — duplicate delivery key |
 | `features[A].inject` | `features[B].inject` | ❌ fatal halt — duplicate delivery key |
 | `component.inject` (same key twice) | — | ❌ fatal halt — duplicate delivery key |
+| `component.inject` (same key under `env` and under `file`) | — | ❌ fatal halt — the one block claims the key under two mechanisms |
 | `features[A]`'s FeatureRecipe `injectMapping` | `features[B]`'s FeatureRecipe `injectMapping` | ❌ fatal halt — duplicate delivery key across two attachments |
 | `features[A].inject` | `features[B]`'s FeatureRecipe `injectMapping` | ❌ fatal halt — duplicate delivery key across two attachments |
 | `component.inject` or `uses[].inject` | FeatureRecipe `injectMapping` | ✅ Legal — interception by design: the mapping's value replaces that entry |
