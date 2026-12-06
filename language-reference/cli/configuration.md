@@ -488,6 +488,11 @@ plugins:
 Where one file sets both the base list and its companion, that file's value is the base list
 followed by the appended entries.
 
+An entry that appears more than once with exactly the same content counts once, at its first
+position, in all five lists: a global file's companion and a captured project file that lists the
+same entry no longer add it twice. The same plugin with different content is not a repeat, so a
+capability bound to two providers, or an importer attached by two entries, still halts.
+
 The `workspace:` block is the exception to where a companion can be written. A file carrying that
 block marks its own directory as the project root, so a subproject's file that wrote
 `workspace.catalog_dirs_append` would start a project of its own rather than add to the enclosing

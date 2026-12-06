@@ -1203,7 +1203,7 @@ A `plugins.importer` entry attaches the importer its `uri` names: where that imp
 
 A workspace configuration is assembled from several files — the global file, each `.aggrega-config.yaml` from the project root down to the directory a command runs in, the `importer_append` companion each may carry, and a pipeline's `.aggrega-config-append-ci.yaml` — so the second entry is often written in a different file from the first. The message names the importer and both entries, the earlier first, each by the key and position it is written under, the file it was written in, and its `uri` as written there.
 
-Only the importer list is judged: the governance and linter lists accept one plugin attached more than once, each attachment carrying its own `with`. An entry whose `uri` is a filesystem path names no importer, so it is not compared.
+Only the importer list is judged: the governance and linter lists accept one plugin attached more than once, each attachment carrying its own `with`. An entry written again with exactly the same content counts once and is not refused. An entry whose `uri` is a filesystem path names no importer, so it is not compared.
 
 Emitted message:
 > importer `"<identity>"` is attached by `<key>[<position>]` in `<file>` (uri `"<uri>"`) and again by `<key>[<position>]` in `<file>` (uri `"<uri>"`); keep exactly one plugins.importer entry per importer, its uri naming the version you want: importer is attached by more than one plugins.importer entry
