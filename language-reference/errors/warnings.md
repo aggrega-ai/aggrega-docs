@@ -2,7 +2,7 @@
 
 Non-fatal warnings the compiler emits during compilation. Warnings do not halt the build — they surface authoring smells, deterministic tie-breaks the compiler chose, and resources the developer's templates never consumed. Each finding reaches stderr behind a prefix naming its kind — `warning:`, `lint:`, or `notice:`, depending on which pass raised it — so CI pipelines can capture and re-surface them; rendered artifacts are produced regardless.
 
-A printed advisory opens with its condition's registered sentence. Where a pass lists its findings under its own name, the echo line may put a list label naming that pass ahead of the sentence, as `  lint: ` does. The label is a list heading, not an entity prefix, so it does not change the sentence, which appears once after it.
+A printed advisory that carries a short code opens with its condition's registered sentence. Where a pass lists such findings under its own name, the echo line may put a list label naming that pass ahead of the sentence, as `  lint: ` does. The label is a list heading, not an entity prefix, so it does not change the sentence, which appears once after it. Findings that carry no short code have no registered sentence: the `  recipe: `, `  catalog: ` and `  notice: <plugin>: ` lines open with the entity they concern, followed by free text.
 
 For fatal compilation halts (the diagnostics that stop a build), see [fatal-halts.md](./fatal-halts.md).
 
