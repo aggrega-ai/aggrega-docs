@@ -66,7 +66,7 @@ The lock is written beside the document you name, in the same directory, so the 
 
 **Best practice: an edit to an entity you have already published belongs in a new version, and then a pin — never a re-pin of the version that is already out.** Copy the entity into a new version directory, make the change there, and run `aggrega pin` on the new version. The published version keeps describing exactly the bytes it was published with, and a consumer moving to the new one moves on purpose.
 
-The product enforces one half of this: publishing changed content at a version that is already published is refused, so a published version cannot be quietly replaced. It does not enforce the other half in your own workspace. Re-pinning an existing version after an edit is sometimes exactly right — an entity you consume inside one application and have not published, for instance — so nothing stops you, and the discipline is yours to keep.
+The product enforces one half of this: publishing changed content at a version that is already published is refused, so a published version cannot be quietly replaced. It does not enforce the other half in your own workspace. Re-pinning an existing version after an edit is sometimes exactly right — an entity you consume inside one Aggregate and have not published, for instance — so nothing stops you, and the discipline is yours to keep.
 
 ## The same step on the other surfaces
 

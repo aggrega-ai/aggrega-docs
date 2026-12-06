@@ -70,7 +70,7 @@ So the consuming Recipe's input kind decides whether a consumed reference can re
 
 #### A worked pair
 
-The producer publishes an address naming **its own module call**, which is the form its consumer's scope declares. `.context.instance_id` is on the provides-evaluation surface, and for a component the deployment's Aggregate declares it is the name that component's `module` block carries:
+The producer publishes an address naming **its own module call**, which is the form its consumer's scope declares. `.context.instance_id` is on the provides-evaluation surface, and for a component the Release's Aggregate declares it is the name that component's `module` block carries:
 
 ```yaml
 # Recipe — the producer. Its vendored module declares `output "endpoint"`.
@@ -168,7 +168,7 @@ Publish `${module.<...>.<output>}` and give the module an `output` block for the
 
 #### One bound worth knowing before you rely on it
 
-`.context.instance_id` spells the component's identity, and a `module` block's name is derived from the directory the component's files sit in. **For a component the deployment's own Aggregate declares, those are the same name.** For a component composed in from another Aggregate they are not: the composed identity and the module name are written into their two alphabets differently, and the reference then fails loudly at the root rather than quietly:
+`.context.instance_id` spells the component's identity, and a `module` block's name is derived from the directory the component's files sit in. **For a component the Release's own Aggregate declares, those are the same name.** For a component composed in from another Aggregate they are not: the composed identity and the module name are written into their two alphabets differently, and the reference then fails loudly at the root rather than quietly:
 
 ```
 Error: Reference to undeclared module
@@ -177,7 +177,7 @@ Error: Reference to undeclared module
 No module call named "nested-zdinner" is declared in the root module.
 ```
 
-Declare a producer whose address another component resolves in the deployment's own Aggregate, alongside the component that consumes it.
+Declare a producer whose address another component resolves in the Release's own Aggregate, alongside the component that consumes it.
 
 ### Where an attached Feature's output lands
 
