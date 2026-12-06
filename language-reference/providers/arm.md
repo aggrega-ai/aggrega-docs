@@ -68,6 +68,8 @@ Every string a Recipe writes into an `arm` template is ARM text, read the way AR
 
 A whole string that ARM would read as an expression but that cannot parse, such as `"[prod]"`, halts naming its pointer and says to write `[[` to keep it literal.
 
+A tag value in `infra.overrides.tags` is ARM text under the same rules. A value that starts with `[` and ends with `]` is read as an expression, so a tag meant literally opens with `[[`, as `"[[prod]"` does above.
+
 **Escaping.** To keep bracketed text literal, open it with `[[`. Inside a `format()` string, a literal `{` or `}` is written doubled. A literal ARM `{{` inside an artifact the Aggrega template engine evaluates is written `{{ "{{" }}`, because the engine reads `{{` as its own action: ARM uses single braces, so most artifacts need none of this.
 
 **Composing a delivered value.** A component can write a neighbour's value in any of the ways below, and the same text works wherever the neighbour lands:
