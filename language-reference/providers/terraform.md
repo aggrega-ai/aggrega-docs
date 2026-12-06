@@ -136,6 +136,8 @@ module "store" {
 
 Terraform resolves `module.store.endpoint` because the same configuration declares `module "store"`, and the value reaches the consumer's module as an ordinary input.
 
+**The emitted value is the quoted interpolation, exactly as piped.** A `provides` entry written `${module.store.endpoint}` reaches the argument as `"${module.store.endpoint}"`. The engine's own formatter (`tofu fmt` or `terraform fmt`) may ask to unwrap a quoted value that is wholly one reference, so `terraform fmt -check` over a rendered tree can report that one change (exit code 3) and show `store_endpoint = module.store.endpoint` in its diff. The two forms behave identically at plan time, so the request is cosmetic. The compiler leaves the value as piped and does not rewrite it into the unwrapped form, because choosing between the two would mean inspecting the value's content. The output is not formatter-clean by construction; run the formatter over the tree yourself if you want that.
+
 The [aws-rds-and-ecs-service](../examples/aws-rds-and-ecs-service/README.md) example builds this pair from standard-library Recipes: a PostgreSQL database provisioned by the published RDS module and a server run on Amazon ECS, whose `environment` argument carries `${module.db.db_instance_address}` in the root configuration that declares `module "db"`.
 
 #### Three ways this goes wrong, and what each looks like
