@@ -2169,7 +2169,7 @@ Emitted message, for a coordinate the plugin was not given and for a value no an
 
 <!-- covers: internal/compiler/pipeline.ErrAnnotationInjectionDuplicateTarget -->
 
-An annotation-transform plugin returns its injections as one list, and the host applies them in the order of that list. Two injections naming the same boundary, component and annotation key would therefore leave the later one standing, and the order of the list is the plugin's own: the shipped policy engines sort what a policy decided, so which of two decisions comes last follows from their values, not from how the policy was written. Rather than keep a value nobody chose, the build stops. The check reads the target alone, so two injections carrying the same value are refused too. The whole output is checked before any of it is applied, so a refused output changes nothing.
+An annotation-transform plugin returns its injections as one list, and the host applies them in the order of that list. Two injections naming the same boundary, component and annotation key would therefore leave the later one standing, and the order of the list is the plugin's own: the CEL engine and a Rego set order their decisions by value, and a Rego array keeps the order its author wrote, and the role takes one decision per annotation, so which of two decisions comes last is never the author's choice to rely on. Rather than keep a value nobody chose, the build stops. The check reads the target alone, so two injections carrying the same value are refused too. The whole output is checked before any of it is applied, so a refused output changes nothing.
 
 Two plugins attached at the role are a different case: they run in the order `plugins.governance` lists them, each reading the annotations the ones before it added, so a later attachment's injection replaces an earlier one's and the order you wrote decides. The label-shaping role refuses no such pair either: there the later of two changes to one label wins, which is how the built-in label injector's rule order picks a value.
 
@@ -3013,21 +3013,18 @@ A Release per-edge `uses:` entry sets `infra:`, attachments under `features:`, o
 
 The two things a Release entry can do are *wire* an edge and *configure* one, and which it does is decided by whether it names a `target:`. An entry with a target creates the edge it configures. An entry without one configures an edge that must already exist — declared by the developer in the Aggregate, or contributed by an attached Feature. So an entry that names no target and matches no existing edge applies to nothing: the `infra:` block and the attachments below it never reach any output. The build stops rather than accepting authoring that does nothing, because a successful build otherwise reads as confirmation that the infrastructure was applied and the connection carries what the entry put on it.
 
-The alias is part of what an entry names, so an entry configuring an alias the developer never declared reaches no edge even when the socket is bound under a different alias. So does an entry naming a component the Aggregate does not declare.
+The alias is part of what an entry names, so an entry configuring an alias the developer never declared reaches no edge even when the socket is bound under a different alias.
 
-Two neighbouring conditions are reported by their own halts rather than this one, because each has more to tell you. A socket the consuming Component's `usesSchema` does not declare is reported as an undeclared socket, which can list the sockets that do exist. A `target:` naming no component is reported as a dangling target. A component switched off by an `active:` toggle takes its edges with it by design, so an entry left behind on one is accepted rather than halted.
+Two neighbouring conditions are reported by their own halts rather than this one, because each has more to tell you. A socket the consuming Component's `usesSchema` does not declare is reported as an undeclared socket, which can list the sockets that do exist. A `target:` naming no component is reported as a dangling target. An entry naming a component the composition does not hold never reaches this halt: it is reported as [a boundary naming a component the composition does not hold](#a-boundary-names-a-component-the-composition-does-not-hold). A component switched off by an `active:` toggle takes its edges with it by design, so an entry left behind on one is accepted rather than halted.
 
 **Every offending entry is reported.** A Release with several entries that reach no edge halts with one of these per entry in a single build, in the order the document declares them, rather than reporting the first and leaving the rest to the next build.
 
-Emitted message, where the entry names a component that exists. It carries the path to the entry itself, so the line to edit is named rather than the component holding it:
+Emitted message. It carries the path to the entry itself, so the line to edit is named rather than the component holding it:
 > release per-edge configuration has no edge to apply to (Release `<release-name>`, at `.spec.boundaries.<boundary>.components.<consumer>.uses.<socket>.<alias>`, `"<consumer>"`, on socket `"<socket>"`, under alias `"<alias>"`). Give the entry a target to wire the edge, or remove it: an entry with no target configures an edge that must already exist.
 
 A Release that names its components at the top level rather than under boundaries carries the shape its author wrote — `.spec.components.<consumer>.uses.<socket>.<alias>` — and a component named inside an `aggregates:` routing entry is named through that entry, under the local name it carries there.
 
-Where the entry names a component the Aggregate does not declare, the halt comes from earlier in the build and reads, naming what the entry sets — `infra`, `features`, or `infra and features`:
-> release per-edge configuration has no edge to apply to: release edge `<consumer>`/`<socket>`/`<alias>` sets `<infra|features|infra and features>` on `<consumer>`, which is not a component in the topology
-
-**How to fix:** add a `target:` to the entry, which wires the edge and applies the configuration to it; correct the alias to the one the Aggregate declared for that connection, so the entry configures the existing edge; correct the component name to one the Aggregate declares; or remove the entry if the configuration is no longer wanted.
+**How to fix:** add a `target:` to the entry, which wires the edge and applies the configuration to it; correct the alias to the one the Aggregate declared for that connection, so the entry configures the existing edge; or remove the entry if the configuration is no longer wanted.
 
 ### A Release attachment takes the name of a connection's attachment
 
@@ -6293,6 +6290,19 @@ The signature is produced before the upload rather than after, so a signing fail
 > aggrega push: registry `"<host>"` requires signatures; re-run signing the artifact (there is no flag to push unsigned content here): signing: registry requires signatures; refusing to push unsigned content
 
 the workspace policy's, which names the kind that brought the artifact into scope:
+### Keyless signing found no identity token
+
+<!-- covers: pkg/signing.ErrNoIdentityToken -->
+
+A refusal on signing while publishing, not on a build. Keyless signing starts from an identity token, and the compiler looks for one in a fixed order: a token passed explicitly, the exported environment variables `AGGREGA_IDENTITY_TOKEN` and `SIGSTORE_ID_TOKEN`, the ambient GitHub Actions OIDC endpoint, and, where the caller offers one, an interactive sign-in. This condition reports that every one of them declined, so no identity exists to have a certificate issued for. It is a separate condition from the one above: that one says the services keyless signing needs were not configured, this one says the identity the flow starts from was not supplied. Nothing is signed and nothing is published.
+
+The sentence names the inputs that would have satisfied the lookup for the caller that ran, and leaves out an input that caller never consulted: a caller that never reads the environment is not sent to arrange one.
+
+**Emitted message** from the command line, where an interactive sign-in is offered (the clauses a caller does not have are omitted, and a caller that takes the token another way names that way in place of `--identity-token`):
+> signing: keyless signing needs an identity token: no --identity-token was passed, no AGGREGA_IDENTITY_TOKEN or SIGSTORE_ID_TOKEN is exported, no ambient GitHub Actions OIDC endpoint is available, and stdin is not an interactive terminal; on GitHub Actions the workflow OIDC token is used automatically, otherwise export one of those variables (for example a CI workflow OIDC token) or pass --identity-token
+
+**How to fix:** supply an identity token through one of the inputs the sentence names. In a GitHub Actions job, grant the job the permission that issues its OIDC token and it is used automatically; elsewhere, export the token in one of the variables or pass it the way the sentence says. Where you do not want a live identity at all, sign with a held key instead.
+
 > aggrega push: the signing policy requires a signature for kind `"<kind>"`; re-run signing the artifact (there is no flag to push unsigned content here): signing: signing policy requires a signature for this artifact kind; refusing to push unsigned content
 
 and a signature that could not be produced, which reports under the registry's condition and quotes the underlying failure:
@@ -6462,6 +6472,17 @@ Its message opens:
 ### A Plugin pins neither runtime cap, so the platform's own apply
 
 <!-- covers: internal/lintops.ErrPluginDefaultLimits -->
+
+### A Recipe, FeatureRecipe or Plugin's name or version and its directories differ
+
+<!-- covers: internal/lintops.ErrNameMatchesDirectory -->
+
+A refusal on checking an entity against the publishing conventions, not on a build. The standard catalog files a Recipe, a FeatureRecipe or a Plugin as `<kind directory>/<group>/<name>/<version>/<file>.yaml`, the name directory mirroring `metadata.name` and the version directory mirroring `metadata.version`. When the entity declares a name or a version that differs from the directory it is filed under, the directory a reader browses and the identity a reference resolves disagree. Each of the two is reported on its own, so an entity that differs in both carries two findings. A file whose path does not end in that shape, or is not filed in a catalog tree, passes.
+
+Its message opens:
+> the entity's name or version does not match the name or version directory the entity is filed under
+
+**How to fix:** change whichever of the two is wrong so they agree — rename the directory to the declared `metadata.name` or `metadata.version`, or correct the declaration to the directory it is filed under.
 
 An advisory raised when an entity is checked against the publishing conventions, while you author and at the publish gate alike; it never stops anything, and a build does not raise it. A Plugin declares the memory ceiling and the time limit the host applies when it loads and runs the plugin. One declaring neither runs under the platform's defaults, which is a supported outcome rather than a mistake — so what this reports is that the defaults are in effect and that pinning them explicitly is available.
 
@@ -7057,3 +7078,5 @@ The compiler is strictly unopinionated about *execution*. It never halts the bui
 ### Orphaned credentials
 
 A credential Feature attached without an `inject:` delivery contract is not a compile error. The core compiler preserves the declaration in the IR graph and emits no warning. Enterprise linter plugins may detect and warn on this pattern; enterprise renderers may also choose to mount orphaned secrets implicitly under their own Black-Box conventions. Because both interpretations are valid, the core compiler takes neither side.
+| `E0384` | `the entity's name or version does not match the name or version directory the entity is filed under` | A Recipe, FeatureRecipe or Plugin's name or version and its directories differ |
+| `E0386` | `signing: keyless signing needs an identity token` | Keyless signing found no identity token |
