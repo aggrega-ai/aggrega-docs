@@ -4,15 +4,15 @@ example:
   tier: authoring
   position: 13
   products: []
-  shows: [external-sources, catalog-authoring]
+  shows: [catalog-authoring]
 ---
 
 # A source read from disk, with a field written as a template
 
 A Recipe's `source:` can be a structured block instead of a single path. This
 example reads a Compose file that sits beside the Recipe, and writes one of the
-block's other fields as a template over the Recipe's `locals:`. Nothing is
-fetched, so the build needs no network and runs the same offline.
+block's other fields as a template over the Recipe's `locals:`. The source is
+read from disk, so nothing is fetched for it.
 
 The developer's Aggregate declares one `core/compute/server` and says nothing
 about where its packaging comes from. The Manifest binds that type to the Recipe
