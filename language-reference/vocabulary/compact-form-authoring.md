@@ -54,7 +54,7 @@ The check runs wherever a value is validated against its schema: an Aggregate's 
 
 **A name outside the table is refused when the schema loads**, whether or not any value reaches it, and the refusal lists the supported names — so a misspelling such as `emial` is a diagnostic rather than a constraint that checks nothing. For a SchemaLibrary entry, run `aggrega validate` over the whole catalog to see the name at fault: a Release whose schemas reach the entry is refused too, but reports the library as not found. `password` is not a format: a field carrying secret material declares [`sensitive: true`](#declaring-a-leaf-sensitive--sensitive) instead.
 
-One bound applies to shapes reached indirectly. Where a field's shape comes through a `$ref:` that carries other keywords beside it (a `properties:` map, say), through the `then:` or `else:` of a `when:`, or through a pointer into a declared property, its `format` is checked on the fields the shape declares directly and through `allOf` — but not inside an `anyOf`, `oneOf`, `not` or conditional branch within that shape.
+A shape reached indirectly is checked the same way — through a `$ref:`, whether it stands alone or beside other keywords, through a pointer into a declared property, through the `then:` or `else:` of a `when:`, and through a shape that contains itself, such as a node holding nodes, however deep the value goes.
 
 ### Composition and reference keywords
 
@@ -299,15 +299,13 @@ primary:
 
 For cross-document references targeting SchemaLibrary entries, see [cross-document-ref.md](cross-document-ref.md). For OCI URI shorthand expansion, see [uri-grammar.md](uri-grammar.md).
 
-### Point a reference at a definition, not at a property
+### A reference may name a definition or point into a property
 
-A pointer naming a `$defs:` entry — `#/$defs/PodResources` — is the shape to reach for. A pointer is
-legal wherever JSON Schema allows one, so a pointer into a declared property is accepted and enforced
-too, but it is reported less precisely, and the difference is worth knowing before you write one.
-
-A field whose shape comes from a `$defs:` entry is checked field by field: a failure is reported at
-the path of the value that is actually wrong, and every failure under that field is reported, not
-just the first.
+A pointer naming a `$defs:` entry — `#/$defs/PodResources` — names a shape written once for reuse; a
+pointer into a declared property — `#/properties/primary/properties/resources` — reuses a shape where
+it is already written. JSON Schema allows both, and both are checked the same way: field by field, a
+failure reported at the path of the value that is actually wrong, and every failure under the field
+reported, not just the first.
 
 ```yaml
 $defs:
@@ -321,11 +319,6 @@ primary:
 
 A bad `cpu` here is reported at `primary.resources.requests.cpu`.
 
-A field whose shape comes from a pointer into a declared property is checked as part of the document
-as a whole. The constraints still apply and a document violating them still halts — but the failure
-is reported at the field carrying the pointer rather than at the value inside it, and where several
-such fields are wrong at once only one of them is named.
-
 ```yaml
 primary:
   resources:
@@ -336,14 +329,15 @@ secondary:
   resources: { $ref: "#/properties/primary/properties/resources" }
 ```
 
-A bad `cpu` under `secondary` is reported at `secondary.resources`.
+A bad `cpu` under `secondary` is reported at `secondary.resources.requests.cpu`, as one under `primary`
+is reported at `primary.resources.requests.cpu`. The same holds for an anchor, and for a `$defs:` entry
+whose own pointer reaches back out into the properties.
 
-Both authorings accept and refuse the same documents, but for one bound on `format` stated in
-[Named formats](#named-formats): through the pointer, a `format` inside an `anyOf`, `oneOf` or `not`
-branch of the shape is not checked. What differs otherwise is how much the message
-tells you, which matters most in an editor, where the marker is placed from that path. The same
-applies to a `$defs:` entry whose own pointer reaches back out into the properties: reaching a
-definition through it inherits the coarser report.
+Three shapes are refused when the schema loads, naming where: a `$dynamicRef:` in a schema that also
+declares an `$id:` below its top, where the reference could name a different shape depending on where
+checking starts; a node carrying both `$ref:` and `$dynamicRef:`, whose dynamic reference belongs under
+an `allOf:` beside the reference instead; and a reference to an `$anchor:` or `$id:` that two different
+shapes declare.
 
 ## Conditional shape via `when:`
 
@@ -622,7 +616,7 @@ The `$jsonschema:` block contains JSON Schema YAML; the compiler treats it as a 
 
 A `not:` branch may carry a `description:` saying why the shape it excludes is refused. A value matching that branch is then refused with the description as the reason, printed on one line, in place of the generic "not allowed here" wording — so write it as the sentence the author of the refused value should read. Only a description written on the `not:` branch itself is used; one on a `$defs` entry the branch only references is not.
 
-Every node inside the block is read as JSON Schema, and a compact-form keyword written there keeps its compact meaning (`min: 3` on a string is still a minimum length). A `$ref` in the block resolves as one outside it does: `#/$defs/Foo` names an entry of the pillar's `$defs:`, so the example declares `Foo` there, and a reference naming an entry nobody declared is refused when the entity loads. `$dynamicRef` resolves against a `$dynamicAnchor`, so a recursive shape can be written; a value failing deep inside the recursion is reported at the field that holds it — `tree.children`, for a bad `name` two levels down a tree whose `children` items are `{ $dynamicRef: "#node" }`.
+Every node inside the block is read as JSON Schema, and a compact-form keyword written there keeps its compact meaning (`min: 3` on a string is still a minimum length). A `$ref` in the block resolves as one outside it does: `#/$defs/Foo` names an entry of the pillar's `$defs:`, so the example declares `Foo` there, and a reference naming an entry nobody declared is refused when the entity loads. `$dynamicRef` resolves against a `$dynamicAnchor`, so a recursive shape can be written; a value failing deep inside the recursion is reported at the value at fault — `tree.children[0].children[0].name`, for a bad `name` two levels down a tree whose `children` items are `{ $dynamicRef: "#node" }`.
 
 **One bound applies to `unevaluatedProperties` and `unevaluatedItems`.** Either is enforced where everything it counts as already evaluated is declared beside it: `properties`, `patternProperties` and `additionalProperties` for `unevaluatedProperties`; `prefixItems` and `items` for `unevaluatedItems`. Written at a node that also carries a reference, a composition keyword (`allOf`, `anyOf`, `oneOf`, `not`), a conditional or a dependent schema, or `unevaluatedItems` beside `contains`, either is refused when the entity loads, with an error naming the keyword and the node. In the example above, adding `unevaluatedProperties: false` to `some_complex_field` is refused, because it would sit beside `allOf`; to close an object, write the keyword where its properties are declared beside it.
 
