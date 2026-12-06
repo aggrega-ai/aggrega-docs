@@ -118,8 +118,11 @@ trap 'rm -rf "$WORK"' EXIT
 # DELIBERATE NEAR-DUPLICATE: aggrega-corpus's scripts/frozen-corpus.sh keeps its
 # own copy of the --isolated environment, the closed port and its listen check,
 # because it runs from a lone checkout of its own repository and cannot call
-# this script. A change to how a run is isolated from the caller's
-# configuration or kept off the network is made in both.
+# this script. aggrega-cli's .github/workflows/full-checks.yml keeps a further
+# copy of the listen check in its offline-examples step, because calling this
+# script there would run every import example. A change to how a run is
+# isolated from the caller's configuration or kept off the network is made in
+# every copy.
 declare -a run_env=()
 if [ "$ISOLATED" -eq 1 ]; then
   if (exec 3<>"/dev/tcp/127.0.0.1/$CLOSED_PORT") 2>/dev/null; then
