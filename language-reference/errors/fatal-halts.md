@@ -3111,10 +3111,10 @@ Two shapes are refused.
 The check reads the identity a component actually carries, which for a component contributed by an imported Aggregate is the qualified one — the module's name, a dot, and the component's own. So two names that are each acceptable on their own can still join into an identity that is not: a module named `bfr--x` and a component named `y` inside it join into `bfr--x.y`, which opens as a composed identity does. The halt names the joined identity while pointing at the key you wrote.
 
 Emitted message, for an identity the target would refuse:
-> component identity cannot be the name its emitted resources are stamped with: rename the component (Aggregate, at `<field-path>`, `"<identity>"`, which must `"<rule>"`)
+> component identity cannot be the name its emitted resources are stamped with (Aggregate, at `<field-path>`, `"<identity>"`, which must `"<rule>"`). Rename the component to a name that meets the rule above.
 
 and for one opening as a composed identity does, where `<opening>` is whichever of the reserved openings the name matched:
-> component identity cannot be the name its emitted resources are stamped with: rename the component (Aggregate, at `<field-path>`, `"<identity>"`, which must not open with the reserved `"<opening>"`)
+> component identity cannot be the name its emitted resources are stamped with (Aggregate, at `<field-path>`, `"<identity>"`, which must not open with the reserved `"<opening>"`). Rename the component so its name does not open with the reserved text.
 
 **How to fix:** rename the component, on every surface that names it — the Aggregate that declares it, and the Release that places and configures it. Give it a name that begins and ends with a letter or a digit and opens with neither `bfr--` nor `cfr--`. Renaming a component changes the name its resources carry in the cluster, so on an already-deployed application treat it as you would any other resource rename.
 
@@ -3135,7 +3135,7 @@ A third form appears only for a composed name: a target may state a length short
 **Some names exist only for the workload a component renders.** The provider is asked once that component's Workload is resolved, and the question carries the Workload's `form` and its Service keys, so a target can judge the names it builds from them as well. Under the helm target that adds two: a `CronJob name`, at most 52 characters and judged only for a `scheduled` Workload, because the cluster names each run's Job after the CronJob with a suffix appended; and each `Service name`, `<release name>-<service key>`, at most 63 characters. A Service name is built from two authors' parts — your component name and the key the workload declares, in the Recipe or in a FeatureRecipe — so its reason names the key and where the workload declares it, `spec.workload.services.<key>`, beside the field you wrote. A key long enough to leave no room for any component name states no length to choose within, and the reason says the key is what has to be shorter. These names are not judged for a Feature attached to a whole boundary: its identity is settled before its Workload is resolved, because where its output is assembled may depend on it.
 
 Emitted message, for an authored identity:
-> the target will not accept a name derived from this component's authored identity: rename the component (component `"<identity>"`, written at `<field-path>`, which the target cannot use as a `<name-kind>`, `<the target's reason>`). choose a name of at most `<n>` characters that the target accepts
+> the target will not accept a name derived from this component's authored identity (component `"<identity>"`, written at `<field-path>`, which the target cannot use as a `<name-kind>`, `<the target's reason>`). choose a name of at most `<n>` characters that the target accepts
 
 **How to fix:** rename the component to one the target accepts, on every surface that names it — the Aggregate that declares it, and the Release that places and configures it. Where the message states a length, stay within it. Where it does not, read the target's reason: it is usually a character the target does not admit, and most often an uppercase letter at the start of the name — or, under the helm target, a digit there. Prefer lowercase letters and digits with hyphens between words; [the naming chapter](../02-naming-conventions.md) explains what a name costs under each kind of target. Where the reason names a Service key, the length can also be recovered by shortening that key where the workload declares it — and where the reason says the key leaves no room, only that will. Renaming a component changes the name its resources carry, so on an already-deployed application treat it as you would any other resource rename.
 
@@ -3219,7 +3219,7 @@ A component reaching neither is rendered outside every boundary the Release decl
 Two shapes deliberately do not meet it. A Release that declares top-level `components` rather than named boundaries places everything it names: normalising such a Release gives it a boundary of its own holding exactly those components. And a component whose whole module the Release placed nowhere is reported once against the module instead, under the entry below — one fault, one remedy, one key to edit — rather than once per component whose own declaration is correct.
 
 Emitted message. The value at the end is the id the component carries once the composition is flattened, which for a component a module contributed is that module's name, a dot, and the component's own:
-> component placed in no boundary: name it under a boundary's `components`, or place the sub-module that contributes it under `aggregates` (Release `<name>`, at `<authored key>`, `"<component-id>"`)
+> component placed in no boundary (Release `<name>`, at `<authored key>`, `"<component-id>"`). Name it under a boundary's `components`, or place the sub-module that contributes it under `aggregates`.
 
 **How to fix:** name the component under a boundary's `components`, using exactly the id the message quotes — for a component a module contributed that is the prefixed id, not the name written inside the module's own file. Or, where the whole module belongs in one boundary, route it there under `aggregates` and let every component it holds be placed at once.
 
@@ -3234,7 +3234,7 @@ The rule reads placement rather than spelling, so a module whose components are 
 A module that contributed no components does not meet it: there is nothing to place. Neither does one a false `active:` toggle removed, which was never composed at all.
 
 Emitted message, positioned at the `aggregates` entry that declared the module, under the local name the importing document wrote:
-> sub-module placed in no boundary: route it into a boundary under `aggregates`, or name its components there under `components` (Release `<name>`, at `<authored key>`, `"<module-path>"`)
+> sub-module placed in no boundary (Release `<name>`, at `<authored key>`, `"<module-path>"`). Route it into a boundary under `aggregates`, or name its components there under `components`.
 
 **How to fix:** add an `aggregates` entry for the module under the boundary it belongs in, which places every component it contributes. Or, where its components belong in different boundaries, name each of them under the boundary it belongs to, using the prefixed ids they carry once flattened.
 
@@ -3253,7 +3253,7 @@ A subsystem contributes nothing to a component's id, so a component declared ins
 A component switched off by a false `active:` toggle does not meet it. Switching a component off is an authoring act, and the Release that configures it is not expected to be rewritten in the same edit — refusing the entry would make the toggle unusable for as long as any Release named the component.
 
 Emitted message:
-> boundary names a component the composition does not hold: correct the name, or remove the entry (Release `<name>`, at `<authored key>`, `"<addressed id>"`)
+> boundary names a component the composition does not hold (Release `<name>`, at `<authored key>`, `"<addressed id>"`). Correct the name, or remove the entry.
 
 **How to fix:** compare the id the message quotes against the components the composition actually holds. A missing module prefix and a subsystem name written into the id are the two common causes; drop the subsystem, add the module prefix, or correct the spelling. Where the entry is left over from a component that has since been removed or renamed, delete it.
 
@@ -3328,7 +3328,7 @@ This halt is the one raised as a module's components are merged in, and the auth
 Two components of one Aggregate reaching one identifier is a **different halt**, and ordinary authoring produces it — see [Two subsystems declare a component under one name](#two-subsystems-declare-a-component-under-one-name) below.
 
 Emitted message:
-> flattened node ID collision: rename one of the colliding instances so their flattened IDs differ (id `"<identifier>"`, path `"<path in the composition>"`, collides with existing entry from `"<the other contributor>"`)
+> flattened node ID collision: two instances flatten to one ID (id `"<identifier>"`, path `"<path in the composition>"`, collides with existing entry from `"<the other contributor>"`). Rename one of the colliding instances so their flattened IDs differ.
 
 **How to fix:** rename one of the two instances the message names, in the document that declares it and in every Release entry that addresses it.
 
@@ -3343,7 +3343,7 @@ The document is well formed — the two are separate keys in separate blocks, wh
 The same name twice inside **one** subsystem is a different fault: those are two entries under one key, and the document is refused as it is read.
 
 Emitted message:
-> components in different subsystems take the same identity: rename one of them, since a subsystem contributes nothing to a component's identity (Aggregate, at `.spec.subsystems.<second>.components.<identifier>`, `"<identifier>"`, declared under subsystems `"<first>, <second>"`)
+> components in different subsystems take the same identity (Aggregate, at `.spec.subsystems.<second>.components.<identifier>`, `"<identifier>"`, declared under subsystems `"<first>, <second>"`). Rename one of the components, since a subsystem contributes nothing to a component's identity.
 
 **How to fix:** rename one of the two components, in the document that declares it and in every Release entry that addresses it. Where the two are genuinely the same component wanted in two places, declare it once and depend on it from the other subsystem. Renaming the subsystem does not help: the subsystem is not part of the name.
 
@@ -3823,7 +3823,7 @@ A Component's `spec.inject` allowlist may name delivery mechanisms beyond the st
 Each unmapped mechanism is its own finding, so a component declaring two that an attachment maps neither of tells you about both. The finding is positioned at the attachment's entry in your own file, and names the FeatureRecipe as well — because that is the document the mapping is written in, and it is somewhere else entirely.
 
 Emitted message:
-> custom inject mechanism has no matching key in injectMapping output; add the mechanism's key to the Recipe injectMapping (`"<mechanism>"`, recipe `"<featurerecipe>"`)
+> custom inject mechanism has no matching key in injectMapping output (`"<mechanism>"`, recipe `"<featurerecipe>"`). Add the mechanism's key to the injectMapping output of that FeatureRecipe.
 
 **How to fix:** the message names both halves. Add the mechanism's key to the FeatureRecipe's `injectMapping` so the Feature produces a value for it, or drop the mechanism from the Component's `spec.inject` allowlist where nothing is expected to deliver under it. Where the FeatureRecipe belongs to someone else's catalog, attaching a Feature whose mapping covers the mechanism is the third answer.
 
@@ -6804,7 +6804,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0059` | `duplicate delivery key across self-inject and uses-inject` | Duplicate delivery key across inject sources |
 | `E0060` | `template references a root the render context does not define` | Template references a root the render context does not define; Self-inject value template references cross-node data |
 | `E0061` | `unknown provider` | Unknown provider |
-| `E0062` | `custom inject mechanism has no matching key in injectMapping output; add the mechanism's key to the Recipe injectMapping` | A component declares an inject mechanism the attached Feature maps nothing to |
+| `E0062` | `custom inject mechanism has no matching key in injectMapping output` | A component declares an inject mechanism the attached Feature maps nothing to |
 | `E0063` | `workload-library import references an entry not present in the WorkloadLibrary` | A library `$import:` names a library or an entry the catalog does not hold |
 | `E0064` | `workload $import: is not a bare-name workload-library reference (<Library>#/workloads/<entry>)` | A library `$import:` is not written in the bare-name form |
 | `E0065` | `workload-library import references a WorkloadLibrary not present in the catalog` | A library `$import:` names a library or an entry the catalog does not hold |
@@ -6815,10 +6815,10 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0070` | `re-exported component alias forms a cycle` | A re-published component alias points back at itself |
 | `E0071` | `release edge retargets a developer-declared edge` | Release retargets a developer-declared edge |
 | `E0072` | `sub-aggregate load failed` | A module a composition imports cannot be loaded, or imports itself |
-| `E0073` | `flattened node ID collision: rename one of the colliding instances so their flattened IDs differ` | Two instances flatten to one identifier |
+| `E0073` | `flattened node ID collision: two instances flatten to one ID` | Two instances flatten to one identifier |
 | `E0074` | `release per-edge configuration has no edge to apply to` | Release per-edge configuration has no edge to apply to |
 | `E0075` | `aggregate reached topology un-normalized (non-empty root components alongside a synthesized default subsystem)` | An Aggregate reached graph building without being normalised |
-| `E0076` | `` sub-module placed in no boundary: route it into a boundary under `aggregates`, or name its components there under `components` `` | A sub-module's components are placed in no boundary |
+| `E0076` | `sub-module placed in no boundary` | A sub-module's components are placed in no boundary |
 | `E0077` | `uses edge target was pruned because its active toggle resolved to false` | A `uses` edge targets a component an `active:` toggle removed |
 | `E0078` | `producer-consumption re-entry denied: a producer reached through the host may not issue a further producer-consumption call` | A plugin asks the host to parse a source while a parse is already running for it |
 | `E0079` | `wasm: recorded command mirror does not match plugin describe()` | A Plugin entity's recorded command set does not match the plugin |
@@ -6976,10 +6976,10 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0256` | `annotation binding declares one path in both pillar lists` | An annotation binding declares one path in both pillar lists |
 | `E0257` | `declared schema contract could not be compiled into a usable schema, so nothing was validated against it: correct the contract where it is declared, or remove it if the configuration it covers needs no validation` | A declared schema contract cannot be read as a schema |
 | `E0259` | `attachment binds a FeatureRecipe with executionScope: boundary and no boundary holding the component declares it` | A boundary-scope Feature is attached only to a component |
-| `E0260` | `` component placed in no boundary: name it under a boundary's `components`, or place the sub-module that contributes it under `aggregates` `` | A component the composition holds is placed in no boundary |
-| `E0261` | `boundary names a component the composition does not hold: correct the name, or remove the entry` | A boundary names a component the composition does not hold |
-| `E0262` | `component identity cannot be the name its emitted resources are stamped with: rename the component` | Component identity cannot be stamped on what it emits |
-| `E0263` | `the target will not accept a name derived from this component's authored identity: rename the component` | The target will not accept a name derived from an authored identity |
+| `E0260` | `component placed in no boundary` | A component the composition holds is placed in no boundary |
+| `E0261` | `boundary names a component the composition does not hold` | A boundary names a component the composition does not hold |
+| `E0262` | `component identity cannot be the name its emitted resources are stamped with` | Component identity cannot be stamped on what it emits |
+| `E0263` | `the target will not accept a name derived from this component's authored identity` | The target will not accept a name derived from an authored identity |
 | `E0264` | `provider guest never accepted a component identity the compiler composed for it` | A provider never accepted a name the compiler composed |
 | `E0265` | `provider does not support the node's input kind` | `workload:` requires a provider that can synthesize |
 | `E0266` | ``a schema `$import:` could not be applied`` | A schema `$import:` cannot be applied |
@@ -7010,7 +7010,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0291` | `a plugin has no representation for a value it was given` | A published port declares a transport compose cannot spell; A resources quantity cannot be converted to a compose value; A resource quantity the helm provider emits is not a quantity; A service type the helm provider cannot render; A Kubernetes version the helm provider cannot render a chart for; A value bound to a CloudFormation parameter cannot take the parameter's type; A value bound to a CloudFormation parameter is one its constraints refuse; A secret bound to a CloudFormation parameter would be written into the template; A dynamic reference is bound where CloudFormation does not resolve it; An ARM expression does not parse; A value is written inside an ARM expression; A secret is read across deployments; A value read from another deployment is written where ARM does not evaluate it; A provided value splices a call into literal text across deployments; A value declared sensitive would reach a Terraform module input; A cross-boundary reference was spliced into a longer string |
 | `E0292` | `a plugin reported a failure that none of the declared kinds names` | A plugin reported a failure it did not classify |
 | `E0293` | `wasm: guest plugin named a condition the socket does not declare` | A plugin named a condition the socket does not declare |
-| `E0294` | `components in different subsystems take the same identity: rename one of them, since a subsystem contributes nothing to a component's identity` | Two subsystems declare a component under one name |
+| `E0294` | `components in different subsystems take the same identity` | Two subsystems declare a component under one name |
 | `E0295` | `library reference: a reference to a library entry carries no whitespace or line break` | A reference to a library entry carries whitespace |
 | `E0296` | `release extends chain composes both named boundaries and top-level components: declare one routing shape across the chain, never both` | A Release chain's links disagree about the routing shape |
 | `E0297` | `inherited boundary directory carries no template variable, so it resolves to the path the extended Release writes to` | A child Release inherits a boundary directory that resolves where its parent writes |

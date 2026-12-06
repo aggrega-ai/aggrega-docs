@@ -580,7 +580,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0059` | `self-inject-key-collision` | `duplicate delivery key across self-inject and uses-inject` |
 | `E0060` | `template-unknown-root` | `template references a root the render context does not define` |
 | `E0061` | `unknown-provider` | `unknown provider` |
-| `E0062` | `custom-mechanism-has-no-mapping` | `custom inject mechanism has no matching key in injectMapping output; add the mechanism's key to the Recipe injectMapping` |
+| `E0062` | `custom-mechanism-has-no-mapping` | `custom inject mechanism has no matching key in injectMapping output` |
 | `E0063` | `workload-entry-not-found` | `workload-library import references an entry not present in the WorkloadLibrary` |
 | `E0064` | `workload-import-shape` | `workload $import: is not a bare-name workload-library reference (<Library>#/workloads/<entry>)` |
 | `E0065` | `workload-library-not-found` | `workload-library import references a WorkloadLibrary not present in the catalog` |
@@ -591,10 +591,10 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0070` | `reexport-cycle` | `re-exported component alias forms a cycle` |
 | `E0071` | `release-edge-retarget` | `release edge retargets a developer-declared edge` |
 | `E0072` | `sub-aggregate-not-loadable` | `sub-aggregate load failed` |
-| `E0073` | `sub-aggregate-name-collision` | `flattened node ID collision: rename one of the colliding instances so their flattened IDs differ` |
+| `E0073` | `sub-aggregate-name-collision` | `flattened node ID collision: two instances flatten to one ID` |
 | `E0074` | `unbound-release-edge-config` | `release per-edge configuration has no edge to apply to` |
 | `E0075` | `aggregate-not-in-canonical-form` | `aggregate reached topology un-normalized (non-empty root components alongside a synthesized default subsystem)` |
-| `E0076` | `unplaced-sub-module` | `` sub-module placed in no boundary: route it into a boundary under `aggregates`, or name its components there under `components` `` |
+| `E0076` | `unplaced-sub-module` | `sub-module placed in no boundary` |
 | `E0077` | `uses-target-not-active` | `uses edge target was pruned because its active toggle resolved to false` |
 | `E0078` | `wasm-nested-producer-consumption-denied` | `producer-consumption re-entry denied: a producer reached through the host may not issue a further producer-consumption call` |
 | `E0079` | `wasm-command-set-mismatch` | `wasm: recorded command mirror does not match plugin describe()` |
@@ -752,10 +752,10 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0256` | `annotation-binding-pillar-overlap` | `annotation binding declares one path in both pillar lists` |
 | `E0257` | `schema-contract-compile-failure` | `declared schema contract could not be compiled into a usable schema, so nothing was validated against it: correct the contract where it is declared, or remove it if the configuration it covers needs no validation` |
 | `E0259` | `boundary-scope-attachment-not-declared-at-a-boundary` | `attachment binds a FeatureRecipe with executionScope: boundary and no boundary holding the component declares it` |
-| `E0260` | `unplaced-component` | `` component placed in no boundary: name it under a boundary's `components`, or place the sub-module that contributes it under `aggregates` `` |
-| `E0261` | `unresolved-boundary-component` | `boundary names a component the composition does not hold: correct the name, or remove the entry` |
-| `E0262` | `unusable-component-identity` | `component identity cannot be the name its emitted resources are stamped with: rename the component` |
-| `E0263` | `component-identity-target-refuses` | `the target will not accept a name derived from this component's authored identity: rename the component` |
+| `E0260` | `unplaced-component` | `component placed in no boundary` |
+| `E0261` | `unresolved-boundary-component` | `boundary names a component the composition does not hold` |
+| `E0262` | `unusable-component-identity` | `component identity cannot be the name its emitted resources are stamped with` |
+| `E0263` | `component-identity-target-refuses` | `the target will not accept a name derived from this component's authored identity` |
 | `E0264` | `provider-refused-every-component-identity` | `provider guest never accepted a component identity the compiler composed for it` |
 | `E0265` | `unsupported-input-kind` | `provider does not support the node's input kind` |
 | `E0266` | `unusable-schema-import` | ``a schema `$import:` could not be applied`` |
@@ -786,7 +786,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0291` | `plugin-value-not-representable` | `a plugin has no representation for a value it was given` |
 | `E0292` | `plugin-failure-unclassified` | `a plugin reported a failure that none of the declared kinds names` |
 | `E0293` | `wasm-guest-condition-undeclared` | `wasm: guest plugin named a condition the socket does not declare` |
-| `E0294` | `subsystem-component-identity-collision` | `components in different subsystems take the same identity: rename one of them, since a subsystem contributes nothing to a component's identity` |
+| `E0294` | `subsystem-component-identity-collision` | `components in different subsystems take the same identity` |
 | `E0295` | `library-reference-whitespace` | `library reference: a reference to a library entry carries no whitespace or line break` |
 | `E0296` | `release-chain-composes-both-routing-keys` | `release extends chain composes both named boundaries and top-level components: declare one routing shape across the chain, never both` |
 | `E0297` | `inherited-boundary-directory-is-literal` | `inherited boundary directory carries no template variable, so it resolves to the path the extended Release writes to` |
