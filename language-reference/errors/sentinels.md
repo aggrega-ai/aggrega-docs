@@ -316,6 +316,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | --- | --- | --- |
 | `ErrKeylessLive()` | `keyless-signing-requires-network` | `signing: keyless signing requires a live identity provider, Fulcio, and Rekor` |
 | `ErrMixedSigningCredentials()` | `mixed-signing-credentials` | `signing: the references named together need different signing credentials, so nothing was signed` |
+| `ErrNoIdentityToken()` | `no-identity-token` | `signing: keyless signing needs an identity token` |
 | `ErrNoSignatureFound()` | `no-signature-found` | `signing: no signature found for an artifact that requires one` |
 | `ErrNoTrustedIdentities()` | `no-trusted-identities` | `signing: keyless verification requires at least one trusted identity` |
 | `ErrSignatureInvalid()` | `signature-invalid` | `signing: signature does not verify` |
@@ -876,6 +877,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0384` | `name-matches-directory` | `the entity's name or version does not match the name or version directory the entity is filed under` |
 | `E0385` | `annotation-injection-duplicate-target` | `annotation-transform plugin output was rejected: two injections set one annotation on one component` |
 
+| `E0386` | `no-identity-token` | `signing: keyless signing needs an identity token` |
 - `E0002` is retired: nothing reports it now, and the number is never handed to a different condition. It named a catalog lookup that fails while the graph's static contracts are checked — a fault in the compiler rather than in an authored document — and the condition raised when a build resolves a component type the catalog it reads then holds no entry for reports that state now, and its code is `E0154`.
 - `E0134` is retired: nothing reports it now, and the number is never handed to a different condition. It named a publishable entity whose directory was not named after the version the entity declares; a publication does not judge a directory's name, and the condition raised when an entity shares its directory with another entity where its kind has a directory of its own is `E0303`.
 - `E0157` is retired: nothing reports it now, and the number is never handed to a different condition. It named an Aggregate key — a component, feature, subsystem or nested-module instance name — that did not match the authored-name pattern. Every one of those key surfaces is constrained to that same spelling by the Aggregate schema, which refuses the document while validating its envelope and reports the offending key with a line and column; that condition's code is `E0215`.
