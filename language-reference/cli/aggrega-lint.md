@@ -2,7 +2,7 @@
 
 `aggrega lint` checks **publishing conventions** — naming, category-directory alignment, annotation prefixes, schema-authoring discipline, and version-bump size. It has three modes, selected by its argument, that apply the same conventions discipline at three scopes: the **whole catalog** (no argument), a single **Release's dependency closure** (`--release`), and **one entity** file (an entity path, with an optional `--pre-publish` publish gate). Each scope answers the same question — "does this content follow the catalog's publishing discipline?" — over a different slice of the catalog.
 
-Conventions are distinct from correctness. `aggrega lint` never checks whether content is well-formed or would compile — that is [`aggrega validate`](./aggrega-validate.md), which mirrors the same three scopes for schema, pillars, reference resolution, `extends`, input-kind capability, and render. A socket or slot selector the selector grammar cannot read is a correctness fault, so lint reports nothing about it: validate refuses it, over the whole catalog or over one Component or Feature — see [declared selectors](./aggrega-validate.md#declared-selectors). The two commands are complementary: validate tells you whether content is correct; lint tells you whether it is publishable by the catalog's conventions.
+Conventions are distinct from correctness. `aggrega lint` does not check whether content would compile — that is [`aggrega validate`](./aggrega-validate.md), which mirrors the same three scopes for schema, pillars, reference resolution, `extends`, input-kind capability, and render. A socket or slot selector the selector grammar cannot read is a correctness fault, so lint reports nothing about it: validate refuses it, over the whole catalog or over one Component or Feature — see [declared selectors](./aggrega-validate.md#declared-selectors). The two commands are complementary: validate tells you whether content is correct; lint tells you whether it is publishable by the catalog's conventions. The one correctness check lint carries is for one entity: a document that fails its own kind's schema is reported as an advisory finding, with the schema's own message, so a pass from lint is not silent about a document its kind refuses. The whole-catalog and Release scopes carry no such check.
 
 `aggrega lint` is opt-in. The compiler itself stays unopinionated about catalog discipline; these rules live in a separate plugin you choose to run. A workspace that never runs `aggrega lint` still builds and publishes.
 
@@ -47,7 +47,7 @@ This is the conventions counterpart to [`aggrega validate --release`](./aggrega-
 
 The entity-path mode runs at one of two severities:
 
-- **Default (local).** Runs the discipline rules over the local entity content at **`warn`** severity. No registry access; the version-bump check is skipped. Use it while authoring.
+- **Default (local).** Runs the discipline rules over the local entity content at **`warn`** severity. A document that fails its kind's schema is reported beside them at the same severity, in both modes. No registry access; the version-bump check is skipped. Use it while authoring.
 - **`--pre-publish` (publish gate).** Fetches the entity's latest published non-pre-release version from the registry, runs the same rules at **`halt`** severity, and additionally classifies the change as `PATCH` / `MINOR` / `MAJOR` and halts if the proposed `metadata.version` bump is smaller than the change requires. Use it in the publish flow, before `aggrega push`. `--pre-publish` applies to the single-entity shape only.
 
 Over-bumping is always allowed; under-bumping halts. The first publication of an entity (no prior version in the registry) skips the bump check and surfaces a warning noting that no verification was performed.
@@ -201,8 +201,10 @@ aggrega lint [entity-path] [flags]
 ```
 aggrega lint checks publishing CONVENTIONS — naming, category-directory
 alignment, annotation prefixes, and the rest of the publishing-linter
-discipline. It does not check correctness (schema, pillars, resolution,
-render): that is aggrega validate.
+discipline. It does not check correctness (pillars, resolution, render):
+that is aggrega validate. The one correctness check it carries is for one
+entity: a document that fails its kind's schema is reported as an advisory
+finding, since that needs no render.
 
 Three invocation shapes, mirroring validate:
 
