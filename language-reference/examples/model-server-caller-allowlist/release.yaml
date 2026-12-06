@@ -21,7 +21,17 @@ spec:
       annotations:
         aggrega.ai/namespace: edge
       components:
-        gateway: {}
+        gateway:
+          # The model server's Service is published under a bare name, which
+          # resolves only inside its own namespace. The gateway is in another,
+          # so it attaches the routing feature that qualifies the injected
+          # host with the model server's namespace on the consumer side:
+          # NGINX_UPSTREAM_HOST becomes model-default.models.
+          features:
+            dns-resolver:
+              type: core/k8s-dns-resolver:1.0.0
+              infra:
+                target_var: NGINX_UPSTREAM_HOST
     models:
       directory: models
       annotations:

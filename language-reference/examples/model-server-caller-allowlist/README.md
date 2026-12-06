@@ -31,8 +31,8 @@ writes.
 | file | author | what it says here |
 |---|---|---|
 | `aggregate.yaml` | the developer | the gateway, the model server, and the gateway's `upstream` connection to it |
-| `release.yaml` | the operator | the two namespaces, and on the model server's entry the `allowlist` attachment with its `infra` |
-| `manifest.yaml` | the operator | which Recipe realizes each component and the Feature on Kubernetes |
+| `release.yaml` | the operator | the two namespaces, on the gateway's entry the `dns-resolver` attachment, and on the model server's entry the `allowlist` attachment with its `infra` |
+| `manifest.yaml` | the operator | which Recipe realizes each component and each Feature on Kubernetes |
 
 The Aggregate carries nothing about network policy. The developer declares the
 connection the gateway makes; whether the cluster refuses every other one
@@ -50,9 +50,10 @@ network plugin enforces network policy.
 | `gateway` | `core/gateway/nginx` | `edge` | the gateway clients call; it forwards to the model server |
 | `model` | `core/ai-model/ollama` | `models` | the model server, serving `llama3.1` |
 
-One `uses` edge: the gateway's `upstream` socket to the model server. One
-Feature attachment, in the Release: `allowlist`, `core/caller-allowlist`, on the
-model server. The Release affirms that the cluster enforces network policy and
+One `uses` edge: the gateway's `upstream` socket to the model server. Two
+Feature attachments, in the Release: `dns-resolver`, `core/k8s-dns-resolver`, on
+the gateway, and `allowlist`, `core/caller-allowlist`, on the model server. The
+Release affirms that the cluster enforces network policy and
 names one source outside the Aggregate, a monitoring agent.
 
 ## Draft the example
@@ -125,16 +126,17 @@ dist/
     └── model-statefulset.yaml
 ```
 
-The attachment adds one file, the policy. Every other file is byte-for-byte
-what the same Release renders without it.
+The allowlist attachment adds one file, the policy. Every other file is
+byte-for-byte what the same Release renders without it.
 
 The gateway lives in `edge` and the model server's Service in `models`. The
 gateway's `proxy_pass` carries the Service name as the model server publishes
 it, `model-default`, and a bare name resolves only inside its own namespace. A
-consumer in another namespace qualifies the provided host on its own side: here
-the gateway reaches the model server at `model-default.models`. The `from: host`
-injection pipes the provided string as it is and does not add the namespace, so
-this example leaves the render as it is.
+consumer in another namespace qualifies the provided host on its own side: the
+gateway's `dns-resolver` attachment, `core/k8s-dns-resolver`, does so, and the
+gateway reaches the model server at `model-default.models`. The `from: host`
+injection pipes the provided string as it is and does not add the namespace;
+the qualifier is the attachment's.
 
 ## What can reach the model server
 
