@@ -4802,7 +4802,9 @@ and from the surfaces that read the entity's own `valuesMapping:` or `workload:`
 
 The parentheses name what the surface was reading: `Recipe "<name>"` or the entity kind, then `workload $import "<value>"`, or the artifact entry's key and its `$import` value.
 
-An `artifacts:` entry does not reach this halt, and the reason is worth knowing if you are looking for it there. Its own reference is refused with the rest of the document, like every other position; and unlike the other two surfaces, a bundle file whose body is itself an import is rejected rather than followed — so there is no body a host-bearing reference could arrive from.
+The entity-named form is printed only for a document that reached the renderer without its schema check; an authored Recipe's own `valuesMapping:` and `workload:` fields are refused by that check first, and its `artifacts:` entries by the rules described below.
+
+An authored Recipe's `artifacts:` entry does not reach this halt, and the reason is worth knowing if you are looking for it there. Its own reference is refused with the rest of the document, by the rules that check a Recipe before any render; and unlike the other two surfaces, a bundle file whose body is itself an import is rejected rather than followed — so there is no nested body a host-bearing reference could arrive from. A FeatureRecipe's `artifacts:` block is the exception: no authored-stage rule covers it, so its entries reach this halt in the form above.
 
 **How to fix:** drop the host and everything before the library name, leaving `<Library>#<entry-path>`. Where the offending value is inside a library you consume rather than one you publish, the correction belongs to that library's author; until it lands, importing a different entry or writing the body in place clears the build.
 
@@ -6482,7 +6484,7 @@ Its message opens:
 
 <!-- covers: internal/lintops.ErrNameMatchesDirectory -->
 
-A refusal on checking an entity against the publishing conventions, not on a build. The standard catalog files a Recipe, a FeatureRecipe or a Plugin as `<kind directory>/<group>/<name>/<version>/<file>.yaml`, the name directory mirroring `metadata.name` and the version directory mirroring `metadata.version`. When the entity declares a name or a version that differs from the directory it is filed under, the directory a reader browses and the identity a reference resolves disagree. Each of the two is reported on its own, so an entity that differs in both carries two findings. A file whose path does not end in that shape, or is not filed in a catalog tree, passes.
+An advisory raised when an entity is checked against the publishing conventions, while you author and at the publish gate alike; it never stops anything, and a build does not raise it. The standard catalog files a Recipe, a FeatureRecipe or a Plugin as `<kind directory>/<group>/<name>/<version>/<file>.yaml`, the name directory mirroring `metadata.name` and the version directory mirroring `metadata.version`. When the entity declares a name or a version that differs from the directory it is filed under, the directory a reader browses and the identity a reference resolves disagree. Each of the two is reported on its own, so an entity that differs in both carries two findings. A file whose path does not end in that shape, or is not filed in a catalog tree, passes.
 
 Its message opens:
 > the entity's name or version does not match the name or version directory the entity is filed under
