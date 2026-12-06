@@ -1011,12 +1011,12 @@ A pull that finds no such library reports it under [A reference names no entity 
 A cross-document `$ref:` names its library by identity — the library's bare name, then `#` and the path of the entry — and never by the registry it happens to be published to. Which registry a name resolves through is workspace configuration and which version is used is the lockfile's answer, so a reference carrying a host would fix in the schema two things the build is meant to decide, and would move the schema between workspaces as a broken reference.
 
 Where the host-bearing value still parses into a library and an entry, the sentence carries the identity-form spelling to use instead:
-> compactform at `<consumer-document>` (keyword `"$ref"`): cross-document $ref carries a registry host; reference the library by identity (use `<Library>#/schemas/<Entry>`): `<the value as written>`
+> compactform at `<consumer-document>` (keyword `"$ref"`): cross-document $ref carries a registry host: `<the value as written>`; reference the library by identity (use `<Library>#/schemas/<Entry>`)
 
-and where it does not, the sentence ends after the value:
-> compactform at `<consumer-document>` (keyword `"$ref"`): cross-document $ref carries a registry host; reference the library by identity: `<the value as written>`
+and where it does not, the sentence keeps the remedy without the spelling:
+> compactform at `<consumer-document>` (keyword `"$ref"`): cross-document $ref carries a registry host: `<the value as written>`; reference the library by identity
 
-The condition it is recorded under is `compactform: cross-document $ref carries a registry host; reference the library by identity`, which is what its short code resolves to.
+The condition it is recorded under is `compactform: cross-document $ref carries a registry host`, which is what its short code resolves to.
 
 **How to fix:** drop the host and everything before the library name, leaving `<Library>#/schemas/<Entry>`. Where a version floor is wanted, write it after the library name as `:<version>`. The same rule governs the `$import:` fields on a Recipe and a FeatureRecipe, which report separately under "A library `$import:` addresses its library by registry location" below.
 
@@ -4781,7 +4781,7 @@ A library `$import:` names its library by identity, never by the registry it hap
 **Where such a reference can still reach this halt is narrower than it looks.** A Recipe's and a FeatureRecipe's own `$import:` fields are refused earlier, by their schema, which admits no registry prefix at any of the three positions. What remains is the reference no schema describes: one read out of a library entry's own body, which the entity consuming it did not write and cannot see until the body is resolved.
 
 Emitted message, from the `valuesMapping:` and `workload:` surfaces, where the resolver reports the value alone:
-> library $import: carries a registry host; reference the library by bare-name identity: `"<the value as written>"`
+> library $import: carries a registry host: `"<the value as written>"`; reference the library by bare-name identity
 
 An `artifacts:` entry does not reach this halt, and the reason is worth knowing if you are looking for it there. Its own reference is refused with the rest of the document, like every other position; and unlike the other two surfaces, a bundle file whose body is itself an import is rejected rather than followed — so there is no body a host-bearing reference could arrive from.
 
@@ -6172,10 +6172,10 @@ A refusal on adding a registry, not on a build. Adding a registry is the one mom
 It is met wherever a registry is added: `aggrega registry add`, `aggrega config init --registry <host>`, the `aggrega/registryAdd` and `aggrega/configInit` requests of [`aggrega serve`](../cli/aggrega-serve.md), whose error message carries the short code ahead of the sentence, and the registration tools of [`aggrega mcp`](../cli/aggrega-mcp.md), which run those commands. Seeding a configuration takes no identities or key, so offline it can seed only the hub; add any other registry with `aggrega registry add` instead.
 
 Emitted message, which is the condition's own sentence:
-> a registry other than the official hub is not registered offline without a trust policy supplied by hand, because the policy it advertises cannot be fetched; register it once while online, or pin its trust by hand with `aggrega registry add <host> --identity <identity>=<issuer>` or `--key <public-key-file>`
+> a registry other than the official hub is not registered offline without a trust policy supplied by hand, because the policy it advertises cannot be fetched
 
-framed by the command that met it and the registry it names:
-> aggrega registry add: `<host>`: `<the message above>`
+framed by the command that met it and the registry it names, and followed by the two ways forward:
+> aggrega registry add: `<host>`: `<the message above>`; register it once while online, or pin its trust by hand with `aggrega registry add <host> --identity <identity>=<issuer>` or `--key <public-key-file>`
 
 **How to fix:** register the registry once while the workspace is online — pass `--offline=false` for that one run, or clear the `offline` setting — so its advertised policy is fetched and pinned; nothing needs repeating afterwards, since later pulls verify against the pinned copy. Where you cannot go online, supply the policy by hand: one or more `--identity <identity>=<issuer>` entries for a keyless registry, or `--key` pointing at its public-key file for a keyed one, which is what you would have pinned from its advertisement.
 
@@ -6730,7 +6730,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0037` | `cross-boundary link between endpoints rendered by different providers is not supported` | A connection crosses between two different providers' assembled outputs |
 | `E0038` | `derived name collision: one name is derived more than once in one key space` | The same name is derived more than once inside the output |
 | `E0039` | `FeatureRecipe template references a per-component-only field with executionScope: boundary` | FeatureRecipe template references a field outside its scope's allowlist |
-| `E0040` | `library $import: carries a registry host; reference the library by bare-name identity` | A library `$import:` addresses its library by registry location |
+| `E0040` | `library $import: carries a registry host` | A library `$import:` addresses its library by registry location |
 | `E0041` | `multiple contributors share an instance ID at the same dispatch path` | Instance-ID collision across boundaries assembling to the same path |
 | `E0042` | `locals entry references a sibling defined later in the same block` | `locals:` entry references a sibling defined later in the same block |
 | `E0043` | `template references a key the locals block does not declare` | `locals:` key does not exist |
@@ -6808,7 +6808,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0115` | `compactform: ambiguous dispatch — $mode required` | A compact-form schema declares a field literally named `type` |
 | `E0116` | `compactform: constraint not valid for declared type` | A compact-form constraint does not apply to the type it was written on |
 | `E0117` | `compactform: $jsonschema content invalid` | A `$jsonschema:` escape carries content that is not a schema |
-| `E0118` | `compactform: cross-document $ref carries a registry host; reference the library by identity` | A `$ref:` addresses a library by registry location |
+| `E0118` | `compactform: cross-document $ref carries a registry host` | A `$ref:` addresses a library by registry location |
 | `E0119` | `compactform: $ref unresolvable` | A `$ref:` is not written in a form the compiler can resolve |
 | `E0120` | `compactform: unknown keyword` | A compact-form schema uses a keyword the compact form does not know |
 | `E0121` | `compactform: cross-document $ref target not found` | A `$ref:` is not written in a form the compiler can resolve |
@@ -6974,7 +6974,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0307` | `a value a cache location is built from would place cached files outside the place it names in the cache` | A value would place a cached file outside the cache |
 | `E0308` | `a Feature reaches a component alongside a Feature it declares a conflict with` | Two Features declared to conflict reach one component |
 | `E0309` | `a symbolic link sits among the files an entity carries` | A symbolic link sits among the files an entity carries |
-| `E0310` | `` a registry other than the official hub is not registered offline without a trust policy supplied by hand, because the policy it advertises cannot be fetched; register it once while online, or pin its trust by hand with `aggrega registry add <host> --identity <identity>=<issuer>` or `--key <public-key-file>` `` | A registry is added offline with no trust policy to pin |
+| `E0310` | `a registry other than the official hub is not registered offline without a trust policy supplied by hand, because the policy it advertises cannot be fetched` | A registry is added offline with no trust policy to pin |
 | `E0311` | `reference carries a malformed version pin` | A version pin is none of the forms a pin takes |
 | `E0312` | `a provider socket binding names a capability containing a colon, which no Recipe can select` | A provider binding names a capability containing a colon |
 | `E0313` | `plugins.providers entry names a capability no provider-rendering plugin the build reads serves` | A provider binding names a capability no plugin the build reads serves |

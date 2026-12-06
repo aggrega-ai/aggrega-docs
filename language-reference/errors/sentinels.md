@@ -132,7 +132,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrCircularRef()` | `reference-cycle` | `circular reference expansion` |
 | `ErrConstraintTypeMismatch()` | `constraint-type-mismatch` | `compactform: constraint not valid for declared type` |
 | `ErrEscapeContentInvalid()` | `escape-content-invalid` | `compactform: $jsonschema content invalid` |
-| `ErrHostInLibraryRef()` | `host-in-library-ref` | `compactform: cross-document $ref carries a registry host; reference the library by identity` |
+| `ErrHostInLibraryRef()` | `host-in-library-ref` | `compactform: cross-document $ref carries a registry host` |
 | `ErrReferenceUnresolvable()` | `reference-unresolvable` | `compactform: $ref unresolvable` |
 | `ErrUnknownKeyword()` | `unknown-keyword` | `compactform: unknown keyword` |
 | `ErrUnresolvedSchemaLibraryRef()` | `unresolved-schema-library-ref` | `compactform: cross-document $ref target not found` |
@@ -261,7 +261,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | --- | --- | --- |
 | `ErrMalformedTrust()` | `malformed-trust-policy` | `registrytrust: advertised trust config is malformed` |
 | `ErrNoTrustAdvertised()` | `no-trust-advertised` | `registrytrust: registry advertises no trust config` |
-| `ErrOfflineRegistrationWithoutTrustPolicy()` | `offline-registration-without-trust-policy` | `` a registry other than the official hub is not registered offline without a trust policy supplied by hand, because the policy it advertises cannot be fetched; register it once while online, or pin its trust by hand with `aggrega registry add <host> --identity <identity>=<issuer>` or `--key <public-key-file>` `` |
+| `ErrOfflineRegistrationWithoutTrustPolicy()` | `offline-registration-without-trust-policy` | `a registry other than the official hub is not registered offline without a trust policy supplied by hand, because the policy it advertises cannot be fetched` |
 
 ### pkg/resolver
 
@@ -557,7 +557,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0037` | `cross-provider-link-unsupported` | `cross-boundary link between endpoints rendered by different providers is not supported` |
 | `E0038` | `derived-key-collision` | `derived name collision: one name is derived more than once in one key space` |
 | `E0039` | `featurerecipe-template-invalid-field` | `FeatureRecipe template references a per-component-only field with executionScope: boundary` |
-| `E0040` | `host-in-library-import` | `library $import: carries a registry host; reference the library by bare-name identity` |
+| `E0040` | `host-in-library-import` | `library $import: carries a registry host` |
 | `E0041` | `instance-id-collision` | `multiple contributors share an instance ID at the same dispatch path` |
 | `E0042` | `locals-forward-reference` | `locals entry references a sibling defined later in the same block` |
 | `E0043` | `locals-unknown-reference` | `template references a key the locals block does not declare` |
@@ -635,7 +635,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0115` | `ambiguous-dispatch` | `compactform: ambiguous dispatch — $mode required` |
 | `E0116` | `constraint-type-mismatch` | `compactform: constraint not valid for declared type` |
 | `E0117` | `escape-content-invalid` | `compactform: $jsonschema content invalid` |
-| `E0118` | `host-in-library-ref` | `compactform: cross-document $ref carries a registry host; reference the library by identity` |
+| `E0118` | `host-in-library-ref` | `compactform: cross-document $ref carries a registry host` |
 | `E0119` | `reference-unresolvable` | `compactform: $ref unresolvable` |
 | `E0120` | `unknown-keyword` | `compactform: unknown keyword` |
 | `E0121` | `unresolved-schema-library-ref` | `compactform: cross-document $ref target not found` |
@@ -801,7 +801,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0307` | `cache-location-outside-cache` | `a value a cache location is built from would place cached files outside the place it names in the cache` |
 | `E0308` | `conflicting-features-reach-one-component` | `a Feature reaches a component alongside a Feature it declares a conflict with` |
 | `E0309` | `symbolic-link-in-entity-files` | `a symbolic link sits among the files an entity carries` |
-| `E0310` | `offline-registration-without-trust-policy` | `` a registry other than the official hub is not registered offline without a trust policy supplied by hand, because the policy it advertises cannot be fetched; register it once while online, or pin its trust by hand with `aggrega registry add <host> --identity <identity>=<issuer>` or `--key <public-key-file>` `` |
+| `E0310` | `offline-registration-without-trust-policy` | `a registry other than the official hub is not registered offline without a trust policy supplied by hand, because the policy it advertises cannot be fetched` |
 | `E0311` | `malformed-version-pin` | `reference carries a malformed version pin` |
 | `E0312` | `colon-in-provider-binding-capability` | `a provider socket binding names a capability containing a colon, which no Recipe can select` |
 | `E0313` | `provider-binding-capability-unserved` | `plugins.providers entry names a capability no provider-rendering plugin the build reads serves` |
