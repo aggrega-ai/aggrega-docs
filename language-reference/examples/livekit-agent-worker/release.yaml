@@ -1,0 +1,35 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Release
+metadata:
+  name: k8s-helm-synth
+  environment: production
+  version: "1.0.0"
+spec:
+  aggregate: aggregate
+  manifest: manifest-helm-synth
+  # The Manifest binds the credential to an existing Secret, so the parameter
+  # names one rather than carrying the secret.
+  parameters:
+    api_secret: livekit-api-secret
+  boundaries:
+    app:
+      directory: app
+      components:
+        # The module's components are addressed by their dotted module-scoped
+        # ids. The store, the media server and the SIP bridge take the
+        # components' schema defaults.
+        livekit.store: {}
+        livekit.media: {}
+        livekit.bridge: {}
+        # The agent worker runs an image the catalog cannot supply: the agent
+        # framework is published as a language package, so the operator builds
+        # an image from it together with the agent's own code and names it
+        # here. The reference below is a placeholder in a reserved example
+        # domain; replace it with the image you publish. Remove the value and
+        # the build halts, naming infra.image.
+        livekit.agent:
+          infra:
+            image: registry.example.com/voice/support-agent:1.0.0

@@ -71,6 +71,7 @@ Tier `catalog-only`: assembled from catalog entities, with nothing authored but 
 - [model-server-caller-allowlist](model-server-caller-allowlist/README.md) (`start`) — A model server running in a cluster answers whoever reaches its address.
 - [task-run-on-demand](task-run-on-demand/README.md) (`start`) — A task carrying `core/manual-trigger`, deployed without starting on Kubernetes, Docker Compose, Terraform and CloudFormation, beside a task carrying nothing, with the command that starts a run on each target.
 - [datastore-backup](datastore-backup/README.md) (`start`) — A PostgreSQL database backed up on Kubernetes through Velero and through CloudNativePG, and on AWS through Amazon RDS's own automated backups, on Terraform and on CloudFormation, and through AWS Backup, from one `core/backup` attachment the operator writes in each Release, with the refusal on a target that has no backup product.
+- [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 
 ### Authoring
 
@@ -186,6 +187,10 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 - [nemo-guardrails-nemoguard-nims](nemo-guardrails-nemoguard-nims/README.md) (`start`) — An agent's model requests pass through NVIDIA NeMo Guardrails, which checks each one with two of NVIDIA's NemoGuard models, licensed NVIDIA products that need a licence from NVIDIA, an NGC API key and a GPU node to run.
 - [policy-data-class-route](policy-data-class-route/README.md) (`advanced`) — An estate runs a claims assistant that handles restricted customer data, and a helpdesk assistant that handles none.
 - [quickstart-ai](quickstart-ai/README.md) (`start`) — A small LangGraph agent, grown in four steps: it starts on a local model with a memory, gains a cloud model with the local one as its fallback, gets guardrails in front of both, and finally builds for Kubernetes.
+
+### `core/ai-agent/livekit-agent-worker`
+
+- [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 
 ### `core/ai-agent/n8n`
 
@@ -335,6 +340,7 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 ### `core/datastore/valkey`
 
 - [ai-agent-and-model-router](ai-agent-and-model-router/README.md) (`start`) — An agent application that reaches two upstream provider models through one in-cluster router, compiled to Kubernetes manifests.
+- [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [nemo-guardrails-nemoguard-nims](nemo-guardrails-nemoguard-nims/README.md) (`start`) — An agent's model requests pass through NVIDIA NeMo Guardrails, which checks each one with two of NVIDIA's NemoGuard models, licensed NVIDIA products that need a licence from NVIDIA, an NGC API key and a GPU node to run.
 - [policy-data-class-route](policy-data-class-route/README.md) (`advanced`) — An estate runs a claims assistant that handles restricted customer data, and a helpdesk assistant that handles none.
 - [quickstart-ai](quickstart-ai/README.md) (`start`) — A small LangGraph agent, grown in four steps: it starts on a local model with a memory, gains a cloud model with the local one as its fallback, gets guardrails in front of both, and finally builds for Kubernetes.
@@ -409,6 +415,14 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 ### `core/messaging/kinesis-data-streams`
 
 - [import-terraform](import-terraform/README.md) (`advanced`) — A Terraform configuration for AWS — an `aws_db_instance` PostgreSQL instance, a Kinesis data stream, an Amazon SES configuration set, and a VPC the others are meant to run in — drafted into Aggrega files by `aggrega import`: the instance and the stream mapped to the standard library's Components, the configuration set, which no catalog Component stands for, drafted from the configuration, and the VPC left to the operator.
+
+### `core/messaging/livekit-server`
+
+- [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
+
+### `core/messaging/livekit-sip`
+
+- [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 
 ### `core/messaging/nats`
 
@@ -572,6 +586,7 @@ a catalog Aggregate imported as a module.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
 - [keycloak-stack](keycloak-stack/README.md) (`start`) — This example compiles a small, real stack — a **database-backed identity server** — to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [kong-stack](kong-stack/README.md) (`start`) — This example compiles a small, real stack — a **database-backed API gateway** — to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
+- [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [module-boundary-routing](module-boundary-routing/README.md) (`advanced`) — This example compiles two capabilities — a **Thanos metrics read tier** over object storage and a **document database** speaking the MongoDB wire protocol — from one Developer-authored `Aggregate`, and places each into a boundary of its own from the Release.
 - [thanos-stack](thanos-stack/README.md) (`start`) — This example compiles a small, real stack — the **read/query tier of a Thanos metrics system** — to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 
@@ -641,6 +656,7 @@ credential attachments and how each target delivers them.
 - [import-langgraph](import-langgraph/README.md) (`start`) — The `langgraph.json` of a LangGraph application — one graph, keeping its state in PostgreSQL — drafted into Aggrega files by `aggrega import`, with the model the graph calls and the application's image answered once in an answers file, and built for Docker Compose.
 - [import-mcp](import-mcp/README.md) (`start`) — A Claude Code `.mcp.json` listing three Model Context Protocol servers — two started from a command line and one someone else runs — drafted into Aggrega files by `aggrega import`, each server mapped to the realization of how it runs, and built for Kubernetes.
 - [import-n8n](import-n8n/README.md) (`start`) — An n8n workflow — a chat trigger, an AI Agent, an OpenAI Chat Model and a Simple Memory — imported by `aggrega import` into an Aggregate, a Release and a Manifest that build for Docker Compose as written.
+- [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [mariadb-adminer](mariadb-adminer/README.md) (`authoring`) — This example compiles a small, real stack — a **MariaDB** database with an **Adminer** web UI in front of it — from a single Developer-authored `Aggregate` to **two platforms**.
 - [mariadb-bitnami-credential-set](mariadb-bitnami-credential-set/README.md) (`authoring`) — A single MariaDB database realized by the **Bitnami Helm chart**, whose passwords are supplied by **one multi-key referenceable secret** (`core/referenced-secret-set`).
 - [mariadb-helm-synth](mariadb-helm-synth/README.md) (`start`) — A single MariaDB database rendered on Kubernetes by the helm provider's Workload synthesis — no external chart.
@@ -671,6 +687,7 @@ values hoisted to parameters that a Release fulfils.
 - [connection-credentials](connection-credentials/README.md) (`start`) — A semantic-memory store reaching two models and presenting a different key to each, compiled to Kubernetes manifests.
 - [datastore-backup](datastore-backup/README.md) (`start`) — A PostgreSQL database backed up on Kubernetes through Velero and through CloudNativePG, and on AWS through Amazon RDS's own automated backups, on Terraform and on CloudFormation, and through AWS Backup, from one `core/backup` attachment the operator writes in each Release, with the refusal on a target that has no backup product.
 - [harbor-stack](harbor-stack/README.md) (`start`) — This example compiles a real container registry to Kubernetes manifests from one Developer-authored `Aggregate`.
+- [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [model-api-key-sharing](model-api-key-sharing/README.md) (`start`) — Two CrewAI agents behind one OpenAI-compatible gateway.
 - [task-run-on-demand](task-run-on-demand/README.md) (`start`) — A task carrying `core/manual-trigger`, deployed without starting on Kubernetes, Docker Compose, Terraform and CloudFormation, beside a task carrying nothing, with the command that starts a run on each target.
 - [terraform-declared-sensitivity](terraform-declared-sensitivity/README.md) (`advanced`) — A declaration that a value carries secret material is authored once, on a Component's schema.
@@ -732,6 +749,7 @@ a Release that is meant to halt, and the message it halts with.
 - [credential-secretkeyref](credential-secretkeyref/README.md) (`start`) — A single PostgreSQL database whose password is supplied by the credential subsystem, shown per provider.
 - [datastore-backup](datastore-backup/README.md) (`start`) — A PostgreSQL database backed up on Kubernetes through Velero and through CloudNativePG, and on AWS through Amazon RDS's own automated backups, on Terraform and on CloudFormation, and through AWS Backup, from one `core/backup` attachment the operator writes in each Release, with the refusal on a target that has no backup product.
 - [extends-wrapper](extends-wrapper/README.md) (`authoring`) — This example teaches one thing: a Component that `extends` another inherits that base's whole data contract, so every Recipe written for the base already implements the extending Component.
+- [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [memcached-cache](memcached-cache/README.md) (`start`) — This lean example compiles a single **Memcached** in-memory cache from one Developer-authored `Aggregate` to two realizations.
 - [policy-annotation-transform](policy-annotation-transform/README.md) (`advanced`) — A governance policy gives every component of a shop the platform's monitoring and an AWS IAM role.
 - [policy-data-class-route](policy-data-class-route/README.md) (`advanced`) — An estate runs a claims assistant that handles restricted customer data, and a helpdesk assistant that handles none.

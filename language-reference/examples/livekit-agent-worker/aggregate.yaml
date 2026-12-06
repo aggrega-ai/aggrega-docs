@@ -1,0 +1,27 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Aggregate
+metadata:
+  name: aggregate
+  version: "1.0.0"
+  description: >
+    A self-hosted realtime voice and video stack, imported as a reusable
+    module: a media server, a SIP bridge, an agent worker and the key-value
+    store they share. This top-level Aggregate imports the module by name and
+    passes the API secret down from a parameter the Release fulfills. The agent
+    worker's image is not authored here: it is an operational value the Release
+    sets on the worker.
+spec:
+  parameters:
+    api_secret:
+      type: string
+      required: true
+      minLength: 1
+      description: Name of the Secret holding the API secret the media server signs client access tokens with, under the data key LIVEKIT_API_SECRET, created in the target namespace before the Release is applied.
+  aggregates:
+    livekit:
+      type: core/livekit
+      parameters:
+        api_secret: "{{ .parameters.api_secret }}"
