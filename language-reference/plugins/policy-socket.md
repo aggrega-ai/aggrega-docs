@@ -708,7 +708,9 @@ in sorted order. A value of any other shape — `null`, a list, a number, a bool
 or an object with no subkeys — is refused by the build, naming the injection: the
 role adds annotations, and `null` or an empty object reads as the opt-out an author
 writes to remove one. A decision naming a component the payload does not carry is
-refused the same way, naming the coordinate and the annotation.
+refused the same way, naming the coordinate and the annotation. So are two decisions
+setting one annotation on one component: the build names the component, the key and
+the position of each, and keeps neither.
 
 Where the build refuses an injected annotation for how it routes or what it carries
 — a string fed to a binding that routes several subkeys, a subkey value the bound
@@ -1092,8 +1094,9 @@ order for a map, and passes the value on as the expression produced it; a value 
 JSON model cannot hold — bytes, a timestamp, a duration — is refused rather than
 turned into text. The build then reads the value exactly as it reads the same value
 written in the Release, and refuses `null`, a list, a number, a boolean or an empty
-map, naming the injection. Two decisions for one component and key with different
-values are ordered by the value's JSON. A target's `annotations` carry each existing
+map, naming the injection. Two decisions for one component and key are refused by
+the build, whatever their values, naming the component, the key and the position of
+each. A target's `annotations` carry each existing
 value as written — a string, a map, or `null` for an opt-out — so testing
 `"feature.aggrega.ai/monitoring" in t.annotations` finds a key whatever its value.
 
@@ -1101,7 +1104,9 @@ A decision naming a component the payload does not carry is refused by the build
 naming the coordinate and the annotation. Where the build refuses an injected
 annotation for its routing, its subkey values or its pillar, the refusal names the
 plugin that injected it and the role it is attached at. As with labels, **reach one decision per component and annotation key**, resolving
-the value inside the expression rather than emitting two decisions for one key.
+the value inside the expression rather than emitting two decisions for one key: for an
+annotation the build refuses two, because which of them would survive is not something
+the policy can choose.
 
 [`../examples/policy-annotation-transform/`](../examples/policy-annotation-transform/README.md)
 shows the annotation-injecting role end to end, with its policy written for both engines.

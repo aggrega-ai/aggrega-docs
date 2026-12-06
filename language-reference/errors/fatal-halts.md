@@ -2165,6 +2165,19 @@ Emitted message, for a coordinate the plugin was not given and for a value no an
 
 **How to fix:** the fault is the plugin's rather than your documents' — correct it so it injects only onto the coordinates it is handed, each of which arrives in its input, and only a string or an object of subkeys as a value. Where the component in the message is one you expected the plugin to see, check that the Release declares it inside a boundary: only declared component coordinates are handed over. Removing the attachment from `plugins.governance` is the immediate way to unblock a build while the plugin is corrected.
 
+### An annotation-transform plugin sets one annotation twice on one component
+
+<!-- covers: internal/compiler/pipeline.ErrAnnotationInjectionDuplicateTarget -->
+
+An annotation-transform plugin returns its injections as one list, and the host applies them in the order of that list. Two injections naming the same boundary, component and annotation key would therefore leave the later one standing, and the order of the list is the plugin's own: the shipped policy engines sort what a policy decided, so which of two decisions comes last follows from their values, not from how the policy was written. Rather than keep a value nobody chose, the build stops. The check reads the target alone, so two injections carrying the same value are refused too. The whole output is checked before any of it is applied, so a refused output changes nothing.
+
+Two plugins attached at the role are a different case: they run in the order `plugins.governance` lists them, each reading the annotations the ones before it added, so a later attachment's injection replaces an earlier one's and the order you wrote decides. The label-shaping role refuses no such pair either: there the later of two changes to one label wins, which is how the built-in label injector's rule order picks a value.
+
+Emitted message:
+> annotation-transform plugin output was rejected: two injections set one annotation on one component: injections `<i>` and `<j>` both set annotation `"<key>"` on boundary `"<boundary>"` component `"<component>"`; remove one, since the role takes one decision for each annotation on a component
+
+**How to fix:** make the plugin return one injection for that annotation on that component. The two positions count from zero along the list the plugin returned; with a policy engine that is the decisions the policy reached, in the order the engine reports them. Resolve the value inside the policy, with a conditional or a filter that admits one branch, so one decision is reached, or remove the rule that repeats another. Removing the attachment from `plugins.governance` is the immediate way to unblock a build while the plugin or its policy is corrected.
+
 ### A plugin reference is not a Plugin entity
 
 <!-- covers: pkg/pluginpath.ErrPluginEntityNotFound -->
@@ -7034,6 +7047,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0381` | `oci: the transfer from the registry broke off` | A transfer from a registry broke off |
 | `E0382` | `no version of a component or feature type satisfies every constraint declared on the instance` | No version of a component or feature type satisfies every constraint on an instance |
 | `E0383` | ``a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place`` | A field that does not accept `$import:` is written as one |
+| `E0385` | `annotation-transform plugin output was rejected: two injections set one annotation on one component` | An annotation-transform plugin sets one annotation twice on one component |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)
