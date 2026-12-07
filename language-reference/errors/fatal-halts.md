@@ -1362,7 +1362,7 @@ A value whose capability segment carries a version pin — `compose:1.2.3/svc:1.
 
 **Not to be confused with** a well-shaped value naming a recipe the catalog does not hold: that is a genuinely absent entity and still reports as one, naming the URI and the mapping entry that referenced it.
 
-### Several Recipes implement one Component type
+**Several Recipes implement one Component type**
 
 Two or more Recipes declare the same Component type under `spec.implements:` — two exact-version Recipes for one type, or an unversioned Recipe alongside a pinned one.
 
@@ -3136,7 +3136,9 @@ A third form appears only for a composed name: a target may state a length short
 **Some names exist only for the workload a component renders.** The provider is asked once that component's Workload is resolved, and the question carries the Workload's `form` and its Service keys, so a target can judge the names it builds from them as well. Under the helm target that adds two: a `CronJob name`, at most 52 characters and judged only for a `scheduled` Workload, because the cluster names each run's Job after the CronJob with a suffix appended; and each `Service name`, `<release name>-<service key>`, at most 63 characters. A Service name is built from two authors' parts — your component name and the key the workload declares, in the Recipe or in a FeatureRecipe — so its reason names the key and where the workload declares it, `spec.workload.services.<key>`, beside the field you wrote. A key long enough to leave no room for any component name states no length to choose within, and the reason says the key is what has to be shorter. These names are not judged for a Feature attached to a whole boundary: its identity is settled before its Workload is resolved, because where its output is assembled may depend on it.
 
 Emitted message, for an authored identity:
-> the target will not accept a name derived from this component's authored identity (component `"<identity>"`, written at `<field-path>`, which the target cannot use as a `<name-kind>`, `<the target's reason>`). choose a name of at most `<n>` characters that the target accepts
+> the target will not accept a name derived from this component's authored identity (component `"<identity>"`, written at `<field-path>`, which the target cannot use as a `<name-kind>`, `<the target's reason>`). rename the component: choose a name of at most `<n>` characters that the target accepts
+
+When the target states no length, the closing sentence is `choose a name the target accepts`. When it states a length of zero, so that no component name of any length fits beside the rest of the name it builds, the sentence is `no component name of any length fits, so shorten the other part the target builds this name from`.
 
 **How to fix:** rename the component to one the target accepts, on every surface that names it — the Aggregate that declares it, and the Release that places and configures it. Where the message states a length, stay within it. Where it does not, read the target's reason: it is usually a character the target does not admit, and most often an uppercase letter at the start of the name — or, under the helm target, a digit there. Prefer lowercase letters and digits with hyphens between words; [the naming chapter](../02-naming-conventions.md) explains what a name costs under each kind of target. Where the reason names a Service key, the length can also be recovered by shortening that key where the workload declares it — and where the reason says the key leaves no room, only that will. Renaming a component changes the name its resources carry, so on an already-deployed application treat it as you would any other resource rename.
 
@@ -3399,7 +3401,7 @@ or the result of applying it was not the view the host handed over:
 
 **How to fix:** the fault is the plugin's rather than your documents'. Correct it so every operation it returns addresses an entry under some node's `labels`, and sets only string values — a numeric or boolean label value is the common one, since the surface accepts strings alone. Removing the attachment from `plugins.governance` is the immediate way to unblock a build while the plugin is corrected.
 
-### Intentional omission: the topology is not required to be acyclic
+**Intentional omission: the topology is not required to be acyclic**
 
 Aggrega allows cycles in the topology: it does not require the dependency graph to be a Directed Acyclic Graph. Agent-to-agent architectures, callback patterns, and mutual-authentication pairs all produce cyclic edges, and the compiler accepts them. Ordering at deploy time is the renderer's concern (through per-boundary `syncWave` or equivalent), not the IR graph's.
 
@@ -7129,6 +7131,6 @@ Where one entry appears against two short codes, it covers two distinct conditio
 
 The compiler is strictly unopinionated about *execution*. It never halts the build for patterns that are merely suspicious — unused values, orphaned secrets, disconnected targets. At most such a pattern draws an advisory — the build's own, for the few catalogued under "Conditions that do not halt a build" above, such as a declared parameter nothing reads — and the rest belong to the linter domain, where enterprises opt in to Wasm plugins that enforce their own conventions.
 
-### Orphaned credentials
+**Orphaned credentials**
 
 A credential Feature attached without an `inject:` delivery contract is not a compile error. The core compiler preserves the declaration in the IR graph and emits no warning. Enterprise linter plugins may detect and warn on this pattern; enterprise renderers may also choose to mount orphaned secrets implicitly under their own Black-Box conventions. Because both interpretations are valid, the core compiler takes neither side.
