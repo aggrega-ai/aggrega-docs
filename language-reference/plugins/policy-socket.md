@@ -849,7 +849,8 @@ author never wrote.
 ### A rules document, in a file named `.yaml` or `.yml`
 
 A rules document is a list of rules, each naming the decision key it reaches, the
-expression that decides whether it is reached, and what is reported when it is:
+expression that decides whether it is reached, and what is reported when it is. A rule
+writes the report under `message` or under `report`; the two keys are read the same way:
 
 ```yaml
 - key: deny
@@ -867,11 +868,15 @@ the one decision a role that shapes the build reads:
 ```yaml
 - key: labels
   expression: input.compilation_context.environment == "production"
-  message:
+  report:
     node: app
     key: compliance.example.com/tier
     value: gold
 ```
+
+`report` reads naturally for a decision's fields and `message` for a verdict's text,
+and both are read at either role. A rule names exactly one of them: a rule naming both,
+or neither, is refused, naming the keys.
 
 Which of the two a rule writes is decided by the rule alone — there is no setting that
 selects it — and a rule writing the wrong one for its key is refused, by name.
@@ -883,7 +888,7 @@ read as a quoted scalar rather than as text beginning with a quote.
 ```yaml
 - key: annotations
   expression: '"backup.example.com/schedule" in input.binding_keys'
-  message:
+  report:
     boundary_path: main
     component_name: app
     annotation_key: backup.example.com/schedule
