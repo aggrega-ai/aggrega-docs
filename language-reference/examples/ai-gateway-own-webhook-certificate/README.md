@@ -270,7 +270,7 @@ through `manifest-without-omits.yaml`, which binds the teaching Recipe with no
 [… omitted: the pull's lines]
 [TRANSLATION_ERROR E0058] instance ai-controller
   rendering node "ai-controller"
-  caused by: wasmengine: node "ai-controller" (provider "helm"): two renders of identical input produced different output: provider render is not deterministic
+  caused by: node "ai-controller" (provider "helm"): two renders of identical input produced different output: provider render is not deterministic
 ```
 
 The build exits `1`. The two renders of the controller differ, because the chart

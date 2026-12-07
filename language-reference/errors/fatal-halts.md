@@ -5059,6 +5059,24 @@ Emitted message:
 
 **How to fix:** read the provider's messages — they name what in the resolved input it could not accept. The input is assembled from the Recipe's values and the component's own configuration, so the correction is usually in one of those; the provider's own reference page says what it requires. Where the provider is objecting to something you cannot change from a document, that is a question for whoever authored the Recipe or the plugin.
 
+### A provider reported an error while rendering
+
+<!-- covers: internal/compiler/renderer/wasmengine.ErrGuestReportedRenderError -->
+
+A provider may report findings beside the files it returns, both when it renders a component and when it assembles the output of a group of components into one artifact. Findings at halt severity stop the build; findings at warning and information severity are surfaced alongside the build's output and change nothing about the bytes emitted.
+
+As with a provider's check of a node's input, what it objects to and how it says so are the provider's to decide. The compiler names where the provider was rendering — the component and the provider, or the boundary whose output was being assembled — and carries the provider's messages as they were returned; where it reported several, they arrive together separated by semicolons, in the provider's order, so one build tells you about all of them.
+
+Emitted message, rendering a component:
+> provider guest reported a render error (node `"<instance>"`, provider `"<provider>"`): `<the provider's messages>`
+
+and assembling a boundary's output:
+> provider guest reported a render error (boundary `"<boundary>"`): `<the provider's messages>`
+
+The head carries this condition's short code, `E0388`.
+
+**How to fix:** read the provider's messages — they say what it could not render. What it renders is assembled from the Recipe's source and values and the component's own configuration, so the correction is usually in one of those; the provider's own reference page says what it requires. Where the provider objects to something no document of yours controls, report it to whoever publishes the plugin, quoting the messages.
+
 ### A provider rendered the same input twice and produced different output
 
 <!-- covers: internal/compiler/renderer.ErrRenderNondeterministic -->
@@ -7099,6 +7117,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0385` | `annotation-transform plugin output was rejected: two injections set one annotation on one component` | An annotation-transform plugin sets one annotation twice on one component |
 | `E0386` | `signing: keyless signing needs an identity token` | Keyless signing found no identity token |
 | `E0387` | `a schema pillar body does not compile to JSON Schema` | A schema pillar body does not compile |
+| `E0388` | `provider guest reported a render error` | A provider reported an error while rendering |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)
