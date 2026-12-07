@@ -35,7 +35,7 @@ The refusal is of recursion, never of re-use or of depth. Anchoring shared conte
 > anchor `&<anchor>` is aliased by `*<anchor>` inside its own content, so the document expands without end; point that alias at content declared outside `&<anchor>`, or write the content out in full
 
 An entity file is framed by the envelope check that was reading it and the path it was read from:
-> document envelope validation failed: envelope: parse `<path>`: `<the explanation above>`
+> document envelope validation failed: parse `<path>`: `<the explanation above>`
 
 A schema body is framed by its position within the schema, and by the escape keyword when the cycle sat inside a `$jsonschema:` block. The build reports it under a `CATALOG_ERROR` tag, which also names the file, the entity, and the pillar whose body failed to compile:
 > compactform at `<schema-path>`:`<line>` (keyword `"$jsonschema"`): `<the explanation above>`
