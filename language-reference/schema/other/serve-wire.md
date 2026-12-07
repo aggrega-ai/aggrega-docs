@@ -1981,11 +1981,12 @@ _Additional properties are not permitted._
 
 ### `BuildPreviewResult`
 
-What a build would have written. Nothing was written, so there is no output directory to name.
+What a build would have written, and where. Nothing was written.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `files` | string[] or null | yes | The artifacts writing would have produced. |
+| `outputDirectory` | string | no | The directory a build of the same Release would write the artifacts into: the `outputDirectory` `aggrega/build` answers with when its request names no `outputParent`. Naming it creates nothing, so it need not exist yet. |
+| `files` | string[] or null | yes | The artifacts writing would have produced, as paths relative to the output directory. |
 | `notices` | BuildNotice[] | no | Anything the compile wants the caller to know that is neither a finding nor a failure. |
 
 _Additional properties are not permitted._
