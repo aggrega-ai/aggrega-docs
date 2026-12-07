@@ -5133,7 +5133,7 @@ The head carries this condition's short code, `E0336`.
 
 ### Assembled output still carries a cross-boundary placeholder
 
-<!-- covers: internal/compiler/renderer.ErrOrphanCrossBoundaryLinkSentinel -->
+<!-- covers: internal/compiler/renderer.ErrOrphanCrossBoundaryLinkPlaceholder -->
 
 Where a dependency connection crosses between two assembled outputs, the value it carries cannot be known while the consuming side is rendered — it is published by the other side and resolved once both have been assembled. So the build writes a placeholder into the consuming component's input, and the provider replaces it with its own form of cross-reference once the assembly exists.
 
