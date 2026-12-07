@@ -92,6 +92,12 @@ piece exists for the shape it solves:
 | `aggrega config init` | Seed a working configuration with a registry and its trust policy |
 | `aggrega config show` | Show the effective configuration and where each setting came from |
 
+**`aggrega config capture` synopsis**
+
+```
+aggrega config capture [flags]
+```
+
 **`aggrega config capture` description**
 
 ```
@@ -123,6 +129,12 @@ exits with an error saying so.
 | Flag | Default | Description |
 | --- | --- | --- |
 | `--all-plugins` | `false` | Capture all plugin sockets, including the verdict-role governance, linter, and importer gates. Without it, capture freezes only the sockets that determine the rendered output (the provider bindings and the transform-role governance attachments). |
+
+**`aggrega config init` synopsis**
+
+```
+aggrega config init [flags]
+```
 
 **`aggrega config init` description**
 
@@ -187,6 +199,12 @@ itself and produces no notice.
 | `--global` | `false` | Write the entry to the global config shared across every workspace. This is the default. |
 | `--registry` | `hub.aggrega.ai` | Registry host to seed with its trust policy. Defaults to the official hub. |
 | `--workspace` | `false` | Write the entry to this project's workspace config instead of the global config. |
+
+**`aggrega config show` synopsis**
+
+```
+aggrega config show [flags]
+```
 
 **`aggrega config show` description**
 

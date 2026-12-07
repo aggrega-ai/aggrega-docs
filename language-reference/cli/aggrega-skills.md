@@ -33,6 +33,12 @@ version you have.
 | `aggrega skills install` | Write the Aggrega skill into an AI assistant's skill folder |
 | `aggrega skills list` | List the skills this binary ships and the assistants it can install them for |
 
+**`aggrega skills install` synopsis**
+
+```
+aggrega skills install [flags]
+```
+
 **`aggrega skills install` description**
 
 ```
@@ -103,6 +109,12 @@ https://aggrega.ai/docs/install/ describes.
 | --- | --- | --- |
 | `--agent` | `[]` | Assistant to install the skill for, by identifier (for example claude-code, codex, cursor or gemini-cli). Repeatable; the help lists every identifier and the folder each one writes. Required without --global; with --global and none given, the skill is installed for the assistants found on this machine. |
 | `--global` | `false` | Install into each assistant's per-user skill folder in your home directory, which it reads in every project, instead of the project skill folder at the root of your workspace. |
+
+**`aggrega skills list` synopsis**
+
+```
+aggrega skills list
+```
 
 **`aggrega skills list` description**
 

@@ -43,6 +43,12 @@ this workspace's own artifact cache and reaches no other project.
 | `aggrega registry remove` | Remove a registry and its trust policy from a config file |
 | `aggrega registry update` | Build the local searchable index of configured registries |
 
+**`aggrega registry add` synopsis**
+
+```
+aggrega registry add <host> [flags]
+```
+
 **`aggrega registry add` description**
 
 ```
@@ -106,6 +112,12 @@ Existing settings in the target config file are preserved.
 | `--trusted-root` | — | Path to a pinned Sigstore trust-root bundle for air-gapped keyless verification |
 | `--workspace` | `false` | Write the entry to this project's workspace config instead of the global config. |
 
+**`aggrega registry list` synopsis**
+
+```
+aggrega registry list [flags]
+```
+
 **`aggrega registry list` description**
 
 ```
@@ -133,6 +145,12 @@ table uses.
 | --- | --- | --- |
 | `--output`, `-o` | `table` | Output format: table\|json. |
 
+**`aggrega registry remove` synopsis**
+
+```
+aggrega registry remove <name|host> [flags]
+```
+
 **`aggrega registry remove` description**
 
 ```
@@ -156,6 +174,12 @@ default_registry is written as a host or as another entry's name.
 | --- | --- | --- |
 | `--global` | `false` | Remove the entry from the global config shared across every workspace. |
 | `--workspace` | `false` | Remove the entry from this project's workspace config instead of the global config. |
+
+**`aggrega registry update` synopsis**
+
+```
+aggrega registry update [<name|host>] [flags]
+```
 
 **`aggrega registry update` description**
 

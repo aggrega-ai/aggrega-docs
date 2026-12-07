@@ -41,6 +41,12 @@ catalog entities from a guest's own metadata.
 | `aggrega plugin run-local` | Load a local .wasm guest and call one of its exports |
 | `aggrega plugin sync` | Sync a plugin's machine-owned records (host functions, CLI commands) in its entity file with its .wasm |
 
+**`aggrega plugin add` synopsis**
+
+```
+aggrega plugin add <type> <query> [flags]
+```
+
 **`aggrega plugin add` description**
 
 ```
@@ -124,6 +130,12 @@ edit.
 | `--workspace` | `false` | Write the attachment to this project's workspace config. A provider or socket attachment defaults here; a cli plugin defaults to the global config. |
 | `--yes` | `false` | Skip the cli capability-confirmation prompt for non-interactive use (cli type only) |
 
+**`aggrega plugin gen-catalog` synopsis**
+
+```
+aggrega plugin gen-catalog [flags]
+```
+
 **`aggrega plugin gen-catalog` description**
 
 ```
@@ -175,6 +187,12 @@ terminal has nowhere better to put them.
 | `--overlay` | — | authored overlay directory (--from-embedded) or file (--plugin) (required) |
 | `--plugin` | — | generate a single entity for the .wasm guest at this path |
 
+**`aggrega plugin list` synopsis**
+
+```
+aggrega plugin list [flags]
+```
+
 **`aggrega plugin list` description**
 
 ```
@@ -208,6 +226,12 @@ consumption and documentation generation.
 | --- | --- | --- |
 | `--output`, `-o` | `table` | Output format: table\|json. |
 
+**`aggrega plugin remove` synopsis**
+
+```
+aggrega plugin remove <type> <query> [flags]
+```
+
 **`aggrega plugin remove` description**
 
 ```
@@ -232,6 +256,12 @@ command defaults to the global config shared across every workspace. --global an
 | --- | --- | --- |
 | `--global` | `false` | Remove from the global config shared across every workspace. |
 | `--workspace` | `false` | Remove from this project's workspace config. A provider or socket attachment defaults here; a cli command defaults to the global config. |
+
+**`aggrega plugin run-local` synopsis**
+
+```
+aggrega plugin run-local [plugin.yaml] [flags]
+```
 
 **`aggrega plugin run-local` description**
 
@@ -293,6 +323,12 @@ inside the plugin is distinguishable from a failure of aggrega itself.
 | `--plugin` | — | filesystem path to the .wasm artifact |
 | `--type` | — | the plugin type the guest's describe() self-report must match |
 | `--with` | — | payload for the export: inline JSON, or @<path> to read from a file; defaults to {} when omitted |
+
+**`aggrega plugin sync` synopsis**
+
+```
+aggrega plugin sync <entity-path> [flags]
+```
 
 **`aggrega plugin sync` description**
 

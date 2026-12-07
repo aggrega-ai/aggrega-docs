@@ -29,6 +29,12 @@ clear   wipes every cache, including the compiled-module store.
 | `aggrega cache prune` | Remove artifact-cache entries no lockfile references |
 | `aggrega cache status` | List cache contents and a total summary |
 
+**`aggrega cache clear` synopsis**
+
+```
+aggrega cache clear [flags]
+```
+
 **`aggrega cache clear` description**
 
 ```
@@ -52,6 +58,12 @@ can answer.
 | Flag | Default | Description |
 | --- | --- | --- |
 | `--yes` | `false` | skip the confirmation prompt (for non-interactive/CI use) |
+
+**`aggrega cache evict` synopsis**
+
+```
+aggrega cache evict --max-size <size> [flags]
+```
 
 **`aggrega cache evict` description**
 
@@ -87,6 +99,12 @@ no-op and removes nothing.
 | --- | --- | --- |
 | `--max-size` | — | size cap for the compiled-module cache (e.g. 5GiB, 512MiB, or a byte count); required |
 
+**`aggrega cache prune` synopsis**
+
+```
+aggrega cache prune
+```
+
 **`aggrega cache prune` description**
 
 ```
@@ -107,6 +125,12 @@ traced back to a plugin is retained rather than removed on a guess; that
 remainder is reclaimed by "aggrega cache evict" or "aggrega cache clear".
 
 Prune needs a pulled workspace: it fails when no lockfile is present.
+```
+
+**`aggrega cache status` synopsis**
+
+```
+aggrega cache status
 ```
 
 **`aggrega cache status` description**

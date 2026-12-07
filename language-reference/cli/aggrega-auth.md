@@ -6,12 +6,6 @@
 
 `aggrega auth token` runs the interactive OIDC flow once and prints the raw identity token to stdout, so you can acquire an identity a single time and reuse it across a batch of keyless signs without a browser round-trip per artifact.
 
-### Synopsis
-
-```
-aggrega auth token
-```
-
 ### What it does
 
 `aggrega auth token` opens a browser to complete the federated OIDC login (the same acquisition `aggrega sign` and `aggrega push` use when no token is supplied), then writes the resulting identity token to stdout and exits. The token is the value keyless signing presents to Fulcio for certificate issuance.
@@ -60,6 +54,12 @@ Commands for the keyless signing identity (an OIDC identity token), distinct fro
 | Command | Description |
 | --- | --- |
 | `aggrega auth token` | Acquire an OIDC identity token interactively and print it to stdout |
+
+**`aggrega auth token` synopsis**
+
+```
+aggrega auth token
+```
 
 **`aggrega auth token` description**
 
