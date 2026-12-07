@@ -163,9 +163,10 @@ apiVersion: v1
 kind: ConfigMap
 ...
 
-Total build time:               2.5s
 Dry run: 1 file would be written to <workspace>/dist; nothing was written
 ```
+
+The build time of a dry run goes to the diagnostics stream, so the standard output of two dry runs of one Release is identical.
 
 The artifacts are reported in the order a build writes them, so the same input reports the same bytes in the same sequence, and the path reported is the path a build would write to — beneath the workspace root, spelled out in full where `<workspace>` stands above.
 
