@@ -1425,7 +1425,7 @@ One entity the workspace index holds.
 | `name` | string | yes | The entity name. |
 | `apiVersion` | string | yes | The schema version the document declares. |
 | `description` | string | yes | What the document says the entity is for. |
-| `labels` | map of string or null | yes | The labels the document declares. |
+| `labels` | map of string or null | yes | The labels the document declares, always as an object: empty when the document declares none, and never null. |
 | `file` | string | yes | The document declaring it, as a path relative to the workspace root. |
 | `origin` | string | yes | Where the entity was read from. |
 
@@ -2352,7 +2352,7 @@ Every entity the workspace index holds, and the links leading out of the workspa
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `entities` | CatalogEntity[] or null | yes | Each entity. |
+| `entities` | CatalogEntity[] or null | yes | Each entity, always as an array: empty when the index holds none, and never null. |
 | `unreadLinkedDirs` | string[] | yes | Each link under the workspace root that leads to a directory outside it, named relative to the root where the link itself sits, in the order the workspace is searched. No directory outside the root is searched, so no document behind one of these links is among entities as the workspace's own, and a client listing entities can say why. Not named: a link to a directory inside the root, which is searched, or left out, where it actually sits; a link wherever a directory would be left out, whether by where it sits, by its name or by a .gitignore; a link that cannot be resolved, because it leads nowhere or round a loop; and, in an answer given in a Release's terms, a link under a catalog directory only other Releases read. Empty when the workspace holds none. |
 | `unreadLinkedFiles` | string[] | yes | Each link under the workspace root that is named like a YAML file, its own name ending in .yaml or .yml, and leads to a file outside the root, named relative to the root where the link itself sits, in the order the workspace is searched. Such a file is not read for the index, whatever it declares, so the entity it declares is not among entities as the workspace's own, and a client listing entities can say why; the configured catalog directories are how entities outside the workspace are read. Not named: a link to a file that the workspace configuration names as a Release, as build.authoring_release or as a key of workspace.releases, and that declares one, which is read and listed in entities at the link's own place; a link to a file inside the root, which is read at the link's own place; a link a .gitignore leaves out, or one inside a directory the search leaves out; a link that leads to no file, whether to a directory, which unreadLinkedDirs names where it leads out of the root, or nowhere, or round a loop; and, in an answer given in a Release's terms, a link under a catalog directory only other Releases read. A workspace configuration file that is a link leading out of the workspace, its own .aggrega-config.yaml or the CI-owned overlay beside it, is named whether or not the search met it, after the links the search named: the workspace's configuration is then not read at all, this answer is the workspace's own index read with nothing configured, so no catalog directory is read for it, and every request the configuration decides, an index in a Release's terms included, is refused for that workspace with the read hold's condition. Empty when the workspace holds none. |
 
