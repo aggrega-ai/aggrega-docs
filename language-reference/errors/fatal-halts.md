@@ -1161,6 +1161,7 @@ Two more name a key written in the wrong place — `default_registry`, `offline`
 
 <!-- covers: pkg/workspaceconfig.ErrCapabilityOnCrossCuttingSocket -->
 <!-- covers: pkg/workspaceconfig.ErrInertFieldOnProviderSocket -->
+<!-- covers: pkg/workspaceconfig.ErrInertFieldOnImporterSocket -->
 
 Sockets in the workspace configuration attach plugins in two different ways, and a key that belongs to one way means nothing on the other. Rather than accept the key and quietly ignore it, the configuration is refused, so an operator learns the setting is inert instead of wondering later why it had no effect.
 
@@ -1168,6 +1169,7 @@ The two mismatches are mirror images of each other.
 
 - **A cross-cutting socket bound by capability.** The governance, linter and importer sockets attach a plugin directly by `uri:`. A governance or linter plugin serves no capability, so a `capability:` binding there would be looked up against nothing and match nothing — an attachment that can never resolve. An importer does advertise the formats it handles, but which format is wanted is the import's to say rather than the attachment's: an importer attachment names its importer by `uri:`, and that is what chooses it among the importers advertising the format an import asks for.
 - **A provider socket setting a key with no referent.** A provider binding names a capability and the plugin that serves it, and the plugin drives a fixed set of exports rather than one selectable entry, so `function:` names nothing on it. `with:` is refused for a different reason: render configuration for a provider is written in the Recipe, so putting it on the workspace binding places it on the wrong side of the developer-and-operator split.
+- **A governance role on a provider or importer attachment.** `role:` names the pipeline role a governance attachment is bound to, and it is read on a `governance` entry only. On a `providers` or `importer` entry, base or `_append`, it names nothing, so it is refused too: a provider entry under the provider condition above, an importer entry under its own.
 
 **Emitted messages.** A capability on a cross-cutting socket:
 > workspaceconfig: the `<socket>` socket is bound by capability `"<capability>"`, but the cross-cutting sockets attach by uri: their plugin serves no capability, so a capability lookup matches nothing; attach it with `uri:` instead: a cross-cutting socket is bound by capability but attaches by uri
@@ -1178,10 +1180,16 @@ an inert `function:` on a provider binding:
 and an inert `with:`, which reports in the same shape and names where the configuration belongs instead:
 > workspaceconfig: the provider socket binding for capability `"<capability>"` sets `with:`, but provider render configuration belongs in the Recipe, not the workspace provider binding; remove it: a provider socket binding sets a field with no referent on that socket
 
+an inert `role:` on a provider binding, which reports in the same shape:
+> the provider socket binding for capability `"<capability>"` sets `role:`, but the governance attachment role is read on a `governance` entry only, so `role:` names nothing on a provider binding; remove it: a provider socket binding sets a field with no referent on that socket
+
+and an inert `role:` on an importer attachment, which names the importer by its `uri:`:
+> the importer socket attachment for `"<uri>"` sets `role:`, but the governance attachment role is read on a `governance` entry only, so `role:` names nothing on an importer entry; remove it: an importer socket attachment sets a field with no referent on that socket
+
 A `function:` written in `.aggrega-config.yaml` does not reach its sentence above: the workspace configuration's schema declares no such key on a provider binding, so the file is refused first, under `E0224`, and the remedy is the same — remove the key:
 > workspaceconfig: `<file>`: plugins.providers[`<index>`].function: against /$defs/FixedEntryPluginRef: unexpected property: "function": workspace configuration is invalid
 
-**How to fix:** the fix is in `.aggrega-config.yaml` and each message names the exact edit. On a governance, linter or importer attachment, replace the `capability:` with the `uri:` of the plugin you meant to attach. On a provider binding, remove the named key — and where it was `with:`, move that configuration into the Recipe that renders through the provider, which is the surface that reads it.
+**How to fix:** the fix is in `.aggrega-config.yaml` and each message names the exact edit. On a governance, linter or importer attachment, replace the `capability:` with the `uri:` of the plugin you meant to attach. On a provider or importer entry carrying a `role:`, remove it. On a provider binding, remove the named key — and where it was `with:`, move that configuration into the Recipe that renders through the provider, which is the surface that reads it.
 
 ### A capability is bound to more than one provider plugin
 
@@ -7138,6 +7146,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0387` | `a schema pillar body does not compile to JSON Schema` | A schema pillar body does not compile |
 | `E0388` | `provider guest reported a render error` | A provider reported an error while rendering |
 | `E0390` | `a name a plugin derived for its output is longer than the product admits` | A stack output name is longer than CloudFormation admits |
+| `E0391` | `an importer socket attachment sets a field with no referent on that socket` | A plugin binding sets a key the socket it attaches to does not read |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)

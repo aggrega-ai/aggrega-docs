@@ -460,6 +460,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrDuplicateProviderTarget()` | `duplicate-provider-target` | `capability is bound to more than one provider plugin` |
 | `ErrDuplicateRegistryAlias()` | `duplicate-registry-alias` | `registry alias is already used by another host` |
 | `ErrGovernanceRoleInvalid()` | `governance-role-invalid` | `a governance attachment declares no role or an unknown role` |
+| `ErrInertFieldOnImporterSocket()` | `inert-field-on-importer-socket` | `an importer socket attachment sets a field with no referent on that socket` |
 | `ErrInertFieldOnProviderSocket()` | `inert-field-on-provider-socket` | `a provider socket binding sets a field with no referent on that socket` |
 
 ### pkg/writescope
@@ -885,6 +886,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0387` | `schema-pillar-body-compile` | `a schema pillar body does not compile to JSON Schema` |
 | `E0388` | `guest-reported-render-error` | `provider guest reported a render error` |
 | `E0390` | `plugin-output-name-too-long` | `a name a plugin derived for its output is longer than the product admits` |
+| `E0391` | `inert-field-on-importer-socket` | `an importer socket attachment sets a field with no referent on that socket` |
 
 - `E0002` is retired: nothing reports it now, and the number is never handed to a different condition. It named a catalog lookup that fails while the graph's static contracts are checked — a fault in the compiler rather than in an authored document — and the condition raised when a build resolves a component type the catalog it reads then holds no entry for reports that state now, and its code is `E0154`.
 - `E0134` is retired: nothing reports it now, and the number is never handed to a different condition. It named a publishable entity whose directory was not named after the version the entity declares; a publication does not judge a directory's name, and the condition raised when an entity shares its directory with another entity where its kind has a directory of its own is `E0303`.
