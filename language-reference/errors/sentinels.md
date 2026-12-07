@@ -234,7 +234,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | --- | --- | --- |
 | `ErrCommandsMismatch()` | `wasm-command-set-mismatch` | `wasm: recorded command mirror does not match plugin describe()` |
 | `ErrContractMismatch()` | `wasm-contract-mismatch` | `wasm: entity contract claim does not match plugin describe()` |
-| `ErrHostFunctionsMismatch()` | `wasm-host-function-set-mismatch` | `wasm: stamped host-function record does not match .wasm imports` |
+| `ErrHostFunctionsMismatch()` | `wasm-host-function-set-mismatch` | `recorded host-function set does not match .wasm imports` |
 | `ErrRejected()` | `wasm-manifest-rejected` | `wasm: plugin rejected by the sandbox` |
 | `ErrTypeMismatch()` | `wasm-plugin-type-mismatch` | `wasm: declared plugin type does not match plugin describe()` |
 
@@ -457,7 +457,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrColonInProviderBindingCapability()` | `colon-in-provider-binding-capability` | `a provider socket binding names a capability containing a colon, which no Recipe can select` |
 | `ErrConfigInvalid()` | `workspace-config-invalid` | `workspace configuration is invalid` |
 | `ErrDuplicateImporterAttachment()` | `duplicate-importer-attachment` | `importer is attached by more than one plugins.importer entry` |
-| `ErrDuplicateProviderTarget()` | `duplicate-provider-target` | `capability is bound to more than one provider plugin` |
+| `ErrDuplicateProviderCapability()` | `duplicate-provider-target` | `capability is bound to more than one provider plugin` |
 | `ErrDuplicateRegistryAlias()` | `duplicate-registry-alias` | `registry alias is already used by another host` |
 | `ErrGovernanceRoleInvalid()` | `governance-role-invalid` | `a governance attachment declares no role or an unknown role` |
 | `ErrInertFieldOnImporterSocket()` | `inert-field-on-importer-socket` | `an importer socket attachment sets a field with no referent on that socket` |
@@ -607,7 +607,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0081` | `wasm-diagnostic-severity-invalid` | `wasm: guest plugin returned a diagnostic whose severity the contract does not declare` |
 | `E0082` | `wasm-guest-error` | `wasm: guest plugin reported an error` |
 | `E0083` | `wasm-guest-panic` | `wasm: guest plugin panicked during call` |
-| `E0084` | `wasm-host-function-set-mismatch` | `wasm: stamped host-function record does not match .wasm imports` |
+| `E0084` | `wasm-host-function-set-mismatch` | `recorded host-function set does not match .wasm imports` |
 | `E0085` | `wasm-manifest-rejected` | `wasm: plugin rejected by the sandbox` |
 | `E0086` | `wasm-plugin-exited` | `wasm: plugin invoked proc_exit` |
 | `E0087` | `wasm-plugin-type-mismatch` | `wasm: declared plugin type does not match plugin describe()` |

@@ -1193,7 +1193,7 @@ A `function:` written in `.aggrega-config.yaml` does not reach its sentence abov
 
 ### A capability is bound to more than one provider plugin
 
-<!-- covers: pkg/workspaceconfig.ErrDuplicateProviderTarget -->
+<!-- covers: pkg/workspaceconfig.ErrDuplicateProviderCapability -->
 
 A capability names one way of turning a workload into artifacts, and exactly one plugin serves it in a resolved workspace. Two bindings for one capability leave no answer to which of them renders, and a workspace configuration is assembled from several layers — a shared file, a workspace file, and the append companions each may contribute — so the second binding is often contributed by a layer whose author could not see the first.
 
@@ -2489,7 +2489,7 @@ Emitted message, naming the plugin, the version it reports, and the remedy:
 
 ### A Plugin entity's recorded host functions do not match the binary
 
-<!-- covers: internal/wasm.ErrWasmHostFunctionsStampMismatch -->
+<!-- covers: internal/wasm.ErrWasmHostFunctionsRecordMismatch -->
 
 A plugin declares which of the host's own calls it uses, and that set is recorded on its Plugin entity when the plugin is published — read out of the binary itself rather than authored. When the plugin is fetched, the set is derived again from the bytes whose content has just been verified, and compared to the record. A difference in either direction stops the fetch.
 
@@ -2498,10 +2498,10 @@ A plugin declares which of the host's own calls it uses, and that set is recorde
 An entity carrying no record is compared against an empty set, which matches a plugin that uses none of the host's calls — the same benign agreement either way round, so an entity without a record is not refused for lacking one.
 
 Emitted message, naming the plugin, both sets, and the artifact the bytes came from:
-> plugin `"<plugin>"`: stamped spec.runtime.hostFunctions `<recorded set>` does not match `<derived set>` derived from the verified .wasm `<artifact>`: wasm: stamped host-function record does not match .wasm imports
+> plugin `"<plugin>"`: stamped spec.runtime.hostFunctions `<recorded set>` does not match `<derived set>` derived from the verified .wasm `<artifact>`: recorded host-function set does not match .wasm imports
 
 The same comparison run while a plugin is being validated reports the two sets without the artifact:
-> plugin `"<plugin>"`: recorded host-function record `<recorded set>` does not match the .wasm imports `<derived set>`: wasm: stamped host-function record does not match .wasm imports
+> plugin `"<plugin>"`: recorded host-function record `<recorded set>` does not match the .wasm imports `<derived set>`: recorded host-function set does not match .wasm imports
 
 **How to fix:** nothing in your entity files causes this and no authoring change clears it. Re-publish the plugin through the ordinary publish path, which derives the record from the binary and writes the two together. Where you consume a published plugin, the entity and the binary it points at were published out of step, so report the mismatch to whoever publishes it, quoting both sets from the message — and do not hand-edit the record to agree, since it is derived rather than authored and the next derivation discards the edit.
 
@@ -6867,7 +6867,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0081` | `wasm: guest plugin returned a diagnostic whose severity the contract does not declare` | A plugin returned a diagnostic at a severity that is not declared |
 | `E0082` | `wasm: guest plugin reported an error` | A plugin failed while it was running |
 | `E0083` | `wasm: guest plugin panicked during call` | A plugin failed while it was running |
-| `E0084` | `wasm: stamped host-function record does not match .wasm imports` | A Plugin entity's recorded host functions do not match the binary |
+| `E0084` | `recorded host-function set does not match .wasm imports` | A Plugin entity's recorded host functions do not match the binary |
 | `E0085` | `wasm: plugin rejected by the sandbox` | The sandbox refused a plugin |
 | `E0086` | `wasm: plugin invoked proc_exit` | A plugin failed while it was running |
 | `E0087` | `wasm: declared plugin type does not match plugin describe()` | A plugin is not the kind of plugin the socket expects |
