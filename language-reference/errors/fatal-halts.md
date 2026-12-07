@@ -5250,14 +5250,14 @@ and a reported failure carries the plugin's own message:
 
 <!-- covers: internal/wasm.ErrWasmOutputShape -->
 
-Every attachment point reads the result it gets back against the shape it expects, and refuses anything else — a field the shape does not declare, a field the shape requires that the result leaves out, a field whose value is not the type declared for it, or bytes that are not a well-formed result at all.
+Every attachment point reads the result it gets back against the shape it expects, and refuses anything else — a field the shape does not declare, a top-level field the shape requires that the result leaves out, a field whose value is not the type declared for it, or bytes that are not a well-formed result at all.
 
 **It refuses rather than reading what it can, and the reason is that reading what it can would be silent.** Which export an attachment calls can be chosen per attachment, so an attachment can name an export whose result is a different shape entirely. Skipping the parts that do not fit yields an empty result — and an empty result is itself a legitimate answer: no verdict returned, no finding raised. The two would then be indistinguishable, and a build would carry on exactly as though the plugin had approved it.
 
 Emitted message, naming the export the result came back from and carrying the reason the read failed — together they identify the export the attachment should have named:
 > call `"<export>"`: wasm: guest plugin returned an output that is not the shape the socket reads: `<what could not be read>`
 
-**How to fix:** check the entry function the attachment names against the exports the plugin declares — an attachment pointed at the wrong export is the common cause, and the reason in the message names the field that does not belong, or the field the shape requires that the result left out. Where the export is the right one, the plugin is returning a shape the attachment point does not read, which is a correction in the plugin; report it to whoever publishes it, quoting both the export and the reason.
+**How to fix:** check the entry function the attachment names against the exports the plugin declares — an attachment pointed at the wrong export is the common cause, and the reason in the message names the field that does not belong, or the top-level field the shape requires that the result left out. Where the export is the right one, the plugin is returning a shape the attachment point does not read, which is a correction in the plugin; report it to whoever publishes it, quoting both the export and the reason.
 
 ### A plugin returned a diagnostic at a severity that is not declared
 
