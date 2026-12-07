@@ -5722,6 +5722,18 @@ Emitted message, opening with the condition and continuing with the provider's o
 
 **How to fix:** rename one of the entries, or one of the components, so the two no longer reach one name — the message names both sides. The name carries the punctuation and the letter case you wrote, encoded rather than dropped, so a difference of either survives into it and two entries written differently are named apart.
 
+### A stack output name is longer than CloudFormation admits
+
+<!-- covers: internal/plugincondition.ErrPluginOutputNameTooLong -->
+
+CloudFormation admits at most 255 characters in the name of a stack output, and rejects the template when the stack is created. A stack output name is built from the component and the entry together, with each character outside letters and digits written as an escape, so it can be longer than the two names you wrote end to end. The render stops before writing a template CloudFormation will refuse, and names the component and the entry. A name of exactly 255 characters builds.
+
+Emitted message, opening with the condition and continuing with the provider's own detail:
+> a name a plugin derived for its output is longer than the product admits
+> cloudformation-provider: the stack Output name derived for the `<section>` entry `"<entry>"` of component `"<component>"` is `<length>` characters long, and CloudFormation admits at most 255; the name is built from the component and the entry together, so shorten either the component name or the entry name
+
+**How to fix:** shorten the component name or the entry name the message gives; a name with punctuation grows when it is encoded, so removing punctuation shortens it too.
+
 ### A CloudFormation fragment writes one key twice
 
 <!-- covers: internal/plugincondition.ErrPluginOutputNameCollision -->
@@ -7125,6 +7137,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0386` | `signing: keyless signing needs an identity token` | Keyless signing found no identity token |
 | `E0387` | `a schema pillar body does not compile to JSON Schema` | A schema pillar body does not compile |
 | `E0388` | `provider guest reported a render error` | A provider reported an error while rendering |
+| `E0390` | `a name a plugin derived for its output is longer than the product admits` | A stack output name is longer than CloudFormation admits |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)
