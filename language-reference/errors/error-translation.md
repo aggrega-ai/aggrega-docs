@@ -22,7 +22,7 @@ A Feature can be attached in either document — the Aggregate attaches one on a
 
 ```text
 [OPS_ERROR E0007] release.yaml at .spec.boundaries.main.components.app.features.metrics
-  selector violation ("component.aggrega.ai/type in (server, worker)", declared by Feature "core/prometheus-exporter", not satisfied by the labels of "app"). Add the labels the Feature's appliesTo requires to this component's type, or attach a Feature whose applicability the component already satisfies.
+  selector violation ("component.aggrega.ai/type in (server, worker)", declared by Feature "core/prometheus-exporter", not satisfied by the labels of "app", whose labels are "component.aggrega.ai/type=database"). Add the labels the Feature's appliesTo requires to this component's type, or attach a Feature whose applicability the component already satisfies.
 ```
 
 Where both documents write one attachment — the Aggregate naming its Feature, the Release sizing it — a finding about the attachment as a whole is positioned where its Feature is named, which is the Aggregate. A finding about one part of its configuration is positioned where that part was written: its `values` are the developer's, in the Aggregate, and its `infra` the operator's, in the Release. An attachment that annotation-driven expansion produced was written by no `features:` entry, so a finding about it is positioned at the component, in the document that declares the component, as `[DEVELOPER_ERROR]`.
@@ -238,10 +238,10 @@ When a single compile detects multiple independent violations (most commonly dur
 
 ```text
 [DEVELOPER_ERROR E0007] aggregate.yaml at .spec.components.edge.uses.reviewed_upstream.internal
-  selector violation ("gateway.example.com/audit-tier=reviewed", declared on socket "reviewed_upstream", not satisfied by the labels of "internal"). Add the labels the selector requires to the target's component type, or wire the socket to a component that already carries them.
+  selector violation ("gateway.example.com/audit-tier=reviewed", declared on socket "reviewed_upstream", not satisfied by the labels of "internal", whose labels are "component.aggrega.ai/type=server, component.aggrega.ai/category=gateway, component.aggrega.ai/upstream-licensing=osi-approved, dataplane.aggrega.ai/request-mirroring=full-rate, dataplane.aggrega.ai/upstream-tls=trust-anchor, dataplane.aggrega.ai/concurrency-cap=total"). Add the labels the selector requires to the target's component type, or wire the socket to a component that already carries them.
 ---
 [DEVELOPER_ERROR E0007] aggregate.yaml at .spec.components.edge2.uses.reviewed_upstream.internal
-  selector violation ("gateway.example.com/audit-tier=reviewed", declared on socket "reviewed_upstream", not satisfied by the labels of "internal"). Add the labels the selector requires to the target's component type, or wire the socket to a component that already carries them.
+  selector violation ("gateway.example.com/audit-tier=reviewed", declared on socket "reviewed_upstream", not satisfied by the labels of "internal", whose labels are "component.aggrega.ai/type=server, component.aggrega.ai/category=gateway, component.aggrega.ai/upstream-licensing=osi-approved, dataplane.aggrega.ai/request-mirroring=full-rate, dataplane.aggrega.ai/upstream-tls=trust-anchor, dataplane.aggrega.ai/concurrency-cap=total"). Add the labels the selector requires to the target's component type, or wire the socket to a component that already carries them.
 ```
 
 The `---` separator is literal — readers and downstream tools can split on it to enumerate the joined errors. Each sub-error is a failure in its own right rather than a detail of its neighbour, so each carries a head of its own: its own category and its own short code, each where it has one, as [the section on absent tokens](#either-token-may-be-absent-and-an-absent-one-is-omitted) describes. Two violations of one rule name the same short code, as above; two violations of different rules name different ones.

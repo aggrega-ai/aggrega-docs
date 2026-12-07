@@ -3727,7 +3727,7 @@ Whether a slot may be left unbound at all is a different question with a differe
 Two outcomes report under this one condition, and the message tells them apart by what its last value says. A fill that did not satisfy the constraint names the Feature whose labels went unmatched. A constraint that could not be read at all names the reason instead — an expression the label matcher could not evaluate — which is a fault in the slot's own declaration rather than in what was attached to it.
 
 Emitted message, where the fill's labels did not satisfy the constraint:
-> attachment slot selector unsatisfied (`"<selector>"`, declared on slot `"<slot>"`, not satisfied by the labels of the Feature filling it, `"<feature-type>"`). Add the labels the slot's selector requires to the Feature's labels, or fill the slot with a Feature that already carries them.
+> attachment slot selector unsatisfied (`"<selector>"`, declared on slot `"<slot>"`, not satisfied by the labels of the Feature filling it, `"<feature-type>"`, whose labels are `"<feature-labels>"`). Add the labels the slot's selector requires to the Feature's labels, or fill the slot with a Feature that already carries them.
 
 and where the constraint itself could not be evaluated:
 > attachment slot selector unsatisfied (`"<selector>"`, declared on slot `"<slot>"`, which could not be evaluated: `"<why it could not be evaluated>"`). Correct the selector on the slot's declaration in the component's catalog entity.
@@ -3736,13 +3736,13 @@ It is positioned at the fill's key in the document that wrote the fill, and file
 
 ```text
 [OPS_ERROR E0008] release.yaml at .spec.boundaries.main.components.app.features.identity
-  attachment slot selector unsatisfied ("feature.aggrega.ai/kind!=secret", declared on slot "identity", not satisfied by the labels of the Feature filling it, "core/secret-value"). Add the labels the slot's selector requires to the Feature's labels, or fill the slot with a Feature that already carries them.
+  attachment slot selector unsatisfied ("feature.aggrega.ai/kind!=secret", declared on slot "identity", not satisfied by the labels of the Feature filling it, "core/secret-value", whose labels are "feature.aggrega.ai/kind=secret"). Add the labels the slot's selector requires to the Feature's labels, or fill the slot with a Feature that already carries them.
 ```
 
 The same fill written on the component in the Aggregate reports `[DEVELOPER_ERROR E0008] aggregate.yaml at .spec.components.app.features.identity`.
 
 **A slot a socket declares** — in the `featuresSchema` of a `usesSchema` entry — holds each connection's fill to its `selector:` the same way. The attachment a connection carries in the slot is matched against the constraint, and a fill it does not admit stops the build, naming the socket and the connection as well as the slot:
-> attachment slot selector unsatisfied (`"<selector>"`, declared on slot `"<slot>"`, of socket `"<socket>"`, filled on the connection `"<alias>"`, not satisfied by the labels of the Feature filling it, `"<feature-type>"`). Add the labels the slot's selector requires to the Feature's labels, or fill the slot with a Feature that already carries them.
+> attachment slot selector unsatisfied (`"<selector>"`, declared on slot `"<slot>"`, of socket `"<socket>"`, filled on the connection `"<alias>"`, not satisfied by the labels of the Feature filling it, `"<feature-type>"`, whose labels are `"<feature-labels>"`). Add the labels the slot's selector requires to the Feature's labels, or fill the slot with a Feature that already carries them.
 
 It is positioned at the attachment's key under that connection's `features:`, in the document that wrote the fill: the Aggregate's connection entry, or the Release's per-edge entry for a fill only the Release makes.
 
@@ -4098,12 +4098,12 @@ One halt covers the two label expressions a catalog author writes to constrain w
 **A `uses:` edge whose target fails its socket's `selector:`.** A `usesSchema` socket declares a `selector:` field that excludes the target Component attached at the other end of the edge. The selector is the catalog author's way of saying "this socket only accepts targets whose labels match this expression"; an edge that satisfies the socket-name lookup but fails the selector expression is a type-safety violation.
 
 Emitted message:
-> selector violation ("<selector-expression>", declared on socket "<socket-name>", not satisfied by the labels of "<target-id>"). Add the labels the selector requires to the target's component type, or wire the socket to a component that already carries them.
+> selector violation ("<selector-expression>", declared on socket "<socket-name>", not satisfied by the labels of "<target-id>", whose labels are "<target-labels>"). Add the labels the selector requires to the target's component type, or wire the socket to a component that already carries them.
 
 **An attachment whose component fails the Feature's `appliesTo:`.** A Feature declares which components it may attach to, on `appliesTo:` and on `appliesToAnyOf:`. The single expression's requirements hold together and the alternatives hold alternatively, any one of them being enough; both surfaces must hold, and a surface the Feature omits is satisfied by anything. An attachment whose component carries labels the Feature's declaration does not admit is the same class of violation as the edge case above.
 
 Emitted message:
-> selector violation ("<appliesTo-expression>", declared by Feature "<feature-type>", not satisfied by the labels of "<component-id>"). Add the labels the Feature's appliesTo requires to this component's type, or attach a Feature whose applicability the component already satisfies.
+> selector violation ("<appliesTo-expression>", declared by Feature "<feature-type>", not satisfied by the labels of "<component-id>", whose labels are "<component-labels>"). Add the labels the Feature's appliesTo requires to this component's type, or attach a Feature whose applicability the component already satisfies.
 
 Either expression may also be written in a form the label grammar cannot read at all. That is reported as the same halt whose last value is the reason it could not be read rather than the label set it went unsatisfied by — which is what tells an expression that could not be evaluated apart from one that was evaluated and came out false:
 
@@ -4119,7 +4119,7 @@ The halt carries the authoring key it is about — the `uses:` socket entry, or 
 
 ```text
 [OPS_ERROR E0007] release.yaml at .spec.boundaries.main.components.app.features.metrics
-  selector violation ("component.aggrega.ai/type in (server, worker)", declared by Feature "core/prometheus-exporter", not satisfied by the labels of "app"). Add the labels the Feature's appliesTo requires to this component's type, or attach a Feature whose applicability the component already satisfies.
+  selector violation ("component.aggrega.ai/type in (server, worker)", declared by Feature "core/prometheus-exporter", not satisfied by the labels of "app", whose labels are "component.aggrega.ai/type=database"). Add the labels the Feature's appliesTo requires to this component's type, or attach a Feature whose applicability the component already satisfies.
 ```
 
 and the same attachment written on the component in the Aggregate reads `[DEVELOPER_ERROR E0007] aggregate.yaml at .spec.components.app.features.metrics`. An attachment annotation-driven expansion produced was written by no `features:` entry, so it is positioned at the component's own `features:` key in the document that declares the component, as a developer fault.
