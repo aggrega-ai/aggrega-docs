@@ -1958,19 +1958,19 @@ A Component's, Feature's, Manifest's or Release's `extends:` chain names a paren
 It is distinct from a cycle, which has its own condition and its own remedy — see "Cyclic extends chain" above; from a chain past the depth bound, which has its own condition below; and from an unsatisfiable version pin, where the parent exists and only the version does not.
 
 Emitted message, naming the entity carrying the unresolvable `extends:` and the reference it declares:
-> inheritance merge failed (Component `<name>`, at `.spec.extends`, `<entity>` extends `<reference>`, which no catalog entity provides). Verify the extends reference names an entity present in the catalog
+> extends parent not found (Component `<name>`, at `.spec.extends`, `<entity>` extends `<reference>`, which no catalog entity provides). Verify the extends reference names an entity present in the catalog
 
 Where the check that reports it reads a parent from the artifact cache under a lockfile's pin — the extends check of a build and of `aggrega validate --release`, `aggrega validate` over the whole catalog, and `aggrega inspect`, and the same checks run from the editor and the assistant's validate tool — the advice goes on to name the pull: "a base published to a registry is fetched by `aggrega pull --release <release>`". Validating one entity file reads no lockfile, so a pull would change nothing it reads, and its message stops at the catalog.
 
 `Feature` appears in place of `Component` where a Feature's chain is the one that failed. As with a loop, the entity named first is the one the resolution started from and the entity named in the edge is the one whose `extends:` line to open; along a multi-tier chain those differ.
 
 **A Manifest's `extends:` is answered against a different place, so it is answered with different advice.** A Manifest is operator configuration authored beside the Release rather than catalog content, and its `extends:` names a relative-path file or the `metadata.name` of a Manifest in the Release's own directory — never a catalog entity. Its message therefore closes with what the reference failed to resolve to and where to look instead:
-> inheritance merge failed (Manifest `<name>`, at `.spec.extends`, `<entity>` extends `<reference>`, which could not be resolved: `<what looking produced>`). Verify the extends reference is a relative path or the name of a Manifest in the Release's directory
+> extends parent not found (Manifest `<name>`, at `.spec.extends`, `<entity>` extends `<reference>`, which could not be resolved: `<what looking produced>`). Verify the extends reference is a relative path or the name of a Manifest in the Release's directory
 
 That trailing detail is the failure the lookup itself reported — the file that could not be read, or the scan that indexed no Manifest under that name — so it usually says which of the two forms was tried and why it came back empty.
 
 **A Release's `extends:` is answered against a directory, and it accepts one form.** A Release names its parent as a relative path — `./base-release.yaml`, or `../shared/base-release.yaml`. The directory it is answered against is the one holding the Release that writes the reference, and **every link along a chain is answered against its own directory** — so a mid-chain Release kept in a sub-directory names its parent beside itself, wherever the Release a command names sits. A bare token is not a path and does not name a Release the compiler will look for, so it is reported here rather than searched for somewhere it cannot be found:
-> inheritance merge failed (Release `<name>`, at `.spec.extends`, `<entity>` extends `<reference>`, which could not be resolved: `<what looking produced>`). Verify the extends reference is a relative path to a Release file, such as ./base-release.yaml, resolved from the directory holding this Release
+> extends parent not found (Release `<name>`, at `.spec.extends`, `<entity>` extends `<reference>`, which could not be resolved: `<what looking produced>`). Verify the extends reference is a relative path to a Release file, such as ./base-release.yaml, resolved from the directory holding this Release
 
 **How to fix:** for a Component or Feature, confirm the `extends:` value names an entity the catalog holds, spelled as that entity's own `metadata.name` — case included. A base published to a registry is read from the artifact cache under the pin the Release's lockfile records for it, so where the base lives in a registry, run `aggrega pull --release <release>`: the pull follows the chain, fetches the base, and pins it. For a Manifest, confirm the file is where the relative path points, or that a Manifest with that `metadata.name` sits in the Release's directory and parses. For a Release, confirm the value begins `./` or `../` and that the file it points at is there and parses as a Release.
 
@@ -6963,7 +6963,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0201` | `assertion name declared twice across the extends chain` | An assertion name is declared twice along an `extends:` chain |
 | `E0202` | `cyclic extends chain` | Cyclic extends chain; Cyclic extends on Components or Features |
 | `E0204` | `FeatureRecipe: valuesMapping requires source` | A FeatureRecipe's `valuesMapping` requires `source` |
-| `E0205` | `inheritance merge failed` | An `extends:` chain cannot be assembled |
+| `E0205` | `extends parent not found` | An `extends:` chain cannot be assembled |
 | `E0207` | `recipe output-component-labels constraint: key is also declared in outputLabels` | A promoted component label is also declared literally |
 | `E0208` | `recipe output-labels constraint: key uses a reserved namespace` | An output-label key uses a reserved namespace |
 | `E0209` | `Recipe: valuesMapping requires source` | `valuesMapping` requires `source` |

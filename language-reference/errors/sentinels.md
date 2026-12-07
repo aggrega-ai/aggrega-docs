@@ -413,7 +413,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrEmptySource()` | `recipe-source-is-empty` | `recipe source is an empty string, which names neither sourceless mode nor sourced mode` |
 | `ErrExtendsChainTooDeep()` | `extends-chain-too-deep` | `extends chain exceeds maximum depth` |
 | `ErrFeatureRecipeValuesMappingRequiresSource()` | `feature-recipe-values-mapping-requires-source` | `FeatureRecipe: valuesMapping requires source` |
-| `ErrInheritanceMerge()` | `extends-merge-failed` | `inheritance merge failed` |
+| `ErrInheritanceMerge()` | `extends-parent-unresolved` | `extends parent not found` |
 | `ErrRecipeFilenameCollisionAcrossInputKinds()` | `recipe-filename-collision-across-input-kinds` | `filename collision across input kinds: two input-kind blocks produced a file under one output name` |
 | `ErrRecipeNoInputKind()` | `recipe-no-input-kind` | `Recipe: at least one input kind required` |
 | `ErrRecipeOutputComponentLabelCollision()` | `recipe-output-component-label-collision` | `recipe output-component-labels constraint: key is also declared in outputLabels` |
@@ -722,7 +722,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0201` | `assertion-name-collision` | `assertion name declared twice across the extends chain` |
 | `E0202` | `cyclic-extension` | `cyclic extends chain` |
 | `E0204` | `feature-recipe-values-mapping-requires-source` | `FeatureRecipe: valuesMapping requires source` |
-| `E0205` | `extends-merge-failed` | `inheritance merge failed` |
+| `E0205` | `extends-parent-unresolved` | `extends parent not found` |
 | `E0207` | `recipe-output-component-label-collision` | `recipe output-component-labels constraint: key is also declared in outputLabels` |
 | `E0208` | `recipe-output-label-reserved-namespace` | `recipe output-labels constraint: key uses a reserved namespace` |
 | `E0209` | `recipe-values-mapping-requires-source` | `Recipe: valuesMapping requires source` |
