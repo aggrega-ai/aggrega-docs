@@ -522,6 +522,7 @@ Compiles a Release and reports what writing the artifacts would have produced, w
 | `workspaceRoot` | WorkspaceRootSubject | yes | The absolute path of the workspace this request acts on. It is the request's subject: the daemon resolves it before the method runs, and a request that omits it or spells it as anything other than a string is refused. |
 | `workDoneToken` | ProgressToken | no | A value the caller mints so it can match progress notifications to the call that asked for them. It is echoed back on every notification unchanged, so a caller may compare it to the value it sent. It is accepted on every request, and a request that sends one in a session which declared no progress capability is refused. |
 | `release` | string | no | The Release to compile, as a path relative to the workspace root. |
+| `outputParent` | string | no | The directory the output directory is created inside, as a path relative to the workspace root, read exactly as `aggrega/build` reads it: the answer's `outputDirectory` is the output directory beneath it, so this names the output directory's parent and never the output directory itself. Absent, or empty, names the output directory beneath the workspace root. An absolute path, or one that climbs out of the workspace, is refused as `aggrega/build` refuses it. |
 | `autoPull` | boolean | no | Accepted on the wire and refused by the method: this request writes nothing, so it cannot fill a lockfile and remain what it says it is. |
 | `policyInput` | string | no | The directory to write the payload each governance role hands a plugin attached there into, as a path relative to the workspace root — the files `aggrega build --dry-run --policy-input` writes, by the same names. Sent, they are the one thing this request writes; the output directory and the lockfile are left untouched. The answer's notices say how many were written and name each role written no file for. On a request that fails, the files written are on disk and that account is not in the reply: the error carries the refusal alone. An absolute path, or one that climbs out of the workspace, is refused. |
 
@@ -1986,7 +1987,7 @@ What a build would have written, and where. Nothing was written.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `outputDirectory` | string | no | The directory a build of the same Release would write the artifacts into: the `outputDirectory` `aggrega/build` answers with when its request names no `outputParent`. Naming it creates nothing, so it need not exist yet. |
+| `outputDirectory` | string | no | The directory a build of the same Release would write the artifacts into: the `outputDirectory` `aggrega/build` answers with when its request names the same `outputParent`, or none. Naming it creates nothing, so it need not exist yet. |
 | `files` | string[] or null | yes | The artifacts writing would have produced, as paths relative to the output directory. |
 | `notices` | BuildNotice[] | no | Anything the compile wants the caller to know that is neither a finding nor a failure. |
 
