@@ -485,12 +485,12 @@ A reference naming a key the Release did not supply is **not** this halt. An abs
 Text that does not parse at all is refused with the Aggregate's own path named, because that file is in hand before anything reads it. A module the composition imports is evaluated the same way one level in, where its text is read from the catalog rather than handed to the build. The halt is this same condition and carries this code either way; for a module it also names the import it was following and the file the module's text was read from, and the message it carries names the kind alone — so the position that message gives is a position in the module's own text, not in the Aggregate you started from.
 
 Emitted messages, for a template that does not parse, for the same fault in a module the composition imports, and for a template that fails while running:
-> invalid parameter reference: check the {{ .parameters.* }} expression names a declared parameter and parses as a Go template (Aggregate `<path>`, "template parse error: `<underlying reason>`")
-> invalid parameter reference: check the {{ .parameters.* }} expression names a declared parameter and parses as a Go template (Aggregate, template parse error: `<underlying reason>`)
-> invalid parameter reference: check the {{ .parameters.* }} expression names a declared parameter and parses as a Go template (Aggregate, template execution error: `<underlying reason>`)
+> invalid parameter reference: a {{ .parameters.* }} expression does not parse as a Go template or reads a parameter nothing declares (Aggregate `<path>`, "template parse error: `<underlying reason>`") Correct the template syntax in the reference.
+> invalid parameter reference: a {{ .parameters.* }} expression does not parse as a Go template or reads a parameter nothing declares (Aggregate, template parse error: `<underlying reason>`) Correct the template syntax in the reference.
+> invalid parameter reference: a {{ .parameters.* }} expression does not parse as a Go template or reads a parameter nothing declares (Aggregate, template execution error: `<underlying reason>`) Name a parameter the Aggregate declares in the reference, or declare the parameter.
 
 An Aggregate's text has one root, `.parameters`, so a reference through any other — `{{ .values.app_token }}`, or `{{ $.values.app_token }}` — reads nothing and fails while running. The reason then opens by naming the reference it read:
-> invalid parameter reference: check the {{ .parameters.* }} expression names a declared parameter and parses as a Go template (Aggregate, the template reads `<reference>`, and an Aggregate's text defines no root but .parameters; template execution error: `<underlying reason>`)
+> invalid parameter reference: a {{ .parameters.* }} expression does not parse as a Go template or reads a parameter nothing declares (Aggregate, the template reads `<reference>`, and an Aggregate's text defines no root but .parameters; template execution error: `<underlying reason>`) Name a parameter the Aggregate declares in the reference, or declare the parameter.
 
 **How to fix:** open the Aggregate and read the underlying reason, which names the position in the text and the construct that failed. Confirm every `{{` has its `}}`, that a function you called is one the surface offers — parameter interpolation offers Sprig's functions and nothing else, so the `optional` helper is **not** available here — and that a pipeline's stages accept what the stage before them produces. Where the reason names a key `index` did not find, read a parameter that may be unset with a dot (`{{ .parameters.db_size }}`) or through Sprig's `get` or `hasKey`. Where it names a reference through another root, declare the value as a parameter of the Aggregate and read it as `{{ .parameters.<key> }}`. Where it names something you never meant as a template — `undefined variable "$json"` from an n8n expression, or a function named after a Flowise node — the text carries double braces of its own, a comment's included: write each `{{` in it as `{{"{{"}}`, as [Text that carries its own double braces](../templates/parameters-context.md#text-that-carries-its-own-double-braces) describes.
 
@@ -1389,10 +1389,10 @@ When a local Manifest `extends` a base Manifest, the two tiers (`type:` map, `na
 When the same feature instance name appears on both the Aggregate side and the Release side with conflicting non-mergeable state (beyond the permitted `infra` layering), the compiler halts and positions the diagnostic on the attachment it could not reconcile. The two conflicting declarations follow in a fixed order — the type the Aggregate declared first, then the type the Release declared — so you can tell which document said which without opening both.
 
 Emitted message:
-> feature merge conflict: reconcile the Aggregate and Release declarations for the feature (Aggregate `<name>`, at `.spec.components.<component>.features.<attachment>`, `"<aggregate-declared-type>"`, `"<release-declared-type>"`)
+> feature merge conflict: the Aggregate and the Release name different Features under one attachment (Aggregate `<name>`, at `.spec.components.<component>.features.<attachment>`, `"<aggregate-declared-type>"`, `"<release-declared-type>"`). Drop the type from the Release's entry so it configures the attachment the Aggregate declares, or name the same Feature in both documents.
 
 The same holds for an attachment a connection carries. When the Aggregate's connection entry and the Release's entry for the same connection both write an attachment under one slot and name different Features, the build halts at the Release's entry — where the second type was written — once the composition is flattened, naming both types, the slot, the connection, the socket and the component:
-> feature merge conflict: reconcile the Aggregate and Release declarations for the feature (Release `<release-name>`, at `.spec.boundaries.<boundary>.components.<component>.uses.<socket>.<alias>`, the Aggregate names `"<aggregate-declared-type>"`, the Release names `"<release-declared-type>"`, for the slot `"<slot>"`, on the connection `"<alias>"`, through socket `"<socket>"`, of component `"<component>"`). Drop the type from the Release's entry so it sizes the attachment the Aggregate declares, or name the same Feature in both documents.
+> feature merge conflict: the Aggregate and the Release name different Features under one attachment (Release `<release-name>`, at `.spec.boundaries.<boundary>.components.<component>.uses.<socket>.<alias>`, the Aggregate names `"<aggregate-declared-type>"`, the Release names `"<release-declared-type>"`, for the slot `"<slot>"`, on the connection `"<alias>"`, through socket `"<socket>"`, of component `"<component>"`). Drop the type from the Release's entry so it configures the attachment the Aggregate declares, or name the same Feature in both documents.
 
 **How to fix:** reconcile the two declarations. Aggregate-side and Release-side declarations of the same feature instance combine by pillar — Aggregate contributes `values`, Release contributes `infra`. If both sides specify the same non-pillar field (such as `type:`), the values must match; correct one side to match the other, or drop the redundant declaration.
 
@@ -2982,9 +2982,9 @@ The attachment surface is checked at every scope an attachment is written at: on
 A **component's own** `uses:` block is deliberately not one of those surfaces, so this halt does not fire for it. A developer owns the topology the Aggregate declares and may name a socket the catalog did not declare; catalog silence about a socket means the connection was not anticipated, not that it is forbidden. Such a socket is legal and its edge is built — what it gives up is the selector and the per-edge contract a declared socket carries. A misspelled socket name there is therefore not a halt but an ad-hoc connection of its own, and is reported as a warning naming both spellings — see [warnings.md](warnings.md) "Uses-socket near-miss lint".
 
 Emitted message:
-> unknown uses socket: name a socket the entity declares in its usesSchema — only a component's own uses block may name one the catalog did not declare (Release `<release-name>`, at `.spec.components.<component>`, `"<component-type>"`, `"<socket-name>"`, `"<declared-sockets>"`)
+> unknown uses socket: the entity's usesSchema does not declare it; only a component's own uses block may name one the catalog did not declare (Release `<release-name>`, at `.spec.components.<component>`, `"<component-type>"`, `"<socket-name>"`, `"<declared-sockets>"`). Name a socket the entity's usesSchema declares, or add this one to its usesSchema.
 
-The attachment arm names the feature type in place of the component type; an attached Feature that declares no `usesSchema` at all reports instead that `uses:` declarations are not allowed for it.
+The attachment arm names the feature type in place of the component type, in the same detail and with the same advice at every position that wrote the socket; an attached Feature that declares no `usesSchema` at all reports the same finding with no declared sockets listed.
 
 **How to fix:** on an attachment, correct the socket name to one the attached Feature declares, or declare that socket in the Feature's `usesSchema`. On a Release per-edge entry, correct the socket name to one the consuming Component declares — a Release cannot introduce a socket the Component does not declare, and moving the declaration into the catalog entity is the supported path. If the catalog entity declares no `usesSchema` at all, it accepts no `uses:` declarations on that surface — remove the block.
 
@@ -3440,7 +3440,7 @@ When the target declares no `provides:` keys at all there are no alternatives to
 The Component declares a presence mandate — a `features.aggrega.ai/requiredType.<label>` annotation — naming a Feature type that is not present among the attachments this component instance ends up with, counting every scope: the Aggregate's component-level and subsystem-level blocks, the Release's boundary-level and component-level blocks, and annotation-driven expansion.
 
 Emitted message:
-> missing required feature: attach a Feature of the required type to the component (`<required-type>`, required by component type `<component-type>`, under the requirement label `<label>`)
+> missing required feature: no attachment on the component supplies the type its component type requires (`<required-type>`, required by component type `<component-type>`, under the requirement label `<label>`). Attach a Feature of the required type to the component.
 
 The three values are the Feature type the mandate demands — which the sentence above already names, so it stands bare — then the component type that declares the mandate and the label the mandate carries, each captioned so a reader can tell two entity references apart. A component demanding two different types reports two messages that differ, and two components declaring the mandate from different types are told which type made each demand. The report is positioned at the component's own key under `components:`, and a component written inside a subsystem is positioned under that subsystem's key first.
 
@@ -6850,14 +6850,14 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0089` | `every published version this reference could select has been withdrawn` | Every version a reference could select has been withdrawn |
 | `E0090` | `format is advertised by more than one importer plugin` | A parse or import format is advertised by more than one plugin |
 | `E0091` | `format is advertised by more than one parser plugin` | A parse or import format is advertised by more than one plugin |
-| `E0092` | `capability is served by more than one provider plugin; add a plugins.providers entry to select one` | A capability is served by more than one provider plugin |
+| `E0092` | `capability is served by more than one provider plugin` | A capability is served by more than one provider plugin |
 | `E0093` | `Manifest maps multiple version-distinct keys to the same base type; the type-to-recipe lookup is ambiguous` | A Manifest maps two version-distinct keys onto one type |
 | `E0094` | `duplicate entity identity within a single catalog directory` | Two catalog entities in one directory share an identity |
 | `E0095` | `malformed recipe reference in a Manifest mapping value` | Manifest mapping value is not a shape a recipe reference accepts |
 | `E0096` | `Manifest mapping entry's recipe spec.implements does not match the mapped component-type / feature-type key` | Recipe `implements` does not match the mapped component type |
 | `E0097` | `no importer plugin advertises the requested format` | No plugin advertises a requested parse or import format |
 | `E0098` | `no parser plugin advertises the requested format` | No plugin advertises a requested parse or import format |
-| `E0099` | `no recipe resolved for component/feature instance: add an explicit Manifest mapping for its type` | No Recipe is mapped for a component or feature instance |
+| `E0099` | `no recipe resolved for component/feature instance` | No Recipe is mapped for a component or feature instance |
 | `E0100` | `plugins.providers entry names a plugin no provider-rendering plugin serving the capability matches` | A `plugins.providers` binding names a plugin that does not serve the capability |
 | `E0101` | `no provider-rendering plugin version satisfies the recipe's provider version pin` | No provider plugin version satisfies a Recipe's provider pin |
 | `E0102` | `wasm plugin reference must be the plugin coordinate identity (<pluginType>/<name>:<version>), not a registry-qualified or artifact path` | A plugin reference carries a registry host or an artifact path |
@@ -6883,7 +6883,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0122` | `deprecation: build consumes a deprecated entity` | The build consumes an artifact its publisher has deprecated |
 | `E0123` | `docscache: artifact is not a documentation bundle` | A resolved artifact is not a documentation bundle |
 | `E0124` | `docscache: page not found in documentation bundle` | A page is absent from a documentation bundle |
-| `E0125` | ``egress: network access refused because the workspace is offline; remediation: pass `--offline=false` to allow the network for this one run, or clear the top-level `offline` key in the configuration file (or AGGREGA_OFFLINE) to allow it from now on; where the work is a build that needs content the machine does not have, run `aggrega pull --release <release>` from a connected environment first to populate the cache`` | The workspace is offline and the step needs the network |
+| `E0125` | `egress: network access refused because the workspace is offline` | The workspace is offline and the step needs the network |
 | `E0126` | `externalinputs: acquisition is disabled for unpinned inputs` | A render requests an external input the lockfile does not pin |
 | `E0127` | `externalinputs: fetched bytes mismatch the pinned digest` | Fetched bytes do not match a pinned digest |
 | `E0128` | `externalinputs: URL scheme is not allowed` | An external input's URL uses a scheme that is not allowed |
@@ -6908,16 +6908,16 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0148` | `registrytrust: registry advertises no trust config` | A registry publishes no trust document |
 | `E0149` | `attachment name is a near miss for a declared slot` | An attachment name is one edit from a declared slot |
 | `E0150` | `attachment does not conform to its declared slot shape` | Attachment does not conform to its declared slot shape |
-| `E0151` | `component declared in more than one boundary: declare each component in exactly one boundary` | A component is placed in more than one boundary |
+| `E0151` | `component declared in more than one boundary` | A component is placed in more than one boundary |
 | `E0152` | `duplicate Aggregate/Manifest identity (metadata.name) in the Release directory` | The Release directory declares one Aggregate or Manifest twice |
-| `E0153` | `feature merge conflict: reconcile the Aggregate and Release declarations for the feature` | A feature attached by both the Aggregate and the Release cannot be merged |
+| `E0153` | `feature merge conflict: the Aggregate and the Release name different Features under one attachment` | A feature attached by both the Aggregate and the Release cannot be merged |
 | `E0154` | `the compiler's own views of the catalog disagree` | A guard needs a catalog entity the build resolved and cannot see |
 | `E0155` | `duplicate delivery key across inject sources` | Duplicate delivery key across inject sources |
 | `E0156` | `invalid inject key: the from-key must name a provides key its source publishes` | Inject `from` key is not in the target's `provides` |
-| `E0158` | `invalid parameter reference: check the {{ .parameters.* }} expression names a declared parameter and parses as a Go template` | A `{{ .parameters.* }}` reference cannot be interpolated |
+| `E0158` | `invalid parameter reference: a {{ .parameters.* }} expression does not parse as a Go template or reads a parameter nothing declares` | A `{{ .parameters.* }}` reference cannot be interpolated |
 | `E0160` | `Manifest annotation bindings collide on same Feature path+pillar` | Two Manifest annotation bindings compete for one routing slot |
 | `E0161` | `Manifest annotation binding uses reserved prefix` | A Manifest annotation binding claims the reserved `aggrega.ai/` prefix |
-| `E0162` | `missing required feature: attach a Feature of the required type to the component` | Required feature not attached |
+| `E0162` | `missing required feature: no attachment on the component supplies the type its component type requires` | Required feature not attached |
 | `E0163` | `required uses socket not populated` | Required `uses:` socket not populated |
 | `E0164` | `parameter contract violated` | Parameter type mismatch / contract violation |
 | `E0165` | `required parameter not supplied` | Parameter type mismatch / contract violation |
@@ -6925,7 +6925,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0168` | `authored pillar does not conform to its declared schema` | Authored values or infra do not conform to the declared schema |
 | `E0169` | `self-inject on component without spec.inject allowlist` | Self-inject on a component without an allowlist; Self-inject mechanism not in the component's allowlist |
 | `E0170` | `Aggregate/Manifest reference unresolvable` | A Release's `aggregate:` or `manifest:` reference resolves to nothing |
-| `E0171` | `unknown uses socket: name a socket the entity declares in its usesSchema — only a component's own uses block may name one the catalog did not declare` | `uses:` socket not declared in the owning entity's `usesSchema` |
+| `E0171` | `unknown uses socket: the entity's usesSchema does not declare it; only a component's own uses block may name one the catalog did not declare` | `uses:` socket not declared in the owning entity's `usesSchema` |
 | `E0172` | `release reached resolve un-normalized (non-empty root components alongside a synthesized default boundary)` | A Release reached resolution without passing through the load path |
 | `E0173` | `declared parameter is read by no reference in the Aggregate` | A declared parameter is read by nothing |
 | `E0174` | `uses socket name is a near miss for a declared socket` | A `uses:` socket name is one edit from a declared socket |
@@ -6990,7 +6990,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0254` | `annotation subkey does not conform to the target Feature's schema at the routed pillar` | A bound annotation value does not conform to the target Feature's schema |
 | `E0255` | `annotation routes through a pillar its authoring side may not use` | An annotation routes through a pillar its authoring side may not use |
 | `E0256` | `annotation binding declares one path in both pillar lists` | An annotation binding declares one path in both pillar lists |
-| `E0257` | `declared schema contract could not be compiled into a usable schema, so nothing was validated against it: correct the contract where it is declared, or remove it if the configuration it covers needs no validation` | A declared schema contract cannot be read as a schema |
+| `E0257` | `declared schema contract could not be compiled into a usable schema, so nothing was validated against it` | A declared schema contract cannot be read as a schema |
 | `E0259` | `attachment binds a FeatureRecipe with executionScope: boundary and no boundary holding the component declares it` | A boundary-scope Feature is attached only to a component |
 | `E0260` | `component placed in no boundary` | A component the composition holds is placed in no boundary |
 | `E0261` | `boundary names a component the composition does not hold` | A boundary names a component the composition does not hold |
@@ -7028,7 +7028,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0293` | `wasm: guest plugin named a condition the socket does not declare` | A plugin named a condition the socket does not declare |
 | `E0294` | `components in different subsystems take the same identity` | Two subsystems declare a component under one name |
 | `E0295` | `library reference: a reference to a library entry carries no whitespace or line break` | A reference to a library entry carries whitespace |
-| `E0296` | `release extends chain composes both named boundaries and top-level components: declare one routing shape across the chain, never both` | A Release chain's links disagree about the routing shape |
+| `E0296` | `release extends chain composes both named boundaries and top-level components` | A Release chain's links disagree about the routing shape |
 | `E0297` | `inherited boundary directory carries no template variable, so it resolves to the path the extended Release writes to` | A child Release inherits a boundary directory that resolves where its parent writes |
 | `E0298` | `oci: published bundle carries no entity document` | A published bundle holds no entity, or holds two |
 | `E0299` | `oci: published bundle carries more than one entity document` | A published bundle holds no entity, or holds two |
@@ -7114,7 +7114,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0380` | `oci: the registry answered with a server error` | A registry answered with a server error |
 | `E0381` | `oci: the transfer from the registry broke off` | A transfer from a registry broke off |
 | `E0382` | `no version of a component or feature type satisfies every constraint declared on the instance` | No version of a component or feature type satisfies every constraint on an instance |
-| `E0383` | ``a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place`` | A field that does not accept `$import:` is written as one |
+| `E0383` | `` a `$import` key is written in a field that does not accept `$import:` `` | A field that does not accept `$import:` is written as one |
 | `E0384` | `the entity's name or version does not match the name or version directory the entity is filed under` | A Recipe, FeatureRecipe or Plugin's name or version and its directories differ |
 | `E0385` | `annotation-transform plugin output was rejected: two injections set one annotation on one component` | An annotation-transform plugin sets one annotation twice on one component |
 | `E0386` | `signing: keyless signing needs an identity token` | Keyless signing found no identity token |

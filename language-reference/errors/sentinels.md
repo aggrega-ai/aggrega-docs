@@ -88,7 +88,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrAllVersionsRetracted()` | `all-versions-retracted` | `every published version this reference could select has been withdrawn` |
 | `ErrAmbiguousImporterPlugin()` | `ambiguous-importer-plugin` | `format is advertised by more than one importer plugin` |
 | `ErrAmbiguousParserPlugin()` | `ambiguous-parser-plugin` | `format is advertised by more than one parser plugin` |
-| `ErrAmbiguousProviderPlugin()` | `ambiguous-provider-plugin` | `capability is served by more than one provider plugin; add a plugins.providers entry to select one` |
+| `ErrAmbiguousProviderPlugin()` | `ambiguous-provider-plugin` | `capability is served by more than one provider plugin` |
 | `ErrAmbiguousTypeMapping()` | `ambiguous-type-mapping` | `Manifest maps multiple version-distinct keys to the same base type; the type-to-recipe lookup is ambiguous` |
 | `ErrConflictingVersionConstraints()` | `conflicting-version-constraints` | `no version of a component or feature type satisfies every constraint declared on the instance` |
 | `ErrDuplicateEntityIdentity()` | `duplicate-entity-identity` | `duplicate entity identity within a single catalog directory` |
@@ -97,7 +97,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrNameMappingMatchedNothing()` | `name-mapping-matched-nothing` | `a Manifest name mapping's key names no component instance or attachment in this build, so the entry binds nothing` |
 | `ErrNoImporterForFormat()` | `no-importer-for-format` | `no importer plugin advertises the requested format` |
 | `ErrNoParserForFormat()` | `no-parser-for-format` | `no parser plugin advertises the requested format` |
-| `ErrNoRecipeResolved()` | `no-recipe-resolved` | `no recipe resolved for component/feature instance: add an explicit Manifest mapping for its type` |
+| `ErrNoRecipeResolved()` | `no-recipe-resolved` | `no recipe resolved for component/feature instance` |
 | `ErrProviderBindingCapabilityUnserved()` | `provider-binding-capability-unserved` | `plugins.providers entry names a capability no provider-rendering plugin the build reads serves` |
 | `ErrProviderBindingUnsatisfied()` | `provider-binding-unsatisfied` | `plugins.providers entry names a plugin no provider-rendering plugin serving the capability matches` |
 | `ErrProviderVersionUnsatisfiable()` | `provider-version-unsatisfiable` | `no provider-rendering plugin version satisfies the recipe's provider version pin` |
@@ -109,6 +109,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrUnusableSchemaImport()` | `unusable-schema-import` | ``a schema `$import:` could not be applied`` |
 
 - `ErrManifestImplementsMismatch()` is the same value as `pkg/resolver.ErrManifestImplementsMismatch()`, so a match against either name succeeds.
+- `ErrNoRecipeResolved()` is the same value as `pkg/resolver.ErrNoRecipeResolved()`, so a match against either name succeeds.
 
 ### pkg/closure
 
@@ -160,7 +161,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | Sentinel | Code | Message |
 | --- | --- | --- |
 | `ErrNoAnswerInTime()` | `no-answer-in-time` | `egress: the server did not answer in time` |
-| `ErrOfflineEgress()` | `offline-egress` | ``egress: network access refused because the workspace is offline; remediation: pass `--offline=false` to allow the network for this one run, or clear the top-level `offline` key in the configuration file (or AGGREGA_OFFLINE) to allow it from now on; where the work is a build that needs content the machine does not have, run `aggrega pull --release <release>` from a connected environment first to populate the cache`` |
+| `ErrOfflineEgress()` | `offline-egress` | `egress: network access refused because the workspace is offline` |
 
 ### pkg/externalinputs
 
@@ -277,32 +278,33 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrAttachmentSlotNearMiss()` | `attachment-slot-near-miss` | `attachment name is a near miss for a declared slot` |
 | `ErrAttachmentSlotShape()` | `attachment-slot-shape` | `attachment does not conform to its declared slot shape` |
 | `ErrConnectionAttachmentSlotUndeclared()` | `connection-attachment-slot-undeclared` | `a connection carries an attachment under a name its socket declares no slot for` |
-| `ErrDuplicateBoundaryComponent()` | `duplicate-boundary-component` | `component declared in more than one boundary: declare each component in exactly one boundary` |
+| `ErrDuplicateBoundaryComponent()` | `duplicate-boundary-component` | `component declared in more than one boundary` |
 | `ErrDuplicateTriadIdentity()` | `duplicate-triad-identity` | `duplicate Aggregate/Manifest identity (metadata.name) in the Release directory` |
-| `ErrFeatureMergeConflict()` | `feature-merge-conflict` | `feature merge conflict: reconcile the Aggregate and Release declarations for the feature` |
+| `ErrFeatureMergeConflict()` | `feature-merge-conflict` | `feature merge conflict: the Aggregate and the Release name different Features under one attachment` |
 | `ErrGuardEntityViewInconsistency()` | `internal-catalog-view-disagreement` | `the compiler's own views of the catalog disagree` |
 | `ErrInheritedBoundaryDirectoryIsLiteral()` | `inherited-boundary-directory-is-literal` | `inherited boundary directory carries no template variable, so it resolves to the path the extended Release writes to` |
 | `ErrInjectDeliveryShape()` | `inject-delivery-shape` | `` inject delivery: shape must be a list of entries, each `in:` with exactly one of `from:` or `value:` `` |
 | `ErrInjectEntryAmbiguous()` | `inject-entry-ambiguous` | ``inject entry carries both `value:` and `from:`; schema requires exactly one`` |
 | `ErrInjectKeyCollision()` | `inject-key-collision` | `duplicate delivery key across inject sources` |
 | `ErrInvalidInjectKey()` | `invalid-inject-key` | `invalid inject key: the from-key must name a provides key its source publishes` |
-| `ErrInvalidParameterRef()` | `invalid-parameter-ref` | `invalid parameter reference: check the {{ .parameters.* }} expression names a declared parameter and parses as a Go template` |
+| `ErrInvalidParameterRef()` | `invalid-parameter-ref` | `invalid parameter reference: a {{ .parameters.* }} expression does not parse as a Go template or reads a parameter nothing declares` |
 | `ErrMalformedRecipeReference()` | `malformed-recipe-reference` | `malformed recipe reference in a Manifest mapping value` |
 | `ErrManifestCrossBindingPillarCollision()` | `manifest-cross-binding-pillar-collision` | `Manifest annotation bindings collide on same Feature path+pillar` |
 | `ErrManifestImplementsMismatch()` | `manifest-implements-mismatch` | `Manifest mapping entry's recipe spec.implements does not match the mapped component-type / feature-type key` |
 | `ErrManifestReservedPrefix()` | `manifest-reserved-prefix` | `Manifest annotation binding uses reserved prefix` |
 | `ErrMisnamedSlotFill()` | `misnamed-slot-fill` | `attachment written under a name no slot declares fits a slot its component leaves empty` |
-| `ErrMissingRequiredFeature()` | `missing-required-feature` | `missing required feature: attach a Feature of the required type to the component` |
+| `ErrMissingRequiredFeature()` | `missing-required-feature` | `missing required feature: no attachment on the component supplies the type its component type requires` |
 | `ErrMissingRequiredSocket()` | `missing-required-socket` | `required uses socket not populated` |
 | `ErrParameterContractViolation()` | `parameter-contract-violation` | `parameter contract violated` |
 | `ErrParameterMissing()` | `parameter-missing` | `required parameter not supplied` |
 | `ErrProvidesKeyNotDeclared()` | `provides-key-not-declared` | `Recipe publishes a provides key its Component does not declare` |
-| `ErrReleaseChainComposesBothRoutingKeys()` | `release-chain-composes-both-routing-keys` | `release extends chain composes both named boundaries and top-level components: declare one routing shape across the chain, never both` |
+| `ErrNoRecipeResolved()` | `no-recipe-resolved` | `no recipe resolved for component/feature instance` |
+| `ErrReleaseChainComposesBothRoutingKeys()` | `release-chain-composes-both-routing-keys` | `release extends chain composes both named boundaries and top-level components` |
 | `ErrSchemaConformance()` | `schema-conformance` | `authored pillar does not conform to its declared schema` |
-| `ErrSchemaContractCompileFailure()` | `schema-contract-compile-failure` | `declared schema contract could not be compiled into a usable schema, so nothing was validated against it: correct the contract where it is declared, or remove it if the configuration it covers needs no validation` |
+| `ErrSchemaContractCompileFailure()` | `schema-contract-compile-failure` | `declared schema contract could not be compiled into a usable schema, so nothing was validated against it` |
 | `ErrSelfInjectForbidden()` | `self-inject-forbidden` | `self-inject on component without spec.inject allowlist` |
 | `ErrTriadRefUnresolvable()` | `triad-ref-unresolvable` | `Aggregate/Manifest reference unresolvable` |
-| `ErrUnknownUsesSocket()` | `unknown-uses-socket` | `unknown uses socket: name a socket the entity declares in its usesSchema — only a component's own uses block may name one the catalog did not declare` |
+| `ErrUnknownUsesSocket()` | `unknown-uses-socket` | `unknown uses socket: the entity's usesSchema does not declare it; only a component's own uses block may name one the catalog did not declare` |
 | `ErrUnnormalizedRelease()` | `release-not-in-canonical-form` | `release reached resolve un-normalized (non-empty root components alongside a synthesized default boundary)` |
 | `ErrUnreadParameter()` | `unread-parameter` | `declared parameter is read by no reference in the Aggregate` |
 | `ErrUsesInjectValue()` | `uses-inject-value` | `` inject entry on a connection carries `value:`; a connection delivers the target's published keys, each named with `from:` `` |
@@ -427,7 +429,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | --- | --- | --- |
 | `ErrDuplicatePipelineStepID()` | `duplicate-pipeline-step-id` | `a pipeline declares one step id twice` |
 | `ErrEntityEnvelope()` | `entity-envelope-invalid` | `document envelope validation failed` |
-| `ErrImportKeyWhereNothingImports()` | `import-key-where-nothing-imports` | ``a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place`` |
+| `ErrImportKeyWhereNothingImports()` | `import-key-where-nothing-imports` | `` a `$import` key is written in a field that does not accept `$import:` `` |
 | `ErrRetiredABIVersion()` | `retired-abi-version` | `a plugin declares a plugin ABI version this compiler no longer speaks` |
 | `ErrRetiredAPIVersion()` | `retired-api-version` | `a document declares an API version this compiler no longer reads` |
 
@@ -610,14 +612,14 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0089` | `all-versions-retracted` | `every published version this reference could select has been withdrawn` |
 | `E0090` | `ambiguous-importer-plugin` | `format is advertised by more than one importer plugin` |
 | `E0091` | `ambiguous-parser-plugin` | `format is advertised by more than one parser plugin` |
-| `E0092` | `ambiguous-provider-plugin` | `capability is served by more than one provider plugin; add a plugins.providers entry to select one` |
+| `E0092` | `ambiguous-provider-plugin` | `capability is served by more than one provider plugin` |
 | `E0093` | `ambiguous-type-mapping` | `Manifest maps multiple version-distinct keys to the same base type; the type-to-recipe lookup is ambiguous` |
 | `E0094` | `duplicate-entity-identity` | `duplicate entity identity within a single catalog directory` |
 | `E0095` | `malformed-recipe-reference` | `malformed recipe reference in a Manifest mapping value` |
 | `E0096` | `manifest-implements-mismatch` | `Manifest mapping entry's recipe spec.implements does not match the mapped component-type / feature-type key` |
 | `E0097` | `no-importer-for-format` | `no importer plugin advertises the requested format` |
 | `E0098` | `no-parser-for-format` | `no parser plugin advertises the requested format` |
-| `E0099` | `no-recipe-resolved` | `no recipe resolved for component/feature instance: add an explicit Manifest mapping for its type` |
+| `E0099` | `no-recipe-resolved` | `no recipe resolved for component/feature instance` |
 | `E0100` | `provider-binding-unsatisfied` | `plugins.providers entry names a plugin no provider-rendering plugin serving the capability matches` |
 | `E0101` | `provider-version-unsatisfiable` | `no provider-rendering plugin version satisfies the recipe's provider version pin` |
 | `E0102` | `plugin-reference-must-not-be-registry-qualified` | `wasm plugin reference must be the plugin coordinate identity (<pluginType>/<name>:<version>), not a registry-qualified or artifact path` |
@@ -643,7 +645,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0122` | `deprecated-entity` | `deprecation: build consumes a deprecated entity` |
 | `E0123` | `not-docs-bundle` | `docscache: artifact is not a documentation bundle` |
 | `E0124` | `page-not-found` | `docscache: page not found in documentation bundle` |
-| `E0125` | `offline-egress` | ``egress: network access refused because the workspace is offline; remediation: pass `--offline=false` to allow the network for this one run, or clear the top-level `offline` key in the configuration file (or AGGREGA_OFFLINE) to allow it from now on; where the work is a build that needs content the machine does not have, run `aggrega pull --release <release>` from a connected environment first to populate the cache`` |
+| `E0125` | `offline-egress` | `egress: network access refused because the workspace is offline` |
 | `E0126` | `acquisition-disabled` | `externalinputs: acquisition is disabled for unpinned inputs` |
 | `E0127` | `digest-mismatch` | `externalinputs: fetched bytes mismatch the pinned digest` |
 | `E0128` | `scheme-not-allowed` | `externalinputs: URL scheme is not allowed` |
@@ -668,16 +670,16 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0148` | `no-trust-advertised` | `registrytrust: registry advertises no trust config` |
 | `E0149` | `attachment-slot-near-miss` | `attachment name is a near miss for a declared slot` |
 | `E0150` | `attachment-slot-shape` | `attachment does not conform to its declared slot shape` |
-| `E0151` | `duplicate-boundary-component` | `component declared in more than one boundary: declare each component in exactly one boundary` |
+| `E0151` | `duplicate-boundary-component` | `component declared in more than one boundary` |
 | `E0152` | `duplicate-triad-identity` | `duplicate Aggregate/Manifest identity (metadata.name) in the Release directory` |
-| `E0153` | `feature-merge-conflict` | `feature merge conflict: reconcile the Aggregate and Release declarations for the feature` |
+| `E0153` | `feature-merge-conflict` | `feature merge conflict: the Aggregate and the Release name different Features under one attachment` |
 | `E0154` | `internal-catalog-view-disagreement` | `the compiler's own views of the catalog disagree` |
 | `E0155` | `inject-key-collision` | `duplicate delivery key across inject sources` |
 | `E0156` | `invalid-inject-key` | `invalid inject key: the from-key must name a provides key its source publishes` |
-| `E0158` | `invalid-parameter-ref` | `invalid parameter reference: check the {{ .parameters.* }} expression names a declared parameter and parses as a Go template` |
+| `E0158` | `invalid-parameter-ref` | `invalid parameter reference: a {{ .parameters.* }} expression does not parse as a Go template or reads a parameter nothing declares` |
 | `E0160` | `manifest-cross-binding-pillar-collision` | `Manifest annotation bindings collide on same Feature path+pillar` |
 | `E0161` | `manifest-reserved-prefix` | `Manifest annotation binding uses reserved prefix` |
-| `E0162` | `missing-required-feature` | `missing required feature: attach a Feature of the required type to the component` |
+| `E0162` | `missing-required-feature` | `missing required feature: no attachment on the component supplies the type its component type requires` |
 | `E0163` | `missing-required-socket` | `required uses socket not populated` |
 | `E0164` | `parameter-contract-violation` | `parameter contract violated` |
 | `E0165` | `parameter-missing` | `required parameter not supplied` |
@@ -685,7 +687,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0168` | `schema-conformance` | `authored pillar does not conform to its declared schema` |
 | `E0169` | `self-inject-forbidden` | `self-inject on component without spec.inject allowlist` |
 | `E0170` | `triad-ref-unresolvable` | `Aggregate/Manifest reference unresolvable` |
-| `E0171` | `unknown-uses-socket` | `unknown uses socket: name a socket the entity declares in its usesSchema — only a component's own uses block may name one the catalog did not declare` |
+| `E0171` | `unknown-uses-socket` | `unknown uses socket: the entity's usesSchema does not declare it; only a component's own uses block may name one the catalog did not declare` |
 | `E0172` | `release-not-in-canonical-form` | `release reached resolve un-normalized (non-empty root components alongside a synthesized default boundary)` |
 | `E0173` | `unread-parameter` | `declared parameter is read by no reference in the Aggregate` |
 | `E0174` | `uses-socket-near-miss` | `uses socket name is a near miss for a declared socket` |
@@ -750,7 +752,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0254` | `annotation-subkey-not-conforming` | `annotation subkey does not conform to the target Feature's schema at the routed pillar` |
 | `E0255` | `annotation-side-pillar-mismatch` | `annotation routes through a pillar its authoring side may not use` |
 | `E0256` | `annotation-binding-pillar-overlap` | `annotation binding declares one path in both pillar lists` |
-| `E0257` | `schema-contract-compile-failure` | `declared schema contract could not be compiled into a usable schema, so nothing was validated against it: correct the contract where it is declared, or remove it if the configuration it covers needs no validation` |
+| `E0257` | `schema-contract-compile-failure` | `declared schema contract could not be compiled into a usable schema, so nothing was validated against it` |
 | `E0259` | `boundary-scope-attachment-not-declared-at-a-boundary` | `attachment binds a FeatureRecipe with executionScope: boundary and no boundary holding the component declares it` |
 | `E0260` | `unplaced-component` | `component placed in no boundary` |
 | `E0261` | `unresolved-boundary-component` | `boundary names a component the composition does not hold` |
@@ -788,7 +790,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0293` | `wasm-guest-condition-undeclared` | `wasm: guest plugin named a condition the socket does not declare` |
 | `E0294` | `subsystem-component-identity-collision` | `components in different subsystems take the same identity` |
 | `E0295` | `library-reference-whitespace` | `library reference: a reference to a library entry carries no whitespace or line break` |
-| `E0296` | `release-chain-composes-both-routing-keys` | `release extends chain composes both named boundaries and top-level components: declare one routing shape across the chain, never both` |
+| `E0296` | `release-chain-composes-both-routing-keys` | `release extends chain composes both named boundaries and top-level components` |
 | `E0297` | `inherited-boundary-directory-is-literal` | `inherited boundary directory carries no template variable, so it resolves to the path the extended Release writes to` |
 | `E0298` | `bundle-no-entity-document` | `oci: published bundle carries no entity document` |
 | `E0299` | `bundle-ambiguous-entity-document` | `oci: published bundle carries more than one entity document` |
@@ -874,7 +876,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0380` | `fetch-server-error` | `oci: the registry answered with a server error` |
 | `E0381` | `fetch-interrupted` | `oci: the transfer from the registry broke off` |
 | `E0382` | `conflicting-version-constraints` | `no version of a component or feature type satisfies every constraint declared on the instance` |
-| `E0383` | `import-key-where-nothing-imports` | ``a `$import` key is written in a field that does not accept `$import:`; write the field's entries in place`` |
+| `E0383` | `import-key-where-nothing-imports` | `` a `$import` key is written in a field that does not accept `$import:` `` |
 | `E0384` | `name-matches-directory` | `the entity's name or version does not match the name or version directory the entity is filed under` |
 | `E0385` | `annotation-injection-duplicate-target` | `annotation-transform plugin output was rejected: two injections set one annotation on one component` |
 | `E0386` | `no-identity-token` | `signing: keyless signing needs an identity token` |

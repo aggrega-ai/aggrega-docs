@@ -72,7 +72,7 @@ expectation() {
 refusal() {
   case "$1" in
     compose)
-      printf '%s\n' 'no recipe resolved for component/feature instance: add an explicit Manifest mapping for its type: feature "backup" (type "core/backup"); no feature recipe '
+      printf '%s\n' 'no recipe resolved for component/feature instance: feature "backup" (type "core/backup"); no feature recipe '
       printf '%s\n' ' implements core/backup:1.0.0 for capability "compose", the capability its component'"'"'s Recipe binds to; ' ;;
   esac
 }

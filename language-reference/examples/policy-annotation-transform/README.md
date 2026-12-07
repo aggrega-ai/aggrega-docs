@@ -308,10 +308,10 @@ nothing gives one to `api` or `worker`:
 
 ```text
 [DEVELOPER_ERROR E0162] aggregate.yaml at .spec.components.api
-  missing required feature: attach a Feature of the required type to the component ("core/prometheus-exporter", required by component type "example/compute/service", under the requirement label "monitoring")
+  missing required feature: no attachment on the component supplies the type its component type requires ("core/prometheus-exporter", required by component type "example/compute/service", under the requirement label "monitoring"). Attach a Feature of the required type to the component.
 ---
 [DEVELOPER_ERROR E0162] aggregate.yaml at .spec.components.worker
-  missing required feature: attach a Feature of the required type to the component ("core/prometheus-exporter", required by component type "example/compute/service", under the requirement label "monitoring")
+  missing required feature: no attachment on the component supplies the type its component type requires ("core/prometheus-exporter", required by component type "example/compute/service", under the requirement label "monitoring"). Attach a Feature of the required type to the component.
 ```
 
 `gateway` is not named, because its Release entry writes its own monitoring.

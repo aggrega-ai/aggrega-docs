@@ -89,10 +89,10 @@ A rule evaluated over the finished graph reports in that third shape, and the ke
 
 ```text
 [DEVELOPER_ERROR E0162] aggregate.yaml at .spec.components.checkout
-  missing required feature: attach a Feature of the required type to the component ("core/observability/monitoring", required by component type "core/compute/api-server", under the requirement label "monitoring")
+  missing required feature: no attachment on the component supplies the type its component type requires ("core/observability/monitoring", required by component type "core/compute/api-server", under the requirement label "monitoring"). Attach a Feature of the required type to the component.
 ---
 [DEVELOPER_ERROR E0162] aggregate.yaml at .spec.components.inventory
-  missing required feature: attach a Feature of the required type to the component ("core/observability/monitoring", required by component type "core/compute/api-server", under the requirement label "monitoring")
+  missing required feature: no attachment on the component supplies the type its component type requires ("core/observability/monitoring", required by component type "core/compute/api-server", under the requirement label "monitoring"). Attach a Feature of the required type to the component.
 ```
 
 The key is the only part that differs, and it is what names which of the two components to edit. Both findings carry the same short code because both are the same condition, met twice — the short code names the rule, and the key names the occurrence.
@@ -146,10 +146,10 @@ When the failure forks beneath a frame — a phase that collected several indepe
   recipe resolution
   caused by (2):
     [OPS_ERROR] .spec.components.edge
-      no recipe resolved for component/feature instance: add an explicit Manifest mapping for its type (Manifest, at .spec.components.edge, "edge", of type "example/gateway/nginx-reviewed"). no recipe in the catalog implements this type; write one, then map the type to it
+      no recipe resolved for component/feature instance (Manifest, at .spec.components.edge, "edge", of type "example/gateway/nginx-reviewed"). no recipe in the catalog implements this type; write one, then map the type to it
   ---
     [OPS_ERROR] .spec.components.internal
-      no recipe resolved for component/feature instance: add an explicit Manifest mapping for its type (Manifest, at .spec.components.internal, "internal", of type "example/gateway/nginx-reviewed"). no recipe in the catalog implements this type; write one, then map the type to it
+      no recipe resolved for component/feature instance (Manifest, at .spec.components.internal, "internal", of type "example/gateway/nginx-reviewed"). no recipe in the catalog implements this type; write one, then map the type to it
 ```
 
 The collected failures beneath the count are continuations too, so none of them repeats the head's short code — which is what keeps a fork of a dozen violations from printing the same identifier a dozen times.
