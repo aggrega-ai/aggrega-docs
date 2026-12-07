@@ -116,6 +116,8 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | Sentinel | Code | Message |
 | --- | --- | --- |
 | `ErrInvalidLibraryRef()` | `invalid-library-ref` | `resolve: invalid library reference URI` |
+| `ErrLocalsForwardReference()` | `locals-forward-reference` | `locals entry references a sibling defined later in the same block` |
+| `ErrLocalsUnknownReference()` | `locals-unknown-reference` | `template references a key the locals block does not declare` |
 | `ErrMVSConflict()` | `version-selection-conflict` | `resolve: consumers of one library require versions in incompatible majors` |
 | `ErrNoAggregateLoader()` | `catalog-cannot-load-sub-aggregate-bodies` | `resolve: catalog lookup cannot load resolved sub-aggregate bodies` |
 | `ErrNoRecipeLoader()` | `catalog-cannot-load-recipe-bodies` | `resolve: catalog lookup cannot load resolved recipe and plugin bodies` |
@@ -295,10 +297,10 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrMisnamedSlotFill()` | `misnamed-slot-fill` | `attachment written under a name no slot declares fits a slot its component leaves empty` |
 | `ErrMissingRequiredFeature()` | `missing-required-feature` | `missing required feature: no attachment on the component supplies the type its component type requires` |
 | `ErrMissingRequiredSocket()` | `missing-required-socket` | `required uses socket not populated` |
+| `ErrNoRecipeResolved()` | `no-recipe-resolved` | `no recipe resolved for component/feature instance` |
 | `ErrParameterContractViolation()` | `parameter-contract-violation` | `parameter contract violated` |
 | `ErrParameterMissing()` | `parameter-missing` | `required parameter not supplied` |
 | `ErrProvidesKeyNotDeclared()` | `provides-key-not-declared` | `Recipe publishes a provides key its Component does not declare` |
-| `ErrNoRecipeResolved()` | `no-recipe-resolved` | `no recipe resolved for component/feature instance` |
 | `ErrReleaseChainComposesBothRoutingKeys()` | `release-chain-composes-both-routing-keys` | `release extends chain composes both named boundaries and top-level components` |
 | `ErrSchemaConformance()` | `schema-conformance` | `authored pillar does not conform to its declared schema` |
 | `ErrSchemaContractCompileFailure()` | `schema-contract-compile-failure` | `declared schema contract could not be compiled into a usable schema, so nothing was validated against it` |
