@@ -47,7 +47,7 @@ This is the conventions counterpart to [`aggrega validate --release`](./aggrega-
 
 The entity-path mode runs at one of two severities:
 
-- **Default (local).** Runs the discipline rules over the local entity content at **`warn`** severity. A document that fails its kind's schema is reported beside them at `warn`, also under `--pre-publish`. No registry access; the version-bump check is skipped. Use it while authoring.
+- **Default (local).** Runs the discipline rules over the local entity content at **`warn`** severity. When it reports no finding it prints `lint passed: <name>`; beside any finding it prints no such line, and advisory findings leave the exit status unchanged. A document that fails its kind's schema is reported beside them at `warn`, also under `--pre-publish`. No registry access; the version-bump check is skipped. Use it while authoring.
 - **`--pre-publish` (publish gate).** Fetches the entity's latest published non-pre-release version from the registry, runs the same rules at **`halt`** severity, and additionally classifies the change as `PATCH` / `MINOR` / `MAJOR` and halts if the proposed `metadata.version` bump is smaller than the change requires. Use it in the publish flow, before `aggrega push`. `--pre-publish` applies to the single-entity shape only.
 
 Over-bumping is always allowed; under-bumping halts. The first publication of an entity (no prior version in the registry) skips the bump check and surfaces a warning noting that no verification was performed.
@@ -139,7 +139,7 @@ The protocol details sit across two pages: what the request means and when to se
 
 The rules ship as a standard publishing-linter Wasm plugin. Because the rules live in a plugin rather than in the compiler, an enterprise can point `aggrega lint` at a different plugin to enforce its own catalog discipline without changing the compiler.
 
-A workspace may attach more than one linter under `plugins.linter`, and every attachment runs: in the order the attachments are written, each at its own entry function, with all of their findings reported together. That is what lets a catalog keep the standard rules and add its own alongside them instead of choosing between the two. `--plugin` is the exception — it runs exactly one artifact from a filesystem path in place of the configured attachments, which is what makes it useful while developing a rule. The export it runs is the first configured attachment's function, so the override keeps that one entry name and replaces only the artifact.
+A workspace may attach more than one linter under `plugins.linter`, and every attachment runs: in the order the attachments are written, each at its own entry function, with all of their findings reported together. Where more than one linter is attached, each finding names the attachment that produced it: its row ends with `(origin: <plugin URI>)` and the structured report carries the same value under `origin`, so a finding two attachments both raise reads as two findings from two sources. That is what lets a catalog keep the standard rules and add its own alongside them instead of choosing between the two. `--plugin` is the exception — it runs exactly one artifact from a filesystem path in place of the configured attachments, which is what makes it useful while developing a rule. The export it runs is the first configured attachment's function, so the override keeps that one entry name and replaces only the artifact.
 
 An attachment names its plugin with `uri:`, and `function:` names an entry function on that plugin. An entry that names a `function:` and no `uri:` names a function on no plugin, so the configuration is refused as it is read, under [`E0224`](../errors/fatal-halts.md#the-workspace-configuration-is-invalid), naming the file and the entry's place in its list — add the `uri` of the plugin that exports the function. An entry naming neither attaches nothing and is passed over; where it is the only entry, the standard linter runs at its own default entry function, as it does with no `plugins.linter` at all.
 
@@ -240,6 +240,10 @@ policy flags from .aggrega-config.yaml's lint.publishing_discipline block
 can be overridden per invocation via the --allow-*/--no-allow-* flag pairs,
 in all three shapes.
 
+For one entity, lint prints "lint passed: <name>" on standard output only
+when it reported no finding; beside any finding it prints no such line.
+Findings never change the exit status unless --pre-publish makes them halt.
+
 All three shapes accept -o json, which replaces the human report on standard
 output with one structured document: every finding with its severity, the rule
 that produced it, its short code (the code printed at the head of its row in
@@ -248,8 +252,11 @@ file it concerns, plus counts by severity. A finding from a rule Aggrega does
 not declare, one a linter of your own adds, carries no short code, as its row
 prints none. A finding carries a line and column only when the rule that
 produced it located the issue that precisely; otherwise the file alone locates
-it. The message is the rule's own text, carried through unchanged, so the
-structured and human renderings never word a finding differently. The exit
+it. When the workspace attaches more than one linter, a finding also carries
+the plugin URI of the attachment that produced it, in the human row and under
+origin in the structured report. The message is the rule's own text, carried
+through unchanged, so the structured and human renderings never word a finding
+differently. The exit
 status is the same under either format.
 ```
 
