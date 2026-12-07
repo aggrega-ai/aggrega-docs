@@ -181,11 +181,12 @@ The finding belongs to the instance that carries it, so ten instances of one Com
 - `artifacts:`, each entry's content.
 - `pipeline:`, each step's `with:` input and its `when:` gate.
 
-Three bounds follow, and all three are limits on what can honestly be claimed rather than choices. Each of them silences the reading rather than widening it, which is the direction that costs least: an unreported key costs a reader one advisory they can still find by reading the Recipe, where a wrongly reported one tells them a working setting was ignored.
+A block the Recipe imports from a file or from a library reference is read as the text the build evaluates, resolved against the same libraries the build resolves it against. That holds for an imported `valuesMapping:`, an imported `workload:` and an imported `artifacts:` entry alike. An `artifacts:` entry is read with the delimiter pair the node's provider declares for that field, the pair the build evaluates it with, so the target's own template syntax inside the file is not taken for a reference.
 
-- A Recipe with no inline `valuesMapping:` is not read at all. Its keys are skipped rather than reported, whatever its other templates do.
-- A block the Recipe imports from a file or from a library reference is not in hand at this point, so its references cannot be collected. The node's keys are skipped entirely rather than reported — that holds for an imported `valuesMapping:`, an imported `workload:` and an imported `artifacts:` entry alike.
-- A template that fails to parse yields no reference set at all. Reporting every key as unread would bury the parse diagnostic the evaluation raises over the same template, so nothing is reported instead. An `artifacts:` entry is read with the standard `{{ }}` delimiters, which is not the pair every provider declares for that field; read with the wrong pair such a body yields references its author never wrote, or does not parse, and both outcomes only ever silence a warning.
+The bounds below each silence the reading rather than widening it, which is the direction that costs least: an unreported key costs a reader one advisory they can still find by reading the Recipe, where a wrongly reported one tells them a working setting was ignored.
+
+- A Recipe that declares no `valuesMapping:` is not read at all. Its keys are skipped rather than reported, whatever its other templates do.
+- A template that fails to parse, and an import that does not resolve, yield no reference set at all. Reporting every key as unread would bury the diagnostic the build raises over the same template, so nothing is reported instead.
 
 **A socket's `valueSchema` is never flagged.** `usesSchema.<socket>.valueSchema` declares the *contract* a per-connection value must satisfy. It is a schema, not an authored instance, and it is not among the inputs compared — so it can never be reported. What a socket's declared default *produces* is an instance like any other, read or unread on its own merits.
 
