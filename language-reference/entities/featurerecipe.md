@@ -50,7 +50,7 @@ source: "{{ .locals.chart_dir }}"
 
 **A boundary-scope FeatureRecipe reads the boundary instead.** A Feature whose FeatureRecipe declares `executionScope: boundary` renders once for the boundary rather than once per component, so its source template has no host component to read. It reads `.boundary.*` — the same pillars its `locals:` and `provides:` read — and the per-component pillars (`.context`, `.workload`, `.attachment_name`, `.inject`) are unavailable to it.
 
-**An empty result.** A template that produces nothing leaves the attachment with no source, which is the sourceless mode — the same reading a Recipe's source takes, and distinct from writing `source: ""` yourself.
+**An empty result.** A template that produces nothing leaves the attachment with no source, which is the sourceless mode — the same reading a Recipe's source takes, and distinct from writing `source: ""` yourself, which a FeatureRecipe is refused for exactly as a Recipe is (see [Recipe `source:` is an empty string](../errors/fatal-halts.md#recipe-source-is-an-empty-string)).
 
 **What `.source` reads afterwards.** The source is evaluated before the `valuesMapping:`, as a Recipe's is before its own, and what it produced is `.source` on every template that runs after it: the `valuesMapping:`, the `omits:`, the `workload:` and `artifacts:` bodies, and the `pipeline:` steps. So a `valuesMapping:` reading `.source` reads this FeatureRecipe's own source, never the source of the component it is attached to, and reads nothing where this FeatureRecipe declares no source or its template produces nothing. A boundary-scope FeatureRecipe reads its own source the same way. The `injectMapping:` runs before the attachment's source is evaluated, so `.source` there is the host component's.
 

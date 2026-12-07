@@ -1606,6 +1606,8 @@ Emitted message, positioned at the Recipe file the empty `source:` was written i
 
 The build prints the line under a `CATALOG_ERROR` tag with this condition's short code, `E0251`, and the Recipe file beside it.
 
+A FeatureRecipe that writes `source: ""` is refused the same way, under the same short code, positioned at `.spec.source` in the FeatureRecipe's file and naming the FeatureRecipe in place of the Recipe. Omit the field for an attachment built from its other input kinds, or give it a real path, URI or structured source.
+
 **How to fix:** omit the `source:` field entirely (or set it to null) if the Recipe is sourceless, or provide a non-empty path / URI / structured source object if the Recipe is sourced.
 
 ### No Recipe is mapped for a component or feature instance
