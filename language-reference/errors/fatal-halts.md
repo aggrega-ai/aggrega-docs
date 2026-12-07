@@ -1,5 +1,7 @@
 # Fatal Halts
 
+<!-- Editing an entry heading on this page is not a local change. The short-code table in the generated section at the foot of the page names each entry by its heading text, so a renamed heading leaves that table row out of date until the section is regenerated. Prose elsewhere in the error reference that points at an entry by its title is found by the same heading text, so each such reference must be changed with the heading. Run scripts/check-errordocs-drift.sh after the edit: its cross-reference check reports a title that no heading matches only once the edit is made, not while you write it. -->
+
 A fatal halt is a compile-time error that stops the build before any output is produced. Each halt names the file, the entity, and the field at fault, explains what the compiler could not resolve, and points at the concrete authoring change that fixes it. The compiler never silently repairs or rewrites your input — if something is wrong, the build stops and tells you where.
 
 This catalog is organized by the stage of compilation at which each halt fires.
