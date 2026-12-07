@@ -453,8 +453,7 @@ naming the attachment rather than deploying a database with no backup:
 [… omitted: what resolving the lockfile prints, the same halt among it]
 [OPS_ERROR E0099]
   recipe resolution
-  caused by (1):
-    no recipe resolved for component/feature instance: feature "backup" (type "core/backup"); no feature recipe the lockfile pins implements core/backup:1.1.0 for capability "compose", the capability its component's Recipe binds to; with no catalog directory, the feature recipes searched are only those the lockfile pins, not a registry's; pin one a registry publishes in the Manifest, where one for another capability renders as its own output beside the component's, or write one for "compose", then map the type to it
+  caused by: no recipe resolved for component/feature instance: feature "backup" (type "core/backup"); no feature recipe the lockfile pins implements core/backup:1.1.0 for capability "compose", the capability its component's Recipe binds to; with no catalog directory, the feature recipes searched are only those the lockfile pins, not a registry's; pin one a registry publishes in the Manifest, where one for another capability renders as its own output beside the component's, or write one for "compose", then map the type to it
 ```
 
 The workspace names no catalog directory, so the build has only the
