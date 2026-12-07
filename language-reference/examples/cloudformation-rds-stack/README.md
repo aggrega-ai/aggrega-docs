@@ -352,7 +352,9 @@ and the consumer stack reads it back by that same name:
         "Name": "/reporting/db-host",
         "Tier": "Standard",
         "Type": "String",
-        "Value": {"Fn::ImportValue":"aggrega--cloudformation-two-stacks--two-stacks-data-zscloudformation--payments-db--host"}
+        "Value": {
+          "Fn::ImportValue": "aggrega--cloudformation-two-stacks--two-stacks-data-zscloudformation--payments-db--host"
+        }
       },
 ```
 

@@ -372,19 +372,27 @@ reads each of the four back by the same name:
             "Environment": [
               {
                 "Name": "DB_HOST",
-                "Value": {"Fn::ImportValue":"aggrega--orders-two-stacks--two-stacks-data-zscloudformation--db--host"}
+                "Value": {
+                  "Fn::ImportValue": "aggrega--orders-two-stacks--two-stacks-data-zscloudformation--db--host"
+                }
               },
               {
                 "Name": "DB_NAME",
-                "Value": {"Fn::ImportValue":"aggrega--orders-two-stacks--two-stacks-data-zscloudformation--db--database"}
+                "Value": {
+                  "Fn::ImportValue": "aggrega--orders-two-stacks--two-stacks-data-zscloudformation--db--database"
+                }
               },
               {
                 "Name": "DB_PORT",
-                "Value": {"Fn::ImportValue":"aggrega--orders-two-stacks--two-stacks-data-zscloudformation--db--port"}
+                "Value": {
+                  "Fn::ImportValue": "aggrega--orders-two-stacks--two-stacks-data-zscloudformation--db--port"
+                }
               },
               {
                 "Name": "DB_USER",
-                "Value": {"Fn::ImportValue":"aggrega--orders-two-stacks--two-stacks-data-zscloudformation--db--user"}
+                "Value": {
+                  "Fn::ImportValue": "aggrega--orders-two-stacks--two-stacks-data-zscloudformation--db--user"
+                }
               }
             ],
 ```
