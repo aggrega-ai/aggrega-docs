@@ -220,7 +220,7 @@ the name through a value the importing Recipe sets instead.
 A Recipe's `locals:` entries do not read the key at all. A local shares its context with the Recipe's
 `source:` template, and whether the node supplies source is one of the things the name depends on, so
 the name is not offered there. A reference to `{{ .context.rendered_name }}` in a local therefore halts whatever
-the provider reports, with the diagnostic for a reference the render context does not define (`E0060`),
+the provider reports, with the diagnostic for a reference its scope does not define (`E0060`),
 which lists `.context.instance_id` as the one key `.context` offers there. Read the key in the `provides:`
 entry or the inline template that needs it.
 
@@ -245,7 +245,7 @@ The value stays the host's whichever provider the attachment renders through.
 It is present wherever the host's provider reports a name — under `helm`, a host whose Recipe supplies
 a chart or declares a `workload:` — and absent where it reports none: a host placing an artifact set
 alone, and a host on any other provider. Reading it on an attachment of such a host **halts the build**
-with the diagnostic for a reference the render context does not define (`E0060`), which lists the keys
+with the diagnostic for a reference its scope does not define (`E0060`), which lists the keys
 `.context` defines there. `{{ .context.instance_id }}` is among them, and it is what the host's own
 resources are named after on such a host, so a FeatureRecipe written for hosts that may report no name
 reads the identity instead.

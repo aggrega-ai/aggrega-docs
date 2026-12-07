@@ -3919,7 +3919,7 @@ Emitted message, where it stands in a `locals:` entry itself. It carries the com
 
 The check reads the path a reference **resolves** to rather than its keystrokes, so an alias for the block is followed: a key reached through the dot a `with .locals` body rebinds, or through a variable bound to `.locals`, is checked on exactly the terms the direct spelling gets and halts the same way, and so is a key read off the block in parentheses — `{{ (.locals).nope }}` or `{{ ($.locals).nope }}` — because the parentheses yield the block itself and nothing more. One spelling escapes the check: a key reached through a call whose result the template text cannot name — `{{ index .locals "nope" }}`, or `{{ (default dict .locals).nope }}` — because what such a call yields is decided when the template runs rather than by what is written. An absent key read as a field off such a call's result — the `(default dict .locals).nope` form — does not halt, and renders the template engine's placeholder text `<no value>`. An absent key reached through `index` halts, but as "A template indexes a map with a key the map does not hold" below rather than as this check: `index` halts on any map key the map does not hold. `index` therefore remains the way to reach a key whose name is itself computed, and a computed name the block does not declare is still reported by its key.
 
-### Template references a root the render context does not define
+### Template references a root its scope does not define
 
 <!-- covers: internal/compiler/renderer.ErrTemplateUnknownRoot -->
 
@@ -3934,10 +3934,10 @@ Which pillars are declared and which are open is a property of the surface, not 
 **A surface may also narrow a key its pillar otherwise defines, and such a report is not a misspelling.** Where a key carries an answer that is meaningless — or belongs to a different node — on one particular surface, that surface refuses the reference rather than resolving it to the wrong thing, and the diagnostic lists the keys it does define. Two cases to know, both `{{ .context.rendered_name }}`. On a **Feature attachment's own** templates, the key carries the host component's name as the host's own provider reports it, so it is refused on an attachment of a host whose provider reports no name — a host placing an artifact set alone, or one rendering through a provider that derives no such name — and admitted on every other host. `{{ .context.instance_id }}` is admitted on that surface and names the host component the attachment is resolving for, which is what the host's own resources are named after on such a host. In a Recipe's **`locals:`** entries, the key is refused whatever the node's provider reports: a local shares its context with the Recipe's `source:` template, and whether the node supplies source is one of the things the name depends on, so the name is not offered there. The diagnostic lists `.context.instance_id` as the one key `.context` defines there; read the rendered name in a `provides:` entry or an inline template instead. See [`../templates/rendered-resource-names.md`](../templates/rendered-resource-names.md) for what each of the two keys names and where each is readable.
 
 Emitted message when the root itself is not defined:
-> template references a root the render context does not define (template `<template-name>` references `<dotted-path>`, the render context defines `<the roots that context defines>`)
+> template references a root its scope does not define (template `<template-name>` references `<dotted-path>`, this template's scope defines `<the roots that scope defines>`)
 
 And when the root is right but a key under a declared pillar is not:
-> template references a root the render context does not define (template `<template-name>` references `<dotted-path>`, `<pillar>` defines `<the keys that pillar defines>`)
+> template references a root its scope does not define (template `<template-name>` references `<dotted-path>`, `<pillar>` defines `<the keys that pillar defines>`)
 
 **How to fix:** correct the reference to one the diagnostic lists — most reports are a misspelling of `.values`, `.infra`, or `.context`, or of a key under `.context` or `.metadata`. Removing the fallback wrapper will not clear the halt, and adding one never suppressed it; the wrapper only ever hid which reference was wrong. If the data genuinely belongs to another node, it reaches this template through the inject pipe — wire it with a `uses[].inject` entry on the consumer and read it from `.context.inject` — rather than through a root of its own.
 
@@ -3957,7 +3957,7 @@ Emitted message, in one shape wherever the `artifacts:` entry was written. What 
 
 *Every* offending reference in the template is named, so a body reaching for two absent pillars tells you about both rather than about whichever came first. Each reference is reported at the document that declares the entry, quoted as you wrote it and captioned with the output it belongs to:
 
-> artifact template references a pillar the Recipe does not declare (`<expression>`, artifact `<output-name>`)
+> artifact template references a pillar the document carrying it does not declare (`<expression>`, artifact `<output-name>`)
 
 The expression names the pillar in its first segment, which is what tells you which declaration is missing: `.source.chart` reaches for `source:`, `.workload.containers` for `workload:`.
 
@@ -3965,9 +3965,9 @@ The expression names the pillar in its first segment, which is what tells you wh
 
 **An entry a FeatureRecipe declares** — attached to a component as a feature, or declared at a boundary — is checked against the pillars *that* FeatureRecipe declares rather than the host component's, is reported against the FeatureRecipe's `artifacts:` block, and carries one further caption naming the attachment that binds it:
 
-> artifact template references a pillar the Recipe does not declare (`<expression>`, artifact `<output-name>`, attachment `<attachment-name>`)
+> artifact template references a pillar the document carrying it does not declare (`<expression>`, artifact `<output-name>`, attachment `<attachment-name>`)
 
-The attachment caption is what the position cannot say on its own: a component may carry several attachments, and an attachment declared at a boundary reaches every component the boundary holds. The sentence itself names a Recipe on either path; the position and the attachment caption together are what say which document to open.
+The attachment caption is what the position cannot say on its own: a component may carry several attachments, and an attachment declared at a boundary reaches every component the boundary holds. The sentence itself names no one kind of document; the position and the attachment caption together are what say which document to open.
 
 Where one template names several references, each gets a report of its own beneath a line naming the entry they share, and that line names the document as well:
 
@@ -3979,7 +3979,7 @@ Every one of these reports carries the same halting condition, whichever documen
 
 **How to fix:** either declare the pillar the template reads, or stop reading it. Declaring it is the fix when the `artifacts:` body belongs with that Recipe shape — add the `workload:` the template's container, port or volume references expect, or the `source:` whose chart or module path it interpolates. Dropping the reference is the fix when the body was written against a different Recipe and reuses a fragment that does not apply here; where the value genuinely comes from elsewhere, publish it through the producing node's `provides:` and read it from the inject pipe instead of reaching for a pillar this Recipe does not fill. Guarding the reference with a fallback wrapper does not clear the halt — the pillar is missing, not the key under it — and neither does moving the reference to another entry in the same Recipe, because every entry in one `artifacts:` block is evaluated against the same pillars.
 
-This halt is distinct from "Template references a root the render context does not define" above, and the two are worth telling apart because the remedies differ. That one fires on a root the surface does not define at all, or on a mistyped key beneath a pillar whose shape is fixed — `{{ .workload.containres }}` on a Recipe that *does* declare a workload. This one fires on a correctly spelled reference to a pillar that is simply not there.
+This halt is distinct from "Template references a root its scope does not define" above, and the two are worth telling apart because the remedies differ. That one fires on a root the surface does not define at all, or on a mistyped key beneath a pillar whose shape is fixed — `{{ .workload.containres }}` on a Recipe that *does* declare a workload. This one fires on a correctly spelled reference to a pillar that is simply not there.
 
 ### A template reads a rendered name the node's provider does not report
 
@@ -4193,7 +4193,7 @@ A `directory:` or `subDirectory:` template references a variable name that the p
 
 Path templates are validated at parse time, before any rendering work begins, against the variables the path-template context defines less the ones the particular surface refuses. The compiler also evaluates path templates with `missingkey=error` semantics, so an allowlisted-but-undefined-at-eval-time reference produces an explicit error rather than silently rendering an empty string into a directory path.
 
-This halt is about the *variable*. A mistyped key **under** a variable that is allowed — `{{ .manifest.recipe_nmae }}` — reports "Template references a root the render context does not define" above instead, naming the keys `.manifest` does define, because the variable itself was admitted and only the key was wrong.
+This halt is about the *variable*. A mistyped key **under** a variable that is allowed — `{{ .manifest.recipe_nmae }}` — reports "Template references a root its scope does not define" above instead, naming the keys `.manifest` does define, because the variable itself was admitted and only the key was wrong.
 
 Emitted message:
 > path template references a field not in the documented allowlist (`"<dotted-path>"`, written in `"<directory|subDirectory>"`, the render context defines `"<the variables that field may read>"`)
@@ -4424,7 +4424,7 @@ Each finding names the value that boundary resolved to, the annotation it was re
 
 <!-- covers: internal/compiler/renderer.ErrFRTemplateInvalidField -->
 
-A FeatureRecipe with `executionScope: boundary` references a per-component-only field such as `.context.instance_id`, `.context.inject`, or `.context.uses` — fields that have no meaningful value at boundary scope — in a template that runs once for the boundary: its `locals:`, `provides:`, `valuesMapping:`, `artifacts:` or a pipeline step's `with:` or `when:`. This check judges boundary scope only; a component-scope FeatureRecipe (the default) has no `.boundary` in its context, and a template of it that reads `.boundary.*` halts under "Template references a root the render context does not define" above or, where the template runs first, under "A value template failed while it ran" below. Validation runs at parse time against the relevant scope's field allowlist before any rendering work begins. A boundary-scope FeatureRecipe's `injectMapping` is not checked here: it runs once for each component the attachment reaches, in that component's context, so it reads `.context.*`, and a reference to `.boundary` in it is reported by "Template references a root the render context does not define" above.
+A FeatureRecipe with `executionScope: boundary` references a per-component-only field such as `.context.instance_id`, `.context.inject`, or `.context.uses` — fields that have no meaningful value at boundary scope — in a template that runs once for the boundary: its `locals:`, `provides:`, `valuesMapping:`, `artifacts:` or a pipeline step's `with:` or `when:`. This check judges boundary scope only; a component-scope FeatureRecipe (the default) has no `.boundary` in its context, and a template of it that reads `.boundary.*` halts under "Template references a root its scope does not define" above or, where the template runs first, under "A value template failed while it ran" below. Validation runs at parse time against the relevant scope's field allowlist before any rendering work begins. A boundary-scope FeatureRecipe's `injectMapping` is not checked here: it runs once for each component the attachment reaches, in that component's context, so it reads `.context.*`, and a reference to `.boundary` in it is reported by "Template references a root its scope does not define" above.
 
 Emitted message:
 > FeatureRecipe template references a per-component-only field with executionScope: boundary (`"<dotted-path>"`, written in `"<field>"`, the render context defines `"<the roots the boundary-scope context defines>"`)
@@ -4444,10 +4444,10 @@ A boundary-scope FeatureRecipe whose `valuesMapping` reads `.context.instance_id
 
 A component-level `inject:` `value:` template pulls from `.context.inject` or `.context.uses`. The inject pipe is what this pass is constructing — a template inside a component's own self-inject value cannot read from it.
 
-The surface's `.context` is what makes this so: it carries `instance_id`, `labels` and `annotations`, and nothing else. `.context.inject` and `.context.uses` are therefore keys this surface's context does not define, and the reference halts as "Template references a root the render context does not define" above, at parse time, before anything renders. The diagnostic names the mechanism and delivery key the template belongs to, and lists the keys `.context` does define here — so the same report covers a genuine reach for cross-node data and a plain misspelling such as `{{ .context.nmae }}`, which is the commoner mistake and would otherwise have rendered as nothing.
+The surface's `.context` is what makes this so: it carries `instance_id`, `labels` and `annotations`, and nothing else. `.context.inject` and `.context.uses` are therefore keys this surface's context does not define, and the reference halts as "Template references a root its scope does not define" above, at parse time, before anything renders. The diagnostic names the mechanism and delivery key the template belongs to, and lists the keys `.context` does define here — so the same report covers a genuine reach for cross-node data and a plain misspelling such as `{{ .context.nmae }}`, which is the commoner mistake and would otherwise have rendered as nothing.
 
 Emitted message — the reference-level detail; the surrounding report also names the node, the mechanism and the delivery key:
-> template references a root the render context does not define (template `self-inject.<mechanism>[<key>]` references `.context.inject`, `.context` defines `.context.instance_id`, `.context.labels`, `.context.annotations`)
+> template references a root its scope does not define (template `self-inject.<mechanism>[<key>]` references `.context.inject`, `.context` defines `.context.instance_id`, `.context.labels`, `.context.annotations`)
 
 Every frame of the report is in the developer domain, because a component-level `inject:` block is authored in the Aggregate.
 
@@ -5028,7 +5028,7 @@ This condition is what reaches the build when a patch arrives at a fragment anyw
 **Emitting is never affected.** An emit adds a document rather than editing one, and runs per node for every provider, so it is outside this entirely.
 
 The condition is reported ahead of any walk, from what the plugins and providers declare, and again as a floor while a node renders. Emitted messages:
-> pipeline PATCH targets an assembler provider's pre-assembly fragments (`"<attachment>"`)
+> pipeline PATCH targets an assembler provider's pre-assembly fragments (`"<attachment>"`). put the component on a provider that does not merge its dispatch group's output, address the component's documents with a /host step, or remove the step
 > pipeline PATCH targets an assembler provider's pre-assembly fragments (node `"<instance>"`, `<scope>`-scope document `"<key>"` is rendered by an assembler provider). the post-assembly phase re-runs this PATCH once the documents are discrete
 
 **How to fix:** address the component's documents instead of the Feature's own, which is the form that is replayed after the merge; or put the component on a provider that does not fold its dispatch group; or drop the step. Which of the three is right depends on what the step was written to change, and the message names the scope it addressed so you can tell. Changing the FeatureRecipe's own `capability:` is not among them: it does not change which scope the replay after the merge is handed, and that is what this condition is about.
@@ -5046,10 +5046,10 @@ A plugin used by a pipeline step may declare the providers it has been tested ag
 It is reported once the build knows what every plugin declares about itself, ahead of the run that would invoke the step, and once per authored step rather than once per build — so an author sees every offending step of a pipeline from one build. Provider names are matched exactly.
 
 Emitted messages, the first from a component's own pipeline and the second from a Feature's, which names the attachment as well:
-> pipeline plugin is not compatible with the rendering provider (`"<provider>"`)
-> pipeline plugin is not compatible with the rendering provider (`"<attachment>"`, `"<provider>"`)
+> pipeline plugin is not compatible with the rendering provider (`"<provider>"`, plugin declares targets `"<the providers the plugin declares, comma-separated>"`)
+> pipeline plugin is not compatible with the rendering provider (`"<attachment>"`, `"<provider>"`, plugin declares targets `"<the providers the plugin declares, comma-separated>"`)
 
-**How to fix:** the finding is positioned at the authored step, and the provider it names is what the declaration has to be reconciled against. Where the plugin is yours, add the provider to the compatibility it declares once you have tested against it. Where it is not, select a plugin version that claims the provider, render that scope through a provider the plugin does claim, or drop the step.
+**How to fix:** the finding is positioned at the authored step, and the provider it names is what the declaration has to be reconciled against; the targets it lists are the declaration as the plugin makes it. Where the plugin is yours, add the provider to the compatibility it declares once you have tested against it. Where it is not, select a plugin version that claims the provider, render that scope through a provider the plugin does claim, or drop the step.
 
 ### A provider refused a node's input
 
@@ -6804,7 +6804,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0026` | `imported artifact content does not match the digest recorded for it in entity.lock` | An imported artifact no longer matches the digest recorded beside its Recipe |
 | `E0027` | `artifacts $import: is not a bare-name artifact-library reference (<Library>#/artifacts/<entry>)` | A library `$import:` is not written in the bare-name form |
 | `E0028` | `artifacts output filename collision: two artifact outputs carry the same filename` | Two artifact outputs of one Recipe carry the same filename |
-| `E0029` | `artifact template references a pillar the Recipe does not declare` | An `artifacts:` template reads a pillar the Recipe does not declare |
+| `E0029` | `artifact template references a pillar the document carrying it does not declare` | An `artifacts:` template reads a pillar the Recipe does not declare |
 | `E0030` | `artifact-library import references a bundle not present in the ArtifactLibrary` | A library `$import:` names a library or an entry the catalog does not hold |
 | `E0031` | `artifact-library import references an ArtifactLibrary not present in the catalog` | A library `$import:` names a library or an entry the catalog does not hold |
 | `E0032` | `assembled output collision: two contributors write the same output path` | Two contributors write the same output path |
@@ -6835,7 +6835,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0057` | `provides block references a root outside the self-contained set` | `provides:` template references a non-self-contained root |
 | `E0058` | `provider render is not deterministic` | A provider rendered the same input twice and produced different output |
 | `E0059` | `duplicate delivery key across self-inject and uses-inject` | Duplicate delivery key across inject sources |
-| `E0060` | `template references a root the render context does not define` | Template references a root the render context does not define; Self-inject value template references cross-node data |
+| `E0060` | `template references a root its scope does not define` | Template references a root its scope does not define; Self-inject value template references cross-node data |
 | `E0061` | `unknown provider` | Unknown provider |
 | `E0062` | `custom inject mechanism has no matching key in injectMapping output` | A component declares an inject mechanism the attached Feature maps nothing to |
 | `E0063` | `workload-library import references an entry not present in the WorkloadLibrary` | A library `$import:` names a library or an entry the catalog does not hold |

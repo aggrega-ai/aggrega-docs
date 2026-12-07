@@ -551,7 +551,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0026` | `artifact-content-mismatch` | `imported artifact content does not match the digest recorded for it in entity.lock` |
 | `E0027` | `artifact-import-shape` | `artifacts $import: is not a bare-name artifact-library reference (<Library>#/artifacts/<entry>)` |
 | `E0028` | `artifact-output-collision` | `artifacts output filename collision: two artifact outputs carry the same filename` |
-| `E0029` | `artifact-pillar-not-declared` | `artifact template references a pillar the Recipe does not declare` |
+| `E0029` | `artifact-pillar-not-declared` | `artifact template references a pillar the document carrying it does not declare` |
 | `E0030` | `artifact-library-entry-not-found` | `artifact-library import references a bundle not present in the ArtifactLibrary` |
 | `E0031` | `artifact-library-not-found` | `artifact-library import references an ArtifactLibrary not present in the catalog` |
 | `E0032` | `assembled-output-collision` | `assembled output collision: two contributors write the same output path` |
@@ -582,7 +582,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0057` | `provides-self-containment` | `provides block references a root outside the self-contained set` |
 | `E0058` | `render-nondeterministic` | `provider render is not deterministic` |
 | `E0059` | `self-inject-key-collision` | `duplicate delivery key across self-inject and uses-inject` |
-| `E0060` | `template-unknown-root` | `template references a root the render context does not define` |
+| `E0060` | `template-unknown-root` | `template references a root its scope does not define` |
 | `E0061` | `unknown-provider` | `unknown provider` |
 | `E0062` | `custom-mechanism-has-no-mapping` | `custom inject mechanism has no matching key in injectMapping output` |
 | `E0063` | `workload-entry-not-found` | `workload-library import references an entry not present in the WorkloadLibrary` |

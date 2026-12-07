@@ -134,7 +134,7 @@ A chain runs deeper whenever a failure crosses more surfaces on its way out, and
   caused by: [CATALOG_ERROR]
     recipe "mariadb" workload template
     caused by: [CATALOG_ERROR] workload[mariadb]
-      template references a root the render context does not define (template "workload[mariadb]" references ".nosuchroot.database", the render context defines .context, .values, .infra, .locals, .provides, .features, .metadata, .attachment_name, .inject, .inject_raw, .steps, .source, .workload, .boundary)
+      template references a root its scope does not define (template "workload[mariadb]" references ".nosuchroot.database", this template's scope defines .context, .values, .infra, .locals, .provides, .features, .metadata, .attachment_name, .inject, .inject_raw, .steps, .source, .workload, .boundary)
 ```
 
 Read it top-down as before, and note three things the extra depth makes visible. **The short code appears once, on the head**, however many continuations follow it. **The innermost frame is where the condition's own sentence sits**, so the deepest line is both the one to match on and the one that says what to change. And **a frame with no source pointer prints its category alone**: the middle frame above names the surface it failed on inside its message, because that surface is a template rather than a file and has no position to point at.
