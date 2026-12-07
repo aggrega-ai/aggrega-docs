@@ -1888,7 +1888,7 @@ A Plugin reference leads with a registry-host-shaped segment — one containing 
 It is refused where the location is formed rather than at the fetch, so the message names what you wrote instead of surfacing later as an unreadable tag error.
 
 Emitted message, framed by the pull that was forming the location, with the remedy on the line beneath:
-> catalog: tier-3 pull `<uri>`: wasm plugin reference must be the plugin coordinate identity (`<pluginType>/<name>:<version>`), not a registry-qualified or artifact path: `"<identity>"`
+> catalog: registry pull `<uri>`: wasm plugin reference must be the plugin coordinate identity (`<pluginType>/<name>:<version>`), not a registry-qualified or artifact path: `"<identity>"`
 >   remediation: remove the registry host and the artifact path, leaving the coordinate alone — `<pluginType>/<name>:<version>`, for example `provider/helm:1.0.0`; the pull prefixes the configured registry itself, so a reference that already carries one is prefixed twice
 
 **How to fix:** strip everything ahead of the plugin type, leaving the coordinate on its own — `provider/helm:1.0.0`, not `hub.example.com/plugin/provider/helm:1.0.0`. The registry a build pulls from is workspace configuration rather than part of an identity, which is what lets one catalog be served from more than one registry without editing the entities in it.
@@ -1904,10 +1904,10 @@ A location built from an empty scope carries an empty path segment — a doubled
 The two remedies are opposites of the qualified-plugin case above and of each other, which is why each is worded on its own: here a reference is **short** a segment and you add one, while a qualified reference carries an extra one and you remove it.
 
 Emitted messages, each framed by the pull and carrying its own remedy beneath:
-> catalog: tier-3 pull `<uri>`: wasm plugin reference must carry a pluginType scope (`<pluginType>/<name>`); an empty scope cannot bind to an OCI location: `"<identity>"`
+> catalog: registry pull `<uri>`: wasm plugin reference must carry a pluginType scope (`<pluginType>/<name>`); an empty scope cannot bind to an OCI location: `"<identity>"`
 >   remediation: add the missing pluginType segment — write the reference as `<pluginType>/<name>`, for example `provider/helm` or `governance/redact`, using the pluginType the plugin entity declares under `metadata.pluginType`
 
-> catalog: tier-3 pull `<uri>`: recipe reference must be provider-scoped (`<provider>/<name>`); an empty provider cannot bind to an OCI location: `"<identity>"`
+> catalog: registry pull `<uri>`: recipe reference must be provider-scoped (`<provider>/<name>`); an empty provider cannot bind to an OCI location: `"<identity>"`
 >   remediation: no local catalog directory held this reference, so it was looked for in the registry, where a provider segment is required; re-run as `aggrega pull --release <release> --catalog <dir>` so the directory that holds it is searched first (`--catalog` is repeatable)
 
 **How to fix:** for a plugin, prefix the plugin type the Plugin entity declares under `metadata.pluginType`. For a recipe, prefix the provider the Recipe declares under `spec.capability`. The recipe remedy names a second possibility worth reading: reaching the registry at all means the local catalog directories were searched first and none held the reference, so if the recipe is meant to come from a local directory, point the build at that directory rather than adding a scope.
