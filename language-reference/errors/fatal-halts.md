@@ -1172,13 +1172,13 @@ The two mismatches are mirror images of each other.
 - **A governance role on a provider or importer attachment.** `role:` names the pipeline role a governance attachment is bound to, and it is read on a `governance` entry only. On a `providers` or `importer` entry, base or `_append`, it names nothing, so it is refused too: a provider entry under the provider condition above, an importer entry under its own.
 
 **Emitted messages.** A capability on a cross-cutting socket:
-> workspaceconfig: the `<socket>` socket is bound by capability `"<capability>"`, but the cross-cutting sockets attach by uri: their plugin serves no capability, so a capability lookup matches nothing; attach it with `uri:` instead: a cross-cutting socket is bound by capability but attaches by uri
+> the `<socket>` socket is bound by capability `"<capability>"`, but the cross-cutting sockets attach by uri: their plugin serves no capability, so a capability lookup matches nothing; attach it with `uri:` instead: a cross-cutting socket is bound by capability but attaches by uri
 
 an inert `function:` on a provider binding:
-> workspaceconfig: the provider socket binding for capability `"<capability>"` sets `function:`, but a provider drives a fixed set of phase-keyed exports rather than one selectable entry, so `function:` names nothing there; remove it: a provider socket binding sets a field with no referent on that socket
+> the provider socket binding for capability `"<capability>"` sets `function:`, but a provider drives a fixed set of phase-keyed exports rather than one selectable entry, so `function:` names nothing there; remove it: a provider socket binding sets a field with no referent on that socket
 
 and an inert `with:`, which reports in the same shape and names where the configuration belongs instead:
-> workspaceconfig: the provider socket binding for capability `"<capability>"` sets `with:`, but provider render configuration belongs in the Recipe, not the workspace provider binding; remove it: a provider socket binding sets a field with no referent on that socket
+> the provider socket binding for capability `"<capability>"` sets `with:`, but provider render configuration belongs in the Recipe, not the workspace provider binding; remove it: a provider socket binding sets a field with no referent on that socket
 
 an inert `role:` on a provider binding, which reports in the same shape:
 > the provider socket binding for capability `"<capability>"` sets `role:`, but the governance attachment role is read on a `governance` entry only, so `role:` names nothing on a provider binding; remove it: a provider socket binding sets a field with no referent on that socket
@@ -1200,7 +1200,7 @@ A capability names one way of turning a workload into artifacts, and exactly one
 The refusal is what makes that visible. Letting one binding win silently would make rendered output depend on which layer happened to be read last.
 
 Emitted message, naming the capability and the rule:
-> workspaceconfig: capability `"<capability>"` is bound to more than one provider plugin; keep exactly one plugins.providers entry per capability: capability is bound to more than one provider plugin
+> capability `"<capability>"` is bound to more than one provider plugin; keep exactly one plugins.providers entry per capability: capability is bound to more than one provider plugin
 
 **How to fix:** keep one `plugins.providers` entry for the capability the message names and remove the other. Where the two come from different configuration layers, the layer you control is the one to edit — removing your own entry adopts the one the shared layer contributes, and keeping yours means the shared layer's entry has to go instead. Two plugins that genuinely both serve the workspace serve two different capabilities, so if both are wanted, give each its own capability rather than binding one twice.
 
@@ -1241,10 +1241,10 @@ A governance attachment carries a role, and the role — not the plugin's own de
 That silence is what the refusal prevents. A governance plugin that is configured and never consulted produces exactly the output of a build that was never governed, and nothing in the result says which one you are holding.
 
 **Emitted messages**, both naming the attachment and listing the roles that exist. A missing role:
-> workspaceconfig: governance attachment `"<uri>"` declares no role; set `role:` to one of `<the known roles>`: a governance attachment declares no role or an unknown role
+> governance attachment `"<uri>"` declares no role; set `role:` to one of `<the known roles>`: a governance attachment declares no role or an unknown role
 
 and an unrecognised one:
-> workspaceconfig: governance attachment `"<uri>"` declares unknown role `"<role>"`; use one of `<the known roles>`: a governance attachment declares no role or an unknown role
+> governance attachment `"<uri>"` declares unknown role `"<role>"`; use one of `<the known roles>`: a governance attachment declares no role or an unknown role
 
 **How to fix:** set `role:` on the attachment under `plugins.governance` to one of the roles the message lists. Which one is a decision about what you want the plugin to do rather than about the plugin: a role that accepts or rejects reads the build and returns a verdict, and a role that transforms is an explicit instruction to let the plugin change what it is given. The message lists the full set, so the spelling to use is in the message itself.
 
