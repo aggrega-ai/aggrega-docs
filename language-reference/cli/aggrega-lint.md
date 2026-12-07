@@ -139,7 +139,7 @@ The protocol details sit across two pages: what the request means and when to se
 
 The rules ship as a standard publishing-linter Wasm plugin. Because the rules live in a plugin rather than in the compiler, an enterprise can point `aggrega lint` at a different plugin to enforce its own catalog discipline without changing the compiler.
 
-A workspace may attach more than one linter under `plugins.linter`, and every attachment runs: in the order the attachments are written, each at its own entry function, with all of their findings reported together. That is what lets a catalog keep the standard rules and add its own alongside them instead of choosing between the two. `--plugin` is the exception — it runs exactly one artifact from a filesystem path in place of the configured attachments, which is what makes it useful while developing a rule.
+A workspace may attach more than one linter under `plugins.linter`, and every attachment runs: in the order the attachments are written, each at its own entry function, with all of their findings reported together. That is what lets a catalog keep the standard rules and add its own alongside them instead of choosing between the two. `--plugin` is the exception — it runs exactly one artifact from a filesystem path in place of the configured attachments, which is what makes it useful while developing a rule. The export it runs is the first configured attachment's function, so the override keeps that one entry name and replaces only the artifact.
 
 An attachment names its plugin with `uri:`, and `function:` names an entry function on that plugin. An entry that names a `function:` and no `uri:` names a function on no plugin, so the configuration is refused as it is read, under [`E0224`](../errors/fatal-halts.md#the-workspace-configuration-is-invalid), naming the file and the entry's place in its list — add the `uri` of the plugin that exports the function. An entry naming neither attaches nothing and is passed over; where it is the only entry, the standard linter runs at its own default entry function, as it does with no `plugins.linter` at all.
 
@@ -274,7 +274,7 @@ status is the same under either format.
 | `--no-allow-nonstandard-names` | `false` | Force allow_nonstandard_names=false |
 | `--no-allow-undeclared-recipe-provides` | `false` | Force allow_undeclared_recipe_provides=false |
 | `--output`, `-o` | `text` | Output format: text\|json. |
-| `--plugin` | — | Filesystem path to the publishing-linter .wasm artifact (runs this artifact instead of the workspace plugins.linter attachments) |
+| `--plugin` | — | Filesystem path to a publishing-linter .wasm artifact that runs in place of the workspace plugins.linter attachments; its export is the first configured attachment's function. |
 | `--pre-publish` | `false` | Fetch the previous registry version and verify the proposed bump against the schema-evolution classification |
 | `--release` | — | Path to a Release YAML to check conventions over its resolved dependency closure (mutually exclusive with an entity argument). A relative path resolves against the directory you run the command in, not against the workspace root. Where that directory is in no workspace and no root is named, an absolute path finds the workspace from the Release's own folder |
 <!-- END GENERATED: cli-lint -->
