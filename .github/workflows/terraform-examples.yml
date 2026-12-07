@@ -1,0 +1,82 @@
+name: Terraform examples
+
+# Nightly, and on demand, holds the Terraform the worked examples render to the
+# engine that runs it. scripts/check-terraform-examples.sh builds each example's
+# Releases through the aggrega binary, and hands every build that renders
+# Terraform to aggrega-hub's vendor-validate.sh --boundary, which runs the
+# pinned OpenTofu over it offline. The run needs the network, so it does not
+# belong to the per-push checks.
+#
+# It runs on a GitHub-hosted runner and uses no secret: both repositories are
+# public and are read at main without credentials. The binary is the latest
+# public aggrega-cli release, the one a reader of the documentation installs,
+# and its download is checked against the SHA-256 the release publishes. The
+# OpenTofu version and its checksums live in the hub's scripts/vendor-validators.json;
+# vendor-validate.sh --prime fetches that version into the cache the check reads,
+# so no version is written here. The job fails on any non-zero exit of the check:
+# 1 for a finding, 2 for a run that checked nothing, 3 for a validator that gave
+# no verdict.
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  terraform-examples:
+    name: Validate the Terraform every example renders
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - name: Check out the documentation
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          path: aggrega-docs
+          persist-credentials: false
+
+      - name: Check out aggrega-hub beside it
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          repository: aggrega-ai/aggrega-hub
+          ref: main
+          path: aggrega-hub
+          persist-credentials: false
+
+      - name: Download the latest aggrega release
+        # The release's linux-amd64 binary, accepted only when it carries the
+        # checksum the release's SHA256SUMS lists for it.
+        run: |
+          set -euo pipefail
+          base="https://github.com/aggrega-ai/aggrega-cli/releases/latest/download"
+          dir="$RUNNER_TEMP/aggrega-bin"
+          mkdir -p "$dir"
+          curl -fsSL -o "$dir/SHA256SUMS" "$base/SHA256SUMS"
+          line="$(grep -E ' aggrega-[0-9][0-9A-Za-z.+-]*-linux-amd64$' "$dir/SHA256SUMS")"
+          if [ "$(printf '%s\n' "$line" | wc -l)" -ne 1 ]; then
+            echo "::error::SHA256SUMS does not name exactly one linux-amd64 aggrega binary"
+            exit 1
+          fi
+          name="${line##* }"
+          curl -fsSL -o "$dir/$name" "$base/$name"
+          (cd "$dir" && printf '%s\n' "$line" | sha256sum -c -)
+          chmod +x "$dir/$name"
+          ln -s "$name" "$dir/aggrega"
+          echo "AGGREGA_BIN=$dir/aggrega" >> "$GITHUB_ENV"
+          "$dir/aggrega" version
+
+      - name: Prime the hub's pinned validators
+        # Fetches the OpenTofu release the hub's pin file names, and the other
+        # validators it pins, into the cache the check reads.
+        run: aggrega-hub/scripts/vendor-validate.sh --prime
+
+      - name: Validate the rendered Terraform of every example
+        env:
+          VENDOR_VALIDATE: ${{ github.workspace }}/aggrega-hub/scripts/vendor-validate.sh
+        run: aggrega-docs/scripts/check-terraform-examples.sh
