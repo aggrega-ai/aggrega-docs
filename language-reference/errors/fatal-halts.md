@@ -4374,7 +4374,7 @@ The halt gives the derived export name together with the four parts it was built
 The comparison is scoped to one stack: the export names that stack declares, against the names derived for the cross-boundary references publishing into it. Two stacks are not compared against each other, and an export name written as a CloudFormation intrinsic resolves at deploy time, so there is no name to compare. What a name meets among the exports already deployed into an account and region is a property of the deployment, which a build does not observe.
 
 Emitted message. The condition names the kind of failure and the provider's own sentence says what happened; the surrounding report also names the `uses` edge being wired:
-> two things a plugin produced occupy one name in its output
+> more than one thing a plugin produced occupies one name in its output
 > cloudformation-provider: an export name a cross-boundary link derives is already declared by another Outputs entry in the same stack: the link derives the export name `<export-name>` for provides key `<provides-key>` of component `<component>` in boundary `<boundary>` of Release `<release>`, and another Outputs entry of the same stack already declares that same export name — that declaration sits under the stack output `<stack-output>`, a name this provider assembles rather than one a Recipe wrote; each shadowing Outputs entry spells its export name exactly as the halt does, so searching your Recipes for that name reaches the entry — rename the export name the entry declares, or remove that entry's Export block and let the link publish the export
 
 **How to fix:** search your Recipes for the export name the halt names — the `Outputs` entry declaring it spells it identically — then either rename that export name so it no longer matches, or remove that entry's `Export:` block and let the cross-stack wiring publish the export itself. Removing it is usually the right move where the entry existed to export the same value the edge consumes: the provider publishes an `Export` for that value anyway, so the authored one adds nothing. Keep the authored `Export:` and rename it instead where the entry exports the value for a different consumer that imports it under a name you chose.
@@ -4395,7 +4395,7 @@ The halt fires on four shapes of `Export:` at that output:
 An export name you declare on any other `Outputs` entry is compared separately, under [An authored export name is one the build derives for a cross-stack reference](#an-authored-export-name-is-one-the-build-derives-for-a-cross-stack-reference).
 
 Emitted message. The condition names the kind of failure and the provider's own sentence says what happened; the surrounding report also names the `uses` edge being wired:
-> two things a plugin produced occupy one name in its output
+> more than one thing a plugin produced occupies one name in its output
 > cloudformation-provider: the stack output a cross-boundary link publishes its export on already carries an Export the link did not write: the link derives the export name `<export-name>` for provides key `<provides-key>` of component `<component>` in boundary `<boundary>` of Release `<release>`, and the stack output this provider assembles for that key and component `<what-it-found>`; remove that entry's Export block and let the link publish the export every consumer imports
 
 `<what-it-found>` is one of, in the order of the shapes above:
@@ -5717,8 +5717,8 @@ A stack output name admits only letters and digits, so one is built from what yo
 Every name behind which two or more entries met is reported, and every entry behind each name is named, in a stable order — so one build shows you the whole collision rather than one side of it.
 
 Emitted message, opening with the condition and continuing with the provider's own detail:
-> two things a plugin produced occupy one name in its output
-> cloudformation-provider: two entries an author wrote reach one stack Output name: `<the entries that met>` reach the Output name `"<name>"`; an Output name is built by encoding the component and the entry into the letters and digits a logical id admits, rather than by dropping what it does not, so two entries an author wrote apart stay apart — renaming either end clears the build
+> more than one thing a plugin produced occupies one name in its output
+> cloudformation-provider: entries an author wrote reach one stack Output name: `<the entries that met>` reach the Output name `"<name>"`; an Output name is built by encoding the component and the entry into the letters and digits a logical id admits, rather than by dropping what it does not, so entries an author wrote apart stay apart — renaming all but one of them clears the build
 
 **How to fix:** rename one of the entries, or one of the components, so the two no longer reach one name — the message names both sides. The name carries the punctuation and the letter case you wrote, encoded rather than dropped, so a difference of either survives into it and two entries written differently are named apart.
 
@@ -5743,7 +5743,7 @@ A mapping holds one value per key, so a fragment that writes the same key twice 
 Both places the key was written are reported, because a key written twice is usually two edits meant to be two different keys — and the author needs both to tell which one to change.
 
 Emitted message, opening with the condition and continuing with the provider's own detail:
-> two things a plugin produced occupy one name in its output
+> more than one thing a plugin produced occupies one name in its output
 > cloudformation-provider: one mapping key is written more than once: the key `"<key>"` is written at line `<first>` and again at line `<second>`; a mapping holds one value per key, so one of the two bodies would be dropped — remove one, or rename one so each key is written once
 
 **How to fix:** open the fragment at the two lines the message names. Where the two bodies were meant to be one thing, remove the one that is now redundant; where they were meant to be two, rename one so each has a key of its own. The fragment is a template, so check the rendered text rather than only the source where a key is composed rather than written literally.
@@ -5891,7 +5891,7 @@ Each rendered resource is written to a file whose name comes from what the resou
 **Two resources that render identically are not a collision.** Where the content matches byte for byte, keeping one loses nothing and the render carries on — so a template included twice with the same result is not reported.
 
 Emitted message. The condition leads, then both templates that produced them and the file they met at:
-> two things a plugin produced occupy one name in its output
+> more than one thing a plugin produced occupies one name in its output
 > helm: node `"<node>"`: rendered resources `"<one template>"` and `"<the other>"` both derive output `"<file>"` with differing content: two rendered resources derive the same output filename with differing content
 
 **How to fix:** give the two resources distinct identities — the name is what usually differs, and the file name follows from it. The message names both templates, so open them and check what each is producing: two templates rendering the same resource under one name is often one of them being an older copy. Where both are wanted, they are two resources and each needs its own name.
@@ -7039,7 +7039,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0287` | `the importer reported a diagnostic that stops the import, so the source was not fully turned into draft authoring files` | An import stopped partway through translating a source |
 | `E0288` | `a plugin has no expression for a construct this build declares` | A workload declares a form compose cannot express; A container declares a field compose has no primitive for; An omits entry names a kind or a namespace a compose file does not have; An omits entry names a namespace a CloudFormation template does not have; A rule reads a bound CloudFormation parameter by name; The assembled CloudFormation stack cannot carry a transform |
 | `E0289` | `a plugin could not resolve something it requires to exactly one value` | A health probe cannot be turned into a compose healthcheck; A configmap volume has no file behind it; What an omits entry left out is still named by the compose file; What an omits entry left out is still named by a CloudFormation template; A valuesMapping key names no parameter of a sourced CloudFormation template; Another component references a CloudFormation parameter a sourced template's binding filled; Two components order one pair of transforms oppositely; An ARM reference names nothing in its template level; A sourced ARM template's required parameter is left unbound; A Terraform module input reads a module another root configuration declares; A cross-boundary reference has no consuming stack to be written into; A synthesized StatefulSet has no single service to govern it |
-| `E0290` | `two things a plugin produced occupy one name in its output` | An authored export name is one the build derives for a cross-stack reference; The output a cross-stack reference publishes on already carries an Export; Two entries reach one stack output name; A CloudFormation fragment writes one key twice; Two rendered resources land at one output file |
+| `E0290` | `more than one thing a plugin produced occupies one name in its output` | An authored export name is one the build derives for a cross-stack reference; The output a cross-stack reference publishes on already carries an Export; Two entries reach one stack output name; A CloudFormation fragment writes one key twice; Two rendered resources land at one output file |
 | `E0291` | `a plugin has no representation for a value it was given` | A published port declares a transport compose cannot spell; A resources quantity cannot be converted to a compose value; A resource quantity the helm provider emits is not a quantity; A service type the helm provider cannot render; A Kubernetes version the helm provider cannot render a chart for; A value bound to a CloudFormation parameter cannot take the parameter's type; A value bound to a CloudFormation parameter is one its constraints refuse; A secret bound to a CloudFormation parameter would be written into the template; A dynamic reference is bound where CloudFormation does not resolve it; An ARM expression does not parse; A value is written inside an ARM expression; A secret is read across deployments; A value read from another deployment is written where ARM does not evaluate it; A provided value splices a call into literal text across deployments; A value declared sensitive would reach a Terraform module input; A cross-boundary reference was spliced into a longer string |
 | `E0292` | `a plugin reported a failure that none of the declared kinds names` | A plugin reported a failure it did not classify |
 | `E0293` | `wasm: guest plugin named a condition the socket does not declare` | A plugin named a condition the socket does not declare |

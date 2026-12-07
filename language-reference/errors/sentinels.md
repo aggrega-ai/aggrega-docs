@@ -786,7 +786,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0287` | `import-halting-diagnostic` | `the importer reported a diagnostic that stops the import, so the source was not fully turned into draft authoring files` |
 | `E0288` | `plugin-cannot-express-input` | `a plugin has no expression for a construct this build declares` |
 | `E0289` | `plugin-required-input-unresolved` | `a plugin could not resolve something it requires to exactly one value` |
-| `E0290` | `plugin-output-name-collision` | `two things a plugin produced occupy one name in its output` |
+| `E0290` | `plugin-output-name-collision` | `more than one thing a plugin produced occupies one name in its output` |
 | `E0291` | `plugin-value-not-representable` | `a plugin has no representation for a value it was given` |
 | `E0292` | `plugin-failure-unclassified` | `a plugin reported a failure that none of the declared kinds names` |
 | `E0293` | `wasm-guest-condition-undeclared` | `wasm: guest plugin named a condition the socket does not declare` |
