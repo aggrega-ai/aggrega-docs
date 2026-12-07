@@ -306,7 +306,7 @@ published; --pin-sources=false skips it for one run.
 | --- | --- | --- |
 | `--dry-run` | `false` | Compute the bundle and print the proposed <reference>:<tag> with the digest a publication would land, without contacting the registry. An entity the publication would refuse for a missing pin is refused here too |
 | `--entity` | — | Path to the entity YAML to publish (alternatively pass as the positional arg) |
-| `--fulcio-url` | — | Fulcio certificate-authority URL for keyless signing. When omitted, the public-good Fulcio instance is used. |
+| `--fulcio-url` | — | Fulcio certificate-authority URL for keyless signing. When omitted, the workspace signing configuration supplies it, from the block of the registry the reference names and then the top-level signing block; the public-good Fulcio instance is used when neither sets it. |
 | `--identity-token` | — | OIDC identity token for keyless signing. Optional at an interactive terminal (a browser flow acquires one) and on GitHub Actions (the workflow OIDC token is minted automatically); required for other non-interactive/CI use, where it may instead be exported as AGGREGA_IDENTITY_TOKEN or SIGSTORE_ID_TOKEN. |
 | `--key` | — | Path to a held ECDSA P-256 private key PEM for offline keyed signing. When omitted, keyless signing is used. |
 | `--list-kinds` | `false` | List every entity kind that can be published, then exit without publishing anything. The output is machine-readable and its shape is stable: one kind per line, in sorted order, with nothing else. |
@@ -315,7 +315,7 @@ published; --pin-sources=false skips it for one run.
 | `--plugin-notices` | — | Path to a Markdown file of the third-party notices of the Plugin's guest. Optional, and only with --plugin: publish packs it into the manifest as a layer after the .wasm, so the notices travel with the executable and the manifest digest covers them. |
 | `--plugin-sbom` | — | Path to an SPDX 2.3 JSON software bill of materials of the Plugin's guest. Optional, and only with --plugin: publish attaches it beside the published Plugin as an application/spdx+json OCI referrer, which moves no digest and is never attached twice. |
 | `--registry` | — | Destination registry host (overrides the workspace's default_registry) |
-| `--rekor-url` | — | Rekor transparency-log URL for keyless signing. When omitted, the public-good Rekor instance is used. |
+| `--rekor-url` | — | Rekor transparency-log URL for keyless signing. When omitted, the workspace signing configuration supplies it, from the block of the registry the reference names and then the top-level signing block; the public-good Rekor instance is used when neither sets it. |
 | `--sign` | `false` | Sign the published artifact and attach the signature as an OCI referrer. When omitted, signing follows the destination registry's policy. |
 | `--timestamp-url` | — | Optional RFC3161 timestamp-authority URL for keyless signing. |
 <!-- END GENERATED: cli-push -->

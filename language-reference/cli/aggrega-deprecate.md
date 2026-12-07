@@ -20,12 +20,12 @@ Deprecate amends an already-published artifact by attaching a deprecation marker
 | Flag | Default | Description |
 | --- | --- | --- |
 | `--from` | — | Batch file (YAML, or JSON as a subset) whose top-level list attaches one marker per entry. Each entry carries reference and severity and reason, plus optional replacement and message. Mutually exclusive with a positional reference and with --severity, --reason, --replacement and --message. |
-| `--fulcio-url` | — | Fulcio certificate-authority URL for keyless signing. When omitted, the public-good Fulcio instance is used. |
+| `--fulcio-url` | — | Fulcio certificate-authority URL for keyless signing. When omitted, the workspace signing configuration supplies it, from the block of the registry the reference names and then the top-level signing block; the public-good Fulcio instance is used when neither sets it. |
 | `--identity-token` | — | OIDC identity token for keyless signing. Optional at an interactive terminal (a browser flow acquires one) and on GitHub Actions (the workflow OIDC token is minted automatically); required for other non-interactive/CI use, where it may instead be exported as AGGREGA_IDENTITY_TOKEN or SIGSTORE_ID_TOKEN. |
 | `--key` | — | Path to a held ECDSA P-256 private key PEM for offline keyed signing. When omitted, keyless signing is used. |
 | `--message` | — | Optional message retained for audit and for the recorded build-time diagnostic; defaults to --reason when unset. Refused beside --from, whose entries carry their own. |
 | `--reason` | — | Human-readable reason for the deprecation — why it is deprecated and what to do instead. Required with a positional reference unless an interactive prompt supplies it; refused beside --from, whose entries carry their own. |
-| `--rekor-url` | — | Rekor transparency-log URL for keyless signing. When omitted, the public-good Rekor instance is used. |
+| `--rekor-url` | — | Rekor transparency-log URL for keyless signing. When omitted, the workspace signing configuration supplies it, from the block of the registry the reference names and then the top-level signing block; the public-good Rekor instance is used when neither sets it. |
 | `--replacement` | — | Optional artifact reference that replaces the deprecated one. Refused beside --from, whose entries carry their own. |
 | `--severity` | — | Deprecation severity: one of warning, error, retracted. Required with a positional reference unless an interactive prompt supplies it; refused beside --from, whose entries carry their own. |
 | `--timestamp-url` | — | Optional RFC3161 timestamp-authority URL for keyless signing. |

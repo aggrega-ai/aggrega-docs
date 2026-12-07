@@ -121,10 +121,10 @@ Sign amends already-published artifacts by attaching a signature to each as an O
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--fulcio-url` | — | Fulcio certificate-authority URL for keyless signing. When omitted, the public-good Fulcio instance is used. |
+| `--fulcio-url` | — | Fulcio certificate-authority URL for keyless signing. When omitted, the workspace signing configuration supplies it, from the block of the registry the reference names and then the top-level signing block; the public-good Fulcio instance is used when neither sets it. |
 | `--identity-token` | — | OIDC identity token for keyless signing. Optional at an interactive terminal (a browser flow acquires one) and on GitHub Actions (the workflow OIDC token is minted automatically); required for other non-interactive/CI use, where it may instead be exported as AGGREGA_IDENTITY_TOKEN or SIGSTORE_ID_TOKEN. |
 | `--jobs` | `1` | Number of references signed at once. Each is still signed exactly as it would be alone, and the output keeps the order the references were given. At least 1. |
 | `--key` | — | Path to a held ECDSA P-256 private key PEM for offline keyed signing. When omitted, keyless signing is used. |
-| `--rekor-url` | — | Rekor transparency-log URL for keyless signing. When omitted, the public-good Rekor instance is used. |
+| `--rekor-url` | — | Rekor transparency-log URL for keyless signing. When omitted, the workspace signing configuration supplies it, from the block of the registry the reference names and then the top-level signing block; the public-good Rekor instance is used when neither sets it. |
 | `--timestamp-url` | — | Optional RFC3161 timestamp-authority URL for keyless signing. |
 <!-- END GENERATED: cli-sign -->
