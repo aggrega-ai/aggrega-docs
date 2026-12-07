@@ -37,7 +37,7 @@ When a deliberate cross-pillar bridge is needed — e.g., a Component's `schema:
 
 ## Values
 
-The `values:` pillar carries Developer-authored cognitive payload — the application-shape parameters the Developer dictates per component instance. The Component's `schema:` declares the values shape; the Developer's Aggregate populates concrete values per instance. This is the Developer's domain.
+The `values:` pillar carries Developer-authored cognitive payload — the parameters that shape each Component instance, which the Developer dictates. The Component's `schema:` declares the values shape; the Developer's Aggregate populates concrete values per instance. This is the Developer's domain.
 
 **Authored at:**
 

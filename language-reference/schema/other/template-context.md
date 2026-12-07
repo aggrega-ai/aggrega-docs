@@ -192,7 +192,7 @@ A single enriched topological edge assembled by the compiler. Contains the targe
 | `component` | string | no | The target node's Catalog component type URI (e.g., 'core/postgres'). |
 | `resolved_version` | string | no | The target node's resolved SemVer. |
 | `boundary_path` | string | no | The target node's physical spatial hierarchy from the Release (e.g., 'aws-eks-cluster/backend-ns'). |
-| `origin_feature` | string | no | If this edge was autonomously declared by a Feature (including credential Features labeled feature.aggrega.ai/kind: secret), the Feature instance name. Null/absent for Developer-declared edges. |
+| `origin_feature` | string | no | If this edge was autonomously declared by a Feature (including credential Features labeled feature.aggrega.ai/kind: secret), the Feature type URI. Absent for an edge no Feature declared. |
 | `origin_release` | boolean | no | True when the Release wired this connection rather than the Aggregate declaring it. Absent for a connection the Aggregate declares. |
 | `values` | object | no | The per-connection developer configuration authored on the Aggregate's uses entry for this connection, carried verbatim. Absent when the connection carries none. It reaches the consuming node's context only, never the target's. |
 | `infra` | object | no | The per-connection operational configuration authored on the Release's uses entry for this connection, carried verbatim. Absent when the connection carries none. It reaches the consuming node's context only, never the target's. |
