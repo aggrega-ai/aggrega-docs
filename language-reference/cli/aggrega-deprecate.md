@@ -137,33 +137,33 @@ pull: a newly published marker is added to the record the plugin already has,
 while the identity it is held to stays put until you ask for it to change with
 `aggrega pull --upgrade`.
 
-`retracted` is the withdrawal tier, and it acts earlier as well. A version
+`retracted` is the stronger tier, and it acts earlier as well. A version
 recorded as retracted is **removed from consideration** when `aggrega pull`
 chooses a version for a reference that did not name one. If another published
 version satisfies the reference, that version is taken and the pull says so,
 naming the version it skipped, the reason recorded against it, and the version it
 took instead. If no published version is left to satisfy the reference, the pull
-halts and says that every candidate has been withdrawn — it does not report the
+halts and says that every candidate has been retracted — it does not report the
 entity as missing, and it never falls back in silence.
 
-## Naming a version explicitly overrides the withdrawal
+## Naming a version explicitly overrides the retraction
 
 A reference that names an exact version always resolves to that version, whether
 or not it has been retracted. Naming the version *is* the override, so there is no
 separate setting to turn the exclusion off — and a pinned version from a previous
 `aggrega pull` keeps resolving for exactly the same reason.
 
-The pull says so out loud when the version you named has been withdrawn, so the
+The pull says so out loud when the version you named has been retracted, so the
 build that already committed to it keeps working while you can still see why you
 might want to move.
 
-## Withdrawal records are a snapshot, not a live answer
+## Retraction records are a snapshot, not a live answer
 
-A published artifact is immutable, but a withdrawal is not: a version can be
+A published artifact is immutable, but a retraction is not: a version can be
 retracted after you last looked. The exclusion reads what your workspace recorded
 the last time it built its local registry index, so it protects you from selecting
-a version *known* to be withdrawn. It cannot tell you that a version is not
-withdrawn right now.
+a version *known* to be retracted. It cannot tell you that a version is not
+retracted right now.
 
 Every report of a marker recorded earlier states when that record was observed, so a
 stale record is distinguishable from a fresh one, and each names the command that
@@ -173,28 +173,28 @@ refreshes, while `aggrega build` reads the marker recorded in the lockfile, whic
 `aggrega pull` refreshes. What `aggrega pull` prints while it is looking carries no
 such moment — it is reporting what it found just then.
 
-For the same reason, the absence of a withdrawal is not evidence that none exists —
+For the same reason, the absence of a retraction is not evidence that none exists —
 only that none had been recorded when you last refreshed.
 
 ## Where you are told
 
-Which command tells you about a withdrawal follows from which record it reads. The
+Which command tells you about a retraction follows from which record it reads. The
 table further up covers the marker recorded in your lockfile — what this Release
 pinned. This one covers the local registry index — what a registry published — which
 is the record the version exclusion reads.
 
-| Command | What it tells you about a recorded withdrawal |
+| Command | What it tells you about a recorded retraction |
 | --- | --- |
 | `aggrega registry update` | Names each marker it meets while walking the registry: the repository, the version it was recorded on, the severity, and whether the marker was recorded. Each registry then reports how many markers its index now holds. |
 | `aggrega search` | Reports the version a resolution would take rather than a retracted one, and names the retracted versions in a `NOTES` column. `--include-retracted` reports the highest published version instead. |
 | `aggrega inspect` | Prints the recorded severity beneath the entity, with the version it was recorded on, the reason, the replacement where one is named, and the date it was issued — for every kind it resolves by name. |
-| `aggrega pull` | Names each version it skipped, the reason recorded against it, and the version it took instead. A version you named explicitly still resolves, and the withdrawal is announced rather than acted on. |
-| `aggrega plugin add` | The same: a version it chooses is screened on either route it resolves one by, and a version you name as `<name>:<version>` still resolves, with the withdrawal announced. Where the markers could not be read, it says so and states that the published versions were not screened. |
+| `aggrega pull` | Names each version it skipped, the reason recorded against it, and the version it took instead. A version you named explicitly still resolves, and the retraction is announced rather than acted on. |
+| `aggrega plugin add` | The same: a version it chooses is screened on either route it resolves one by, and a version you name as `<name>:<version>` still resolves, with the retraction announced. Where the markers could not be read, it says so and states that the published versions were not screened. |
 | `aggrega build` | Nothing from this record. It reads your lockfile alone and never the index, so what it reports is the marker recorded against the version you pinned. |
-| `aggrega serve` | Nothing from this record. Its own resolution does not consult the withdrawal records, so a retracted version can still be selected there; it publishes the lockfile's marker to your editor. |
+| `aggrega serve` | Nothing from this record. Its own resolution does not consult the retraction records, so a retracted version can still be selected there; it publishes the lockfile's marker to your editor. |
 
-Read the last two rows together with the rest: a command tells you about a withdrawal
-only where it is doing something the withdrawal bears on — choosing a version, or
+Read the last two rows together with the rest: a command tells you about a retraction
+only where it is doing something the retraction bears on — choosing a version, or
 showing you what a publisher said. Silence from a command that does neither is not
 evidence that nothing is recorded.
 
@@ -222,15 +222,15 @@ resolves to does not depend on which kind of reference asked for it.
 `aggrega plugin add` applies it on every route it resolves an unpinned plugin
 reference by: against the published versions your local registry index already
 carries, and against the live version list it reaches for when that index does not
-carry the repository. A withdrawn version is skipped, and the substitution
+carry the repository. A retracted version is skipped, and the substitution
 announced, on whichever route resolved it.
 
 The editor-facing daemon is the exception. It resolves references on demand while
 it serves an editor, and that resolution chooses versions without consulting the
-withdrawal records, so a version recorded as retracted can still be selected there.
+retraction records, so a version recorded as retracted can still be selected there.
 
 Where nothing is chosen there is nothing for the exclusion to act on: a reference
-naming an exact version resolves to that version, and the withdrawal is announced
+naming an exact version resolves to that version, and the retraction is announced
 rather than acted on. Nor does any of this change what you are told at build time —
 `aggrega build` reports every marker the lockfile records, whatever route pinned
 the version.
@@ -243,5 +243,5 @@ the version.
   `aggrega/deprecateArtifact`. The content a terminal is prompted for is required on a request there,
   because nothing on that surface can ask for it.
 - [./aggrega-mcp.md](./aggrega-mcp.md) — the same capability as the `deprecate-artifact` tool, which
-  an assistant can call. Read what that page says about allowing it before you do: a withdrawal
+  an assistant can call. Read what that page says about allowing it before you do: a retraction
   changes what every consumer of that registry resolves.

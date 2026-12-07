@@ -85,7 +85,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 
 | Sentinel | Code | Message |
 | --- | --- | --- |
-| `ErrAllVersionsRetracted()` | `all-versions-retracted` | `every published version this reference could select has been withdrawn` |
+| `ErrAllVersionsRetracted()` | `all-versions-retracted` | `every published version this reference could select has been retracted` |
 | `ErrAmbiguousImporterPlugin()` | `ambiguous-importer-plugin` | `format is advertised by more than one importer plugin` |
 | `ErrAmbiguousParserPlugin()` | `ambiguous-parser-plugin` | `format is advertised by more than one parser plugin` |
 | `ErrAmbiguousProviderPlugin()` | `ambiguous-provider-plugin` | `capability is served by more than one provider plugin` |
@@ -612,7 +612,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0086` | `wasm-plugin-exited` | `wasm: plugin invoked proc_exit` |
 | `E0087` | `wasm-plugin-type-mismatch` | `wasm: declared plugin type does not match plugin describe()` |
 | `E0088` | `wasm-plugin-version-mismatch` | `wasm: entity metadata.version does not match plugin describe()` |
-| `E0089` | `all-versions-retracted` | `every published version this reference could select has been withdrawn` |
+| `E0089` | `all-versions-retracted` | `every published version this reference could select has been retracted` |
 | `E0090` | `ambiguous-importer-plugin` | `format is advertised by more than one importer plugin` |
 | `E0091` | `ambiguous-parser-plugin` | `format is advertised by more than one parser plugin` |
 | `E0092` | `ambiguous-provider-plugin` | `capability is served by more than one provider plugin` |

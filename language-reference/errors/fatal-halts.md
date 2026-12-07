@@ -1787,20 +1787,20 @@ An exact pin reads `an exact pin must be a semantic version` in place of the car
 
 **How to fix:** rewrite the pin in one of the two forms, or remove it to select the highest version available. A wildcard such as `1.x` is written as a caret pin, `^1.0.0`; a version with a leading `v` or fewer than three numbers is written in full, `1.0.0`.
 
-### Every version a reference could select has been withdrawn
+### Every version a reference could select has been retracted
 
 <!-- covers: pkg/catalog.ErrAllVersionsRetracted -->
 
-A reference resolves to a repository the registry holds, and every version discovery could have chosen from it has been marked withdrawn. There is nothing eligible left to select.
+A reference resolves to a repository the registry holds, and every version discovery could have chosen from it has been marked retracted. There is nothing eligible left to select.
 
-**This is deliberately not reported as a missing entity.** The repository exists and still holds those versions; calling it absent would name the wrong problem, send you looking for a typo, and read like a quiet fallback rather than the refusal it is. The message names each withdrawn version with the reason recorded against it, so what you are told is what the publisher recorded.
+**This is deliberately not reported as a missing entity.** The repository exists and still holds those versions; calling it absent would name the wrong problem, send you looking for a typo, and read like a quiet fallback rather than the refusal it is. The message names each retracted version with the reason recorded against it, so what you are told is what the publisher recorded.
 
-Naming a withdrawn version **outright** is not this halt. An exact version bypasses discovery entirely, so pinning one is how you deliberately keep using it; the build reports the withdrawal and carries on.
+Naming a retracted version **outright** is not this halt. An exact version bypasses discovery entirely, so pinning one is how you deliberately keep using it; the build reports the retraction and carries on.
 
 Emitted message:
-> every published version this reference could select has been withdrawn: `<reference>`: withdrawn: `<version>` (`<recorded reason>`), `<version>` (`<recorded reason>`)
+> every published version this reference could select has been retracted: `<reference>`: retracted: `<version>` (`<recorded reason>`), `<version>` (`<recorded reason>`)
 
-**How to fix:** read the recorded reasons, which usually name what to move to. Migrate to whatever replaces the withdrawn entity — that is the outcome a withdrawal is asking for. Where you have to keep the old one for now, pin an exact version in the reference: naming the version is what says you accept it, and the build then reports the withdrawal each time rather than refusing.
+**How to fix:** read the recorded reasons, which usually name what to move to. Migrate to whatever replaces the retracted entity — that is the outcome a retraction is asking for. Where you have to keep the old one for now, pin an exact version in the reference: naming the version is what says you accept it, and the build then reports the retraction each time rather than refusing.
 
 ### A `plugins.providers` binding names a plugin that does not serve the capability
 
@@ -6872,7 +6872,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0086` | `wasm: plugin invoked proc_exit` | A plugin failed while it was running |
 | `E0087` | `wasm: declared plugin type does not match plugin describe()` | A plugin is not the kind of plugin the socket expects |
 | `E0088` | `wasm: entity metadata.version does not match plugin describe()` | A Plugin entity's recorded version does not match the plugin |
-| `E0089` | `every published version this reference could select has been withdrawn` | Every version a reference could select has been withdrawn |
+| `E0089` | `every published version this reference could select has been retracted` | Every version a reference could select has been retracted |
 | `E0090` | `format is advertised by more than one importer plugin` | A parse or import format is advertised by more than one plugin |
 | `E0091` | `format is advertised by more than one parser plugin` | A parse or import format is advertised by more than one plugin |
 | `E0092` | `capability is served by more than one provider plugin` | A capability is served by more than one provider plugin |
