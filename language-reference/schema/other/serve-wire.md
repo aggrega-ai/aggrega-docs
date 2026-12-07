@@ -342,6 +342,7 @@ One finding about one document: where it is, how serious it is, what it says, an
 | `classification` | string | no | How the finding was reached, where the condition distinguishes that. |
 | `suggest` | string | no | The spelling the finding proposes, where the condition can name one — a near-miss on an identifier, for instance. |
 | `keyPath` | string | no | The path through the document to the key the finding is about. |
+| `origin` | string | no | The plugin URI of the linter attachment that raised a publishing-conventions finding. Present only when more than one linter attachment ran, which is when a reader needs it to tell one attachment's finding from another's; absent on every other diagnostic. |
 | `source` | string | yes | What produced the finding. |
 | `end_line` | integer | no | The line one past the end of the token the finding is about, so a client can render the whole token rather than a single character. Absent for a token spanning several lines. |
 | `end_column` | integer | no | The column one past the end of the token the finding is about. |
