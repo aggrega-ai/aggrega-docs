@@ -124,7 +124,7 @@ The notice is read from the local index of the registry the entity resolves from
 
 A marker is reported only when its own signature verifies against the signers the registry's trust policy honors. An unsigned marker, or one whose signature does not verify, is not reported: a claim that cannot be authenticated is not presented as fact.
 
-The notice accompanies the human-readable views. Neither `--output yaml` nor `--ir-graph` appends one, so a consumer parsing either receives a document and nothing else.
+The notice accompanies the human-readable views beneath the entity. Under `--output yaml` it is written to the error stream instead, so standard output stays exactly the document a consumer parses and a person at a terminal still sees the withdrawal. `--ir-graph` appends no notice.
 
 ## Worked examples
 
