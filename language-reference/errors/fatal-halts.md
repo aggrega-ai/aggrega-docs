@@ -112,7 +112,7 @@ The build prints the whole line under a `CATALOG_ERROR` tag, which signals that 
 A Recipe declares `valuesMapping` but not `source`. Without a source to overlay, there is nothing to receive the mapped values. This rule is checked when the Recipe is loaded.
 
 Emitted message:
-> Recipe: valuesMapping requires source (Recipe `<name>:<version>`, rule values-mapping, at `<path>`). declare a source: pointer alongside valuesMapping (or remove the valuesMapping if no overlay is intended)
+> Recipe: valuesMapping requires source (Recipe `<name>:<version>`, rule values-mapping). declare a source: pointer alongside valuesMapping (or remove the valuesMapping if no overlay is intended)
 
 **How to fix:** add a `source:` pointer (a chart, module, or compose-file reference) alongside the `valuesMapping`, or remove the `valuesMapping` and adopt a different input kind (`workload:` for synthesized output, `artifacts:` for direct manifest emission).
 
@@ -190,7 +190,7 @@ A Recipe file of that shape meets the Recipe schema first: the schema requires, 
 > document envelope validation failed (Recipe, at `<path>`); `<line>`:`<column>`: spec: no anyOf branch matched: branch[0]: validation: required: missing properties: ["source"]; branch[1]: validation: required: missing properties: ["valuesMapping"]; branch[2]: validation: required: missing properties: ["workload"]; branch[3]: validation: required: missing properties: ["artifacts"]. correct the document to match its kind's schema
 
 Emitted message:
-> Recipe: at least one input kind required (Recipe `<name>:<version>`, rule input-kinds, at `<path>`). declare one of: source (with valuesMapping), workload, artifacts
+> Recipe: at least one input kind required (Recipe `<name>:<version>`, rule input-kinds). declare one of: source (with valuesMapping), workload, artifacts
 
 **How to fix:** add the input kind that matches the Recipe's authoring intent. A Recipe for a service the build does not provision — a database or an API that already runs elsewhere — declares a `workload:` of `form: reference` with its `endpoint` (and optionally `port`), and publishes its connection values under `provides:` as any Recipe does: `helm` renders it as an ExternalName Service, `compose` renders nothing for it, and on both its consumers read the published values.
 
@@ -231,10 +231,10 @@ A Recipe names a label key under `aggrega.ai/` or `app.kubernetes.io/` — in `o
 The reservation is on the bare root only. A key that merely carries a reserved root deeper inside a namespace of its own — `component.aggrega.ai/hosting`, say — is a different keyspace the platform does not own, and stays authorable.
 
 Emitted message. One condition covers both blocks, so its sentence cannot say which of the two was authored; the advice after it names the block by quoting the key you typed and the block you typed it in:
-> Recipe output-labels constraint: key uses a reserved namespace (Recipe `<name>:<version>`, rule output-labels, at `.spec.outputLabels`). key `"<key>"` in outputLabels uses a reserved namespace (`"aggrega.ai/"` and `"app.kubernetes.io/"` are reserved for platform provenance)
+> Recipe output-labels constraint: key uses a reserved namespace (Recipe `<name>:<version>`, rule output-labels). key `"<key>"` in outputLabels uses a reserved namespace (`"aggrega.ai/"` and `"app.kubernetes.io/"` are reserved for platform provenance)
 
 A key written in the promoted block reports under that block's rule name and names it in the advice:
-> Recipe output-labels constraint: key uses a reserved namespace (Recipe `<name>:<version>`, rule output-component-labels, at `.spec.outputComponentLabels`). key `"<key>"` in outputComponentLabels uses a reserved namespace (`"aggrega.ai/"` and `"app.kubernetes.io/"` are reserved for platform provenance)
+> Recipe output-labels constraint: key uses a reserved namespace (Recipe `<name>:<version>`, rule output-component-labels). key `"<key>"` in outputComponentLabels uses a reserved namespace (`"aggrega.ai/"` and `"app.kubernetes.io/"` are reserved for platform provenance)
 
 The literal block's keys are checked in sorted order and the promoted block's in the order you wrote them, so a Recipe breaking the rule in several places always reports the same one first.
 
@@ -247,7 +247,7 @@ The literal block's keys are checked in sorted order and the promoted block's in
 A Recipe names one key in both `outputComponentLabels:` and `outputLabels:`. The two blocks stamp onto the same label surface from different sources — the first promotes the value the component carries, the second writes the value the Recipe author typed — so a key named in both would arrive with two candidate values and nothing to say which wins. This rule is checked when the Recipe is loaded, after the reserved-namespace rule above, so a Recipe breaking both reports the reserved namespace first: that fault's fix does not depend on what the other block contains.
 
 Emitted message:
-> Recipe output-component-labels constraint: key is also declared in outputLabels (Recipe `<name>:<version>`, rule output-component-labels, at `.spec.outputComponentLabels.<key>`). key `"<key>"` is promoted through outputComponentLabels and also declared literally in outputLabels; keep whichever source the label should come from and drop the other
+> Recipe output-component-labels constraint: key is also declared in outputLabels (Recipe `<name>:<version>`, rule output-component-labels). key `"<key>"` is promoted through outputComponentLabels and also declared literally in outputLabels; keep whichever source the label should come from and drop the other
 
 **How to fix:** decide where the label's value comes from and delete the other declaration. Keep the `outputComponentLabels:` entry when the value should track whatever the component carries, so two components bound to one Recipe stamp their own values; keep the `outputLabels:` entry when the value is the Recipe's own and is the same wherever the Recipe is bound.
 
@@ -264,7 +264,7 @@ There is deliberately **no** at-least-one-input-kind rule here, and that is the 
 A FeatureRecipe declares `valuesMapping` but not `source`. A values mapping is an overlay, so without a chart, module, or file to overlay onto there is nothing for the mapped values to reach.
 
 Emitted message:
-> FeatureRecipe: valuesMapping requires source (FeatureRecipe `<name>:<version>`, rule values-mapping, at `<path>`). declare a source: pointer alongside valuesMapping (or remove the valuesMapping if no overlay is intended)
+> FeatureRecipe: valuesMapping requires source (FeatureRecipe `<name>:<version>`, rule values-mapping). declare a source: pointer alongside valuesMapping (or remove the valuesMapping if no overlay is intended)
 
 **How to fix:** add the `source:` pointer the overlay was written for, or remove the `valuesMapping` and let the attachment do its work another way — `artifacts:` to emit files of its own, `injectMapping:` to reshape what it delivers, or neither, for a pure-wiring attachment.
 
@@ -428,7 +428,7 @@ A Recipe's `source:` says what kind of thing it points at — a chart, a module,
 It is refused as the document is read, before anything is fetched: checking the Recipe on its own refuses it, and so does every Release that reaches it. Nothing was attempted, because nothing could attempt it — which is what separates it from an acquisition that ran and failed.
 
 Emitted message, naming the document, the kind as written and the kinds that are served:
-> no source adapter serves the source kind (Recipe `<name>:<version>`, rule source-kind, at `<file>`). the source names kind `"<kind>"`; name a kind a source adapter serves (`<the served kinds>`), or write the source as a single URI whose shape names its kind
+> no source adapter serves the source kind (Recipe `<name>:<version>`, rule source-kind). the source names kind `"<kind>"`; name a kind a source adapter serves (`<the served kinds>`), or write the source as a single URI whose shape names its kind
 
 **How to fix:** correct the kind on the `source:` to one the toolchain serves — a misspelling and a kind that genuinely has no adapter produce the same message, and the message quotes the kind as you wrote it beside the kinds that are served, so the first thing to check is the spelling against that list, which [the Recipe page](../entities/recipe.md#a-wasm-driven-source-schemas) also describes. Where the kind is spelled as you intended, that kind is not one this build can acquire, and no authoring change to the Recipe will make it so; point the `source:` at a form that is served instead, or write it as a single URI whose shape names its kind.
 
@@ -441,7 +441,7 @@ A source of kind `bicep-module-oci` or `terraform-module-oci` names one artifact
 It is refused as the document is read, before anything is fetched, so checking the Recipe on its own refuses it, and so does every pull, pin and build that reaches it. A source whose `version:` still carries template text is not judged there; the pull judges what it evaluates to. A source can carry several faults. A build or `aggrega validate` stops at the first refusal and reports it, and the editor lists every fault, one objection each. The message never repeats the `url:` as written, since a `url:` can carry a credential.
 
 Emitted message, naming the document, then the fault and what to write:
-> the source does not name one artifact of its OCI module kind (Recipe `<name>:<version>`, rule oci-module-source, at `<file>`). the source writes no version; write `version: <tag or sha256 manifest digest>`
+> the source does not name one artifact of its OCI module kind (Recipe `<name>:<version>`, rule oci-module-source). the source writes no version; write `version: <tag or sha256 manifest digest>`
 
 **How to fix:** write the `url:` as `oci://<registry>/<repository>` and move any tag or digest under `version:`; write `version:` as the tag or the `sha256:` manifest digest; and remove `chart:`, `ref:` and, for `bicep-module-oci`, `module_subdir:`. The message opens with what was written and names what to write, so each fault names its own fix. A Bicep `br:<registry>/<path>:<tag>` reference is written `url: oci://<registry>/<path>` with `version: <tag>`.
 
@@ -465,10 +465,10 @@ A source `url` is recorded as you wrote it — in the Release's lockfile, in the
 It is refused as the document is read, before anything is fetched: checking the Recipe on its own refuses it, and so does every Release that reaches it, in a validation, a pull, a pin or a build. The message names the host and never the credential. The check reads the part of the URL written before the host and nothing else, so a token carried in a query string or a path is not detected — and is recorded as written, like the rest of the URL.
 
 Emitted message over http or https, naming the document, the key and the host, then where the credential belongs:
-> the source URL carries a credential (Recipe `<name>:<version>`, rule source-url, at `<file>`). spec.source.url names a user or password for host `<host>`; remove it from the URL and write the credential in the netrc file instead, as an entry "machine `<host>` login `<user>` password `<secret>`" (the file NETRC names, else .netrc in your home directory, or _netrc in %USERPROFILE% on Windows)
+> the source URL carries a credential (Recipe `<name>:<version>`, rule source-url). spec.source.url names a user or password for host `<host>`; remove it from the URL and write the credential in the netrc file instead, as an entry "machine `<host>` login `<user>` password `<secret>`" (the file NETRC names, else .netrc in your home directory, or _netrc in %USERPROFILE% on Windows)
 
 and over another scheme, where the remedy is removing the password:
-> the source URL carries a credential (Recipe `<name>:<version>`, rule source-url, at `<file>`). spec.source.url names a password for host `<host>`; remove it from the URL, which is written into the lockfile and the cache as authored
+> the source URL carries a credential (Recipe `<name>:<version>`, rule source-url). spec.source.url names a password for host `<host>`; remove it from the URL, which is written into the lockfile and the cache as authored
 
 **How to fix:** remove the user and password from the `url`, leaving the URL that names the host. For a source fetched over http or https, put the credential in a `machine` entry for that host in your netrc file, which every fetch of a classic Helm chart repository, a compose fragment or a Git repository over HTTP or HTTPS reads — [Authentication](../cli/aggrega-pull.md#authentication) describes which file and which entry. For a Git repository over SSH, the SSH agent supplies the key, and the user may stay. Where the Recipe was already committed or published with the credential in it, the credential is in that history: change it at the server as well.
 
@@ -1058,7 +1058,7 @@ The set is closed rather than open, for the same reason each pillar's own conten
 
 The diagnostic opens with the fixed sentence, then names the entity, the rule, the site the key was written at, and what to write instead:
 
-> a schema block declares a key that names no data pillar (`<Kind>` `<name>`, rule schema-pillars, at `.spec.schema.<key>`). rename `"<key>"` to one of the pillar keys, or remove it and the contract beneath it; allowed: values, infra, provides. See vocabulary/data-pillars.md for the canonical pillar set.
+> a schema block declares a key that names no data pillar (`<Kind>` `<name>`, rule schema-pillars). rename `"<key>"` to one of the pillar keys, or remove it and the contract beneath it; allowed: values, infra, provides. See vocabulary/data-pillars.md for the canonical pillar set.
 
 The head carries the category and this condition's short code, `E0267`, which is the identifier to record when you need this halt named durably — in a continuous-integration gate, an issue, or a runbook. A number is handed out once and then fixed, so it stays the same however the wording around it improves; [the table of every condition](./sentinels.md#every-condition-by-short-code) resolves it.
 
@@ -2012,7 +2012,7 @@ Declaring the same name with the *identical* rule is not a collision and builds.
 Order is part of the contract rather than incidental. Assertions evaluate in the merged order and the first failing one halts, so a base's invariant is checked before a descendant's, and along a chain the set accumulates from the root down.
 
 Emitted message:
-> assertion name declared twice across the extends chain (Component `<name>`:`<version>`, rule assertions, at `.spec.assertions.<key>`). assertion `"<key>"` is already declared by the base Component `"<base>"`, carrying a different rule; rename the extending entity's assertion; an extending entity's assertions add to the base's and never replace one
+> assertion name declared twice across the extends chain (Component `<name>`:`<version>`, rule assertions). assertion `"<key>"` is already declared by the base Component `"<base>"`, carrying a different rule; rename the extending entity's assertion; an extending entity's assertions add to the base's and never replace one
 
 **How to fix:** rename the extending entity's assertion, which the message names along with the base that already declares it. Where you meant to *replace* the base's rule, that is not something extending supports — narrow the base's assertion so it holds for every entity extending it, or move the rule down onto the entities that actually need it. Where the two rules are meant to be the same, make them textually identical and the collision goes away.
 
