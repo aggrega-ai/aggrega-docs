@@ -380,7 +380,7 @@ The predicate runs against the field's value (accessible as `.`); the surroundin
 
 A `validate:` predicate that cannot run on a value (it reads a path the value does not have, or calls a function with an argument it cannot take) is not a halt. It is reported as a finding at the field, saying the predicate could not be evaluated on this value and why; every other finding stays and validation continues. A predicate that does not parse, or is not written as text, is refused when the schema loads.
 
-In a schema `validate:` or `when:` predicate, `eq, `ne`, `lt`, `le`, `gt` and `ge` compare two numbers by value, whatever form carries each: `3` equals `3.0`, and `10` is greater than `9`, so `{{ lt . 10 }}` works on an integer field. A number compared with text is a predicate finding at the field, naming both kinds.
+In a schema `validate:` or `when:` predicate, `eq`, `ne`, `lt`, `le`, `gt` and `ge` compare two numbers by value, whatever form carries each: `3` equals `3.0`, and `10` is greater than `9`, so `{{ lt . 10 }}` works on an integer field. A number compared with text is a predicate finding at the field, naming both kinds.
 
 `validate:` differs from `when:` in role: `when:` toggles whether constraints apply; `validate:` is itself a constraint.
 
