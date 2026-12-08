@@ -864,9 +864,12 @@ The global layer resolves in this order:
 
 The first two name an explicit file, so a path that does not exist is a loud error rather than a
 silent fallback — you asked for a particular file. A command that reads its configuration stops
-with one sentence that ends with the path, so you can copy it. `aggrega config init` is the
-exception, because creating that
-file is what it is for: it creates the named file and says so. The default location is loaded when
+with one sentence that ends with the path, so you can copy it. The commands that write the global
+file are the exception, because creating it can be what they are for: `aggrega config init`,
+`aggrega registry add` and `aggrega plugin add` create the named file when it is not there yet,
+whether `--config` or `AGGREGA_CONFIG` names it. `aggrega registry remove`, `aggrega plugin remove`
+and every command that only reads still stop, since there is nothing in a missing file to remove or
+read. The default location is loaded when
 the file is there and passes over quietly when it is not. Whichever file resolves, your project's
 files still layer on top of it.
 
