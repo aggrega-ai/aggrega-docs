@@ -97,20 +97,6 @@ A rule evaluated over the finished graph reports in that third shape, and the ke
 
 The key is the only part that differs, and it is what names which of the two components to edit. Both findings carry the same short code because both are the same condition, met twice — the short code names the rule, and the key names the occurrence.
 
-Two further lines belong to the shape, for a failure that carries the context to fill them — the template expression that failed, and a snapshot of the pillars in scope where it failed:
-
-<!-- unregistered-output: an output grammar, whose metavariables stand in for whichever condition was met rather than quoting one -->
-
-```text
-[CATEGORY SHORTCODE] <source>
-  <message>
-  expression: <the template excerpt that triggered the failure>
-  active pillars:
-    <one line per top-level pillar key in scope at the point of failure>
-```
-
-The `expression:` line carries the template excerpt that triggered the failure. The `active pillars:` block lists the top-level pillar keys available at the point of failure, so authors see what was queryable. Both are omitted when the failure carries neither.
-
 ## Nested context frames
 
 An error often crosses more than one surface on its way to the CLI: a load phase wraps the specific entity failure, which itself wraps a sentinel explaining the rule. Every categorized frame in such a chain renders — the outermost as the head in the shape above, each nested frame as an indented `caused by:` continuation carrying its own category tag, source pointer, and message. The innermost file-pointed frame is always visible:
