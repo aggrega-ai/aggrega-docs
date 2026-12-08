@@ -410,7 +410,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrAssertionNameCollision()` | `assertion-name-collision` | `assertion name declared twice across the extends chain` |
 | `ErrCyclicExtension()` | `cyclic-extension` | `cyclic extends chain` |
 | `ErrDuplicateContainerEnvironmentVariable()` | `duplicate-container-environment-variable` | `a container declares one environment variable twice` |
-| `ErrEmptySource()` | `recipe-source-is-empty` | `recipe source is an empty string, which names neither sourceless mode nor sourced mode` |
+| `ErrEmptySource()` | `recipe-source-is-empty` | `source is an empty string, which names neither sourceless mode nor sourced mode` |
 | `ErrExtendsChainTooDeep()` | `extends-chain-too-deep` | `extends chain exceeds maximum depth` |
 | `ErrFeatureRecipeValuesMappingRequiresSource()` | `feature-recipe-values-mapping-requires-source` | `FeatureRecipe: valuesMapping requires source` |
 | `ErrInheritanceMerge()` | `extends-parent-unresolved` | `extends parent not found` |
@@ -749,7 +749,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0247` | `verdict-attachment-not-configured` | `a plugin recorded as trusted for an accept-or-reject verdict is no longer attached at any verdict role` |
 | `E0248` | `wasm-output-shape` | `wasm: guest plugin returned an output that is not the shape the socket reads` |
 | `E0250` | `nest-segment-not-one-directory` | `provider named a directory for each contributor's own sub-directory that is not a single directory name` |
-| `E0251` | `recipe-source-is-empty` | `recipe source is an empty string, which names neither sourceless mode nor sourced mode` |
+| `E0251` | `recipe-source-is-empty` | `source is an empty string, which names neither sourceless mode nor sourced mode` |
 | `E0252` | `artifact-library-file-escapes-key` | `artifact-library bundle file name does not name a file of its own beneath the artifacts key its output is nested under` |
 | `E0253` | `annotation-binding-target-unresolved` | `annotation binding does not resolve against its target Feature` |
 | `E0254` | `annotation-subkey-not-conforming` | `annotation subkey does not conform to the target Feature's schema at the routed pillar` |

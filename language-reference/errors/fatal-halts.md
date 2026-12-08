@@ -1602,7 +1602,7 @@ The Recipe is refused instead of the compiler choosing one of the two readings f
 This rule is checked when the Recipe is loaded, reading the value exactly as you wrote it, so every command that loads the Recipe names this condition before anything tries to use the empty value. [`aggrega validate`](../cli/aggrega-validate.md) over the Recipe file refuses it; `aggrega pull`, a build, `aggrega validate --release` and the build tool [`aggrega mcp`](../cli/aggrega-mcp.md) exposes report it for a Release that reaches the Recipe, ahead of the reference to the Recipe that could no longer be resolved because of it. A pull therefore names this condition rather than reporting the empty reference as one whose source kind it cannot tell. It is checked ahead of the rules that read whether a source is declared, so a Recipe whose `source:` is empty is told about the `source:` rather than about a `valuesMapping` with nothing to overlay or a missing input kind.
 
 Emitted message, positioned at the Recipe file the empty `source:` was written in and at the key inside it — `.spec.source` — rather than at a component that binds the Recipe, because the entry is shared by every component that does:
-> recipe source is an empty string, which names neither sourceless mode nor sourced mode (Recipe `<name>:<version>`, at `.spec.source`). omit the source field for sourceless mode, or name a non-empty path or URI for sourced mode
+> source is an empty string, which names neither sourceless mode nor sourced mode (Recipe `<name>:<version>`, at `.spec.source`). omit the source field for sourceless mode, or name a non-empty path or URI for sourced mode
 
 The build prints the line under a `CATALOG_ERROR` tag with this condition's short code, `E0251`, and the Recipe file beside it.
 
@@ -7036,7 +7036,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0247` | `a plugin recorded as trusted for an accept-or-reject verdict is no longer attached at any verdict role` | A plugin recorded as a trusted gate is no longer attached |
 | `E0248` | `wasm: guest plugin returned an output that is not the shape the socket reads` | A plugin returned something that is not the shape the socket reads |
 | `E0250` | `provider named a directory for each contributor's own sub-directory that is not a single directory name` | A provider named a directory for a contributor that is not one directory |
-| `E0251` | `recipe source is an empty string, which names neither sourceless mode nor sourced mode` | Recipe `source:` is an empty string |
+| `E0251` | `source is an empty string, which names neither sourceless mode nor sourced mode` | Recipe `source:` is an empty string |
 | `E0252` | `artifact-library bundle file name does not name a file of its own beneath the artifacts key its output is nested under` | An ArtifactLibrary bundle file names no file of its own under the key it was imported at |
 | `E0253` | `annotation binding does not resolve against its target Feature` | Annotation binding does not resolve against its target Feature |
 | `E0254` | `annotation subkey does not conform to the target Feature's schema at the routed pillar` | A bound annotation value does not conform to the target Feature's schema |
