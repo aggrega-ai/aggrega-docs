@@ -42,7 +42,7 @@ A Release answers two further questions, and each is a different document with i
 | Kind | Default | What "resolved" means |
 | --- | --- | --- |
 | Component | as-authored | The file is a self-contained contract; resolution is against a Manifest binding, surfaced via `--show-implements`. |
-| Feature | as-authored | Same as Component. |
+| Feature | as-authored | Same as Component. A Feature that declares `extends:` shows the schema it has after its base composes into it, read from the catalog; `--output yaml` stays the file as authored. |
 | Recipe | as-authored | `--show-implements` resolves the `spec.implements` Component reference. |
 | FeatureRecipe | as-authored | `--show-implements` resolves the `spec.implements` Feature reference. |
 | MappingLibrary | as-authored | Entries are opaque Go-template strings; rendering happens at consumption time. |
@@ -162,6 +162,8 @@ Targeting:
 Labels:
   feature.aggrega.ai/category: observability
 ```
+
+A Feature that declares `extends:` prints its schema as the composed view, headed `Schema (composed with <base>):`, so the keys it inherits from its base appear beside its own, in the compiled form a build reads rather than the compact form authored. The catalog stack must hold the Feature and its base: a base it lacks halts the command with the error naming it, and a Feature file the catalog does not hold under its own identifier prints a line saying its inherited schema is not shown. `--output yaml` and `--raw` are the authored file and show only what the Feature itself declares.
 
 ### Recipe with `--show-implements`
 
