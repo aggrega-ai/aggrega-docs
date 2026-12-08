@@ -2122,6 +2122,8 @@ for a library:
 and for a plugin bound to a provider socket, which is named by the workspace configuration key that carried it rather than by a catalog document:
 > resolve: no entity in the catalog matches this URI: entity `"<reference>"` (referenced from .aggrega-config.yaml.plugins.providers)
 
+A library an `artifacts:` entry imports is the one exception among libraries: it is reported at the same point under the condition of its own field, as [A library `$import:` names a library or an entry the catalog does not hold](#a-library-import-names-a-library-or-an-entry-the-catalog-does-not-hold) describes.
+
 Where a file under the catalog directories declares the name the reference asks for under a kind no catalog holds — a misspelled `kind`, say — the note beneath this failure names that file, the kind it declares and the kinds a catalog holds, and leaves out the advice about where local entities are read from, on a build that fills its lockfile as on one that reads it, and on every other surface that reports this failure; see [A refused catalog file and the failure it explains](error-translation.md#a-refused-catalog-file-and-the-failure-it-explains).
 
 **How to fix:** read the reference exactly as the message quotes it. A name that does not exist, a version that was never published, and a bare name whose registry the workspace is not pointed at all arrive here identically, so check the three in that order: correct the spelling; confirm the version exists; confirm the registry holding it is configured and reachable. Where the entity is one you author locally, confirm the file is inside the catalog the build walks.
@@ -2135,6 +2137,8 @@ Where `aggrega pull`, or `aggrega build --auto-pull`, stops on a library referen
 A cross-library `$ref:` or `$import:` names the library by identity and then the entry inside it: the library's bare name, optionally a `:` and a version floor, then `#` and the path of the entry on the surface the field reads. There is no registry host in that form. Which registry a name resolves through is workspace configuration, and which version a build uses is the lockfile's answer, so a reference carrying either would fix in the document something the build is supposed to decide.
 
 Refused here: a value carrying a registry host; an in-document anchor written where a cross-library reference was expected; an empty library name; and `@` written as the version separator, which is reported with the corrected spelling rather than as a generic shape complaint, because it is the mistake this form attracts most.
+
+A reference an `artifacts:` entry writes is reported under the condition of its own field instead, as [A library `$import:` is not written in the bare-name form](#a-library-import-is-not-written-in-the-bare-name-form) describes.
 
 Emitted message:
 > resolve: invalid library reference URI: `"<the value as written>"`
@@ -4757,8 +4761,13 @@ The three fields are deliberate mirrors of one another, so the fault reads the s
 > valuesMapping $import: is not a bare-name mapping-library reference (<Library>#/mappings/<entry>): `"<the value as written>"`
 > workload $import: is not a bare-name workload-library reference (<Library>#/workloads/<entry>): `"<the value as written>"`
 
-**A version written with `@` is reported with the spelling to use instead**, rather than falling through to a complaint that the library was not found, because it is the mistake this form attracts most:
+**A version written with `@` is reported with the spelling to use instead**, rather than falling through to a complaint that the library was not found, because it is the mistake this form attracts most. A Release's library references are read with the rest of its dependencies before anything renders, so `aggrega build`, `aggrega pull`, `aggrega lint` and `aggrega validate --release` meet an `artifacts:` entry written this way there, and report it under this condition:
 > artifacts $import: is not a bare-name artifact-library reference (<Library>#/artifacts/<entry>): version separator is ':', not '@' — use `"<the corrected value>"`
+
+`aggrega validate` handed a Recipe renders that Recipe alone, so it meets the reference as it renders, and reports it at the entry, naming the entry beside the reference:
+> artifacts $import: is not a bare-name artifact-library reference (<Library>#/artifacts/<entry>) (`"<the value as written>"`, artifacts entry `"<key>"`). pin the version with ':' rather than '@' — write `"<the corrected value>"`
+
+A `valuesMapping:` or a `workload:` written with `@` is met at the same point and reported as [A library reference is not written in the identity form](#a-library-reference-is-not-written-in-the-identity-form) describes.
 
 **One further shape reports here, and it is not a spelling mistake.** An ArtifactLibrary bundle's own file body may not itself be an `$import:` of another bundle: one file slot cannot expand into many files, so a nested import is refused rather than resolved into something the author did not write. Compose the bundles at the point they are consumed instead.
 
@@ -4788,8 +4797,15 @@ An `$import:` is written correctly and what it points at is not there. Six condi
 
 The set a reference resolves against is the workspace's own catalog plus the libraries the lockfile pinned and brought in as the build loaded. So a library nothing in the Release's dependency closure declares a dependency on is not in that set, however correct the reference into it reads.
 
-**The library is not there:**
-> artifact-library import references an ArtifactLibrary not present in the catalog: ArtifactLibrary `"<library>"` (bundle `"<entry>"`)
+**The library is not there.** A Release's libraries are resolved with the rest of its dependencies before anything renders, so `aggrega build`, `aggrega pull`, `aggrega lint` and `aggrega validate --release` meet a missing library there and name the library alone. An `artifacts:` entry, a Recipe's or a FeatureRecipe's, is reported under this condition:
+> artifact-library import references an ArtifactLibrary not present in the catalog: library `"<library>"`
+
+A `valuesMapping:` or a `workload:` naming a library the build cannot see is reported at the same point as [A reference names no entity the catalog holds](#a-reference-names-no-entity-the-catalog-holds) describes.
+
+`aggrega validate` handed a Recipe renders that Recipe alone, so it meets the reference as it renders and names the entry beside the library. An `artifacts:` entry is reported at the entry, naming it beside both halves of the reference:
+> artifact-library import references an ArtifactLibrary not present in the catalog (`"<library>"`, bundle `"<entry>"`, artifacts entry `"<key>"`)
+
+and a `valuesMapping:` or a `workload:` reports in these forms:
 > mapping-library import references a MappingLibrary not present in the catalog: MappingLibrary `"<library>"` (entry `"<entry>"`)
 > workload-library import references a WorkloadLibrary not present in the catalog: WorkloadLibrary `"<library>"` (entry `"<entry>"`)
 
@@ -4807,9 +4823,9 @@ The set a reference resolves against is the workspace's own catalog plus the lib
 **A `workload:` a component's own Recipe writes reports a missing entry in a form of its own**, for the same reason: it too is decided before anything renders, so the report is positioned at the `workload:` key in that Recipe and names both halves of the reference:
 > workload-library import references an entry not present in the WorkloadLibrary (`"<entry>"`, WorkloadLibrary `"<library>"`)
 
-An `artifacts:` entry a FeatureRecipe writes, a `valuesMapping:` or a `workload:` a FeatureRecipe writes, and every reference to a library the build cannot see, report as the reference is resolved, in the forms the two lists above carry.
+An `artifacts:` entry, a `valuesMapping:` or a `workload:` a FeatureRecipe writes reports a missing entry as the reference is resolved, in the form the list above carries.
 
-Each names both the library and the entry whichever half failed, so one report is enough to tell a missing library from a missing entry without opening anything.
+A report naming both the library and the entry tells a missing library from a missing entry without opening anything. The report given while a Release's dependencies are resolved names the library alone, because a library that is not there has no entry to look for.
 
 **How to fix:** for a missing entry, check the name against what the library publishes — an entry name is a key in that library's own map, and is case-sensitive. For a missing library, the reference is usually right and the closure is what is short: declare the dependency on that library so it is loaded, and refresh the lockfile so it is pinned. A library reachable in one workspace and not another is the same fault seen from the other side.
 
