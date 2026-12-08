@@ -726,6 +726,7 @@ Platform Architects use the `extends` keyword to layer specialized interfaces on
 | `spec.featuresSchema` | attachment slots union; a slot the extending Component redeclares replaces the base's entry of that name |
 | `spec.usesSchema` | topology sockets union, same per-name replacement rule |
 | `spec.inject` | the two self-inject allowlists concatenate, base entries first, duplicates dropped |
+| `spec.crossPillarKeys` | the two lists of keys declared in both pillars on purpose concatenate, base entries first, duplicates dropped; the list travels with the inherited schema it describes |
 | `spec.assertions` | named rules accumulate, base rules first — and this one surface admits **no** per-name replacement; see "Assertion inheritance is additive" below |
 
 A socket the extending Component adds may carry its own per-edge `valueSchema` and `infraSchema`; those are contracts on that socket's edges, not additions to the Component's own pillars.

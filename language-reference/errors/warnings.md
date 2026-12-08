@@ -60,7 +60,27 @@ A whole-catalog load — `aggrega validate` with no argument — names each enti
 
 **Soft-skip discipline.** The walker terminates without warning when a schema branch carries one of the JSON Schema 2020-12 escape hatches that prevent statically-derivable property sets: `$ref` (cross-document or in-document references), `patternProperties` (key-shape-based property declarations), `additionalProperties` set to `true` or to a schema (properties the branch admits without naming them), and the composition operators `oneOf` / `anyOf` / `allOf` (disjunctions and conjunctions whose branches may declare divergent property sets). Walking these branches would either require evaluating the referenced or composed schema at lint time (a class of work the lint does not perform) or produce false positives when one branch's `values:` property name happens to collide with another branch's `infra:` property name. The lint emits no warning for the affected nesting depth; deeper levels of the same schema are still walked and lintable.
 
-**Authoring note.** The compiler does not reject pillar-name overlaps — the lint is advisory. A Component with `storage_size` in both pillars compiles; the developer-side `values.storage_size` and the operator-side `infra.storage_size` are validated independently by their pillar schemas, and the Recipe's `valuesMapping:` template chooses which pillar's value flows into the rendered output. The lint exists because the authoring pattern is almost always a mistake; conscious cross-pillar duplication is rare enough that authors who genuinely want it can ignore the warning. For the broader cross-pillar mechanics — including the rare cases where deliberate cross-pillar piping is justified — see [vocabulary/data-pillars.md](../vocabulary/data-pillars.md) "Cross-pillar mechanics".
+**Authoring note.** The compiler does not reject pillar-name overlaps — the lint is advisory. A Component with `storage_size` in both pillars compiles; the developer-side `values.storage_size` and the operator-side `infra.storage_size` are validated independently by their pillar schemas, and the Recipe's `valuesMapping:` template chooses which pillar's value flows into the rendered output. The lint exists because the authoring pattern is almost always a mistake; an author who means the overlap declares it, as the next paragraph shows. For the broader cross-pillar mechanics — including the rare cases where deliberate cross-pillar piping is justified — see [vocabulary/data-pillars.md](../vocabulary/data-pillars.md) "Cross-pillar mechanics".
+
+**Declaring an overlap deliberate.** A Component or Feature that declares a key in both pillars on purpose — a setting either the Aggregate or the Release may supply — lists it under `spec.crossPillarKeys`, spelled the way the notice prints it after `path:`, so a nested key is listed by its dotted path (`connection.timeout`). The lint prints nothing for a listed key and still reports every other overlap the entity declares; the list changes no verdict and no rendered byte. A Component that `extends:` a base inherits the base's list along with its schema.
+
+```yaml
+apiVersion: aggrega.ai/v1beta1
+kind: Feature
+metadata:
+  name: example/api-token
+  version: 1.0.0
+spec:
+  crossPillarKeys:
+    - origin
+  schema:
+    values:
+      origin: { type: string }   # written in the Aggregate
+    infra:
+      origin: { type: string }   # or in the Release
+```
+
+`aggrega validate` over a catalog holding this Feature passes and prints no notice; without the `crossPillarKeys` entry it prints the notice for `path: origin`.
 
 ## Binding-map-overlap lint
 
