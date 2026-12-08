@@ -213,7 +213,7 @@ When `~/.local/bin` is not on your `PATH`, add this line to the file your shell 
 export PATH="$HOME/.local/bin:$PATH"
 ```
 
-**From source**, with a Go toolchain installed, build the `aggrega` command from the source tree and put the resulting binary in the same folder.
+**From source**, with a Go toolchain installed, build the `aggrega` command from a clone of [its repository](https://github.com/aggrega-ai/aggrega-cli) as its README's Building section describes, which generates the plugins the binary embeds before compiling it, and put the resulting binary in the same folder. A binary compiled without those plugins, such as one `go install` builds, runs no command: it names the files it lacks and the build that adds them.
 
 Confirm the install with `aggrega version`, as at the end of [Install the binary](#install-the-binary).
 
