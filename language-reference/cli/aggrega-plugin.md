@@ -201,8 +201,9 @@ describe() metadata.
 
 Two groups are printed. Embedded built-ins are the provider and linter guests
 compiled into the binary; they resolve with no filesystem, cache, or network
-access. Configured plugins are the workspace bindings — the provider and linter
-bindings and the CLI-extension commands — resolved through the plugin cascade.
+access. Configured plugins are the workspace bindings — the provider,
+governance, linter and importer bindings and the CLI-extension commands —
+resolved through the plugin cascade.
 Each plugin's type appears in the TYPE column, so a CLI-extension command
 (type cli) is legible alongside the socket plugins; a CLI plugin also carries a
 status of its own — ready, unresolved, describe-failed, or digest-drift when
