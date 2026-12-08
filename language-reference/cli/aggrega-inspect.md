@@ -163,7 +163,7 @@ Labels:
   feature.aggrega.ai/category: observability
 ```
 
-A Feature that declares `extends:` prints its schema as the composed view, headed `Schema (composed with <base>):`, so the keys it inherits from its base appear beside its own, in the compiled form a build reads rather than the compact form authored. The catalog stack must hold the Feature and its base: a base it lacks halts the command with the error naming it, and a Feature file the catalog does not hold under its own identifier prints a line saying its inherited schema is not shown. `--output yaml` and `--raw` are the authored file and show only what the Feature itself declares.
+A Feature that declares `extends:` prints its schema as the composed view, headed `Schema (composed with <base>):`, so the keys it inherits from its base appear beside its own, in the compiled form a build reads rather than the compact form authored. The catalog stack must hold the Feature and its base: a base it lacks halts the command with the error naming it, and a Feature file that is not the catalog's copy of its identifier, because the catalog lacks it or holds a different one, prints a line saying its inherited schema is not shown, followed by the schema the file authors. `--output yaml` and `--raw` are the authored file and show only what the Feature itself declares.
 
 ### Recipe with `--show-implements`
 
