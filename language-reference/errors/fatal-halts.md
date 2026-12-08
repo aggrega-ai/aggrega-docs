@@ -2122,7 +2122,7 @@ for a library:
 and for a plugin bound to a provider socket, which is named by the workspace configuration key that carried it rather than by a catalog document:
 > resolve: no entity in the catalog matches this URI: entity `"<reference>"` (referenced from .aggrega-config.yaml.plugins.providers)
 
-A library an `artifacts:` entry imports is the one exception among libraries: it is reported at the same point under the condition of its own field, as [A library `$import:` names a library or an entry the catalog does not hold](#a-library-import-names-a-library-or-an-entry-the-catalog-does-not-hold) describes.
+A library an `$import:` names, in an `artifacts:` entry, a `valuesMapping:` or a `workload:`, is reported at the same point under the condition of its own field instead, as [A library `$import:` names a library or an entry the catalog does not hold](#a-library-import-names-a-library-or-an-entry-the-catalog-does-not-hold) describes. The library form above is the one a schema's `$ref:` reaches.
 
 Where a file under the catalog directories declares the name the reference asks for under a kind no catalog holds — a misspelled `kind`, say — the note beneath this failure names that file, the kind it declares and the kinds a catalog holds, and leaves out the advice about where local entities are read from, on a build that fills its lockfile as on one that reads it, and on every other surface that reports this failure; see [A refused catalog file and the failure it explains](error-translation.md#a-refused-catalog-file-and-the-failure-it-explains).
 
@@ -2138,7 +2138,7 @@ A cross-library `$ref:` or `$import:` names the library by identity and then the
 
 Refused here: a value carrying a registry host; an in-document anchor written where a cross-library reference was expected; an empty library name; and `@` written as the version separator, which is reported with the corrected spelling rather than as a generic shape complaint, because it is the mistake this form attracts most.
 
-A reference an `artifacts:` entry writes is reported under the condition of its own field instead, as [A library `$import:` is not written in the bare-name form](#a-library-import-is-not-written-in-the-bare-name-form) describes.
+An `$import:` reference, in an `artifacts:` entry, a `valuesMapping:` or a `workload:`, is reported under the condition of its own field instead, as [A library `$import:` is not written in the bare-name form](#a-library-import-is-not-written-in-the-bare-name-form) describes.
 
 Emitted message:
 > resolve: invalid library reference URI: `"<the value as written>"`
@@ -4761,13 +4761,15 @@ The three fields are deliberate mirrors of one another, so the fault reads the s
 > valuesMapping $import: is not a bare-name mapping-library reference (<Library>#/mappings/<entry>): `"<the value as written>"`
 > workload $import: is not a bare-name workload-library reference (<Library>#/workloads/<entry>): `"<the value as written>"`
 
-**A version written with `@` is reported with the spelling to use instead**, rather than falling through to a complaint that the library was not found, because it is the mistake this form attracts most. A Release's library references are read with the rest of its dependencies before anything renders, so `aggrega build`, `aggrega pull`, `aggrega lint` and `aggrega validate --release` meet an `artifacts:` entry written this way there, and report it under this condition:
+**A version written with `@` is reported with the spelling to use instead**, rather than falling through to a complaint that the library was not found, because it is the mistake this form attracts most. A Release's library references are read with the rest of its dependencies before anything renders, so `aggrega build`, `aggrega pull`, `aggrega lint` and `aggrega validate --release` meet a reference written this way there, and report it under the condition of its field:
 > artifacts $import: is not a bare-name artifact-library reference (<Library>#/artifacts/<entry>): version separator is ':', not '@' — use `"<the corrected value>"`
+> valuesMapping $import: is not a bare-name mapping-library reference (<Library>#/mappings/<entry>): version separator is ':', not '@' — use `"<the corrected value>"`
+> workload $import: is not a bare-name workload-library reference (<Library>#/workloads/<entry>): version separator is ':', not '@' — use `"<the corrected value>"`
 
-`aggrega validate` handed a Recipe renders that Recipe alone, so it meets the reference as it renders, and reports it at the entry, naming the entry beside the reference:
+`aggrega validate` handed a Recipe renders that Recipe alone, so it meets the reference as it renders. An `artifacts:` entry is reported at the entry, naming the entry beside the reference:
 > artifacts $import: is not a bare-name artifact-library reference (<Library>#/artifacts/<entry>) (`"<the value as written>"`, artifacts entry `"<key>"`). pin the version with ':' rather than '@' — write `"<the corrected value>"`
 
-A `valuesMapping:` or a `workload:` written with `@` is met at the same point and reported as [A library reference is not written in the identity form](#a-library-reference-is-not-written-in-the-identity-form) describes.
+A `valuesMapping:` or a `workload:` is reported in the form the list above carries, beneath a line naming the Recipe and the reference.
 
 **One further shape reports here, and it is not a spelling mistake.** An ArtifactLibrary bundle's own file body may not itself be an `$import:` of another bundle: one file slot cannot expand into many files, so a nested import is refused rather than resolved into something the author did not write. Compose the bundles at the point they are consumed instead.
 
@@ -4797,10 +4799,10 @@ An `$import:` is written correctly and what it points at is not there. Six condi
 
 The set a reference resolves against is the workspace's own catalog plus the libraries the lockfile pinned and brought in as the build loaded. So a library nothing in the Release's dependency closure declares a dependency on is not in that set, however correct the reference into it reads.
 
-**The library is not there.** A Release's libraries are resolved with the rest of its dependencies before anything renders, so `aggrega build`, `aggrega pull`, `aggrega lint` and `aggrega validate --release` meet a missing library there and name the library alone. An `artifacts:` entry, a Recipe's or a FeatureRecipe's, is reported under this condition:
+**The library is not there.** A Release's libraries are resolved with the rest of its dependencies before anything renders, so `aggrega build`, `aggrega pull`, `aggrega lint` and `aggrega validate --release` meet a missing library there and name the library alone, under the condition of the field that imports it, whether a Recipe or a FeatureRecipe writes it:
 > artifact-library import references an ArtifactLibrary not present in the catalog: library `"<library>"`
-
-A `valuesMapping:` or a `workload:` naming a library the build cannot see is reported at the same point as [A reference names no entity the catalog holds](#a-reference-names-no-entity-the-catalog-holds) describes.
+> mapping-library import references a MappingLibrary not present in the catalog: library `"<library>"`
+> workload-library import references a WorkloadLibrary not present in the catalog: library `"<library>"`
 
 `aggrega validate` handed a Recipe renders that Recipe alone, so it meets the reference as it renders and names the entry beside the library. An `artifacts:` entry is reported at the entry, naming it beside both halves of the reference:
 > artifact-library import references an ArtifactLibrary not present in the catalog (`"<library>"`, bundle `"<entry>"`, artifacts entry `"<key>"`)
