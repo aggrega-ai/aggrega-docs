@@ -231,10 +231,10 @@ A Recipe names a label key under `aggrega.ai/` or `app.kubernetes.io/` — in `o
 The reservation is on the bare root only. A key that merely carries a reserved root deeper inside a namespace of its own — `component.aggrega.ai/hosting`, say — is a different keyspace the platform does not own, and stays authorable.
 
 Emitted message. One condition covers both blocks, so its sentence cannot say which of the two was authored; the advice after it names the block by quoting the key you typed and the block you typed it in:
-> recipe output-labels constraint: key uses a reserved namespace (Recipe `<name>:<version>`, rule output-labels, at `.spec.outputLabels`). key `"<key>"` in outputLabels uses a reserved namespace (`"aggrega.ai/"` and `"app.kubernetes.io/"` are reserved for platform provenance)
+> Recipe output-labels constraint: key uses a reserved namespace (Recipe `<name>:<version>`, rule output-labels, at `.spec.outputLabels`). key `"<key>"` in outputLabels uses a reserved namespace (`"aggrega.ai/"` and `"app.kubernetes.io/"` are reserved for platform provenance)
 
 A key written in the promoted block reports under that block's rule name and names it in the advice:
-> recipe output-labels constraint: key uses a reserved namespace (Recipe `<name>:<version>`, rule output-component-labels, at `.spec.outputComponentLabels`). key `"<key>"` in outputComponentLabels uses a reserved namespace (`"aggrega.ai/"` and `"app.kubernetes.io/"` are reserved for platform provenance)
+> Recipe output-labels constraint: key uses a reserved namespace (Recipe `<name>:<version>`, rule output-component-labels, at `.spec.outputComponentLabels`). key `"<key>"` in outputComponentLabels uses a reserved namespace (`"aggrega.ai/"` and `"app.kubernetes.io/"` are reserved for platform provenance)
 
 The literal block's keys are checked in sorted order and the promoted block's in the order you wrote them, so a Recipe breaking the rule in several places always reports the same one first.
 
@@ -247,7 +247,7 @@ The literal block's keys are checked in sorted order and the promoted block's in
 A Recipe names one key in both `outputComponentLabels:` and `outputLabels:`. The two blocks stamp onto the same label surface from different sources — the first promotes the value the component carries, the second writes the value the Recipe author typed — so a key named in both would arrive with two candidate values and nothing to say which wins. This rule is checked when the Recipe is loaded, after the reserved-namespace rule above, so a Recipe breaking both reports the reserved namespace first: that fault's fix does not depend on what the other block contains.
 
 Emitted message:
-> recipe output-component-labels constraint: key is also declared in outputLabels (Recipe `<name>:<version>`, rule output-component-labels, at `.spec.outputComponentLabels.<key>`). key `"<key>"` is promoted through outputComponentLabels and also declared literally in outputLabels; keep whichever source the label should come from and drop the other
+> Recipe output-component-labels constraint: key is also declared in outputLabels (Recipe `<name>:<version>`, rule output-component-labels, at `.spec.outputComponentLabels.<key>`). key `"<key>"` is promoted through outputComponentLabels and also declared literally in outputLabels; keep whichever source the label should come from and drop the other
 
 **How to fix:** decide where the label's value comes from and delete the other declaration. Keep the `outputComponentLabels:` entry when the value should track whatever the component carries, so two components bound to one Recipe stamp their own values; keep the `outputLabels:` entry when the value is the Recipe's own and is the same wherever the Recipe is bound.
 
@@ -3529,7 +3529,7 @@ Emitted message, where the attachment dictates a delivery its slot does not acce
 > attachment does not conform to its declared slot shape (Aggregate `<name>`, at `.spec.components.<component>.features.<attachment>`, `"<slot>"`, `"<mechanism>"`, `"<permitted-mechanism>"`)
 
 A component an imported module contributes is checked once the composition that imports it is built, and reports in a second form. It names the module's Aggregate and the key inside the module's document that the slot does not declare — a mechanism under the attachment's `inject:` block, or the `inject:` block itself when it names any mechanism on a slot whose allowlist is empty:
-> attachment does not conform to its declared slot shape (Aggregate `<name>`, at `.spec.components.<component>.features.<attachment>.<key>`, attachment does not conform to the declared slot shape: this key is not part of the slot's declaration — `<remedy>`)
+> attachment does not conform to its declared slot shape (Aggregate `<name>`, at `.spec.components.<component>.features.<attachment>.<key>`, this key is not part of the slot's declaration — `<remedy>`)
 
 where `<remedy>` depends on the key:
 
@@ -7011,8 +7011,8 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0202` | `cyclic extends chain` | Cyclic extends chain; Cyclic extends on Components or Features |
 | `E0204` | `FeatureRecipe: valuesMapping requires source` | A FeatureRecipe's `valuesMapping` requires `source` |
 | `E0205` | `extends parent not found` | An `extends:` chain cannot be assembled |
-| `E0207` | `recipe output-component-labels constraint: key is also declared in outputLabels` | A promoted component label is also declared literally |
-| `E0208` | `recipe output-labels constraint: key uses a reserved namespace` | An output-label key uses a reserved namespace |
+| `E0207` | `Recipe output-component-labels constraint: key is also declared in outputLabels` | A promoted component label is also declared literally |
+| `E0208` | `Recipe output-labels constraint: key uses a reserved namespace` | An output-label key uses a reserved namespace |
 | `E0209` | `Recipe: valuesMapping requires source` | `valuesMapping` requires `source` |
 | `E0210` | `Recipe: at least one input kind required` | At least one input kind must be present |
 | `E0211` | `filename collision across input kinds: two input-kind blocks produced a file under one output name` | Emission-time filename collision across input kinds |

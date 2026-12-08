@@ -416,8 +416,8 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrInheritanceMerge()` | `extends-parent-unresolved` | `extends parent not found` |
 | `ErrRecipeFilenameCollisionAcrossInputKinds()` | `recipe-filename-collision-across-input-kinds` | `filename collision across input kinds: two input-kind blocks produced a file under one output name` |
 | `ErrRecipeNoInputKind()` | `recipe-no-input-kind` | `Recipe: at least one input kind required` |
-| `ErrRecipeOutputComponentLabelCollision()` | `recipe-output-component-label-collision` | `recipe output-component-labels constraint: key is also declared in outputLabels` |
-| `ErrRecipeOutputLabelReservedNamespace()` | `recipe-output-label-reserved-namespace` | `recipe output-labels constraint: key uses a reserved namespace` |
+| `ErrRecipeOutputComponentLabelCollision()` | `recipe-output-component-label-collision` | `Recipe output-component-labels constraint: key is also declared in outputLabels` |
+| `ErrRecipeOutputLabelReservedNamespace()` | `recipe-output-label-reserved-namespace` | `Recipe output-labels constraint: key uses a reserved namespace` |
 | `ErrRecipeValuesMappingRequiresSource()` | `recipe-values-mapping-requires-source` | `Recipe: valuesMapping requires source` |
 | `ErrSchemaPillarBodyCompile()` | `schema-pillar-body-compile` | `a schema pillar body does not compile to JSON Schema` |
 | `ErrSlotNotReferenceable()` | `slot-not-referenceable` | `workload attachment slot is not referenceable` |
@@ -724,8 +724,8 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0202` | `cyclic-extension` | `cyclic extends chain` |
 | `E0204` | `feature-recipe-values-mapping-requires-source` | `FeatureRecipe: valuesMapping requires source` |
 | `E0205` | `extends-parent-unresolved` | `extends parent not found` |
-| `E0207` | `recipe-output-component-label-collision` | `recipe output-component-labels constraint: key is also declared in outputLabels` |
-| `E0208` | `recipe-output-label-reserved-namespace` | `recipe output-labels constraint: key uses a reserved namespace` |
+| `E0207` | `recipe-output-component-label-collision` | `Recipe output-component-labels constraint: key is also declared in outputLabels` |
+| `E0208` | `recipe-output-label-reserved-namespace` | `Recipe output-labels constraint: key uses a reserved namespace` |
 | `E0209` | `recipe-values-mapping-requires-source` | `Recipe: valuesMapping requires source` |
 | `E0210` | `recipe-no-input-kind` | `Recipe: at least one input kind required` |
 | `E0211` | `recipe-filename-collision-across-input-kinds` | `filename collision across input kinds: two input-kind blocks produced a file under one output name` |
