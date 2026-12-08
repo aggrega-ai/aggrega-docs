@@ -629,7 +629,7 @@ The same condition also backs the anchor-recursion refusal documented under "YAM
 
 <!-- covers: pkg/validator/jsonschema.ErrSchemaResolve -->
 
-A schema reached the point of being used to validate something and could not be assembled into a schema at all. The commonest cause is a `$ref:` that names nothing resolvable; a schema that does not satisfy the JSON Schema meta-schema reaches the same halt, as does a `then:` or `else:` branch under a conditional keyword that cannot be resolved on its own.
+A schema reached the point of being used to validate something and could not be assembled into a schema at all. The commonest cause is a `$ref:` that names nothing resolvable; a schema that does not satisfy the JSON Schema meta-schema reaches the same halt, as does a `then:` or `else:` branch under a conditional keyword that cannot be resolved on its own. So does an `x-aggrega-when:` or `x-aggrega-validate:` predicate written where no predicate can be placed: beneath `items`, `prefixItems`, `contains`, `additionalProperties`, `patternProperties`, `propertyNames` or an `unevaluated*` keyword, in place or through a `$ref:` written there. A predicate is checked only at the instance root and at a property declared by name, so one beneath those keywords would check nothing, or be read against a whole array or map; the message names where the predicate is written and the keyword it sits beneath.
 
 The refusal comes **before** anything is validated against the schema, and that ordering is the point. Passing over an unreadable schema would leave everything it covers unvalidated while the build reported success — a check that has stopped running with nothing to say that it stopped.
 
@@ -638,22 +638,28 @@ Emitted message, naming the position inside the schema, the keyword that could n
 
 Where the failure is at the schema's root rather than at a keyword inside it, the position and keyword are omitted and the sentence carries the reported reason alone.
 
-**How to fix:** open the schema at the position the message names. A `$ref:` is the usual culprit: confirm the target exists, that an in-document reference spells its `#/$defs/…` path exactly, and that a cross-document reference names a SchemaLibrary entry the build's dependency closure actually holds. Where the message names a `then:` or `else:` branch, that branch is a schema in its own right and has to be resolvable on its own terms.
+**How to fix:** open the schema at the position the message names. A `$ref:` is the usual culprit: confirm the target exists, that an in-document reference spells its `#/$defs/…` path exactly, and that a cross-document reference names a SchemaLibrary entry the build's dependency closure actually holds. Where the message names a `then:` or `else:` branch, that branch is a schema in its own right and has to be resolvable on its own terms. Where it names a predicate beneath one of the keywords above, write the check on the property holding the values, or state it with a schema keyword.
 
 ### An `x-aggrega-when:` or `x-aggrega-validate:` predicate cannot be evaluated
 
 <!-- covers: pkg/validator/jsonschema.ErrExtensionEval -->
 
-A schema declares one of the two template-valued extension keywords and the template could not be used: it is not a string, it does not parse as a template, it failed while running, or it rendered something other than `true` or `false`.
+A schema declares one of the two template-valued extension keywords and the predicate could not be prepared when the schema was loaded: its value is not a string, or it does not parse as a template.
 
-`x-aggrega-when:` decides whether a conditional branch of a schema applies; `x-aggrega-validate:` decides whether a value satisfies a rule the schema's own keywords cannot express. Both are read as verdicts, which is why a result that is not one is refused rather than interpreted: a predicate rendering an empty string would be read as false and would silently retire the rule it was written to enforce.
+`x-aggrega-when:` decides whether a conditional branch of a schema applies; `x-aggrega-validate:` decides whether a value satisfies a rule the schema's own keywords cannot express. This halt is about the predicate itself, before any value is checked: a predicate that cannot be read cannot be run on anything, and passing over it would leave the rule it was written to enforce silently retired.
 
 Emitted message:
-> validator/jsonschema: x-aggrega extension evaluation failed (at `<path-inside-the-schema>`, keyword `"x-aggrega-validate"`, `<what evaluation reported>`)
+> validator/jsonschema: x-aggrega extension evaluation failed (at `<path-inside-the-schema>`, keyword `"x-aggrega-validate"`, `<what preparation reported>`)
 
-with `"x-aggrega-when"` in place of the keyword where the conditional's predicate is the one at fault, and the reported reason naming the template fault — a parse position, a missing function, or the non-boolean the template produced.
+with `"x-aggrega-when"` in place of the keyword where the conditional's predicate is the one at fault, and the reported reason naming the template fault, such as a parse position or a missing function.
 
-**How to fix:** open the schema at the position the message names and read the reported reason. Confirm the keyword's value is a string, that the template parses, and that every path it walks is one the value under validation actually has — a predicate reads the value as `.value`, and reaching for anything else is the commonest mistake. Where the reason names a key `index` did not find, test for the key with `hasKey` or read it with `get` instead: `index` halts on a map key the map does not hold, as "A template indexes a map with a key the map does not hold" below describes. Make sure the template ends by producing `true` or `false`: a comparison does, while a template that merely renders the value does not.
+**A predicate that parses and then cannot run on a value is not this halt.** A path the value does not have, a function given an argument it cannot take, or an `index` on a key the map does not hold is reported as a finding at the field the predicate sits on, under its own keyword (`x-aggrega-validate` or `x-aggrega-when`), saying the predicate could not be evaluated on this value and why. For `x-aggrega-when:` the value read is the object holding the field, and what the predicate gates is checked as though it held, so nothing it gates is withdrawn. Every other finding stays in the report and validation continues, so the build tells you about the whole schema's findings at once rather than stopping at the predicate.
+
+A predicate that runs is read as a verdict: `true` and `false` decide it, a number is true when it is not zero, an empty result is false, and any other text is true. Write the predicate so that it ends in a comparison, which renders `true` or `false`; a template that merely prints the value reads as true whenever the value is non-empty.
+
+**How to fix:** open the schema at the position the message names and read the reported reason. Confirm the keyword's value is a string and that the template parses. Where a predicate is reported on a value, confirm that every path it walks is one the value under validation actually has: a `validate:` predicate reads the value as `.`, and a `when:` predicate reads the object holding the field. Where the reason names a key `index` did not find, test for the key with `hasKey` or read it with `get` instead, as "A template indexes a map with a key the map does not hold" below describes.
+
+A predicate written beneath `items`, `prefixItems`, `contains`, `additionalProperties`, `patternProperties`, `propertyNames` or an `unevaluated*` keyword, in place or through a `$ref:` written there, is refused when the schema loads, as "A declared schema cannot be resolved" above describes.
 
 ### A Workload does not satisfy the Workload schema
 
@@ -4528,14 +4534,14 @@ A `source:` field calling the function itself is reported the same way, naming t
 
 <!-- covers: internal/gotmpl.ErrIndexOfAbsentMapKey -->
 
-A template reads a map through `index` — `{{ index .values "replicas" }}`, or `{{ index .context.inject.env $apiKeyVar }}` with a key name the template computed — and the map does not hold the key it is asked for. `index` halts there and names the key, on every surface that evaluates a template: value templates, `locals:` and `provides:` entries, path templates, assertions, a structured `source:` coordinate, parameter interpolation in an Aggregate and its parameters' `validate:` predicates, and the `x-aggrega-when:` and `x-aggrega-validate:` predicates of a schema.
+A template reads a map through `index` — `{{ index .values "replicas" }}`, or `{{ index .context.inject.env $apiKeyVar }}` with a key name the template computed — and the map does not hold the key it is asked for. `index` halts there and names the key, on every surface that evaluates a template: value templates, `locals:` and `provides:` entries, path templates, assertions, a structured `source:` coordinate, parameter interpolation in an Aggregate and its parameters' `validate:` predicates, and the `x-aggrega-when:` and `x-aggrega-validate:` predicates of a schema. On a schema predicate the failure is a finding at the field the predicate sits on rather than a halt, and the other findings stay beside it.
 
 **This is a property of `index` alone, and no surface's missing-key policy changes it.** A dot read of an unset key under an open pillar still renders nothing on a value template, as "Missing template key — asymmetric policy" above describes, and a template testing whether the author supplied such a key is unaffected. What halts is asking `index` for a key the map does not hold. `index` is how a template reaches a key whose name it computes — a credential read under the variable name the consuming Recipe chose, say — and without the halt that read would put the template engine's placeholder text `<no value>` into the artifact while the build succeeded: a server started with that text as its key. Every other answer `index` gives is the template engine's own: a position in a list or a string, an out-of-range position, a key the map holds — including one whose value is null, which prints `<no value>`.
 
 Emitted message, as the last line of the report — the frames above it name the node and the field the template sits in, and on a Recipe or FeatureRecipe value template the head carries this condition's code:
 > template: `<template>`:`<line>`:`<column>`: executing `"<template>"` at `<index <map> <key>>`: error calling index: template indexes a map with a key the map does not hold (key `"<key>"`). read a key that may be absent through a function that tests for it first, such as optional, get or hasKey
 
-On a surface that reports a template failure under a condition of its own — a `provides:` entry ("A `provides:` template could not be evaluated"), parameter interpolation ("A `{{ .parameters.* }}` reference cannot be interpolated"), a schema predicate ("An `x-aggrega-when:` or `x-aggrega-validate:` predicate cannot be evaluated"), a `source:` coordinate ("Resolving a `source:` coordinate registers a narrower function set") — the head carries that condition's code and the line above is the reason it carries, the key included.
+On a surface that reports a template failure under a condition of its own — a `provides:` entry ("A `provides:` template could not be evaluated"), parameter interpolation ("A `{{ .parameters.* }}` reference cannot be interpolated"), a `source:` coordinate ("Resolving a `source:` coordinate registers a narrower function set") — the head carries that condition's code and the line above is the reason it carries, the key included.
 
 **How to fix:** decide whether the key may legitimately be absent.
 

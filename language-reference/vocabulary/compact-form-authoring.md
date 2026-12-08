@@ -77,9 +77,9 @@ A shape reached indirectly is checked the same way — through a `$ref:`, whethe
 
 | Keyword | Meaning |
 | --- | --- |
-| `validate` | Per-field Go template predicate returning boolean; false halts validation with `validateMessage:` |
+| `validate` | Per-field Go template predicate returning boolean; false is a finding carrying `validateMessage:`; a predicate that cannot run on the value is reported at the field |
 | `validateMessage` | Error message accompanying a `validate:` failure |
-| `when` | Conditional subtree application; Go template predicate gating whether the node's constraints apply |
+| `when` | Conditional subtree application; Go template predicate gating whether the node's constraints apply; a predicate that cannot run on the object holding the field is reported at the field |
 | `sensitive` | Declares that this leaf carries secret material. Compiles to `x-aggrega-sensitive: true`. See "Declaring a leaf sensitive" below |
 | `$jsonschema` | Escape hatch — embedded full JSON Schema sub-document at this node |
 | `$mode` | Optional dispatch annotation for ambiguous cases (rarely needed; see "Inferred vs explicit object form" below) |
@@ -356,9 +356,15 @@ The predicate evaluates against the parent's instance values. `$` refers to the 
 
 The predicate has access to the standard Go template functions (Sprig). The compiler compiles `when:` to JSON Schema's `if`/`then`/`else` plus a wrapper to evaluate the Go template predicate before validation runs. Determinism is preserved because the predicate is pure with respect to the instance.
 
+A `when:` predicate that cannot run on the object holding the field (it reads a path the object does not have, or calls a function with an argument it cannot take) is reported as a finding at the field, saying the predicate could not be evaluated on that object and why. What it gates is checked as though the predicate held, so no requirement is withdrawn, and every other finding stays in the report.
+
+## Where `when:` and `validate:` may be written
+
+A predicate is checked at the instance root and at a property declared by name. Written beneath `items`, `prefixItems`, `contains`, `additionalProperties`, `patternProperties`, `propertyNames` or an `unevaluated*` keyword, in place or on a node reached through a `$ref:` written there, it would apply to no position the validator can place, so the schema is refused when it loads, naming where the predicate is written and the keyword it sits beneath. Write the check on the property holding the values, or state it with a schema keyword (`minimum`, `pattern`, `enum`, `minItems` and the others).
+
 ## Per-field custom validation via `validate:` and `validateMessage:`
 
-Some constraints cannot be expressed with `min` / `max` / `pattern` / `enum`. For these, the compact form provides `validate:` — a Go template predicate that, if false, halts validation with a custom error.
+Some constraints cannot be expressed with `min` / `max` / `pattern` / `enum`. For these, the compact form provides `validate:` — a Go template predicate that, if false, reports a finding carrying a custom message.
 
 ```yaml
 db_size:
@@ -371,6 +377,8 @@ db_size:
 The predicate runs against the field's value (accessible as `.`); the surrounding object scope is `$`. If the predicate returns false, validation produces an error using `validateMessage:` (or a default message if not provided).
 
 `validate:` handles cases beyond JSON Schema's standard vocabulary: custom semantic validation (semver format checking, JSON-content-of-a-string), cross-field-but-narrow-scope rules where one field's constraint depends on a sibling, and constraints that are not worth a full `assertions:` block.
+
+A `validate:` predicate that cannot run on a value (it reads a path the value does not have, or calls a function with an argument it cannot take) is not a halt. It is reported as a finding at the field, saying the predicate could not be evaluated on this value and why; every other finding stays and validation continues. A predicate that does not parse, or is not written as text, is refused when the schema loads.
 
 `validate:` differs from `when:` in role: `when:` toggles whether constraints apply; `validate:` is itself a constraint.
 
