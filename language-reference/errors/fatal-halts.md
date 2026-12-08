@@ -4208,7 +4208,12 @@ Path templates are validated at parse time, before any rendering work begins, ag
 This halt is about the *variable*. A mistyped key **under** a variable that is allowed — `{{ .manifest.recipe_nmae }}` — reports "Template references a root its scope does not define" above instead, naming the keys `.manifest` does define, because the variable itself was admitted and only the key was wrong.
 
 Emitted message:
-> path template references a field not in the documented allowlist (`"<dotted-path>"`, written in `"<directory|subDirectory>"`, the render context defines `"<the variables that field may read>"`)
+> path template references a field not in the documented allowlist (`"<dotted-path>"`, written in `"<directory|subDirectory>"`, this template's scope defines `"<the variables that field may read>"`)
+
+A `subDirectory:` written on a component entry, rather than on its boundary, is checked the same way and at the same point, against the same variables, and is reported at the entry's own key: `.spec.boundaries.<boundary>.components.<component>.subDirectory`, `.spec.boundaries.<boundary>.aggregates.<module>.components.<local-name>.subDirectory` for a component a routing entry names, or `.spec.components.<component>.subDirectory` in a Release that names no boundaries. Its report carries one further caption naming the component, because a component a routing entry names is written under its local name rather than the id it addresses:
+> path template references a field not in the documented allowlist (`"<dotted-path>"`, written in `"subDirectory"`, component `"<component-id>"`, this template's scope defines `"<the variables that field may read>"`)
+
+A mistyped key under an admitted variable in such a template reports "Template references a root its scope does not define" above, with the same component caption. Every offending template a Release writes, on its boundaries and on their component entries, is reported from one build, each at its own key.
 
 **How to fix:** correct the field name to one in the path-template allowlist, or remove the reference. The allowlist for `directory:` is `{{ .capability }}`, `{{ .boundary_name }}`, `{{ .parameters.X }}`, `{{ .manifest.recipe_name }}`, and `{{ .parent_boundary.* }}`; `subDirectory:` adds `{{ .component_id }}`. Other surfaces (Recipe `valuesMapping`, FeatureRecipe `injectMapping`, etc.) use a different context shape; references to `.context.*`, `.values`, `.infra`, or `.locals` are deliberately not exposed to path templates because path emission is a structural concern, not a value-rendering concern.
 
