@@ -983,7 +983,7 @@ A schema references another shape with `$ref:`, either inside the same document 
 
 **The reference is not readable.** The value is empty, or its cross-document form is not `<Library>#/schemas/<Entry>`, or it separates the version with `@` — which is reported with the corrected spelling rather than as a generic complaint, because it is the mistake this form attracts most:
 > compactform at `<path-inside-the-schema>`:`<line>` (keyword `"$ref"`): expected a non-empty reference URL
-> compactform at `<consumer-document>` (keyword `"$ref"`): cross-document $ref shape must be `<LibraryName>#/schemas/<EntryName>`: `<the value as written>`
+> compactform at `<consumer-document>` (keyword `"$ref"`): cross-document $ref shape must be `<LibraryName>#/schemas/<EntryName>`: `<the value as written>`; a space before `#` starts a YAML comment, so write the reference with no space before `#`, or quote it
 > compactform at `<consumer-document>` (keyword `"$ref"`): cross-document $ref version separator is ':', not '@' — use `<the corrected value>`: `<the value as written>`
 
 The condition those are recorded under is `compactform: $ref unresolvable`.
@@ -997,7 +997,7 @@ The condition those are recorded under is `compactform: cross-document $ref targ
 
 Keeping the two apart is what makes the report actionable: the first is a value to rewrite in the document you are looking at, and the second is a question about what the build can see. A reference that expands into itself is a third thing again, and reports as "A library reference expands into itself" above.
 
-**How to fix:** for an unreadable reference, rewrite the value — `<Library>#/schemas/<Entry>` for a cross-document reference, `#/$defs/<name>` for one inside the same document — and use `:` before a version floor rather than `@`. For an absent target, confirm the entry's name against the library that publishes it, and confirm the library is reachable from the Release's dependency closure: a library nothing declares a dependency on is not loaded, so a correct reference into it still resolves to nothing.
+**How to fix:** for an unreadable reference, rewrite the value — `<Library>#/schemas/<Entry>` for a cross-document reference, `#/$defs/<name>` for one inside the same document — and use `:` before a version floor rather than `@`. A space before `#` in a `$ref:` value starts a YAML comment and drops the rest of the line, so the compiler sees only the library name; remove the space or quote the value. For an absent target, confirm the entry's name against the library that publishes it, and confirm the library is reachable from the Release's dependency closure: a library nothing declares a dependency on is not loaded, so a correct reference into it still resolves to nothing.
 
 **Where the library sits only in the artifact cache.** The cache holds what a fetch put there, and a cached library counts as catalog content only where an entry in the Release's lockfile vouches for its digest. When the cache holds a SchemaLibrary that no lockfile entry pins and no catalog directory supplies, the report is followed by a `remediation:` line naming each such library and the action that works for the command that reported it:
 
