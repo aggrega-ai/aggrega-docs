@@ -6601,6 +6601,17 @@ Its message opens:
 
 **How to fix:** declare the handling on the slot beside the selector that pins it. It carries no opt-out setting, for the reason the Plugin-caps rule carries none: it reports a fact about the entity and leaves the decision with you.
 
+### An attachment slot declares it handles secret material but admits a fill of any kind
+
+<!-- covers: internal/lintops.ErrSensitiveSlotPinsSecretKind -->
+
+An advisory raised when an entity is checked against the publishing conventions, while you author and at the publish gate alike; it never stops anything, and a build does not raise it. An attachment slot can record, with `sensitive: true`, that whatever fills it handles secret material, and it can separately constrain through its selector which Feature may fill it. The record states the handling; the selector states which fills are admissible. A slot that declares the handling while its selector does not pin the Feature kind to `secret` — or declares no selector at all — says its fill handles secret material yet lets a Feature of any other kind fill it. This is the mirror of the advisory above, which reports a slot that pins the secret kind without the record. Every slot an entity declares is checked: one of its own attachment block, and, on a Component, one a dependency socket declares for each connection wired through it — the finding about a socket's slot names the socket beside the slot.
+
+Its message opens:
+> an attachment slot declares that it handles secret material but admits a fill of any kind
+
+**How to fix:** pin the slot's selector to the secret kind with `feature.aggrega.ai/kind=secret`, or remove `sensitive: true` if the slot is not meant to take secret material. It carries no opt-out setting, for the reason the advisory above carries none: it reports a fact about the entity and leaves the decision with you.
+
 ### A Recipe publishes a `provides` key its Component does not declare, checked at publication
 
 <!-- covers: internal/lintops.ErrProvidesDeclaredByComponent -->
@@ -7174,6 +7185,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0388` | `provider guest reported a render error` | A provider reported an error while rendering |
 | `E0390` | `a name a plugin derived for its output is longer than the product admits` | A stack output name is longer than CloudFormation admits |
 | `E0391` | `an importer socket attachment sets a field with no referent on that socket` | A plugin binding sets a key the socket it attaches to does not read |
+| `E0392` | `an attachment slot declares that it handles secret material but admits a fill of any kind` | An attachment slot declares it handles secret material but admits a fill of any kind |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)
