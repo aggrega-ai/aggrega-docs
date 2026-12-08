@@ -87,7 +87,7 @@ On a parameter's own declaration the same name is refused one step earlier, by t
 
 The predicate-error detail covers both ways a `validate:` predicate can fail to produce a verdict: a function the surface does not register, and a reference to something other than `.value`. Each is reported against the predicate rather than against the value, and each names what it could not resolve.
 
-A `validate:` predicate reads the value under validation as `.value`, and that is the only name it defines. A predicate naming anything else is refused before it runs, so a mistyped reference is reported as the naming mistake it is instead of resolving to nothing and surfacing as a value that failed validation.
+A `validate:` predicate reads the value under validation as `.value`, and that is the only name it defines. In it `eq`, `ne`, `lt`, `le`, `gt` and `ge` compare two numbers by value whatever form carries them, and a number compared with text is a predicate error naming both kinds. A predicate naming anything else is refused before it runs, so a mistyped reference is reported as the naming mistake it is instead of resolving to nothing and surfacing as a value that failed validation.
 
 **How to fix:** change the Release value to match the parameter's declared `type` / `enum` / `min` / `max` / `pattern` / `format` constraints, supply a missing required parameter, correct a `pattern:` that does not compile, replace a `format:` naming an unsupported format with one of the [named formats](../vocabulary/compact-form-authoring.md#named-formats) or remove it, correct a `validate:` predicate that names something other than `.value` or renders something other than `true` or `false`, or widen the Aggregate's declaration to accept the shape you actually need.
 

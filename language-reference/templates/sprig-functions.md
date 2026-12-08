@@ -54,7 +54,7 @@ A number is never compared with a piece of text: any of the six given a number a
 {{ eq (toString .values.port) "8080" }}     # .values.port = 8080 → true
 ```
 
-The halt is [A value template failed while it ran](../errors/fatal-halts.md#a-value-template-failed-while-it-ran). An assertion reads an authored number the same way; see [Numbers on this surface](assertions-block.md#numbers-on-this-surface).
+The halt is [A value template failed while it ran](../errors/fatal-halts.md#a-value-template-failed-while-it-ran). An assertion reads an authored number the same way; see [Numbers on this surface](assertions-block.md#numbers-on-this-surface). So does a `validate:` or `when:` predicate in a schema and a `validate:` predicate on an Aggregate parameter (which reads `.value`): the six comparisons read two numbers by value, `{{ lt . 10 }}` works on an integer field, and a number compared with text is a predicate error naming both kinds. Interpolating `{{ .parameters.* }}` into an Aggregate's text keeps the template engine's own comparisons.
 
 ## Presence and emptiness — two different questions
 
