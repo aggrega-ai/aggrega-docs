@@ -8,19 +8,19 @@ The Version column is the version the build in front of you reports for each plu
 
 | Type | Name | Capabilities | Version |
 | --- | --- | --- | --- |
-| governance | `governance/cel` | — | `0.10.4 (commit a7373c70b)` |
-| governance | `governance/label-injector` | — | `0.10.4 (commit a7373c70b)` |
-| governance | `governance/rego` | — | `0.10.4 (commit a7373c70b)` |
-| governance | `governance/selector-tagger` | — | `0.10.4 (commit a7373c70b)` |
-| linter | `linter/publishing` | — | `0.10.4 (commit a7373c70b)` |
-| parser | `parser/hcl` | parse:hcl | `0.10.4 (commit a7373c70b)` |
-| parser | `parser/json` | parse:json | `0.10.4 (commit a7373c70b)` |
-| parser | `parser/jsonc` | parse:jsonc | `0.10.4 (commit a7373c70b)` |
-| parser | `parser/toml` | parse:toml | `0.10.4 (commit a7373c70b)` |
-| parser | `parser/yaml` | parse:yaml | `0.10.4 (commit a7373c70b)` |
-| provider | `provider/arm` | arm | `0.10.4 (commit a7373c70b)` |
-| provider | `provider/cloudformation` | cloudformation | `0.10.4 (commit a7373c70b)` |
-| provider | `provider/compose` | compose | `0.10.4 (commit a7373c70b)` |
-| provider | `provider/helm` | helm | `0.10.4 (commit a7373c70b)` |
-| provider | `provider/helm-chart` | helm-chart | `0.10.4 (commit a7373c70b)` |
-| provider | `provider/terraform` | terraform | `0.10.4 (commit a7373c70b)` |
+| governance | `governance/cel` | — | `0.10.5 (commit dbb992198)` |
+| governance | `governance/label-injector` | — | `0.10.5 (commit dbb992198)` |
+| governance | `governance/rego` | — | `0.10.5 (commit dbb992198)` |
+| governance | `governance/selector-tagger` | — | `0.10.5 (commit dbb992198)` |
+| linter | `linter/publishing` | — | `0.10.5 (commit dbb992198)` |
+| parser | `parser/hcl` | parse:hcl | `0.10.5 (commit dbb992198)` |
+| parser | `parser/json` | parse:json | `0.10.5 (commit dbb992198)` |
+| parser | `parser/jsonc` | parse:jsonc | `0.10.5 (commit dbb992198)` |
+| parser | `parser/toml` | parse:toml | `0.10.5 (commit dbb992198)` |
+| parser | `parser/yaml` | parse:yaml | `0.10.5 (commit dbb992198)` |
+| provider | `provider/arm` | arm | `0.10.5 (commit dbb992198)` |
+| provider | `provider/cloudformation` | cloudformation | `0.10.5 (commit dbb992198)` |
+| provider | `provider/compose` | compose | `0.10.5 (commit dbb992198)` |
+| provider | `provider/helm` | helm | `0.10.5 (commit dbb992198)` |
+| provider | `provider/helm-chart` | helm-chart | `0.10.5 (commit dbb992198)` |
+| provider | `provider/terraform` | terraform | `0.10.5 (commit dbb992198)` |
