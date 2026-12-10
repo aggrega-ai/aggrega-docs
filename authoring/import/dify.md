@@ -476,7 +476,8 @@ kubectl rollout status statefulset/dify-zdplugins
 
 ```text
 service/dify-zdapi-default created
-deployment.apps/dify-zdapi created
+service/dify-zdapi-headless created
+statefulset.apps/dify-zdapi created
 [… omitted: a line for each of the other Services, Deployments and StatefulSets]
 job.batch/dify-zdapi-app-import created
 configmap/dify-zdapi-app created
@@ -614,13 +615,14 @@ Secrets and the session file:
 ```bash
 kubectl delete -R -f dist/boundaries/platform/helm/
 kubectl delete secret dify-owner dify-credentials dify-db-password-for-evaluation-only dify-code-execution-key-for-evaluation-only dify-plugin-daemon-key-for-evaluation-only dify-inner-api-key-for-evaluation-only
-kubectl delete pvc data-dify-zddb-0 storage-dify-zdplugins-0 data-dify-zdvector-0
+kubectl delete pvc storage-dify-zdapi-0 data-dify-zddb-0 storage-dify-zdplugins-0 data-dify-zdvector-0
 rm cookies.txt
 ```
 
 Kubernetes keeps the volume claims a StatefulSet made when the StatefulSet is
-deleted, so the third command removes them, and with them the database, the
-installed plugin and the vector store. On Docker Compose,
+deleted, so the third command removes them, and with them the API server's
+storage, which holds the encryption keys for the model provider's stored key,
+the database, the installed plugin and the vector store. On Docker Compose,
 `docker compose -p support-assistant -f ../dist/boundaries/platform/compose/docker-compose.yaml down -v`
 removes the stack and its volumes.
 
