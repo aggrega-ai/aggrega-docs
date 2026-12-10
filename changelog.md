@@ -428,6 +428,13 @@ Earlier releases are in the [full changelog](https://github.com/aggrega-ai/aggre
 
 ## Catalog releases
 
+### `2026.12.10 - 2026-12-10`
+
+#### Fixed
+
+- The Dify server keeps encryption keys and uploads on a volume, admitting 1000 connections; upgrading on Kubernetes, copy `/app/api/storage` over, then delete the old Deployment.
+- On Kubernetes, `kubectl apply -R` now creates the ConfigMap of the Dify egress proxy, nginx, Fluent Bit and Fluentd, which a `.conf` file name hid.
+
 ### `2026.12.09 - 2026-12-09`
 
 #### Added
