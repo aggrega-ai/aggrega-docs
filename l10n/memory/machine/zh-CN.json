@@ -4072,6 +4072,13 @@
     "status": "machine",
     "text": "编译期间解析出的确切语义化版本。"
   },
+  "04e0494ff7bade14": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "04e0494ff7bade14",
+    "status": "machine",
+    "text": "**一个条目指明一个插件。** 两个条目指明同一标识（无论是同一版本还是两个版本）会在配置加载时被拒绝，并指明这两个条目。`uri` 不是插件标识的条目同样会被拒绝，例如注册表位置 `oci://hub.aggrega.ai/plugin/provider/helm`、文件路径、裸名称，或第一段不是插件类型（例如 `provder/helm`）；版本格式错误（例如 `:latest`）的条目也会被拒绝。两项限制都未设置、或将任一项写为零的条目，同样会被拒绝。指明项目任何构建都不加载的插件的条目是合法的，不会产生任何报告：该列表为整个项目只写一次，而一次构建只针对一个 Release。"
+  },
   "04e3aa7e3ddb4a8b": {
     "at": "2026-10-22T01:56:20.260469+00:00",
     "job": "msgbatch_019deoLCSd6FfqmJJpRt7haV",
@@ -4732,6 +4739,17 @@
     "srcHash": "059b0ff4e9cb394d",
     "status": "machine",
     "text": "Diagnostic[]"
+  },
+  "05a25c08353a69cc": {
+    "at": "2026-12-11T10:53:20.528Z",
+    "job": "9cedab3c6f10",
+    "revision": {
+      "from": "806bdd17e8434e0c",
+      "reviewed": false
+    },
+    "srcHash": "05a25c08353a69cc",
+    "status": "machine",
+    "text": "其中两个参数值得追溯到它们的编写位置。\n`db_subnet_group_name` 是 Release 在 `infra.overrides` 下提供的 DB 子网组名称 — 该子网组在本 Release 之外运维，其名称\n因环境而异，且模块自身的声明没有默认值，因此\nRecipe 将其断言为必需，缺失时构建会明确中止，而不是\n针对错误的网络进行规划。`instance_class` 来自同一支柱，\n但在 Recipe 中带有默认值，因此未作任何声明的 Release 得到\n`db.t3.small`。"
   },
   "05a49dea4943bb19": {
     "at": "2026-10-17T19:02:11.925Z",
@@ -6054,6 +6072,13 @@
     "status": "machine",
     "text": "`SignArtifactsResult`"
   },
+  "072e76b7652c4995": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "072e76b7652c4995",
+    "status": "machine",
+    "text": "Terraform 导入会按每个变量声明的类型写入其默认值和提供值，并在数字变量无法容纳某段文本时发出警告。"
+  },
   "072eef95314ac6f0": {
     "at": "2026-10-22T01:28:14.340357+00:00",
     "job": "msgbatch_01VgMDjmtoUBcnFhMoL2dHBt",
@@ -7112,6 +7137,17 @@
     "srcHash": "086fbc137da78dd0",
     "status": "machine",
     "text": "字母表拒绝下划线"
+  },
+  "087437a893f02c31": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "3d3972ba61f237d4",
+      "reviewed": false
+    },
+    "srcHash": "087437a893f02c31",
+    "status": "machine",
+    "text": "以 Wasm 页（每页 64 KiB）为单位限制插件的线性内存上限。为零或缺省时应用平台默认上限，因此加载从不无界；需要更多内存的挂载应调高此值。运行非自己编写的插件的项目改为通过 [`plugins.runtime`](../cli/configuration.md#how-long-and-in-how-much-memory-a-plugin-may-run) 条目设置该限制，该条目会替换此值。"
   },
   "08750920c3e3b0c1": {
     "at": "2026-10-22T02:24:43.656154+00:00",
@@ -12228,6 +12264,13 @@
     "status": "machine",
     "text": "编译器不知道 Secret 是什么、控制器拿它做什么，也不知道 chart 为什么会生成它。编译器像求值任何 Recipe 模板一样求值该条目的模板，把它们解析出的 kind 和 name 连同该组件的输入交给 helm provider，由 provider 丢弃匹配的渲染文档，并报告每个条目丢弃了多少个。编译器从不在集群中查找\n`ai-gateway-webhook-tls`，从不创建它，也从不检查它是否包含控制器读取的三个条目：这个名称只是 Release 提供的一个字符串，被传入 chart 的 values 和该条目中。确保该 Secret 在控制器启动之前存在，是部署一方需要安排的事。"
   },
+  "0ef3e8f7b6f4da79": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "0ef3e8f7b6f4da79",
+    "status": "machine",
+    "text": "`plugins.runtime` 列表同样没有配套项：写了它的较近文件会替换较远文件的列表，如[插件可运行多长时间、使用多少内存](#how-long-and-in-how-much-memory-a-plugin-may-run)所述。"
+  },
   "0ef5fc96ed6c08f9": {
     "at": "2026-10-22T02:54:42.494843+00:00",
     "job": "msgbatch_01AzobJHavYkSpJutrCSntfY",
@@ -12405,6 +12448,13 @@
     "srcHash": "0f1ed9bcda7429ad",
     "status": "machine",
     "text": "有关编写 feature 实体的文字指导，请参阅 [feature 编写参考](../../entities/feature.md)；本页记录该参考所描述的结构化 schema。"
+  },
+  "0f20149594a4f2d3": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "0f20149594a4f2d3",
+    "status": "machine",
+    "text": "Terraform Cloud SQL for MySQL 1.0.1 会拒绝 Google Cloud 不接受的 `user_labels` 标签并指出该标签，而不是等到 Terraform 应用时才失败。"
   },
   "0f2063300f531047": {
     "at": "2026-10-22T03:00:38.891470+00:00",
@@ -16779,6 +16829,13 @@
     "status": "machine",
     "text": "`sensitive_payload_leaves`——每个载荷叶子一个答案"
   },
+  "146a37214128bcfe": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "146a37214128bcfe",
+    "status": "machine",
+    "text": "插件自身代码在单次调用中可运行时长的上限，以毫秒为单位，计量方式与 Plugin 实体的 `spec.runtime.timeoutMs` 相同。它替换该插件的 Plugin 实体中的值，无论高于还是低于该值；省略时使用实体的值，实体未设置时使用平台默认值。最小值：`1`。"
+  },
   "146aedbb621150b0": {
     "at": "2026-10-22T02:18:58.122887+00:00",
     "job": "msgbatch_01Qnt7WmfHvXi9HMixh1GQvp",
@@ -17921,6 +17978,13 @@
     "srcHash": "15ddc69f20eee59c",
     "status": "machine",
     "text": "**`spec.exports`**——第 3 节中按导出划分的能力声明（`name`、`operates`、`scope`、`selector`）。"
+  },
+  "15de0d3dd4eb6035": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "15de0d3dd4eb6035",
+    "status": "machine",
+    "text": "主页网站、文档、目录、编辑器扩展和演示视频字幕现已提供乌尔都语版本。"
   },
   "15de9c4c0fae8be7": {
     "at": "2026-10-22T01:28:14.340357+00:00",
@@ -40041,6 +40105,17 @@
     "status": "machine",
     "text": "**会被拒绝，因为不访问 registry 就无法成立：**"
   },
+  "30feb18fb6baefce": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "d18e612c084fcc26",
+      "reviewed": false
+    },
+    "srcHash": "30feb18fb6baefce",
+    "status": "machine",
+    "text": "`aggrega.ai/recipe-uri: nginx:1.1.0`——该服务由基础组件的 Recipe 生成。\n  包装器实例上的来源标签指向基础组件的 Recipe，因为渲染它的正是该 Recipe。"
+  },
   "3100184f77d9c49c": {
     "at": "2026-10-29T22:31:34.157Z",
     "job": "session-0030-20261029223134",
@@ -41597,6 +41672,13 @@
     "status": "machine",
     "text": "**通过凭据槽位实现可选身份验证。** 该组件在其 `featuresSchema` 中声明了一个\n  可选的 `password` 槽位。未附加凭据时（基础 Aggregate），Recipe 渲染的缓存\n  禁用身份验证——与没有槽位的 Recipe 字节级一致。附加凭据时，Recipe 输出\n  `MEMCACHED_USERNAME` 和 `MEMCACHED_PASSWORD` 环境变量。SASL 身份验证需要\n  使用支持 SASL 构建的 Memcached 镜像；普通官方镜像会忽略\n  这些变量，并在无身份验证的情况下运行。"
   },
+  "331628f24cde1730": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "331628f24cde1730",
+    "status": "machine",
+    "text": "`2026.12.11 - 2026-12-11`"
+  },
   "3316b650e7b9c7d7": {
     "at": "2026-10-22T04:05:10.557953+00:00",
     "job": "msgbatch_01Pqt8yvyetbk47g1hoiAyit",
@@ -42694,6 +42776,13 @@
     "srcHash": "3489a4c81c349cad",
     "status": "machine",
     "text": "机制"
+  },
+  "348d21d8c2aedb3d": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "348d21d8c2aedb3d",
+    "status": "machine",
+    "text": "八个核心治理插件和提供程序插件（其中包括 compose 和 terraform）再次可以在 4096 个内存页内运行最长 300 秒。"
   },
   "348f3c32ece960ec": {
     "at": "2026-10-22T08:23:20.000561+00:00",
@@ -44250,6 +44339,17 @@
     "srcHash": "3698ae0230ac47e0",
     "status": "machine",
     "text": "compose 文件的顶层 `models:` 部分声明该文件中的服务所使用的 AI 模型，服务通过自身的 `models:` 条目获得某个模型。无论片段是来源模式的 compose 文件，还是求值为 compose YAML 的 `artifacts:` 主体，provider 都会将这两者从片段带入组装后的 `docker-compose.yaml`，并沿用 Compose 自身的写法。Workload 不声明模型，因此 Workload 模式的 Recipe 不贡献任何模型。"
+  },
+  "369d68eee6c8e7dd": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "d6d072bfebd27b26",
+      "reviewed": false
+    },
+    "srcHash": "369d68eee6c8e7dd",
+    "status": "machine",
+    "text": "逻辑 ID 会变成实例的名称，使用小写并以连字符连接，`OrdersDb` 变为 `orders-db`；构建出的堆栈再次根据实例的名称为资源命名，使用首字母大写的单词，因此两者在这里一致。Component 从模板获取的值是 `values`：数据库 `orders` 及其用户 `orders_app`。该实例还在其 `password` 槽位上附加了 `core/generated-secret`：PostgreSQL Recipe 让 RDS 生成主密码并将其保存在 AWS Secrets Manager 中，且不接受其他凭据，因此无论模板是要求 RDS 管理密码还是自行写入密码，导入都会声明该附加项且不带值，而 Manifest 将该类型映射到 `cloudformation/generated-secret`。配置集是导入起草的类型的 Component，即 `imported/component/aws-ses-configurationset`，其 `name` 由模板给出。"
   },
   "36a3092460b402cd": {
     "at": "2026-11-15T00:00:16.232Z",
@@ -48225,6 +48325,17 @@
     "status": "machine",
     "text": "文件"
   },
+  "3b9fd6d9ec84ae50": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "35cf7f1be0fcc364",
+      "reviewed": false
+    },
+    "srcHash": "3b9fd6d9ec84ae50",
+    "status": "machine",
+    "text": "顶部的注释说明导入读取了哪些文件、哪些变量没有被带到任何地方，以及哪些资源留给了你。这里 `environment` 没有被带到任何地方：配置只在实例的 `identifier` 内部使用它，而草稿不翻译它。实例以资源或模块调用来命名，使用小写字母和连字符，资源 `aws_ses_configuration_set.mail` 变为 `mail`。Component 从配置中取得的值是 `values`：数据库 `orders` 及其用户。该实例还在其 `password` 插槽上附加了 `core/generated-secret`：PostgreSQL Recipe 让 RDS 生成主密码并将其保存在 AWS Secrets Manager 中，且在该位置不接受其他凭据，因此导入声明了这一附加，不带值，而 Manifest 将该类型映射到 `terraform/generated-secret`。配置集是一个 Component，其类型由导入起草，为 `imported/component/aws-ses-configuration-set`。"
+  },
   "3ba2b9f435aae1a7": {
     "at": "2026-10-30T04:21:50.177Z",
     "job": "session-0053-20261030042150",
@@ -49878,6 +49989,17 @@
     "status": "machine",
     "text": "**项目根目录下的 `catalog` 目录无论是否被指定都会被读取。** 将实体放在 `<project>/catalog/` 下，每个加载目录的命令都会读取它，包括 `workspace:` 块为空的项目。目录会被递归读取，因此其中子目录如何组织由你决定。"
   },
+  "3d91846671897e62": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "d939b61d1be5d799",
+      "reviewed": false
+    },
+    "srcHash": "3d91846671897e62",
+    "status": "machine",
+    "text": "限制插件自身代码在一次调用中可运行的时长，单位为毫秒，不计入在其调用的宿主函数内部花费的时间。在 Linux 上，度量的是处理器时间，因此在繁忙机器上等待处理器的时间不计入；在其他系统上为经过的时间。对新加载插件的首次调用还会计入插件自身的启动时间。为零或缺省时应用平台默认上限，因此调用从不会无法取消；运行时间更长的挂载应调高此值。运行非自己编写的插件的项目改为通过 [`plugins.runtime`](../cli/configuration.md#how-long-and-in-how-much-memory-a-plugin-may-run) 条目设置该限制，该条目会替换此值。"
+  },
   "3d94584039570017": {
     "at": "2026-11-05T20:22:43.828Z",
     "job": "session-0020-20261105202243",
@@ -50515,6 +50637,13 @@
     "srcHash": "3e6617f2b8e283de",
     "status": "machine",
     "text": "同一个 Manifest 中的两个注解绑定通过同一个支柱、在同一路径上路由到同一个 Feature。绑定的作用是说明注解的值落在何处，而两个绑定指向同一目标，会让该值有两条路由，在展开时无从选择。"
+  },
+  "3e664b1aeb891b16": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "3e664b1aeb891b16",
+    "status": "machine",
+    "text": "每个插件都在两项限制下运行：其自身代码在一次调用中可以运行多久，以及它可以使用多少线性内存。Plugin 实体在 `spec.runtime` 中声明自己的限制，如 [Plugin](../entities/plugin.md#specruntime) 页面所述；未声明时适用平台默认值。不是你编写的插件（编译器的某个核心插件，或某个 catalog 发布的插件）按其实体声明的限制运行，项目通过 `plugins.runtime` 条目来更改这些限制："
   },
   "3e6a627957edffec": {
     "at": "2026-10-29T21:31:42.799Z",
@@ -57126,6 +57255,17 @@
     "status": "machine",
     "text": "中止"
   },
+  "46617809e403f1a3": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "322bd73abe1decee",
+      "reviewed": false
+    },
+    "srcHash": "46617809e403f1a3",
+    "status": "machine",
+    "text": "**内存与时间限制。** `maxMemoryPages` 以 Wasm 页（每页 64 KiB）为单位限制插件的线性内存；`timeoutMs` 以毫秒为单位限制插件自身代码在一次调用中可运行的时长。在插件所调用的宿主函数内部花费的时间不计入其中。在 Linux 上，度量的是运行 guest 的线程的处理器时间，因此在繁忙机器上 guest 等待处理器的时间同样不计入；在其他系统上则为经过的时间。对新加载插件的首次调用还会计入 guest 语言运行时的一次性初始化，该初始化在这次调用内运行。两项限制都是可选的且有默认值：为零或缺省时采用平台默认上限。实体未声明限制时，加载器会以平台默认值约束每个插件，因此加载绝不会无上限，调用也绝不会无法取消。当某个挂载确实需要超出默认值的内存或时间时，在实体上调高相应限制。运行你的插件的项目仍可通过 [`plugins.runtime`](../cli/configuration.md#how-long-and-in-how-much-memory-a-plugin-may-run) 条目为自身设置任一限制，该条目会在该项目中替换实体中的值。"
+  },
   "4661b307e5c60310": {
     "at": "2026-10-22T01:56:20.260469+00:00",
     "job": "msgbatch_019deoLCSd6FfqmJJpRt7haV",
@@ -60139,6 +60279,17 @@
     "status": "machine",
     "text": "面向用户的诊断信息（即 [fatal-halts.md](./fatal-halts.md) 和 [error-translation.md](./error-translation.md) 中收录的带前缀消息）承载面向开发者的说明文字；被包装的哨兵值则是程序化使用方中 `errors.Is` 进行匹配的对象。"
   },
+  "4a1782fac790325b": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "b4785c762f153cab",
+      "reviewed": false
+    },
+    "srcHash": "4a1782fac790325b",
+    "status": "machine",
+    "text": "工作区级别的 Wasm 插件挂载。每个插槽（governance、linter、importer）接受一个插件引用数组；构建按照各插槽的契约调用每个插件文档所述的入口函数。`providers` 列表将能力绑定到为其提供服务的 provider 渲染插件。`runtime` 列表设置插件运行时所受的运行时限制。"
+  },
   "4a18d2ccde99110b": {
     "at": "2026-10-22T04:05:10.557953+00:00",
     "job": "msgbatch_01Pqt8yvyetbk47g1hoiAyit",
@@ -62045,6 +62196,13 @@
     "status": "machine",
     "text": "**仍然引用已被移除资源的引用会使构建中止。** ARM 会拒绝引用了它未声明的资源的模板，因此在条目所指资源被移除后，Provider 会在剩余内容中查找对它们的引用，并在中止构建时指出模板、资源、形式和 JSON 指针。在 2.x 模板中，它读取 `dependsOn` 条目（`parent::child` 条目也按其头部读取），以及 `reference`、`references`、`resourceInfo` 和 `list*` 函数的符号形式第一个参数；在没有语言版本的模板中，它读取 `dependsOn` 的名称、`reference('<name>')`，以及字面类型和最后一个名称属于被移除资源的 `resourceId(…)` 调用。在某个条目匹配过的模板中，一个读起来像表达式但无法解析的字符串同样会使构建中止，而不是让一个未经证实的引用通过。请把同样引用该资源的内容一并排除，或移除该条目。模板的其余部分不会有任何改变。"
   },
+  "4ca7517c57c41a33": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "4ca7517c57c41a33",
+    "status": "machine",
+    "text": "每个条目按标识指明一个插件（即 Plugin 实体的 `metadata.pluginType` 和 `metadata.name` 以斜杠连接），并设置 `timeoutMs`、`maxMemoryPages` 或两者，其含义和单位与 Plugin 实体中这些字段相同：插件在一次调用中自身执行的毫秒数，以及每页 64 KiB 的 Wasm 页数。"
+  },
   "4ca9343eeb3499f9": {
     "at": "2026-10-22T01:33:54.654983+00:00",
     "job": "msgbatch_01LUPrwrVc3dPv7pYcgEkmHm",
@@ -63928,6 +64086,17 @@
     "srcHash": "4f0d9ae039c06678",
     "status": "machine",
     "text": "Aggrega 的编写实体类型按采用进程分为三个层级（见下文）。与之并列的是平台拥有的 Workload，它本身不是一种编写类型——它是 Recipe 合成输入所采用的形态，通过 `form:` 词汇（stateless、stateful、daemon、scheduled、task、reference）表达计算形态。**分层是一种文档和入门机制，而非运行时约束**：每种实体类型都是语言的一等公民；编译器对它们一视同仁；开源的 Aggrega 支持所有层级，不设许可或功能门槛。层级标记用于导航，表示“高级；不需要可跳过”，而不代表能力。"
+  },
+  "4f102033468f17d9": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "983dfe382e9e10e0",
+      "reviewed": false
+    },
+    "srcHash": "4f102033468f17d9",
+    "status": "machine",
+    "text": "它仅做追加。其中针对上述五个列表设置的条目会拼接到已解析的列表上；它不能删除任何内容，也不能覆盖标量。其中写入的标量或映射键没有追加含义，因此会被忽略并在警告中指出，而不是被悄悄应用；`plugins.runtime` 也是如此，因为它是替换而非追加的列表。它也从不标记项目根目录，因此把它放入某个目录只会添加挂载项，而不会移动项目的起点。"
   },
   "4f1138916ea07a6f": {
     "at": "2026-10-22T01:56:20.260469+00:00",
@@ -80959,6 +81128,13 @@
     "status": "machine",
     "text": "**如何修复：**若该值不是数量，请按 [Workload → 资源数量](../entities/workload.md#resource-quantities)中所述的形式书写；像 `m` 这样的单独后缀，是模板所插入的值为空时留下的结果，因此需要修复的是模板读取的输入。若它是 compose 无法表示的数量，请写一个在消息所述范围内的量——内存以任意单位写成整数字节（用 `1536Mi` 而不是 `1.5001Gi`），处理器时间最多精确到核心的九位小数，GPU 数量写成整数个设备（`1`，而不是 `0.5` 或 `500m`）。若 GPU 请求和限制不一致，请在两者中写相同的数量，或只写限制，这也是 Kubernetes 为同一 Workload 调度的数量。"
   },
+  "63e5288884999e71": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "63e5288884999e71",
+    "status": "machine",
+    "text": "CloudFormation 或 Terraform 导入 RDS 实例时，会在其密码槽上挂载 core/generated-secret；其他任何未填充的必需凭据槽都会被指出并可供应答。"
+  },
   "63e82a2666af9963": {
     "at": "2026-10-22T02:24:43.656154+00:00",
     "job": "msgbatch_01LPuEFeUVjFEgXoDzuak74j",
@@ -80979,6 +81155,13 @@
     "srcHash": "63ecbd656641fce6",
     "status": "machine",
     "text": "被消费（目标）端点的放置注解，作为以注解名称为键的不透明标量映射。host 根据目标已解析的注解汇编它们并原样传递；它不从任何值推断含义。provider 读取它们以决定如何构造交叉引用（例如两端是否共享同一放置，或需要跨放置引用）。键按排序顺序序列化，因此对相同输入的多次运行，载荷逐字节相同。"
+  },
+  "63ee7cd45f6284fe": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "63ee7cd45f6284fe",
+    "status": "machine",
+    "text": "项目可在 `.aggrega-config.yaml` 中通过 `plugins.runtime` 设置插件（包括核心插件）的超时和内存限制；执行上限中止会指出该设置。"
   },
   "63f2e835d666162b": {
     "at": "2026-10-22T08:23:20.000561+00:00",
@@ -100169,6 +100352,13 @@
     "status": "machine",
     "text": "**ARM**——Azure Resource Manager 模板及其参数文件。每个资源都起草为其类型所匹配的目录 Component，这通过导入器自带的、在构建时根据 hub 的 `arm` Recipes 生成的表完成；或者根据模板起草为一个 Component 和一个 Recipe。同时还会生成一个承载模板所声明内容的 `Release`、一个面向 `arm` 目标的 `Manifest`，模板所创建的底层基础留给操作者处理，资源之间的相互引用则绘制为实例之间的连接。导入器可以声明其草稿默认面向的目标，这个导入器声明的是 `arm`，因此不指定目标的导入会为它起草，前提是目录的 Recipes 绑定到该目标。"
   },
+  "7b23c220d43c9deb": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "7b23c220d43c9deb",
+    "status": "machine",
+    "text": "**修改在下一次构建时生效，无需 pull。** 这些限制不是插件渲染所依据的输入，它们约束的是插件可以运行多久、使用多少内存，任何调用超出其中一项都会中止构建，因此没有锁文件记录它们，每次构建都在运行时读取该列表。"
+  },
   "7b248e9ed0537fa5": {
     "at": "2026-10-22T03:18:41.939034+00:00",
     "job": "msgbatch_01WVZNy6gZ7XHn9XMQG1UFc9",
@@ -100811,6 +101001,17 @@
     "srcHash": "7c05097395ed7da8",
     "status": "machine",
     "text": "Kafka 是一个事件流代理：生产者将记录追加到主题，\n消费者按顺序读回这些记录。在单节点 KRaft 形态下，broker 和\ncontroller 角色运行在同一个进程中——没有 ZooKeeper，也没有第二个捆绑\n服务——因此整个服务器是一个有状态工作负载。提交日志持久化\n到本地数据卷。生产者或消费者连接到客户端引导\n端点，并在那里交换记录。"
+  },
+  "7c079bceefbee8e6": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "919f3254a2d512d1",
+      "reviewed": false
+    },
+    "srcHash": "7c079bceefbee8e6",
+    "status": "machine",
+    "text": "构建解析出的 lockfile 从解析器的角度记录了同一事实：\n一个位于同一摘要的 `compose/nginx:1.1.0` 条目，被**两个**映射键引用——基础组件的类型和包装器的类型。"
   },
   "7c07abfa6c81e00a": {
     "at": "2026-10-22T08:23:20.000561+00:00",
@@ -102736,6 +102937,13 @@
     "srcHash": "7e8d31a3c5f83896",
     "status": "machine",
     "text": "报告它。结论不变。"
+  },
+  "7e8da859321c9dea": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "7e8da859321c9dea",
+    "status": "machine",
+    "text": "主页网站、文档、目录、编辑器扩展和演示视频字幕现已提供孟加拉语版本。"
   },
   "7e8fe1feb6e9731b": {
     "at": "2026-10-22T01:33:54.654983+00:00",
@@ -111748,6 +111956,13 @@
     "status": "machine",
     "text": "路由器存在的意义在于它的映射，而这份映射会进入渲染输出，而不是只留在编写的文件里。下面是\n`dist/helm/router/litellm-gateway-config/configmap.yaml` 的完整 `data` 块："
   },
+  "8a0cfc8b36c4083f": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "8a0cfc8b36c4083f",
+    "status": "machine",
+    "text": "**条目设置的限制就是插件运行时的限制，无论是调高还是调低。** 如果机器比插件作者测量时所用的机器慢，或者 chart 或模块大于实体限制所能容纳的大小，可调高限制；调低限制则可让流水线更早停止失控的插件。条目未设置的限制保留实体自身的值，实体未声明时则为平台默认值。当某次调用超出其执行上限时，构建会中止，消息会指出两种调高上限的方式：插件自身的 `spec.runtime.timeoutMs`，以及此列表。"
+  },
   "8a1571e6da952478": {
     "at": "2026-10-22T02:18:58.122887+00:00",
     "job": "msgbatch_01Qnt7WmfHvXi9HMixh1GQvp",
@@ -114759,6 +114974,13 @@
     "srcHash": "8da2f1f2381a93f0",
     "status": "machine",
     "text": "管理签名身份"
+  },
+  "8da44f76ba610002": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "8da44f76ba610002",
+    "status": "machine",
+    "text": "插件线性内存的上限，以 Wasm 页为单位（每页 64 KiB），含义与 Plugin 实体的 `spec.runtime.maxMemoryPages` 相同。它替换该插件的 Plugin 实体中的值，无论高于还是低于该值；省略时使用实体的值，实体未设置时使用平台默认值。最小值：`1`。"
   },
   "8da82587fd05e52f": {
     "at": "2026-10-22T04:31:59.273856+00:00",
@@ -123271,6 +123493,13 @@
     "srcHash": "984b86428c3d6777",
     "status": "machine",
     "text": "助手调用 `validate` 工具，该工具会内联报告 schema 和引用错误，以便助手在交回草稿之前进行修正。"
+  },
+  "984c29a663078698": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "984c29a663078698",
+    "status": "machine",
+    "text": "**版本会收窄条目的范围。** `uri: provider/helm` 适用于该插件的每个版本，`uri: provider/helm:1.4.0` 仅适用于该版本，`uri: provider/helm:^1.4.0` 适用于同一主版本内不低于它的版本。编译器自带的插件以编译器自身的版本运行，因此为这类插件的条目写的版本只有在包含该版本时才适用；未配置的 linter 插槽所运行的发布 linter 不带版本，因此只有不带版本的条目才适用于它。"
   },
   "984d689916ca81ef": {
     "at": "2026-10-22T03:12:40.354254+00:00",
@@ -132047,6 +132276,17 @@
     "status": "machine",
     "text": "关于该命令开启的编写循环——起草结构、填写占位符、验证——参见[编写入门](../../authoring/getting-started.md)。"
   },
+  "a308ff1b528edb8c": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "7ad74651a22efc90",
+      "reviewed": false
+    },
+    "srcHash": "a308ff1b528edb8c",
+    "status": "machine",
+    "text": "由 aggrega CLI 读取的每个工作区的配置文件，位于 `.aggrega-config.yaml`。`workspace` 块是根标记：它的存在标记工作区根目录，且它只包含目录（catalog directories）。其他所有键都是设置，位于顶层，分为以下几类——内容从何处获取、如何固定和缓存（registry 选择、离线、自动拉取和固定行为、制品与已编译模块缓存的位置及大小上限），内容如何被信任（签名及签名验证行为），编写内容的评判有多严格（按规则的 lint 调节项、弃用的严格程度以及编写所用 release 的提示），哪些 Wasm 插件在整个工作区范围内挂载（治理、linter、导入器以及按目标的 provider 渲染绑定）以及插件运行时所受的运行时限制，以及 CLI 如何运行（并发、服务以及守护进程解析缓存的淘汰上限）。下面的属性是完整且权威的列表；本摘要列出的是类别而非键，因此新增键不会使其失实。扁平的顶层结构，没有 apiVersion/kind 外层封装，与 catalog 内容不同。Schema 演进准则：新增顶层键属于 SemVer 次版本（MINOR）升级（增量式）；移除或迁移某个键，或收紧某个约束，属于 SemVer 主版本（MAJOR）破坏性变更。"
+  },
   "a309be11b24b4c5a": {
     "at": "2026-11-14T09:58:47.175Z",
     "job": "session-0008-20261114095847",
@@ -135680,6 +135920,17 @@
     "status": "machine",
     "text": "Aggrega 编译器依赖一个强类型、受 OAM 启发的注册表，将抽象的开发者意图（Domain 1）解析为具体的运维现实（Domain 3）。为了在保持流畅开发者体验的同时支持开放的分布式生态系统，所有 schema、基础设施绑定、可编程策略和适配器插件都遵循标准化的开放容器倡议（OCI）URI 分类体系。由于每个目录实体都可以通过 URI 寻址，`aggrega pull` 会将 Release 所需的实体获取到缓存中并在其锁文件中固定它们，构建则从那里读取它们。开发者的本地工作区只包含其 Aggregate 和 Release 文件，而不包含目录的副本。"
   },
+  "a72deb942fe9442b": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "revision": {
+      "from": "04760e2ed7b0fc4c",
+      "reviewed": false
+    },
+    "srcHash": "a72deb942fe9442b",
+    "status": "machine",
+    "text": "`0.10.6 - 2026-12-11`"
+  },
   "a72ef62506908b63": {
     "at": "2026-10-22T04:49:50.527667+00:00",
     "job": "msgbatch_01HwjQt2GEKUPBmjkDpPghCQ",
@@ -136021,6 +136272,13 @@
     "srcHash": "a7ae079d4e1ad275",
     "status": "machine",
     "text": "构建读取注入值的方式与读取写在 Release 中的相同值完全一样，因此它以相同方式展开，并以相同方式对照所绑定的 Feature 进行检查。引擎以排序方式保存对象的键，因此子键按排序顺序到达构建。任何其他形态的值——`null`、列表、数字、布尔值，或没有子键的对象——都会被构建拒绝，并指明该注入：该角色用于添加注解，而 `null` 或空对象读作作者为移除注解而写下的退出声明。指明载荷中不存在的组件的决策也会以同样方式被拒绝，并指明该坐标和注解。在同一组件上设置同一注解的两个决策同样会被拒绝：构建会指明该组件、该键以及各自的位置，并且两者都不保留。"
+  },
+  "a7b845aa49fc4594": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "a7b845aa49fc4594",
+    "status": "machine",
+    "text": "单个插件在此工作区中运行时所受的运行时限制。条目在 `uri` 中指定插件，并设置 `timeoutMs`、`maxMemoryPages` 或两者：两者都未设置的条目会被拒绝。"
   },
   "a7b90ee8facf0aed": {
     "at": "2026-11-12T20:26:44.164Z",
@@ -148730,6 +148988,13 @@
     "srcHash": "b6a6662d48a2acba",
     "status": "machine",
     "text": "Template references a root the render context does not define（模板引用了渲染上下文未定义的根）"
+  },
+  "b6aa1e28bc17f8cf": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "b6aa1e28bc17f8cf",
+    "status": "machine",
+    "text": "**它适用于通过 Plugin 实体加载的每个插件**：provider、governance、linter 或 importer 挂接、解析器和流水线步骤，无论来自你的 catalog 还是编译器自带；也适用于未配置的 linter 插槽所运行的发布 linter `linter/publishing`。通过文件路径挂接的插件，例如指明 `./lint/api-rules.wasm` 的 `plugins.linter` 条目，或传给 `aggrega lint --plugin` 的插件，没有可供条目指明的标识，任何条目都不适用于它。"
   },
   "b6ae8843a1803b4d": {
     "at": "2026-10-22T03:18:41.939034+00:00",
@@ -162456,6 +162721,13 @@
     "status": "machine",
     "text": "该宽度在所有渲染器共享的单一序列化点上应用，因此相同输入的多次运行输出保持字节一致。`[2, 9]` 范围之外的值会被配置 schema 校验拒绝。"
   },
+  "c76c7644991e5f6f": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "c76c7644991e5f6f",
+    "status": "machine",
+    "text": "插件可以运行多久、使用多少内存"
+  },
   "c76cbf8ba8001008": {
     "at": "2026-10-22T08:23:20.000561+00:00",
     "job": "msgbatch_01HzD7wD8iu4mXKJLFLJkdaf",
@@ -165674,6 +165946,13 @@
     "srcHash": "cb318b49a9f1cfd7",
     "status": "machine",
     "text": "每个标识的写出方式与 [卷名称](#how-a-volume-name-is-derived) 的两个部分完全相同 — 字母、数字、点和下划线按原样保留，连字符在那里的规则保留它的位置保留，其他每个字符都会被转写 — 两者以 `--` 连接，任何转写后的标识都不包含它。因此，带有边车 `logger` 的组件 `api` 将其作为 `api--logger` 运行，`platform` 的 Init 容器 `import-seed` 作为 `platform--import-seed` 运行，`api` 未命名的第一个 init 条目作为 `api--init-0` 运行。容器名称若带有服务名称不接受的字符，会被转写，而不是按原样输出：`api` 中名为 `warm cache/x` 的 Init 容器作为 `api--warm-zx000020cache-zsx` 运行。"
+  },
+  "cb31fd74a5507a59": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "cb31fd74a5507a59",
+    "status": "machine",
+    "text": "`aggrega-config.plugins.runtime[]`"
   },
   "cb320ecacfe61097": {
     "at": "2026-10-22T03:31:15.615761+00:00",
@@ -175803,6 +176082,13 @@
     "status": "machine",
     "text": "该得分所属的匹配层级。"
   },
+  "d76fb353c786c7a4": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "d76fb353c786c7a4",
+    "status": "machine",
+    "text": "aggrega 二进制文件使用 Go 1.26.12 和 golang.org/x/net 0.64.0 构建，它们修复了针对其早期版本报告的安全公告。"
+  },
   "d770736a837e96f9": {
     "at": "2026-11-19T14:18:30.854Z",
     "job": "session-0017-20261119141830",
@@ -179496,6 +179782,17 @@
     "srcHash": "dbcab19fc6e996fa",
     "status": "machine",
     "text": "在修改任何内容之前先构建副本，这样你运行的第一样东西就是并非由你编写的连接代码："
+  },
+  "dbd01367921fcb63": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "5dfd66e858534160",
+      "reviewed": false
+    },
+    "srcHash": "dbd01367921fcb63",
+    "status": "machine",
+    "text": "插件的裸标识：用斜杠连接的 Plugin 实体的 `metadata.pluginType` 和 `metadata.name`，例如 `provider/helm` 或 `linter/publishing`。末尾可附加 `:version`，其形式与任何版本固定相同，共三种（裸版本、精确版本 `:1.0.0` 或主版本兼容范围 `:^1.0.0`）。不带版本时，该条目适用于该插件的所有版本；带版本时，只适用于该版本固定所允许的版本。编译器内置的插件以编译器自身的版本运行。"
   },
   "dbd68a4bb92aa68f": {
     "at": "2026-10-22T08:15:42.630087+00:00",
@@ -196069,6 +196366,13 @@
     "status": "machine",
     "text": "在离线模式下，`aggrega pull` 和 `aggrega build --auto-pull` 既无法获取该库，也无法为其记录条目，因此该行会提示在能够访问注册表的地方运行 `aggrega pull --release <release>`。在联网状态下，如果 pull 在任何 catalog 目录和它读取的任何注册表中都找不到该库，就没有可记录的条目。"
   },
+  "ef9202417ba5280a": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "ef9202417ba5280a",
+    "status": "machine",
+    "text": "**该列表会被替换，而不是扩展。** 较近的文件写了 `plugins.runtime` 时，会替换较远文件（包括全局文件）所写的列表，因此项目的列表需要重复全局文件中它仍想保留的条目。该列表没有对应的追加键，流水线的 `.aggrega-config-append-ci.yaml` 即使写了它，也不会为此读取：与该文件无法追加的每个键一样，该键会在警告中被指出。"
+  },
   "ef9224cc589a8942": {
     "at": "2026-10-22T23:34:49.752518+00:00",
     "job": "msgbatch_01TcV2pobuFt4qNmD9rzSXon",
@@ -204112,6 +204416,17 @@
     "srcHash": "f92ea6185218522e",
     "status": "machine",
     "text": "`aggrega import support-assistant.yml --target helm` 写入的文件（未经修改），以及它打印的内容：`stdout.txt` 为标准输出，`import.txt` 为标准错误"
+  },
+  "f92f0c06efc8bdcf": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "d9d457c863d5e2fa",
+      "reviewed": false
+    },
+    "srcHash": "f92f0c06efc8bdcf",
+    "status": "machine",
+    "text": "工作区为插件设置的运行时限制，用于取代插件自身 Plugin 实体所声明的限制：借此可以提高或降低并非由你编写的插件（例如编译器的某个核心插件）的限制。每个条目通过标识指定一个插件，并设置 `timeoutMs`、`maxMemoryPages` 或两者，其含义和单位与 Plugin 实体 `spec.runtime` 中的同名字段相同。条目设置的字段就是该插件运行时的限制，无论它高于还是低于实体自身的值；条目省略的字段保留实体的值，实体未设置时则使用平台默认值。这些条目适用于通过其 Plugin 实体加载的每个插件——provider、governance、linter 或 importer 挂接、解析器或流水线步骤，无论来自目录还是内置于编译器中——也适用于未配置的 linter 插槽所运行的发布 linter `linter/publishing`，它不带版本，因此只有不带版本的条目适用于它。通过文件路径或制品引用而非 Plugin 实体挂接的插件没有可供条目指定的标识，任何条目都不适用于它。每个插件只能由一个条目指定：两个条目指定同一标识（无论版本相同还是不同）会在配置加载时被拒绝；`uri` 不是插件标识的条目——例如 `oci://…` 这样的注册表位置、文件路径，或第一段不是插件类型——以及版本固定格式错误的条目，同样会被拒绝。指定了没有任何构建加载的插件的条目是合法的，且不报告任何内容。这些限制不是插件渲染所依据的输入——它们限定插件可以运行多长时间、使用多少内存，单次调用超出任一限制都会中止构建——因此每次构建都在运行时读取它们，锁文件不记录它们：此处的修改在下一次构建时生效，无需 pull。写入此列表的文件会替换较远文件所写的列表；此列表没有 `_append` 配套键，CI 所拥有的覆盖层即使写入它，也不会为此读取。默认值：`[]`"
   },
   "f937410bb7622afa": {
     "at": "2026-11-18T15:10:15.563Z",

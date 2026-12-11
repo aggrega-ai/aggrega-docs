@@ -3350,6 +3350,13 @@
     "status": "machine",
     "text": "於編譯時期解析出的精確語意化版本。"
   },
+  "04e0494ff7bade14": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "04e0494ff7bade14",
+    "status": "machine",
+    "text": "**一個項目指名一個外掛程式。** 兩個指名相同身分的項目，無論在一個版本或兩個版本，都會在設定載入時被拒絕，並指名兩者。`uri` 不是外掛程式身分的項目同樣會被拒絕——例如登錄庫位置 `oci://hub.aggrega.ai/plugin/provider/helm`、檔案路徑、單純的名稱，或第一段不是外掛程式類型的，例如 `provder/helm`——版本格式錯誤的項目也是，例如 `:latest`。兩項限制都未設定、或將任一項寫為零的項目，也會被拒絕。指名了專案任何建置都不會載入之外掛程式的項目是合法的，且不會回報任何東西：這個清單是為整個專案寫一次，而一次建置只針對一個 Release。"
+  },
   "04e3aa7e3ddb4a8b": {
     "at": "2026-11-18T15:58:06.819Z",
     "job": "session-0022-20261118155806",
@@ -3937,6 +3944,17 @@
     "srcHash": "059b0ff4e9cb394d",
     "status": "machine",
     "text": "Diagnostic[]"
+  },
+  "05a25c08353a69cc": {
+    "at": "2026-12-11T10:53:20.528Z",
+    "job": "9cedab3c6f10",
+    "revision": {
+      "from": "806bdd17e8434e0c",
+      "reviewed": false
+    },
+    "srcHash": "05a25c08353a69cc",
+    "status": "machine",
+    "text": "其中兩個引數值得追溯到它們被撰寫的地方。`db_subnet_group_name` 是 Release 在 `infra.overrides` 下提供的 DB 子網路群組名稱——該群組在這個 Release 之外運作，名稱依環境而異，而且模組自己的宣告沒有預設值，因此 Recipe 對它下斷言，缺少時建置會明示地中止，而不是針對錯誤的網路進行計畫。`instance_class` 來自同一個支柱，但在 Recipe 中帶有預設值，因此沒有說明任何事的 Release 會得到 `db.t3.small`。"
   },
   "05a49dea4943bb19": {
     "at": "2026-11-18T07:13:03.194Z",
@@ -5058,6 +5076,13 @@
     "status": "machine",
     "text": "`SignArtifactsResult`"
   },
+  "072e76b7652c4995": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "072e76b7652c4995",
+    "status": "machine",
+    "text": "Terraform 匯入會以每個變數宣告的型別寫入其預設值與提供值，並對數字變數無法容納的文字發出警告。"
+  },
   "072eef95314ac6f0": {
     "at": "2026-11-18T11:27:19.320Z",
     "job": "session-0003-20261118112719",
@@ -5849,6 +5874,17 @@
     "srcHash": "086fbc137da78dd0",
     "status": "machine",
     "text": "字元集拒絕底線"
+  },
+  "087437a893f02c31": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "3d3972ba61f237d4",
+      "reviewed": false
+    },
+    "srcHash": "087437a893f02c31",
+    "status": "machine",
+    "text": "以 Wasm 分頁（每頁 64 KiB）限制外掛程式的線性記憶體。零或不存在時套用平台預設上限，因此載入永遠不會沒有上限；需要更多的附加項目會提高此值。執行非自己撰寫之外掛程式的專案，則改以 [`plugins.runtime`](../cli/configuration.md#how-long-and-in-how-much-memory-a-plugin-may-run) 項目設定此限制，該項目會取代此值。"
   },
   "08750920c3e3b0c1": {
     "at": "2026-11-18T17:22:53.980Z",
@@ -10295,6 +10331,13 @@
     "status": "machine",
     "text": "編譯器不知道 Secret 是什麼、控制器拿它做什麼，或 chart 為什麼會產生一個。它像評估任何 Recipe 範本一樣評估項目的範本，將它們解析出的種類與名稱連同元件的輸入交給 helm 提供者，而提供者會捨棄符合的渲染文件，並回報每個項目捨棄了多少。它從不在叢集中尋找 `ai-gateway-webhook-tls`，從不建立它，也從不檢查它是否持有控制器讀取的三個項目：該名稱是 Release 所供應的字串，傳遞進 chart 的值與該項目中。Secret 在控制器啟動之前存在，是部署端要安排的事。"
   },
+  "0ef3e8f7b6f4da79": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "0ef3e8f7b6f4da79",
+    "status": "machine",
+    "text": "`plugins.runtime` 清單也沒有配套設定：較近的檔案若寫了它，就會取代較遠的清單，如[外掛程式可執行多久、可使用多少記憶體](#how-long-and-in-how-much-memory-a-plugin-may-run)所述。"
+  },
   "0ef5fc96ed6c08f9": {
     "at": "2026-11-18T18:45:13.017Z",
     "job": "session-0053-20261118184513",
@@ -10431,6 +10474,13 @@
     "srcHash": "0f1ad614b83938aa",
     "status": "machine",
     "text": "**意義：** 攜帶編譯器從圖的其餘部分為該節點組合出來的內容（例如 `.context.uses`），直接傳遞給維運的範本引擎。"
+  },
+  "0f20149594a4f2d3": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "0f20149594a4f2d3",
+    "status": "machine",
+    "text": "Terraform Cloud SQL for MySQL 1.0.1 會拒絕 Google Cloud 不接受的 `user_labels` 標籤並指名該標籤，而不是在 Terraform 套用時才失敗。"
   },
   "0f2063300f531047": {
     "at": "2026-11-19T04:04:26.043Z",
@@ -14223,6 +14273,13 @@
     "status": "machine",
     "text": "`sensitive_payload_leaves`——每個酬載葉節點的一個答案"
   },
+  "146a37214128bcfe": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "146a37214128bcfe",
+    "status": "machine",
+    "text": "外掛程式自身程式碼在單次呼叫中可執行多久的上限，以毫秒計，量測方式與 Plugin 實體的 `spec.runtime.timeoutMs` 相同。它會為此外掛程式取代 Plugin 實體的值，無論高於或低於該值；省略時，套用實體的值，實體未設定時則套用平台預設。最小值：`1`。"
+  },
   "146aedbb621150b0": {
     "at": "2026-11-18T17:59:53.944Z",
     "job": "session-0043-20261118175953",
@@ -15133,6 +15190,13 @@
     "srcHash": "15ddc69f20eee59c",
     "status": "machine",
     "text": "**`spec.exports`**——第 3 節的各匯出項目能力宣告（`name`、`operates`、`scope`、`selector`）。"
+  },
+  "15de0d3dd4eb6035": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "15de0d3dd4eb6035",
+    "status": "machine",
+    "text": "首頁網站、文件、目錄、編輯器擴充功能與示範影片字幕現已提供烏爾都語版本。"
   },
   "15de9c4c0fae8be7": {
     "at": "2026-11-18T11:36:26.060Z",
@@ -33567,6 +33631,17 @@
     "status": "machine",
     "text": "**被拒絕，因為不連到登錄庫就無法成立：**"
   },
+  "30feb18fb6baefce": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "d18e612c084fcc26",
+      "reviewed": false
+    },
+    "srcHash": "30feb18fb6baefce",
+    "status": "machine",
+    "text": "`aggrega.ai/recipe-uri: nginx:1.1.0`：基底的 Recipe 塑造了這個服務。包裝器實例上的出處標籤指名基底的 Recipe，因為渲染它的就是那個 Recipe。"
+  },
   "3100184f77d9c49c": {
     "at": "2026-11-18T18:53:30.310Z",
     "job": "session-0055-20261118185330",
@@ -34859,6 +34934,13 @@
     "status": "machine",
     "text": "撰寫自己提供者的企業團隊遵循與標準程式庫相同的模式：撰寫提供者渲染 Plugin（`pluginType: provider`），在 `spec.provider.capabilities` 中宣告它所服務的提供者名稱，連同其 `spec.provider` 中繼資料的其餘部分，然後隨附實作上述渲染契約的 Wasm 成品。編譯器對待自訂提供者與標準程式庫提供者完全相同；依提供者分派以 Recipe 所宣告的提供者名稱運作。"
   },
+  "331628f24cde1730": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "331628f24cde1730",
+    "status": "machine",
+    "text": "`2026.12.11 - 2026-12-11`"
+  },
   "3316b650e7b9c7d7": {
     "at": "2026-11-19T07:12:05.895Z",
     "job": "session-0076-20261119071205",
@@ -35711,6 +35793,13 @@
     "srcHash": "3489a4c81c349cad",
     "status": "machine",
     "text": "機制"
+  },
+  "348d21d8c2aedb3d": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "348d21d8c2aedb3d",
+    "status": "machine",
+    "text": "八個核心治理與提供者外掛程式（包括 compose 與 terraform）再次可在 4096 個記憶體分頁內執行最多 300 秒。"
   },
   "348f3c32ece960ec": {
     "at": "2026-11-19T12:25:33.980Z",
@@ -36993,6 +37082,17 @@
     "srcHash": "3698ae0230ac47e0",
     "status": "machine",
     "text": "compose 檔案的頂層 `models:` 區段宣告檔案中的服務所使用的 AI 模型，而服務透過它自己的 `models:` 項目被授予模型。無論片段是來源式 compose 檔案，還是求值為 compose YAML 的 `artifacts:` 本體，提供者都會以 Compose 自己的拼寫，把兩者從片段帶入組裝後的 `docker-compose.yaml`。Workload 不宣告任何模型，因此 Workload 模式的 Recipe 不貢獻任何模型。"
+  },
+  "369d68eee6c8e7dd": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "d6d072bfebd27b26",
+      "reviewed": false
+    },
+    "srcHash": "369d68eee6c8e7dd",
+    "status": "machine",
+    "text": "邏輯 ID 會變成實例的名稱，使用小寫並以連字號連接，`OrdersDb` 變為 `orders-db`；建置出的堆疊再次依實例的名稱為資源命名，使用首字母大寫的單字，因此兩者在這裡一致。Component 從範本取得的值是 `values`：資料庫 `orders` 及其使用者 `orders_app`。該實例也在其 `password` 槽位附加 `core/generated-secret`：PostgreSQL Recipe 讓 RDS 產生主密碼並保存在 AWS Secrets Manager 中，且在該處不接受其他認證，因此無論範本是要求 RDS 管理密碼還是自行寫入一個密碼，匯入都會宣告這個附加項目，且不帶值，而 Manifest 會把該型別對應到 `cloudformation/generated-secret`。\n設定集是匯入草擬的型別的 Component，即 `imported/component/aws-ses-configurationset`，其 `name` 由範本提供。"
   },
   "36a3092460b402cd": {
     "at": "2026-11-18T13:17:56.240Z",
@@ -40261,6 +40361,17 @@
     "status": "machine",
     "text": "檔案"
   },
+  "3b9fd6d9ec84ae50": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "35cf7f1be0fcc364",
+      "reviewed": false
+    },
+    "srcHash": "3b9fd6d9ec84ae50",
+    "status": "machine",
+    "text": "頂端的註解說明匯入讀取了哪些檔案、哪些變數沒有被帶到任何地方，以及哪些資源留給了你。這裡 `environment` 沒有被帶到任何地方：設定只在實例的 `identifier` 內部使用它，而草稿不翻譯它。實例以資源或模組呼叫來命名，使用小寫字母與連字號，資源 `aws_ses_configuration_set.mail` 變為 `mail`。Component 從設定中取得的值是 `values`：資料庫 `orders` 及其使用者。實例也在其 `password` 槽位附加 `core/generated-secret`：PostgreSQL Recipe 讓 RDS 產生主密碼並保存在 AWS Secrets Manager 中，且該處不接受其他認證，因此匯入會宣告此附加項目而不帶值，而 Manifest 把該型別對應到 `terraform/generated-secret`。設定集是一個 Component，其型別由匯入草擬，為 `imported/component/aws-ses-configuration-set`。"
+  },
   "3ba2b9f435aae1a7": {
     "at": "2026-11-19T12:04:42.579Z",
     "job": "session-0104-20261119120442",
@@ -41674,6 +41785,17 @@
     "status": "machine",
     "text": "**專案根目錄下的 `catalog` 目錄，不論有沒有被指名都會被讀取。** 將實體放在 `<project>/catalog/` 之下，每個載入目錄的命令都會讀取它，包括 `workspace:` 區塊為空的專案。目錄資料夾會遞迴讀取，所以你要如何安排其中的子目錄，由你決定。"
   },
+  "3d91846671897e62": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "d939b61d1be5d799",
+      "reviewed": false
+    },
+    "srcHash": "3d91846671897e62",
+    "status": "machine",
+    "text": "以毫秒限制外掛程式自己的程式碼在一次呼叫期間可以執行多久，不計算在它所呼叫的主機函式內花費的時間。在 Linux 上，度量的是處理器時間，因此在繁忙的機器上等待處理器的時間不計入；在其他系統上則是經過的時間。剛載入之外掛程式的第一次呼叫，也會計入外掛程式自己的啟動。零或不存在時套用平台預設上限，因此呼叫永遠不會無法取消；執行更久的附加項目會提高此值。執行非自己撰寫之外掛程式的專案，則改以 [`plugins.runtime`](../cli/configuration.md#how-long-and-in-how-much-memory-a-plugin-may-run) 項目設定此限制，該項目會取代此值。"
+  },
   "3d94629a756f7645": {
     "at": "2026-11-18T12:59:22.923Z",
     "job": "session-0013-20261118125922",
@@ -42260,6 +42382,13 @@
     "srcHash": "3e6617f2b8e283de",
     "status": "machine",
     "text": "同一個 Manifest 中的兩個註記繫結，透過同一個支柱、在同一路徑，路由到同一個 Feature。繫結的工作是說明註記的值落在何處，而兩個繫結指名同一個目的地，會讓該值有兩條路線，在展開時沒有任何依據可選擇。"
+  },
+  "3e664b1aeb891b16": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "3e664b1aeb891b16",
+    "status": "machine",
+    "text": "每個外掛程式都在兩項限制下執行：它自己的程式碼在一次呼叫中可以執行多久，以及它可以使用多少線性記憶體。Plugin 實體在 `spec.runtime` 中宣告自己的限制，如 [Plugin](../entities/plugin.md#specruntime) 頁面所述，若未宣告，則套用平台預設值。不是由你撰寫的外掛程式——編譯器的核心外掛程式之一，或目錄所發布的外掛程式——會在其實體所宣告的限制下執行，而 `plugins.runtime` 項目就是專案變更這些限制的方式："
   },
   "3e6a627957edffec": {
     "at": "2026-11-18T15:43:56.416Z",
@@ -47801,6 +47930,17 @@
     "status": "machine",
     "text": "中止"
   },
+  "46617809e403f1a3": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "322bd73abe1decee",
+      "reviewed": false
+    },
+    "srcHash": "46617809e403f1a3",
+    "status": "machine",
+    "text": "**記憶體與時間限制。** `maxMemoryPages` 以 Wasm 頁面（每頁 64 KiB）為單位，限制外掛程式的線性記憶體；`timeoutMs` 以毫秒為單位，限制外掛程式自己的程式碼在一次呼叫期間可以執行多久。花在外掛程式所呼叫的主機函式內部的時間不計入。在 Linux 上，量測的是執行客體的執行緒的處理器時間，因此客體在忙碌的機器上等待處理器的時間同樣不計入；在其他系統上則是經過的時間。對剛載入的外掛程式的第一次呼叫，也會計入客體語言執行環境一次性的初始化，它在該次呼叫之內執行。兩個限制都是選用且有預設值：零或不存在時，會套用平台預設的上限。當實體未宣告任何限制時，載入器會把每個外掛程式限制在平台預設值，因此載入絕不會無上限，呼叫也絕不會無法取消。當附加項目確實需要比預設值所允許的更多記憶體或更多時間時，請在實體上提高限制。執行你的外掛程式的專案，仍可以用 [`plugins.runtime`](../cli/configuration.md#how-long-and-in-how-much-memory-a-plugin-may-run) 項目自行設定任一限制，該項目會在該專案中取代實體的值。"
+  },
   "4661b307e5c60310": {
     "at": "2026-11-18T15:53:57.460Z",
     "job": "session-0021-20261118155357",
@@ -50343,6 +50483,17 @@
     "status": "machine",
     "text": "使用者面向的診斷（[fatal-halts.md](./fatal-halts.md) 與 [error-translation.md](./error-translation.md) 中所編目的帶前綴訊息）帶有面向開發者的說明文字；被包裝的 sentinel 則是程式化使用端中 `errors.Is` 所比對的對象。"
   },
+  "4a1782fac790325b": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "b4785c762f153cab",
+      "reviewed": false
+    },
+    "srcHash": "4a1782fac790325b",
+    "status": "machine",
+    "text": "工作區層級的 Wasm 外掛程式附加項目。每個插槽（governance、linter、importer）接受一個外掛程式參照陣列；建置依其插槽契約呼叫每個外掛程式的文件化進入函式。`providers` 清單將能力繫結到提供它們的提供者渲染外掛程式。`runtime` 清單設定外掛程式執行時所受的執行階段限制。"
+  },
   "4a18d2ccde99110b": {
     "at": "2026-11-19T04:45:51.548Z",
     "job": "session-0075-20261119044551",
@@ -52019,6 +52170,13 @@
     "status": "machine",
     "text": "**仍指名已移除資源的參照會中止。** ARM 會拒絕指名了它未宣告之資源的範本，因此在各項目的資源被移除後，提供者會讀取剩餘內容中對它們的參照，並中止，指名範本、資源、形式與 JSON 指標。在 2.x 範本中，它讀取 `dependsOn` 項目（`parent::child` 項目也依其開頭讀取），以及 `reference`、`references`、`resourceInfo` 與 `list*` 函式的符號式第一個引數；在沒有語言版本的範本中，則讀取 `dependsOn` 名稱、`reference('<name>')`，以及字面型別與最後名稱為已移除資源之 `resourceId(…)` 呼叫。範本中符合某個項目、看起來是運算式但無法剖析的字串也會中止，而不是讓未經證明的參照通過。請把同樣指名該資源的內容一併省略，或移除該項目。範本的其他部分不會有任何變動。"
   },
+  "4ca7517c57c41a33": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "4ca7517c57c41a33",
+    "status": "machine",
+    "text": "每個項目以身分指名一個外掛程式——即 Plugin 實體的 `metadata.pluginType` 與 `metadata.name` 以斜線連接——並設定 `timeoutMs`、`maxMemoryPages` 或兩者，其意義與單位和這些欄位在 Plugin 實體中相同：外掛程式在一次呼叫中自身執行的毫秒數，以及每頁 64 KiB 的 Wasm 頁數。"
+  },
   "4ca9343eeb3499f9": {
     "at": "2026-11-18T12:29:00.520Z",
     "job": "session-0007-20261118122900",
@@ -53504,6 +53662,17 @@
     "srcHash": "4f0d9ae039c06678",
     "status": "machine",
     "text": "Aggrega 的撰寫實體種類分為三個階層，反映採用的進程（如下）。與它們並列的是平台擁有的 Workload，它本身並非撰寫種類——它是 Recipe 合成輸入所採取的形狀，透過 `form:` 詞彙（stateless、stateful、daemon、scheduled、task、reference）表達運算形狀。**分層是文件與上手引導的機制，而非執行階段的限制**：每個實體種類都是一等的語言公民；編譯器一視同仁地處理它們；開源的 Aggrega 支援所有階層，沒有授權或功能閘控。階層標記是為導覽而示意「進階；不需要可跳過」，並非能力的區分。"
+  },
+  "4f102033468f17d9": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "983dfe382e9e10e0",
+      "reviewed": false
+    },
+    "srcHash": "4f102033468f17d9",
+    "status": "machine",
+    "text": "它只能附加。它對上述五個清單設定的項目會串接到已解析的清單之後；它不能移除任何內容，也不能覆寫純量。寫在其中的純量或對應表鍵沒有附加的意義，因此會被忽略並在警告中指出，而不是悄悄套用；`plugins.runtime` 也一樣，因為它是取代而非附加的清單。它也絕不會標示專案根目錄，所以將它放進某個目錄只會新增附加項目，而不會改變專案的起點。"
   },
   "4f1138916ea07a6f": {
     "at": "2026-11-18T16:43:37.827Z",
@@ -67869,6 +68038,13 @@
     "status": "machine",
     "text": "**修正方式：** 若值不是數量，請以 [Workload → 資源數量](../entities/workload.md#resource-quantities) 所載的形式撰寫；像 `m` 這樣的裸後綴，是範本在其所插入的值為空時留下的，因此要修正的輸入是範本所讀取的那個。若它是 compose 無法表示的數量，請寫在訊息所述範圍內的量——記憶體以整數位元組、以任何單位表示（`1536Mi` 而非 `1.5001Gi`），處理器時間至多到一個核心的小數點後九位，GPU 數目以整數個裝置表示（`1`，而不是 `0.5` 或 `500m`）。若 GPU 請求與限制不一致，請在兩者寫入相同的數目，或只寫限制，那是 Kubernetes 為同一個 Workload 所排程的數目。"
   },
+  "63e5288884999e71": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "63e5288884999e71",
+    "status": "machine",
+    "text": "RDS 執行個體的 CloudFormation 或 Terraform 匯入，會在其密碼槽位上附加 core/generated-secret；其他任何未填入的必要認證槽位都會被指出，且可回答。"
+  },
   "63e82a2666af9963": {
     "at": "2026-11-18T17:22:53.980Z",
     "job": "session-0037-20261118172253",
@@ -67889,6 +68065,13 @@
     "srcHash": "63ecbd656641fce6",
     "status": "machine",
     "text": "被使用（目標）端點的放置註記，作為不透明純量對應表，以註記名稱為鍵。主機從目標已解析的註記組裝它們並逐字傳遞；它不從任何值推斷意義。提供者讀取它們來決定如何形塑跨參照（例如兩端是共用放置，還是需要跨放置參照）。鍵以排序後的順序序列化，使酬載在相同輸入的多次執行之間逐位元組相同。"
+  },
+  "63ee7cd45f6284fe": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "63ee7cd45f6284fe",
+    "status": "machine",
+    "text": "專案可在 `.aggrega-config.yaml` 中以 `plugins.runtime` 設定外掛程式（包括核心外掛程式）的逾時與記憶體限制；執行上限中止會指出此設定。"
   },
   "63f2e835d666162b": {
     "at": "2026-11-19T12:25:33.980Z",
@@ -83957,6 +84140,13 @@
     "status": "machine",
     "text": "**ARM**——Azure Resource Manager 範本及其參數檔案。每個資源都草擬為其類型所符合的目錄 Component，這是透過匯入器自帶的、在建置時由 hub 的 `arm` Recipes 產生的表完成；或者由範本草擬為一個 Component 與一個 Recipe。同時還會產生一份承載範本所宣告內容的 `Release`、一份對應 `arm` 目標的 `Manifest`，範本所建立的底層基礎留給操作員處理，而資源之間的相互引用則畫成實例之間的連線。匯入器可以宣告其草稿預設對應的目標，這個匯入器宣告的是 `arm`，因此未指定目標的匯入會為它草擬，前提是目錄的 Recipes 繫結到該目標。"
   },
+  "7b23c220d43c9deb": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "7b23c220d43c9deb",
+    "status": "machine",
+    "text": "**編輯會在下一次建置時生效，不需要 pull。** 這些限制不是外掛程式渲染所依據的輸入——它們限定外掛程式可以執行多久、使用多少記憶體，而超過任一上限的呼叫會中止建置——所以沒有鎖定檔會記錄它們，每次建置都在執行時讀取這個清單。"
+  },
   "7b24a64e3c180eaf": {
     "at": "2026-11-19T02:53:52.874Z",
     "job": "session-0060-20261119025352",
@@ -84518,6 +84708,17 @@
     "srcHash": "7c05097395ed7da8",
     "status": "machine",
     "text": "Kafka 是事件串流代理：生產端將記錄附加到主題，使用端依序讀回。在單節點 KRaft 形態中，代理與控制器角色在同一個處理程序內執行——沒有 ZooKeeper，也沒有第二個隨附服務——所以整個伺服器就是一個有狀態的工作負載。提交記錄保存到本機資料磁碟區。生產端或使用端連線到用戶端啟動引導端點，並在那裡交換記錄。"
+  },
+  "7c079bceefbee8e6": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "919f3254a2d512d1",
+      "reviewed": false
+    },
+    "srcHash": "7c079bceefbee8e6",
+    "status": "machine",
+    "text": "建置所解析的鎖定檔從解析器這一側記錄了同一項事實：一個 `compose/nginx:1.1.0` 項目，只有一個摘要，並被**兩個**對應鍵參照，也就是基底的型別與包裝器的型別。"
   },
   "7c09369ed451de1f": {
     "at": "2026-11-19T03:33:10.421Z",
@@ -86083,6 +86284,13 @@
     "srcHash": "7e8d31a3c5f83896",
     "status": "machine",
     "text": "回報它。裁決不變。"
+  },
+  "7e8da859321c9dea": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "7e8da859321c9dea",
+    "status": "machine",
+    "text": "首頁網站、文件、目錄、編輯器擴充功能與示範影片字幕現已提供孟加拉語版本。"
   },
   "7e91d90566db9bdb": {
     "at": "2026-11-18T13:54:14.793Z",
@@ -93579,6 +93787,13 @@
     "status": "machine",
     "text": "路由器存在的理由就是它的對應表，而這個對應表會進入渲染輸出，而不是只留在撰寫的檔案裡。以下是 `dist/helm/router/litellm-gateway-config/configmap.yaml` 完整的 `data` 區塊："
   },
+  "8a0cfc8b36c4083f": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "8a0cfc8b36c4083f",
+    "status": "machine",
+    "text": "**項目所設定的限制，就是外掛程式執行時的限制，不論是調高或調低。** 若機器比外掛程式作者測量時所用的更慢，或 chart 或模組大於實體限制所能容納的，就調高限制；若要讓管線更早停止失控的外掛程式，就調低限制。項目未設定的限制會保留實體自己的值，若實體未宣告，則為平台預設值。當呼叫超過其執行上限時，建置會中止，而訊息會指名兩種調高上限的方式：外掛程式自己的 `spec.runtime.timeoutMs`，以及這個清單。"
+  },
   "8a1571e6da952478": {
     "at": "2026-11-18T17:59:53.944Z",
     "job": "session-0043-20261118175953",
@@ -96286,6 +96501,13 @@
     "srcHash": "8da2f1f2381a93f0",
     "status": "machine",
     "text": "管理簽署身分"
+  },
+  "8da44f76ba610002": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "8da44f76ba610002",
+    "status": "machine",
+    "text": "外掛程式線性記憶體的上限，以 Wasm 頁面計（每頁 64 KiB），與 Plugin 實體的 `spec.runtime.maxMemoryPages` 相同。它會為此外掛程式取代 Plugin 實體的值，無論高於或低於該值；省略時，套用實體的值，實體未設定時則套用平台預設。最小值：`1`。"
   },
   "8da9c46d7f5d0614": {
     "at": "2026-11-19T07:22:53.221Z",
@@ -103308,6 +103530,13 @@
     "srcHash": "984b86428c3d6777",
     "status": "machine",
     "text": "助理會呼叫 `validate` 工具，它會就地回報結構描述與參照錯誤，讓助理能在交回草稿之前先修正。"
+  },
+  "984c29a663078698": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "984c29a663078698",
+    "status": "machine",
+    "text": "**版本會縮小項目的範圍。** `uri: provider/helm` 適用於該外掛程式的每個版本，`uri: provider/helm:1.4.0` 只適用於該版本，而 `uri: provider/helm:^1.4.0` 適用於同一主版本中等於或高於它的版本。編譯器隨附的外掛程式以編譯器自己的版本執行，所以為這類外掛程式寫在項目上的版本，只有在涵蓋該版本時才適用；未設定的 linter 插槽所執行的發布 linter 不帶版本，所以只有不帶版本的項目適用於它。"
   },
   "984d689916ca81ef": {
     "at": "2026-11-19T03:03:07.852Z",
@@ -110654,6 +110883,17 @@
     "status": "machine",
     "text": "兩個都建置"
   },
+  "a308ff1b528edb8c": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "revision": {
+      "from": "7ad74651a22efc90",
+      "reviewed": false
+    },
+    "srcHash": "a308ff1b528edb8c",
+    "status": "machine",
+    "text": "aggrega CLI 使用的每個工作區設定檔。位於 `.aggrega-config.yaml`。`workspace` 區塊是根標記：它的存在標示工作區根，且只包含目錄資料夾。其他每個鍵都是設定，位於最上層，分為以下幾類——內容從何處擷取、固定與快取（登錄庫選擇、離線、自動 pull 與固定行為、成品與已編譯模組快取的位置與大小上限）、內容如何被信任（簽署與簽章驗證行為）、撰寫被判斷得多嚴格（各規則的 lint 設定、棄用嚴格度，以及撰寫發行版本提示）、哪些 Wasm 外掛程式附加到整個工作區（治理、linter、匯入器，以及各目標的提供者渲染繫結），以及外掛程式執行時所受的執行階段限制，還有 CLI 如何執行（並行、服務，以及常駐程式剖析快取的逐出上限）。下列屬性是完整且具權威性的清單；本摘要只列出類別而非鍵，因此新增一個鍵不會使它失真。扁平的最上層形狀，沒有 apiVersion/kind 封套，與目錄內容不同。結構描述演進紀律：新增最上層鍵是 SemVer 的次要版本提升（可加成）；移除或搬移鍵，或收緊限制，是 SemVer 的主要版本破壞性變更。"
+  },
   "a309dc3d56980868": {
     "at": "2026-11-18T18:07:34.163Z",
     "job": "session-0045-20261118180734",
@@ -113622,6 +113862,17 @@
     "status": "machine",
     "text": "Aggrega 編譯器依賴嚴格具型別、受 OAM 啟發的登錄庫，將抽象的開發者（Developer）意圖（領域 1）解析為具體的維運現實（領域 3）。為了支援開放的分散式生態系，同時維持流暢的開發者體驗，所有結構描述、基礎架構繫結、可程式化原則與配接器外掛程式，都遵循標準化的開放容器計畫（OCI）URI 分類。由於每個目錄實體都能以 URI 定址，`aggrega pull` 會把 Release 所需的實體擷取到快取中，並固定在其鎖定檔裡，建置則從那裡讀取它們。開發者的本機工作區只含有其 Aggregate 與 Release 檔案，而不含目錄的副本。"
   },
+  "a72deb942fe9442b": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "revision": {
+      "from": "04760e2ed7b0fc4c",
+      "reviewed": false
+    },
+    "srcHash": "a72deb942fe9442b",
+    "status": "machine",
+    "text": "`0.10.6 - 2026-12-11`"
+  },
   "a734af68dd5f3161": {
     "at": "2026-11-19T04:37:57.244Z",
     "job": "session-0074-20261119043757",
@@ -113866,6 +114117,13 @@
     "srcHash": "a7ae079d4e1ad275",
     "status": "machine",
     "text": "建置讀取注入的值，與它讀取寫在 Release 中的同一個值完全相同，因此它會以同樣的方式展開，也以同樣的方式依所繫結的 Feature 進行檢查。引擎以排序的方式持有物件的鍵，因此子鍵會以排序後的順序抵達建置。任何其他形狀的值——`null`、清單、數字、布林值，或沒有子鍵的物件——會被建置拒絕，並指名該注入：此角色是新增註記，而 `null` 或空物件會被讀作作者為移除註記而寫的選擇退出。指名酬載未攜帶的元件的決策，會以同樣的方式被拒絕，指名座標與註記。在同一個元件上設定同一個註記的兩項決策也是如此：建置會指名該元件、鍵，以及兩者各自的位置，並且兩者都不保留。"
+  },
+  "a7b845aa49fc4594": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "a7b845aa49fc4594",
+    "status": "machine",
+    "text": "單一外掛程式在此工作區中執行時所受的執行階段限制。它在 `uri` 中指名該外掛程式，並設定 `timeoutMs`、`maxMemoryPages` 或兩者：兩者皆未設定的項目會被拒絕。"
   },
   "a7b90ee8facf0aed": {
     "at": "2026-11-18T07:06:16.115Z",
@@ -124642,6 +124900,13 @@
     "srcHash": "b6a6662d48a2acba",
     "status": "machine",
     "text": "Template references a root the render context does not define（範本參照了渲染情境未定義的根）"
+  },
+  "b6aa1e28bc17f8cf": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "b6aa1e28bc17f8cf",
+    "status": "machine",
+    "text": "**它適用於每個透過其 Plugin 實體載入的外掛程式**——提供者、governance、linter 或匯入器附加項目、剖析器與管線步驟，無論來自你的目錄或隨附在編譯器內——以及未設定的 linter 插槽所執行的發布 linter `linter/publishing`。以檔案路徑附加的外掛程式，例如指名 `./lint/api-rules.wasm` 的 `plugins.linter` 項目，或交給 `aggrega lint --plugin` 的外掛程式，沒有可供項目指名的身分，任何項目都無法適用於它。"
   },
   "b6ae8843a1803b4d": {
     "at": "2026-11-19T03:23:28.993Z",
@@ -136222,6 +136487,13 @@
     "status": "machine",
     "text": "寬度是在所有渲染器共用的單一封送點套用的，因此相同輸入的多次執行，輸出會保持位元組相同。超出 `[2, 9]` 範圍的值會被設定結構描述驗證拒絕。"
   },
+  "c76c7644991e5f6f": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "c76c7644991e5f6f",
+    "status": "machine",
+    "text": "外掛程式可以執行多久、使用多少記憶體"
+  },
   "c76cbf8ba8001008": {
     "at": "2026-11-19T12:14:13.058Z",
     "job": "session-0105-20261119121413",
@@ -138926,6 +139198,13 @@
     "srcHash": "cb318b49a9f1cfd7",
     "status": "machine",
     "text": "每個身分都依 [磁碟區名稱](#how-a-volume-name-is-derived) 的兩個部分的寫法寫出——字母、數字、點與底線依撰寫的原樣、連字號保留在那裡的規則所保留之處，其餘每個字元都寫出——而兩者以 `--` 連接，任何寫出後的身分都不含它。所以元件 `api` 搭配 sidecar `logger`，會把它執行為 `api--logger`，`platform` 的初始化容器 `import-seed` 執行為 `platform--import-seed`，而 `api` 未命名的第一個初始化項目執行為 `api--init-0`。帶有服務名稱不接受的字元的容器名稱會被寫出，而不是照撰寫的原樣發出：`api` 的初始化容器名為 `warm cache/x`，會執行為 `api--warm-zx000020cache-zsx`。"
+  },
+  "cb31fd74a5507a59": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "cb31fd74a5507a59",
+    "status": "machine",
+    "text": "`aggrega-config.plugins.runtime[]`"
   },
   "cb320ecacfe61097": {
     "at": "2026-11-19T04:25:53.489Z",
@@ -147547,6 +147826,13 @@
     "status": "machine",
     "text": "分數所落入的符合層級。"
   },
+  "d76fb353c786c7a4": {
+    "at": "2026-12-11T11:00:41.964Z",
+    "job": "16894bae2b6c",
+    "srcHash": "d76fb353c786c7a4",
+    "status": "machine",
+    "text": "aggrega 二進位檔以 Go 1.26.12 與 golang.org/x/net 0.64.0 建置，修正了針對其先前版本回報的安全公告。"
+  },
   "d770736a837e96f9": {
     "at": "2026-11-19T11:38:44.163Z",
     "job": "session-0101-20261119113844",
@@ -150682,6 +150968,13 @@
     "srcHash": "dbcab19fc6e996fa",
     "status": "machine",
     "text": "在變更任何東西之前先建置副本，這樣你第一個執行的就是不是你寫的連接："
+  },
+  "dbd01367921fcb63": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "dbd01367921fcb63",
+    "status": "machine",
+    "text": "外掛程式的純身分：Plugin 實體的 `metadata.pluginType` 與 `metadata.name` 以斜線連接，例如 `provider/helm` 或 `linter/publishing`，後面可附選用的 `:version`，形式與版本固定相同的三種（純名稱、精確的 `:1.0.0`，或主要版本相容範圍 `:^1.0.0`）。未帶版本時，該項目適用於外掛程式的每個版本；帶有版本時，只適用於它所允許的版本。編譯器內建的外掛程式以編譯器自身的版本執行。"
   },
   "dbd68a4bb92aa68f": {
     "at": "2026-11-19T12:04:42.579Z",
@@ -164657,6 +164950,13 @@
     "status": "machine",
     "text": "`aggrega pull` 與 `aggrega build --auto-pull` 在離線態勢下，既無法擷取該程式庫，也無法為它記錄項目，所以該行會說要在能連上登錄庫的地方執行 `aggrega pull --release <release>`。連線時，若 pull 在任何目錄資料夾與它所讀取的任何登錄庫中都找不到該程式庫，就沒有可記錄的項目。"
   },
+  "ef9202417ba5280a": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "ef9202417ba5280a",
+    "status": "machine",
+    "text": "**這個清單是被取代，而不是被擴充。** 寫了 `plugins.runtime` 的較近檔案，會取代較遠檔案所寫的清單，包括全域檔案的，所以專案的清單要重複寫出它仍想要的全域檔案項目。這個清單沒有對應的附加鍵，而管線的 `.aggrega-config-append-ci.yaml` 若寫了它，也不會為此被讀取：該鍵會在警告中被指名，就像該檔案無法附加的每個鍵一樣。"
+  },
   "ef9224cc589a8942": {
     "at": "2026-11-19T09:10:01.152Z",
     "job": "session-0089-20261119091001",
@@ -171523,6 +171823,13 @@
     "srcHash": "f92ea6185218522e",
     "status": "machine",
     "text": "`aggrega import support-assistant.yml --target helm` 寫出的檔案（原樣未改），以及它印出的內容：標準輸出上的 `stdout.txt`，標準錯誤上的 `import.txt`"
+  },
+  "f92f0c06efc8bdcf": {
+    "at": "2026-12-11T10:07:41.872Z",
+    "job": "6a5a3a88a530",
+    "srcHash": "f92f0c06efc8bdcf",
+    "status": "machine",
+    "text": "工作區為外掛程式設定的執行階段限制，用以取代外掛程式自己的 Plugin 實體所宣告的限制：這是提高或降低非你撰寫之外掛程式（例如編譯器的核心外掛程式之一）限制的方式。每個項目以身分指名一個外掛程式，並設定 `timeoutMs`、`maxMemoryPages` 或兩者，其意義與單位與 Plugin 實體 `spec.runtime` 中的同名欄位相同。項目設定的欄位就是外掛程式執行時所受的限制，無論它高於或低於實體自己的值；項目省略的欄位則保留實體的值，實體未設定時則採用平台預設。這些項目適用於透過其 Plugin 實體載入的每個外掛程式——提供者、治理、linter 或匯入器附加項目、剖析器或管線步驟，無論來自目錄或內建於編譯器中——也適用於未設定之 linter 插槽所執行的發布 linter `linter/publishing`，它不帶版本，因此只有不含版本的項目適用於它。以檔案路徑或成品參照、而非透過 Plugin 實體附加的外掛程式，沒有項目可指名的身分，因此不適用任何項目。每個外掛程式只能由恰好一個項目指名：指名相同身分的兩個項目，無論是同一版本或兩個版本，都會在載入設定時被拒絕；不是外掛程式身分的 `uri`——例如 `oci://…` 之類的登錄庫位置、檔案路徑，或第一個區段不是外掛程式類型者——以及版本固定格式錯誤者，也同樣會被拒絕。指名沒有任何建置會載入之外掛程式的項目是合法的，不回報任何東西。這些限制不是外掛程式渲染所依據的輸入——它們限定外掛程式可執行多久、可使用多少記憶體，而超過任一界限的呼叫會使建置中止——因此每次建置都會在執行時讀取它們，且沒有任何鎖定檔記錄它們：此處的編輯在下次建置時生效，不需要 pull。寫入此清單的檔案會取代較遠檔案所寫的清單；此清單沒有 `_append` 搭檔，而由 CI 擁有、寫入此清單的覆蓋層不會因此被讀取。預設：`[]`"
   },
   "f937410bb7622afa": {
     "at": "2026-11-18T13:17:56.240Z",
