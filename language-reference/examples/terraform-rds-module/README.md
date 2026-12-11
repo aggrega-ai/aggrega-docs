@@ -51,7 +51,7 @@ module "db" {
 
 Two of those arguments are worth following back to where they were authored.
 `db_subnet_group_name` is the DB subnet group name the Release supplies under
-`infra.overrides` — the group is operated outside this deployment, its name
+`infra.overrides` — the group is operated outside this Release, its name
 differs per environment, and the module's own declaration carries no default, so
 the Recipe asserts it and the build halts loudly when it is missing rather than
 planning against the wrong network. `instance_class` comes from the same pillar
