@@ -428,6 +428,12 @@ Earlier releases are in the [full changelog](https://github.com/aggrega-ai/aggre
 
 ## Catalog releases
 
+### `2026.12.11 - 2026-12-11`
+
+#### Added
+
+- Terraform Cloud SQL for MySQL 1.0.1 refuses a `user_labels` label Google Cloud rejects, naming it, instead of failing when Terraform applies.
+
 ### `2026.12.10 - 2026-12-10`
 
 #### Fixed
