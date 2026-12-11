@@ -331,19 +331,10 @@ The root configuration, `dist/terraform/aggrega.modules.tf`:
 # component's own files. One configuration means one dependency graph, which is
 # what lets a reference or a depends_on reach from one component to another.
 
-module "cache" {
-  source = "./modules/cache"
+module "web" {
+  source = "./modules/web"
 
-  create_security_group      = false
-  create_subnet_group        = false
-  engine                     = "redis"
-  engine_version             = "7.1"
-  node_type                  = "cache.t3.small"
-  port                       = 6379
-  replication_group_id       = "cache"
-  security_group_ids         = ["sg-0123456789abcdef1"]
-  subnet_group_name          = "example-private-cache-subnets"
-  transit_encryption_enabled = false
+  config = {"assign_public_ip":false,"cluster":"example-cluster","cpu":"256","desired_count":1,"environment":{"PGDATABASE":"appdb","PGHOST":"${module.db.db_instance_address}","PGPORT":"5432","PGUSER":"appuser","REDIS_HOST":"${module.cache.replication_group_primary_endpoint_address}","REDIS_PORT":"6379"},"execution_role_arn":"arn:aws:iam::123456789012:role/example-ecs-task-execution","image":"hub.aggrega.ai/tools/quickstart-web:1.1.0@sha256:72d42d6db51d34d1268108eca1989e1467ccb2c66d15ed3e50ca97e09003c8fb","memory":"512","name":"web","port":8080,"security_groups":["sg-0fedcba9876543210"],"subnet_ids":["subnet-0123456789abcdef0","subnet-0fedcba9876543210"]}
 }
 
 module "db" {
@@ -368,26 +359,24 @@ module "db" {
   vpc_security_group_ids      = ["sg-0123456789abcdef0"]
 }
 
-module "web" {
-  source = "./modules/web"
+module "cache" {
+  source = "./modules/cache"
 
-  assign_public_ip   = false
-  cluster            = "example-cluster"
-  cpu                = "256"
-  desired_count      = 1
-  environment        = {"PGDATABASE":"appdb","PGHOST":"${module.db.db_instance_address}","PGPORT":"5432","PGUSER":"appuser","REDIS_HOST":"${module.cache.replication_group_primary_endpoint_address}","REDIS_PORT":"6379"}
-  execution_role_arn = "arn:aws:iam::123456789012:role/example-ecs-task-execution"
-  image              = "hub.aggrega.ai/tools/quickstart-web:1.1.0@sha256:72d42d6db51d34d1268108eca1989e1467ccb2c66d15ed3e50ca97e09003c8fb"
-  memory             = "512"
-  name               = "web"
-  port               = 8080
-  security_groups    = ["sg-0fedcba9876543210"]
-  subnet_ids         = ["subnet-0123456789abcdef0","subnet-0fedcba9876543210"]
+  create_security_group      = false
+  create_subnet_group        = false
+  engine                     = "redis"
+  engine_version             = "7.1"
+  node_type                  = "cache.t3.small"
+  port                       = 6379
+  replication_group_id       = "cache"
+  security_group_ids         = ["sg-0123456789abcdef1"]
+  subnet_group_name          = "example-private-cache-subnets"
+  transit_encryption_enabled = false
 }
 ```
 
-The application receives the same names as on Compose. `PGHOST` and
-`REDIS_HOST` are now references to the RDS and ElastiCache modules' own
+The application receives the same names as on Compose, inside the one `config`
+object the server's module takes. `PGHOST` and `REDIS_HOST` are now references to the RDS and ElastiCache modules' own
 outputs, which Terraform resolves when it applies the configuration, because
 neither address exists before the instance and the cache are created; the
 compiler pipes both through without reading them. On a copy of `dist/terraform`,

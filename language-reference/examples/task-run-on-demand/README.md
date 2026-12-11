@@ -234,7 +234,8 @@ docker compose -f dist/compose/docker-compose.yaml run --rm data-fix
 ## Terraform
 
 `release-terraform.yaml` writes a root configuration with one module block per
-task, and each task's module beside it. The two blocks differ in the schedule:
+task, and each task's module beside it. Each block hands its task's values to its
+module as one `config` object, and the two blocks differ in the schedule:
 
 ```hcl
 # dist/terraform/aggrega.modules.tf
@@ -246,34 +247,13 @@ task, and each task's module beside it. The two blocks differ in the schedule:
 module "data-fix" {
   source = "./modules/data-fix"
 
-  assign_public_ip   = false
-  cluster            = "arn:aws:ecs:eu-west-1:123456789012:cluster/example-cluster"
-  cpu                = "256"
-  environment        = {}
-  execution_role_arn = "arn:aws:iam::123456789012:role/example-ecs-task-execution"
-  image              = "registry.example.com/orders-data-fix:2.0.1"
-  memory             = "512"
-  name               = "data-fix"
-  security_groups    = ["sg-0fedcba9876543210"]
-  subnet_ids         = ["subnet-0123456789abcdef0"]
+  config = {"assign_public_ip":false,"cluster":"arn:aws:ecs:eu-west-1:123456789012:cluster/example-cluster","cpu":"256","environment":{},"execution_role_arn":"arn:aws:iam::123456789012:role/example-ecs-task-execution","image":"registry.example.com/orders-data-fix:2.0.1","memory":"512","name":"data-fix","security_groups":["sg-0fedcba9876543210"],"subnet_ids":["subnet-0123456789abcdef0"]}
 }
 
 module "report" {
   source = "./modules/report"
 
-  assign_public_ip             = false
-  cluster                      = "arn:aws:ecs:eu-west-1:123456789012:cluster/example-cluster"
-  cpu                          = "256"
-  environment                  = {}
-  execution_role_arn           = "arn:aws:iam::123456789012:role/example-ecs-task-execution"
-  image                        = "registry.example.com/orders-report:1.4.2"
-  memory                       = "512"
-  name                         = "report"
-  schedule_expression          = "cron(30 2 ? * 2,3,4,5,6 *)"
-  schedule_expression_timezone = "UTC"
-  scheduler_role_arn           = "arn:aws:iam::123456789012:role/example-scheduler"
-  security_groups              = ["sg-0fedcba9876543210"]
-  subnet_ids                   = ["subnet-0123456789abcdef0"]
+  config = {"assign_public_ip":false,"cluster":"arn:aws:ecs:eu-west-1:123456789012:cluster/example-cluster","cpu":"256","environment":{},"execution_role_arn":"arn:aws:iam::123456789012:role/example-ecs-task-execution","image":"registry.example.com/orders-report:1.4.2","memory":"512","name":"report","schedule_expression":"cron(30 2 ? * 2,3,4,5,6 *)","schedule_expression_timezone":"UTC","scheduler_role_arn":"arn:aws:iam::123456789012:role/example-scheduler","security_groups":["sg-0fedcba9876543210"],"subnet_ids":["subnet-0123456789abcdef0"]}
 }
 ```
 
@@ -281,10 +261,10 @@ The module declares the EventBridge Scheduler schedule only while it is given an
 expression, so `data-fix`'s task definition stands alone:
 
 ```hcl
-# dist/terraform/modules/data-fix/main.tf
+# dist/terraform/modules/data-fix/service/main.tf
 [… omitted: the provider requirement, the Region lookup, the task definition and the comments on each]
 resource "aws_scheduler_schedule" "this" {
-  count = var.schedule_expression == null ? 0 : 1
+  count = var.config.schedule_expression == null ? 0 : 1
 [… omitted: the rest of the schedule]
 ```
 

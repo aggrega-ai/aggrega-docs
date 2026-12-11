@@ -108,7 +108,7 @@ aws_app() {
   want "$1" 'module "web" {' "the root configuration holds no server module"
   want "$1" 'module "db" {' "the root configuration holds no database module"
   want "$1" 'module "cache" {' "the root configuration holds no cache module"
-  want "$1" "image              = \"$IMAGE\"" "the server does not run the pinned quickstart image"
+  want "$1" "\"image\":\"$IMAGE\"" "the server does not run the pinned quickstart image"
   want "$1" '"PGHOST":"${module.db.db_instance_address}"' "the server does not receive the database's address as the RDS module's output"
   want "$1" '"REDIS_HOST":"${module.cache.replication_group_primary_endpoint_address}"' "the server does not receive the cache's address as the ElastiCache module's output"
   want "$1" 'manage_master_user_password = true' "RDS does not manage the database's password"

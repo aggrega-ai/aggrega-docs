@@ -130,7 +130,7 @@ inspect() {
       want "$text" 'module "data-fix" {' "the root configuration has no data-fix module"
       want "$text" 'module "report" {' "the root configuration has no report module"
       refuse "$(between "$text" 'module "data-fix" {' $'\n}')" 'schedule_expression' "data-fix is given a schedule"
-      want "$(between "$text" 'module "report" {' $'\n}')" 'schedule_expression          = "cron(30 2 ? * 2,3,4,5,6 *)"' "report is not given the schedule cron(30 2 ? * 2,3,4,5,6 *)"
+      want "$(between "$text" 'module "report" {' $'\n}')" '"schedule_expression":"cron(30 2 ? * 2,3,4,5,6 *)"' "report is not given the schedule cron(30 2 ? * 2,3,4,5,6 *)"
       ;;
     cloudformation)
       f="$d/cloudformation/cloudformation-stack.json"
