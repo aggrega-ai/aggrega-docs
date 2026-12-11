@@ -95,9 +95,9 @@ The Manifest is the other half, and it is one line per type:
 mappings:
   components:
     type:
-      example/gateway/nginx-reviewed:1.0.0: compose/nginx:1.0.0
-      core/gateway/nginx:1.0.0: compose/nginx:1.0.0
-      core/devtool/adminer:1.0.0: compose/adminer:1.0.0
+      example/gateway/nginx-reviewed:1.0.0: compose/nginx:1.1.0
+      core/gateway/nginx:1.0.0: compose/nginx:1.1.0
+      core/devtool/adminer:1.1.0: compose/adminer:1.1.0
 ```
 
 Both gateway lines name the **same Recipe**. `compose/nginx` declares
@@ -155,20 +155,25 @@ The rendered `dist/compose/docker-compose.yaml` carries the evidence:
 ```yaml
   edge:
     image: nginx:1.27.5-alpine
-    entrypoint:
-      - /bin/sh
-      - -c
-      - echo 'server { listen 8080; location /api/ { proxy_pass http://internal:8081; } }' > /etc/nginx/conf.d/default.conf && exec nginx -g 'daemon off;'
     [… omitted: the published port]
     labels:
       [… omitted: the other provenance labels every rendered document carries]
-      aggrega.ai/recipe-uri: nginx:1.0.0
+      aggrega.ai/recipe-uri: nginx:1.1.0
     [… omitted: the service's network, its depends_on naming internal, and its healthcheck]
+    configs:
+      - source: edge-config
+        target: /etc/nginx/conf.d/default.conf
+[… omitted: the other service]
+configs:
+  edge-config:
+    content: |
+      server { listen 8080; location /api/ { proxy_pass http://internal:8081; } }
+  [… omitted: the other service's config]
 ```
 
 Three readings, in order of what they prove:
 
-- `aggrega.ai/recipe-uri: nginx:1.0.0` — the base's Recipe shaped this service.
+- `aggrega.ai/recipe-uri: nginx:1.1.0` — the base's Recipe shaped this service.
   The provenance label on a wrapper instance names the base's Recipe because that
   is the Recipe that rendered it.
 - `location /api/` — `values.upstream_path`, a key only the base declares,
@@ -179,7 +184,7 @@ Three readings, in order of what they prove:
   flows through a Recipe that has never heard of it.
 
 The lockfile the build resolves records the same fact from the resolver's side:
-one `compose/nginx:1.0.0` entry at one digest, referenced from **both** mapping
+one `compose/nginx:1.1.0` entry at one digest, referenced from **both** mapping
 keys — the base's type and the wrapper's.
 
 The wrapper's labels and annotations travel with the resolved edge: a consuming
