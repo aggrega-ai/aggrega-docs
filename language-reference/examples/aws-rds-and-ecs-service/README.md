@@ -140,8 +140,8 @@ It prints, with `<workspace>` standing for this example's folder:
 
 ```
 Pull complete: release-terraform.lock (entities=11, source_artifacts=1, external_inputs=0)
-Total build time:               9.4s
-Build completed: 151 files written to <workspace>/dist
+Total build time:               7.8s
+Build completed: 152 files written to <workspace>/dist
 ```
 
 Once the lockfile exists, the plain command builds against it:
@@ -151,8 +151,8 @@ aggrega build --release release-terraform.yaml
 ```
 
 ```
-Total build time:               5.7s
-Build completed: 151 files written to <workspace>/dist
+Total build time:               3.6s
+Build completed: 152 files written to <workspace>/dist
 ```
 
 ## With an AI assistant
@@ -170,30 +170,14 @@ The boundary's root configuration lands at
 `dist/one-root/terraform/aggrega.modules.tf`, and each component's own files sit
 in the directory its `module` block points at: the vendored RDS module under
 `modules/db/`, and the server's ECS module, kept beside its Recipe in the
-catalog, under `modules/api/`. The whole root configuration:
+catalog, under `modules/api/`, whose `service/` directory holds the resources.
+The whole root configuration:
 
 ```hcl
 # Root configuration for this boundary. Each component rendered here is one
 # module block below, and the directory that block points at holds that
 # component's own files. One configuration means one dependency graph, which is
 # what lets a reference or a depends_on reach from one component to another.
-
-module "api" {
-  source = "./modules/api"
-
-  assign_public_ip   = false
-  cluster            = "example-cluster"
-  cpu                = "256"
-  desired_count      = 2
-  environment        = {"DB_HOST":"${module.db.db_instance_address}","DB_NAME":"orders","DB_PORT":"5432","DB_USER":"orders_admin"}
-  execution_role_arn = "arn:aws:iam::123456789012:role/example-ecs-task-execution"
-  image              = "registry.example.com/orders-api:1.0.0"
-  memory             = "512"
-  name               = "api"
-  port               = 8080
-  security_groups    = ["sg-0fedcba9876543210"]
-  subnet_ids         = ["subnet-0123456789abcdef0","subnet-0fedcba9876543210"]
-}
 
 module "db" {
   source = "./modules/db"
@@ -216,10 +200,17 @@ module "db" {
   username                    = "orders_admin"
   vpc_security_group_ids      = ["sg-0123456789abcdef0"]
 }
+
+module "api" {
+  source = "./modules/api"
+
+  config = {"assign_public_ip":false,"cluster":"example-cluster","cpu":"256","desired_count":2,"environment":{"DB_HOST":"${module.db.db_instance_address}","DB_NAME":"orders","DB_PORT":"5432","DB_USER":"orders_admin"},"execution_role_arn":"arn:aws:iam::123456789012:role/example-ecs-task-execution","image":"registry.example.com/orders-api:1.0.0","memory":"512","name":"api","port":8080,"security_groups":["sg-0fedcba9876543210"],"subnet_ids":["subnet-0123456789abcdef0","subnet-0fedcba9876543210"]}
+}
 ```
 
-The server's `environment` argument carries the four values the edge asked
-for. `DB_HOST` is `${module.db.db_instance_address}`: the database Recipe
+The server's `config` argument carries its values as one object, and the
+`environment` in it holds the four values the edge asked for. `DB_HOST` is
+`${module.db.db_instance_address}`: the database Recipe
 publishes a reference to the RDS module's own `db_instance_address` output
 through the module call this same root declares as `module "db"`, so Terraform
 evaluates it here, at plan and apply time, and the server's module receives the
@@ -228,7 +219,7 @@ compiler knew ahead of time — the port the Release configures and the two name
 the Aggregate wrote.
 
 This works because the server's Recipe is a `source:` Recipe: its mapping
-becomes the arguments of the server's `module` block, which is the one position
+becomes the argument of the server's `module` block, which is the one position
 Terraform evaluates in a scope where the neighbour's module is declared — see
 [Consuming another component's published value](../../providers/terraform.md#consuming-another-components-published-value)
 and [A worked pair](../../providers/terraform.md#a-worked-pair) for the
@@ -242,6 +233,7 @@ and the vendored modules from disk and fetches only providers:
 ```text
 Initializing modules...
 - api in modules/api
+- api.service in modules/api/service
 - db in modules/db
 - db.db_instance in modules/db/modules/db_instance
 - db.db_instance_role_association in modules/db/modules/db_instance_role_association
