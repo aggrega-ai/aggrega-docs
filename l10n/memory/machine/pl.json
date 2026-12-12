@@ -8630,6 +8630,17 @@
     "status": "machine",
     "text": "**Dodatki** — nowe polecenie, flaga lub narzędzie — mogą pojawić się w dowolnym wydaniu."
   },
+  "0a514b2cf267b017": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "revision": {
+      "from": "8a0cfc8b36c4083f",
+      "reviewed": false
+    },
+    "srcHash": "0a514b2cf267b017",
+    "status": "machine",
+    "text": "**Limit ustawiony przez wpis jest limitem, w ramach którego działa plugin, niezależnie od kierunku zmiany.** Można go podnieść dla maszyny wolniejszej niż ta, na której mierzył autor pluginu, albo dla chartu lub modułu większego, niż pozwalają limity encji; można go obniżyć, aby potok szybciej zatrzymywał plugin, który wymknął się spod kontroli. Limit pominięty we wpisie zachowuje wartość z encji lub domyślną wartość platformy, gdy encja jej nie deklaruje. Gdy wywołanie przekroczy swój pułap wykonania, kompilacja zostaje zatrzymana, a komunikat wskazuje oba sposoby jego podniesienia: własne `spec.runtime.timeoutMs` pluginu oraz tę listę. Wywołanie, które kończy się niepowodzeniem, gdy pamięć pluginu osiągnęła limit `maxMemoryPages`, informuje o tym i wskazuje te same dwa sposoby podniesienia tego limitu; komunikat podaje zaobserwowany rozmiar pamięci i nie twierdzi, że pluginowi zabrakło pamięci, ponieważ kompilator widzi odrzucone powiększenie pamięci tylko jako następującą po nim pułapkę (trap)."
+  },
   "0a539d2dc8d6eaa7": {
     "at": "2026-10-23T00:02:44.489841+00:00",
     "job": "msgbatch_017Co8FT9U2dpLww3D8gVXkh",
@@ -9993,6 +10004,13 @@
     "status": "machine",
     "text": "Kompilator wnioskuje strukturę obiektów z hierarchii YAML. Węzły pośrednie (tutaj: `primary`, `resources`, `requests`, `limits`, `auth`) są typami obiektowymi zawierającymi zagnieżdżone elementy potomne. Kompilator emituje jawne bloki `type: object` i `properties:` w rozwiązanym JSON Schema; autor ich nie pisze."
   },
+  "0bfe5a2d27f0909b": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "srcHash": "0bfe5a2d27f0909b",
+    "status": "machine",
+    "text": "Lista `plugins.runtime` zapisana w tym pliku nie jest odczytywana: klucz jest wymieniany w ostrzeżeniu, jak każdy klucz, do którego ten plik nie może niczego dodać."
+  },
   "0bff57dedc7ce784": {
     "at": "2026-11-09T23:23:54.162Z",
     "job": "session-0002-20261109232354",
@@ -10609,6 +10627,13 @@
     "srcHash": "0cceb4928377f990",
     "status": "machine",
     "text": "`headers` i `params` węzła żądania HTTP, których Dify nie oznacza jako poświadczenia, a które mogą je\n  zawierać, każde w całości."
+  },
+  "0cd66eeebb6a8a7a": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "srcHash": "0cd66eeebb6a8a7a",
+    "status": "machine",
+    "text": "Plik `.aggrega-config-append-ci.yaml` potoku jest odczytywany pod kątem `runtime_append`, więc może podnieść limit jednego pluginu na wolnych runnerach, pozostawiając w mocy każdy limit ustawiony przez projekt i plik globalny:"
   },
   "0cd6d5e62f8b7b1c": {
     "at": "2026-11-15T00:01:44.436Z",
@@ -25275,6 +25300,17 @@
     "srcHash": "1ef5dbc4b8d0bdb4",
     "status": "machine",
     "text": "attachment does not conform to its declared slot shape (Aggregate `<name>`, at `.spec.subsystems.<scope>.features[\"<attachment>\"]`, this attachment is declared at a scope that reaches component `<component>`, whose attachment slot `<slot>` does not accept the delivery it carries: move the attachment down to the components that may receive it) (załącznik nie jest zgodny z zadeklarowanym kształtem slotu (Aggregate `<name>`, w .spec.subsystems.`<scope>`.features[\"`<attachment>`\"], ten załącznik jest zadeklarowany w zakresie obejmującym komponent `<component>`, którego slot załącznika `<slot>` nie przyjmuje dostarczania, które załącznik niesie: należy przenieść załącznik niżej, do komponentów, które mogą go otrzymać))"
+  },
+  "1ef7845ba9cf8af9": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "revision": {
+      "from": "6e7f4edb75ac1a21",
+      "reviewed": false
+    },
+    "srcHash": "1ef7845ba9cf8af9",
+    "status": "machine",
+    "text": "Argument `config` serwera przenosi jego wartości jako jeden obiekt, a zawarte w nim\n`environment` zawiera cztery wartości, o które poprosiła krawędź. `DB_HOST` to `${module.db.db_instance_address}`: encja Recipe bazy danych\npublikuje odwołanie do własnego wyjścia `db_instance_address` modułu RDS\nprzez wywołanie modułu, które ta sama konfiguracja główna deklaruje jako `module \"db\"`, więc Terraform\nwartościuje je tutaj, w czasie plan i apply, a moduł serwera otrzymuje\nadres instancji jako zwykłe wejście. Pozostałe trzy to zwykły tekst, który\nkompilator znał z góry — port konfigurowany przez encję Release i dwie nazwy\nzapisane w encji Aggregate."
   },
   "1ef82f37e29197e2": {
     "at": "2026-10-22T23:16:15.323655+00:00",
@@ -53675,6 +53711,17 @@
     "status": "machine",
     "text": "Sentinele zadeklarowane w różnych pakietach pod tą samą krótką nazwą są odrębnymi warunkami, a nie dwoma zapisami jednego: `errors.Is` rozróżnia je po tożsamości, więc dopasowanie do jednego nie pasuje do drugiego. Wyjątkiem są reeksporty wskazane w tabelach, a wskazano je właśnie dlatego, że to przypadek, w którym dwie nazwy faktycznie do siebie pasują. Należy dopasowywać do nazwy w pakiecie, pod którym tabele ją wymieniają, a samą krótką nazwę traktować jako niejednoznaczną."
   },
+  "4283afb5c957eeb4": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "revision": {
+      "from": "f92f0c06efc8bdcf",
+      "reviewed": false
+    },
+    "srcHash": "4283afb5c957eeb4",
+    "status": "machine",
+    "text": "Limity czasu wykonania, które obszar roboczy ustawia dla wtyczek w miejsce limitów deklarowanych przez własną encję Plugin danej wtyczki: sposób na podniesienie lub obniżenie limitów wtyczki, której nie jest się autorem, na przykład jednej z wtyczek rdzeniowych kompilatora. Każdy wpis wskazuje jedną wtyczkę przez jej tożsamość i ustawia `timeoutMs`, `maxMemoryPages` lub oba, ze znaczeniem i jednostką takimi jak dla tych samych pól w `spec.runtime` encji Plugin. Pole ustawione przez wpis jest limitem, w którym działa wtyczka, niezależnie od tego, czy jest wyższe, czy niższe od wartości samej encji; pole pominięte zachowuje wartość encji, a gdy encja jej nie ustawia — wartość domyślną platformy. Wpisy dotyczą każdej wtyczki ładowanej przez jej encję Plugin — dostawcy, dołączenia governance, linter lub importer, parsera lub kroku potoku, pochodzącej z katalogu lub wbudowanej w kompilator — a także lintera publikacji, który uruchamia nieskonfigurowane gniazdo lintera, `linter/publishing`; nie ma on wersji, więc dotyczy go tylko wpis bez wersji. Wtyczka dołączona przez ścieżkę pliku lub referencję artefaktu, a nie przez encję Plugin, nie ma tożsamości, którą wpis mógłby wskazać, i żaden wpis jej nie dotyczy. W obrębie jednego pliku daną wtyczkę może wskazywać dokładnie jeden wpis w `runtime` i `runtime_append` łącznie: dwa wpisy wskazujące tę samą tożsamość, w jednej lub w dwóch wersjach, są odrzucane przy wczytywaniu tego pliku, podobnie jak `uri`, które nie jest tożsamością wtyczki — lokalizacja w rejestrze, taka jak `oci://…`, ścieżka pliku lub pierwszy segment niebędący typem wtyczki — oraz takie, którego przypięcie wersji jest niepoprawne. Wpis wskazujący wtyczkę, której żaden build nie ładuje, jest dozwolony i nie jest zgłaszany. Limity nie są danymi wejściowymi, z których wtyczka renderuje — ograniczają, jak długo i w jakiej ilości pamięci może działać, a wywołanie przekraczające którekolwiek ograniczenie zatrzymuje budowanie — dlatego każde budowanie odczytuje je w trakcie działania i żaden plik blokady ich nie zapisuje: zmiana w tym miejscu działa od następnego budowania, bez pull. Plik, który zapisuje tę listę, zastępuje listę zapisaną przez plik dalszy; `runtime_append` dodaje wpisy do listy wynikowej. Nakładka należąca do CI jest odczytywana tylko dla `runtime_append`: zapisana w niej lista `runtime` nie jest odczytywana. Wartość domyślna: `[]`"
+  },
   "4288ade73ff9d328": {
     "at": "2026-10-22T08:46:18.120972+00:00",
     "job": "msgbatch_016vZZG2Sn4YoWHVbxdzANMj",
@@ -62742,6 +62789,17 @@
     "srcHash": "4dc0910f88345020",
     "status": "machine",
     "text": "Gdy wskazana wersja została wycofana, pull informuje o tym wyraźnie, dzięki czemu kompilacja, która już się na nią zdecydowała, nadal działa, a jednocześnie widać, dlaczego warto\nrozważyć zmianę."
+  },
+  "4dc16065e66b0385": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "revision": {
+      "from": "420f02de33c430e9",
+      "reviewed": false
+    },
+    "srcHash": "4dc16065e66b0385",
+    "status": "machine",
+    "text": "Konfiguracja główna granicy trafia do\n`dist/one-root/terraform/aggrega.modules.tf`, a własne pliki każdego komponentu znajdują się\nw katalogu, na który wskazuje jego blok `module`: dołączony moduł RDS w\n`modules/db/`, a moduł ECS serwera, przechowywany w katalogu obok jego encji Recipe,\nw `modules/api/`, którego katalog `service/` zawiera zasoby. Cała konfiguracja główna:"
   },
   "4dc5447af707bf02": {
     "at": "2026-10-22T08:46:18.120972+00:00",
@@ -79485,6 +79543,17 @@
     "status": "machine",
     "text": "**Cross-inject na poziomie uses:** wewnątrz jawnych definicji celów w bloku `uses:`. Wstrzykuje klucze `provides` celu zależności do potoku dostarczania."
   },
+  "62248cfa42f9a09b": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "revision": {
+      "from": "04e0494ff7bade14",
+      "reviewed": false
+    },
+    "srcHash": "62248cfa42f9a09b",
+    "status": "machine",
+    "text": "**Jeden wpis wskazuje plugin w pliku.** Dwa wpisy wskazujące tę samą tożsamość w jednym pliku, w jednej wersji lub w dwóch, łącznie w `runtime` i `runtime_append`, są odrzucane przy wczytywaniu pliku z podaniem obu. Podobnie wpis, którego `uri` nie jest tożsamością pluginu — lokalizacja w rejestrze, np. `oci://hub.aggrega.ai/plugin/provider/helm`, ścieżka pliku, sama nazwa lub pierwszy segment niebędący typem pluginu, np. `provder/helm` — oraz wpis z niepoprawną wersją, np. `:latest`. Wpis, który nie ustawia żadnego limitu lub zapisuje którykolwiek jako zero, również jest odrzucany. Wpis wskazujący plugin, którego nie ładuje żadna kompilacja projektu, jest dozwolony i nie jest w żaden sposób zgłaszany: lista jest zapisywana raz dla całego projektu, a kompilacja dotyczy jednej encji Release."
+  },
   "622795403dd01e7a": {
     "at": "2026-10-22T22:51:15.481474+00:00",
     "job": "msgbatch_01RMZgtQpp1YGjgFqybBRdBA",
@@ -80107,6 +80176,17 @@
     "srcHash": "62eca9f82151d060",
     "status": "machine",
     "text": "Przechwytywanie zapisuje wyłącznie w obszarze roboczym. Uruchomione w folderze, który nie leży w żadnym obszarze roboczym, gdy żadnego nie wskazuje `--workspace-root` ani `AGGREGA_WORKSPACE_ROOT`, niczego nie zapisuje — zapisany tam plik konfiguracyjny zamieniłby folder w obszar roboczy — i kończy działanie z błędem, który o tym informuje. `aggrega config init --workspace` najpierw czyni folder obszarem roboczym."
+  },
+  "62efd250088598bc": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "revision": {
+      "from": "4f102033468f17d9",
+      "reviewed": false
+    },
+    "srcHash": "62efd250088598bc",
+    "status": "machine",
+    "text": "Działa on wyłącznie addytywnie. Jego wpisy dla pięciu powyższych ustawień listowych są doklejane do rozwiązanych list; nie może niczego usunąć ani nadpisać wartości skalarnej. Zapisany w nim klucz skalarny lub klucz mapy nie ma znaczenia addytywnego, więc jest ignorowany i wymieniany w ostrzeżeniu, zamiast być po cichu stosowany; podobnie jest z `plugins.runtime`, listą, która zastępuje, a nie uzupełnia; odczytywane jest natomiast towarzyszące mu ustawienie dołączające `plugins.runtime_append`. Nigdy też nie wyznacza katalogu głównego projektu, więc umieszczenie go w katalogu dodaje dołączenia bez przesuwania miejsca, w którym zaczyna się projekt."
   },
   "62f0a671e4f87778": {
     "at": "2026-10-22T08:46:18.120972+00:00",
@@ -83346,6 +83426,13 @@
     "srcHash": "66e03587d85d0cc0",
     "status": "machine",
     "text": "root_password — Black-Box, dostarczany przez potok inject"
+  },
+  "66e4cc6ea82c4898": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "srcHash": "66e4cc6ea82c4898",
+    "status": "machine",
+    "text": "`aggrega-config.plugins.runtime_append[]`"
   },
   "66e5d6fbbf2c0c33": {
     "at": "2026-10-22T23:34:49.752518+00:00",
@@ -101757,6 +101844,17 @@
     "status": "machine",
     "text": "Odczyt `{{ .context.rendered_name }}` w węźle, którego dostawca nie zgłasza takiej nazwy, **zatrzymuje\nbudowanie**, a diagnostyka wskazuje, który klucz należy zapisać zamiast niego. Nie jest renderowana pusta wartość: adres krótszy o jeden segment to błędny artefakt, który się wdraża, a to gorsze niż budowanie, które się zatrzymuje."
   },
+  "7d86cafc8d293d13": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "revision": {
+      "from": "afbaf5bd9efda715",
+      "reviewed": false
+    },
+    "srcHash": "7d86cafc8d293d13",
+    "status": "machine",
+    "text": "Działa to, ponieważ encja Recipe serwera jest encją Recipe typu `source:`: jej mapowanie\nstaje się argumentem bloku `module` serwera, czyli jedynego miejsca,\nktóre Terraform wartościuje w zakresie, w którym zadeklarowany jest moduł sąsiada — mechanizm\noraz to, co idzie nie tak, gdy konsument zapisze odwołanie gdziekolwiek indziej, opisują\n[Korzystanie z wartości opublikowanej przez inny komponent](../../providers/terraform.md#consuming-another-components-published-value)\ni [Przykładowa para](../../providers/terraform.md#a-worked-pair). Z tego samego powodu należy planować ten katalog — ten, który zawiera\n`aggrega.modules.tf` — a nie którykolwiek z katalogów modułów osobno."
+  },
   "7d895a3c188c41b7": {
     "at": "2026-11-18T15:28:56.240Z",
     "job": "session-0004-20261118152856",
@@ -109943,6 +110041,17 @@
     "srcHash": "87f878da2cbcbe8c",
     "status": "machine",
     "text": "*Biblioteka standardowa dostarcza encję Feature routingu `core/k8s-dns-resolver` i jej encję FeatureRecipe `helm/k8s-dns-resolver`; [przykład sieci między granicami](cross-boundary-networking/README.md) buduje ją w Kubernetes, obok odpowiednika dla Docker Compose.*"
+  },
+  "87f8f6b7cc68c51d": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "revision": {
+      "from": "0ef3e8f7b6f4da79",
+      "reviewed": false
+    },
+    "srcHash": "87f8f6b7cc68c51d",
+    "status": "machine",
+    "text": "Lista `plugins.runtime` ma ustawienie dołączające `plugins.runtime_append`, które dodaje wpisy do rozwiązanej listy na każdej warstwie. Różni się ono od pięciu powyższych list pod jednym względem: plugin jest wskazywany przez jeden wpis, więc dołączony wpis wskazujący plugin, który wskazuje wpis z wcześniejszego pliku, zastępuje ten wpis, zamiast go powtarzać, jak opisano w sekcji [Jak długo i w jakiej ilości pamięci może działać plugin](#how-long-and-in-how-much-memory-a-plugin-may-run)."
   },
   "87fca93c6059a38e": {
     "at": "2026-10-22T09:04:02.847762+00:00",
@@ -156174,6 +156283,13 @@
     "status": "machine",
     "text": "**Jak naprawić:** błąd leży po stronie pluginu, a nie dokumentów — należy go poprawić tak, by wstrzykiwał tylko do przekazanych mu współrzędnych, z których każda trafia do jego wejścia, i tylko ciąg znaków lub obiekt podkluczy jako wartość. Jeśli komponent z komunikatu miał być widoczny dla pluginu, należy sprawdzić, czy encja Release deklaruje go wewnątrz granicy: przekazywane są tylko zadeklarowane współrzędne komponentów. Usunięcie dołączenia z `plugins.governance` to natychmiastowy sposób na odblokowanie buildu na czas poprawiania pluginu."
   },
+  "c02e4e25b2e5fb24": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "srcHash": "c02e4e25b2e5fb24",
+    "status": "machine",
+    "text": "Dopisywane uzupełnienie efektywnej listy `runtime`, z takimi samymi wpisami. Wpisy z tego miejsca są dodawane do listy wynikającej z kaskady na każdej warstwie pierwszeństwa, dzięki czemu bliższy plik, na przykład nakładka należąca do CI, może ustawić limity jednej wtyczki bez zastępowania limitów, które dalszy plik ustawił dla innych. Gdy dwa pliki wskazują tę samą tożsamość wtyczki, wpis z pliku odczytanego później w kaskadzie zastępuje wcześniejszy w całości, niezależnie od wersji przypiętej w którymkolwiek z nich: nie jest scalany pole po polu, więc wpis podaje każdy limit, którego potrzebuje. Plik nie może wskazywać jednej wtyczki dwukrotnie w `runtime` i `runtime_append` łącznie; taki plik jest odrzucany przy wczytywaniu. Wartość domyślna: `[]`"
+  },
   "c02fe69305e3ba35": {
     "at": "2026-10-22T22:51:16.626703+00:00",
     "job": "msgbatch_01MQtbUH7yWbTrGncQ2UzRnu",
@@ -175128,6 +175244,17 @@
     "status": "machine",
     "text": "Jedno połączenie, które inny komponent nawiązuje z komponentem, dla którego renderuje dołączona encja FeatureRecipe: kto się łączy, przez które gniazdo, co publikuje łączący się komponent oraz w jakiej przestrzeni nazw i granicy jest umieszczony. Każda wartość jest ciągiem znaków, który kompilator przenosi bez interpretowania."
   },
+  "d73f8b9625b3ba09": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "revision": {
+      "from": "10087f5fca0700c6",
+      "reviewed": false
+    },
+    "srcHash": "d73f8b9625b3ba09",
+    "status": "machine",
+    "text": "`release-terraform.yaml` zapisuje konfigurację główną z jednym blokiem module na zadanie, a obok niej moduł każdego zadania. Każdy blok przekazuje wartości swojego zadania do swojego modułu jako jeden obiekt `config`, a oba bloki różnią się harmonogramem:"
+  },
   "d7420de579b24b69": {
     "at": "2026-10-22T23:16:15.323655+00:00",
     "job": "msgbatch_01WVATwUq8stCTbJGJnupwwy",
@@ -183379,6 +183506,17 @@
     "srcHash": "e09d7c3b4df841dd",
     "status": "machine",
     "text": "Czy plugin renderuje samodzielny węzeł zawierający wyłącznie artefakty — taki, który niesie zaimportowane dokumenty artefaktów, a nie ma źródła ani obciążenia."
+  },
+  "e09f35c8edc158ef": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "revision": {
+      "from": "71ea169d14b48228",
+      "reviewed": false
+    },
+    "srcHash": "e09f35c8edc158ef",
+    "status": "machine",
+    "text": "Aplikacja otrzymuje te same nazwy co w Compose, wewnątrz jednego obiektu `config`, który przyjmuje moduł serwera. `PGHOST` i `REDIS_HOST` są teraz odwołaniami do własnych wyjść modułów RDS i ElastiCache, które Terraform rozwiązuje podczas stosowania konfiguracji, ponieważ żaden z tych adresów nie istnieje przed utworzeniem instancji i pamięci podręcznej; kompilator przekazuje oba dalej, nie odczytując ich. Na kopii `dist/terraform` polecenie `tofu init -backend=false` ładuje moduł główny i dołączone moduły oraz pobiera wyłącznie dostawców, a następnie `tofu validate` wypisuje:"
   },
   "e0a49f7e78e7a3fe": {
     "at": "2026-10-22T23:53:40.461542+00:00",
@@ -194134,6 +194272,17 @@
     "srcHash": "edcc6c78296d9fdd",
     "status": "machine",
     "text": "Przyjmowanie plików, które Recipe wnosi do granicy"
+  },
+  "edcce6e05106dc70": {
+    "at": "2026-12-12T09:32:36.071Z",
+    "job": "dfd9a361df67",
+    "revision": {
+      "from": "ef9202417ba5280a",
+      "reviewed": false
+    },
+    "srcHash": "edcce6e05106dc70",
+    "status": "machine",
+    "text": "**`runtime` jest zastępowane, `runtime_append` je rozszerza.** Bliższy plik, który zapisuje `plugins.runtime`, zastępuje listę zapisaną w dalszym pliku, w tym w pliku globalnym, więc lista projektu powtarza każdy wpis pliku globalnego, który nadal ma obowiązywać. `plugins.runtime_append` przyjmuje wpisy o tym samym kształcie i dodaje je do wynikowej listy, plik po pliku, w kolejności odczytywania plików, od globalnego do najbliższego. Gdy dwa pliki wskazują jeden plugin, wpis z pliku odczytanego później zastępuje wcześniejszy w całości, niezależnie od wersji przypiętej w którymkolwiek z nich: nie jest scalany pole po polu, więc wpis określa każdy limit, którego potrzebuje, a pominięty limit wraca do wartości z encji. Wpis zajmuje miejsce wpisu, który zastępuje."
   },
   "edcd28024794068c": {
     "at": "2026-10-22T22:51:17.853388+00:00",
