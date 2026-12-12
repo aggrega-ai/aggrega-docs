@@ -322,7 +322,7 @@ understanding of the traffic.
   model server's endpoint — `core/ai-model/vllm` publishes one — and write the
   alias's target `openai/<the name that server serves>`.
 - **An NGINX gateway instead.** `core/gateway/nginx` declares the same `guard`
-  socket, and `prompt-injection-shield-nginx`, on helm and on compose, points its
+  socket, and `prompt-injection-shield-nginx`, on helm, on compose and on terraform, points its
   one location at the guard in place of its upstream. Set the guard's
   `upstream_endpoint` to the model the gateway's `upstream` socket names. Every
   request on that location goes to the guard, which serves chat completions and

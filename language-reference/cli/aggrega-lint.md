@@ -68,7 +68,7 @@ The entity mode lints the document you name whatever its kind, and hands it to e
 | Provides declared by Component | Recipe. |
 | Dynamic refs, Id overrides | SchemaLibrary. |
 | Plugin default limits | Plugin. |
-| The version-bump comparison (`--pre-publish`) | Component, Feature, Recipe, FeatureRecipe, SchemaLibrary, MappingLibrary, Aggregate and Plugin (a plugin built into the compiler is not compared); a change to any other kind is classified `MAJOR`. |
+| The version-bump comparison (`--pre-publish`) | Component, Feature, Recipe, FeatureRecipe, SchemaLibrary, MappingLibrary, ArtifactLibrary, Aggregate and Plugin (a plugin built into the compiler is not compared); a change to any other kind is classified `MAJOR`. |
 | Connection credential matches target key | None: it reads a whole Release, so it runs under `--release` only. |
 
 An Aggregate, a Manifest, a Release and a Workload declare neither `metadata.annotations` nor `spec.schema` in their schemas, so a document of one of them that matches its kind's schema draws nothing from the two rules that read any kind; those two report on it only when it carries one of the keys anyway, which its kind's schema refuses as an unexpected property. What naming an Aggregate adds is the version-bump comparison under `--pre-publish`, which compares it with its published version as [the rubric below](#the-version-bump-rubric) describes.
@@ -81,7 +81,7 @@ In `--pre-publish` mode the change is compared against the previous published ve
 - **`MINOR`** — strictly additive changes (a new optional field, a new entry).
 - **`MAJOR`** — removals, type narrowing, or a previously-optional field becoming required.
 
-The comparison is per entity kind: Component, Feature, and SchemaLibrary are compared with awareness of their schema-bearing fields; MappingLibrary is compared at the entry-key level (entry bodies are opaque, so a changed body is treated conservatively as `MAJOR`); Recipe and FeatureRecipe are compared on their load-bearing fields. An Aggregate is compared on its parameter declarations, its components and its subsystems; a parameter's default reaches the comparison no more than any other parameter value does (see [What a linter plugin is handed](#what-a-linter-plugin-is-handed)), so a change confined to a default — adding, changing or removing one — is not part of it, and neither is a change to a key outside the parameter slot vocabulary. Under-bumping halts with a diagnostic naming the required bump.
+The comparison is per entity kind: Component, Feature, and SchemaLibrary are compared with awareness of their schema-bearing fields; MappingLibrary and ArtifactLibrary are compared entry by entry (a mapping, or an artifact bundle with its files; entry bodies are opaque, so a removed entry or a changed body is `MAJOR` whether or not another entry was added beside it, and a new entry alone is `MINOR`); Recipe and FeatureRecipe are compared on their load-bearing fields. An Aggregate is compared on its parameter declarations, its components and its subsystems; a parameter's default reaches the comparison no more than any other parameter value does (see [What a linter plugin is handed](#what-a-linter-plugin-is-handed)), so a change confined to a default — adding, changing or removing one — is not part of it, and neither is a change to a key outside the parameter slot vocabulary. Under-bumping halts with a diagnostic naming the required bump.
 
 ## The discipline rules
 
