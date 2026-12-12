@@ -476,7 +476,7 @@ own settings for the rest:
       "aggrega.ai/environment": "development",
       "aggrega.ai/provider": "cloudformation",
 [… omitted: a provider-version entry, which moves with the build]
-      "aggrega.ai/recipe-uri": "function-lambda:1.0.0"
+      "aggrega.ai/recipe-uri": "function-lambda:2.0.0"
     }
   },
   "Properties": {

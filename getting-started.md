@@ -567,7 +567,9 @@ An AI assistant [set up with Aggrega's tools](ai-assistants/set-up.md) can do th
 Each starter is written once as an Aggregate and built to files for one tool: a managed database on Amazon RDS, or, on
 Google Cloud, a Cloud SQL database with the Cloud Run server that reads it. For Azure, the
 [PostgreSQL and Container Apps example](language-reference/examples/arm-postgres-container-apps/README.md) builds the
-same shape of database and server for Azure Resource Manager. The build needs no cloud account; planning or deploying
+same shape of database and server for Azure Resource Manager, and the
+[agent example](language-reference/examples/agent-on-cloud-containers/README.md) builds an agent with its model and its
+database for Google Cloud. The build needs no cloud account; planning or deploying
 what it writes needs your own account and credentials. As above, run each from the folder you started in.
 
 ### Terraform
