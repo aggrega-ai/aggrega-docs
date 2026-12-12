@@ -322,8 +322,9 @@ version written on an entry for one of those applies only when it admits that ve
 publishing linter an unconfigured linter socket runs carries no version, so only an entry without
 one reaches it.
 
-**One entry names a plugin.** Two entries naming the same identity, at one version or at two, are
-refused when the configuration loads, naming both. So is an entry whose `uri` is no plugin identity —
+**One entry names a plugin in a file.** Two entries naming the same identity in one file, at one
+version or at two, across `runtime` and `runtime_append` together, are refused when the file loads,
+naming both. So is an entry whose `uri` is no plugin identity —
 a registry location such as `oci://hub.aggrega.ai/plugin/provider/helm`, a file path, a bare name, or
 a first segment that is no plugin type, such as `provder/helm` — and one whose version is malformed,
 such as `:latest`. An entry that sets neither limit, or writes either as zero, is refused too. An
@@ -334,11 +335,29 @@ written once for the whole project, while a build is of one Release.
 from — they bound how long and in how much memory it may run, and a call that passes either bound
 halts the build — so no lockfile records them, and every build reads the list as it runs.
 
-**The list is replaced, not extended.** A nearer file that writes `plugins.runtime` replaces the list
-a farther file wrote, the global file's included, so a project's list repeats any entry of the
-global file it still wants. The list has no append companion, and a pipeline's
-`.aggrega-config-append-ci.yaml` that writes it is not read for it: the key is named in a warning,
-as every key that file cannot add to is.
+**`runtime` is replaced, `runtime_append` extends it.** A nearer file that writes `plugins.runtime`
+replaces the list a farther file wrote, the global file's included, so a project's list repeats any
+entry of the global file it still wants. `plugins.runtime_append` takes entries of the same shape and
+adds them onto the list that results, file by file in the order the files are read, from the global
+file to the nearest. Where two files name one plugin, the entry of the file read later replaces the
+earlier one as a whole, whatever version either pins: it is not merged field by field, so an entry
+states every limit it wants, and a limit it leaves out falls back to the entity's own value. The
+entry keeps the place of the one it replaces.
+
+A pipeline's `.aggrega-config-append-ci.yaml` is read for `runtime_append`, so it can raise one
+plugin's limit on slow runners and leave every limit the project and the global file set in force:
+
+```yaml
+# <project>/.aggrega-config-append-ci.yaml
+plugins:
+  runtime_append:
+    - uri: provider/helm
+      timeoutMs: 1800000
+      maxMemoryPages: 8192
+```
+
+A `plugins.runtime` list written in that file is not read: the key is named in a warning, as every
+key that file cannot add to is.
 
 ### Starting from nothing
 
@@ -564,8 +583,10 @@ block marks its own directory as the project root, so a subproject's file that w
 `workspace.catalog_dirs_append` would start a project of its own rather than add to the enclosing
 one. The catalog-directory companion composes between your global file and the project's root file.
 
-The `plugins.runtime` list has no companion either: a nearer file that writes it replaces the
-farther list, as [How long and in how much memory a plugin may run](#how-long-and-in-how-much-memory-a-plugin-may-run)
+The `plugins.runtime` list has the companion `plugins.runtime_append`, which adds entries onto the
+resolved list at each layer. It differs from the five lists above in one way: a plugin is named by
+one entry, so an appended entry naming a plugin an earlier file's entry names replaces that entry
+rather than repeating it, as [How long and in how much memory a plugin may run](#how-long-and-in-how-much-memory-a-plugin-may-run)
 describes.
 
 The `plugins.cli` list composes across files on its own and has no companion: a command extension
@@ -631,8 +652,8 @@ wholesale without ever touching what a person wrote.
 It is additive only. Its entries for the five list settings above are concatenated onto the
 resolved lists; it cannot remove anything or override a scalar. A scalar or map key written in it
 has no additive meaning, so it is ignored and named in a warning rather than quietly applied, and so
-is `plugins.runtime`, a list that replaces rather than adds. It
-never marks a project root either, so dropping one into a directory adds attachments without
+is `plugins.runtime`, a list that replaces rather than adds; its companion `plugins.runtime_append`
+is read. It never marks a project root either, so dropping one into a directory adds attachments without
 moving where the project begins.
 
 ### Where a relative path points
