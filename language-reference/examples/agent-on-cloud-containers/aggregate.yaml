@@ -1,0 +1,66 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Aggregate
+metadata:
+  name: aggregate
+  version: "1.0.0"
+  description: >
+    A LangGraph agent, the OpenAI model it asks and the PostgreSQL database it
+    checkpoints into. This is the whole of the developer-authored surface:
+    which cloud runs them, where the secrets live and how large anything is
+    are decided by the Release and the Manifest, never here.
+spec:
+  components:
+    # -- The model -------------------------------------------------------
+    # OpenAI's managed API, named by the model the agent asks for. Nothing
+    # here says where the agent runs.
+    model:
+      type: core/ai-model/openai
+      values:
+        model: gpt-4o
+
+    # -- The checkpointer database ----------------------------------------
+    # LangGraph resumes a run from the state it persisted, so the agent
+    # requires a datastore. The developer names the logical database and the
+    # user the agent logs in as.
+    db:
+      type: core/datastore/postgres
+      values:
+        database: checkpoints
+        user: agent
+
+    # -- The agent --------------------------------------------------------
+    # The agent's own values are the graph inside its image and the most steps
+    # a run may take. Its image is the operator's, written in the Release.
+    agent:
+      type: core/ai-agent/langgraph
+      values:
+        graph_entrypoint: app.graph:graph
+        recursion_limit: 25
+      uses:
+        # The agent's model socket. Its Recipe delivers the model's endpoint
+        # and name as OPENAI_BASE_URL and OPENAI_MODEL, with no inject block.
+        model:
+          openai:
+            target: model
+            features:
+              # The key the agent presents to OpenAI, on the connection that
+              # reaches it. The Aggregate says only that a referenced secret
+              # is attached; the Release names the secret. It reaches the
+              # container as OPENAI_API_KEY.
+              credential:
+                type: core/referenced-secret
+        # The agent's checkpointer socket. Its Recipe delivers the database's
+        # host, port, user and database as LANGGRAPH_CHECKPOINTER_HOST, _PORT,
+        # _USER and _DATABASE.
+        checkpointer_db:
+          checkpoints:
+            target: db
+            features:
+              # The password the agent presents to the database, delivered as
+              # LANGGRAPH_CHECKPOINTER_PASSWORD, read from the secret the
+              # Release names.
+              credential:
+                type: core/referenced-secret

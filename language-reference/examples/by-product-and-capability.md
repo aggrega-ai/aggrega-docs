@@ -110,6 +110,7 @@ Tier `advanced`: boundaries, governance policy, annotation-driven Features and a
 - [policy-annotation-transform](policy-annotation-transform/README.md) (`advanced`) — A governance policy gives every component of a shop the platform's monitoring and an AWS IAM role.
 - [ai-gateway-own-webhook-certificate](ai-gateway-own-webhook-certificate/README.md) (`advanced`) — This is an advanced example.
 - [arm-postgres-container-apps](arm-postgres-container-apps/README.md) (`advanced`) — A managed PostgreSQL database and the server that reads it, authored once as developer intent and assembled into **one Azure Resource Manager template**.
+- [agent-on-cloud-containers](agent-on-cloud-containers/README.md) (`advanced`) — A LangGraph agent, authored once as developer intent and built to a Terraform configuration for Google Cloud: the agent runs as a Cloud Run worker pool, it reaches OpenAI through the hosted API's reference, and it checkpoints its runs into a Cloud SQL for PostgreSQL instance.
 
 ### Importers
 
@@ -183,6 +184,7 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 
 ### `core/ai-agent/langgraph`
 
+- [agent-on-cloud-containers](agent-on-cloud-containers/README.md) (`advanced`) — A LangGraph agent, authored once as developer intent and built to a Terraform configuration for Google Cloud: the agent runs as a Cloud Run worker pool, it reaches OpenAI through the hosted API's reference, and it checkpoints its runs into a Cloud SQL for PostgreSQL instance.
 - [ai-agent-and-model-router](ai-agent-and-model-router/README.md) (`start`) — An agent application that reaches two upstream provider models through one in-cluster router, compiled to Kubernetes manifests.
 - [import-langgraph](import-langgraph/README.md) (`start`) — The `langgraph.json` of a LangGraph application — one graph, keeping its state in PostgreSQL — drafted into Aggrega files by `aggrega import`, with the model the graph calls and the application's image answered once in an answers file, and built for Docker Compose.
 - [nemo-guardrails-nemoguard-nims](nemo-guardrails-nemoguard-nims/README.md) (`start`) — An agent's model requests pass through NVIDIA NeMo Guardrails, which checks each one with two of NVIDIA's NemoGuard models, licensed NVIDIA products that need a licence from NVIDIA, an NGC API key and a GPU node to run.
@@ -216,6 +218,7 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 
 ### `core/ai-model/openai`
 
+- [agent-on-cloud-containers](agent-on-cloud-containers/README.md) (`advanced`) — A LangGraph agent, authored once as developer intent and built to a Terraform configuration for Google Cloud: the agent runs as a Cloud Run worker pool, it reaches OpenAI through the hosted API's reference, and it checkpoints its runs into a Cloud SQL for PostgreSQL instance.
 - [ai-gateway-log-masking](ai-gateway-log-masking/README.md) (`start`) — A support assistant has to work with customers' names and email addresses, so the model it calls must see them.
 - [ai-gateway-semantic-cache](ai-gateway-semantic-cache/README.md) (`start`) — A support assistant is asked the same questions all day in slightly different words.
 - [apisix-token-budget](apisix-token-budget/README.md) (`start`) — A team puts two OpenAI models behind one gateway and wants a ceiling on what the gateway spends on them each day, counted in tokens.
@@ -309,6 +312,7 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 
 ### `core/datastore/postgres`
 
+- [agent-on-cloud-containers](agent-on-cloud-containers/README.md) (`advanced`) — A LangGraph agent, authored once as developer intent and built to a Terraform configuration for Google Cloud: the agent runs as a Cloud Run worker pool, it reaches OpenAI through the hosted API's reference, and it checkpoints its runs into a Cloud SQL for PostgreSQL instance.
 - [arm-postgres-container-apps](arm-postgres-container-apps/README.md) (`advanced`) — A managed PostgreSQL database and the server that reads it, authored once as developer intent and assembled into **one Azure Resource Manager template**.
 - [aws-rds-and-ecs-service](aws-rds-and-ecs-service/README.md) (`advanced`) — One Aggregate holds a PostgreSQL database and the server that reads it.
 - [credential-secretkeyref](credential-secretkeyref/README.md) (`start`) — A single PostgreSQL database whose password is supplied by the credential subsystem, shown per provider.
@@ -596,6 +600,7 @@ a catalog Aggregate imported as a module.
 components wired through `uses` sockets, with values piped across each edge.
 
 - [adhoc-uses-socket](adhoc-uses-socket/README.md) (`start`) — This example teaches one line, and both halves of it.
+- [agent-on-cloud-containers](agent-on-cloud-containers/README.md) (`advanced`) — A LangGraph agent, authored once as developer intent and built to a Terraform configuration for Google Cloud: the agent runs as a Cloud Run worker pool, it reaches OpenAI through the hosted API's reference, and it checkpoints its runs into a Cloud SQL for PostgreSQL instance.
 - [ai-agent-and-model-router](ai-agent-and-model-router/README.md) (`start`) — An agent application that reaches two upstream provider models through one in-cluster router, compiled to Kubernetes manifests.
 - [ai-gateway-log-masking](ai-gateway-log-masking/README.md) (`start`) — A support assistant has to work with customers' names and email addresses, so the model it calls must see them.
 - [ai-gateway-prompt-injection-shield](ai-gateway-prompt-injection-shield/README.md) (`start`) — A support assistant's users can type anything, and some of what they type tries to make the model ignore the instructions it was given.
@@ -637,6 +642,7 @@ components wired through `uses` sockets, with values piped across each edge.
 credential attachments and how each target delivers them.
 
 - [advanced-platform](advanced-platform/README.md) (`advanced`) — A multi-boundary Kubernetes platform that combines several mechanisms in one build from a single Developer-authored `Aggregate`: boundary-scope FeatureRecipes, parameter hoisting, the credential subsystem, and cross-boundary references resolving through Service DNS.
+- [agent-on-cloud-containers](agent-on-cloud-containers/README.md) (`advanced`) — A LangGraph agent, authored once as developer intent and built to a Terraform configuration for Google Cloud: the agent runs as a Cloud Run worker pool, it reaches OpenAI through the hosted API's reference, and it checkpoints its runs into a Cloud SQL for PostgreSQL instance.
 - [ai-agent-and-model-router](ai-agent-and-model-router/README.md) (`start`) — An agent application that reaches two upstream provider models through one in-cluster router, compiled to Kubernetes manifests.
 - [apisix-stack](apisix-stack/README.md) (`start`) — This example compiles a small, real stack — a **dynamic API gateway** — to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [arm-postgres-container-apps](arm-postgres-container-apps/README.md) (`advanced`) — A managed PostgreSQL database and the server that reads it, authored once as developer intent and assembled into **one Azure Resource Manager template**.
@@ -784,6 +790,7 @@ a Component, Feature or Recipe written for the example, kept beside it or publis
 
 Terraform, CloudFormation or ARM output for managed cloud services.
 
+- [agent-on-cloud-containers](agent-on-cloud-containers/README.md) (`advanced`) — A LangGraph agent, authored once as developer intent and built to a Terraform configuration for Google Cloud: the agent runs as a Cloud Run worker pool, it reaches OpenAI through the hosted API's reference, and it checkpoints its runs into a Cloud SQL for PostgreSQL instance.
 - [arm-postgres-container-apps](arm-postgres-container-apps/README.md) (`advanced`) — A managed PostgreSQL database and the server that reads it, authored once as developer intent and assembled into **one Azure Resource Manager template**.
 - [aws-rds-and-ecs-service](aws-rds-and-ecs-service/README.md) (`advanced`) — One Aggregate holds a PostgreSQL database and the server that reads it.
 - [cloudformation-rds-stack](cloudformation-rds-stack/README.md) (`advanced`) — A managed database and the application that reads it, authored once as developer intent and assembled into AWS CloudFormation stack templates.

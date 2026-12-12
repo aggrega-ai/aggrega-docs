@@ -1,0 +1,28 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Manifest
+metadata:
+  name: manifest
+  version: "1.0.0"
+  description: >
+    Ops mapping for Google Cloud with Terraform. The agent runs as a Cloud Run
+    worker pool, the model is a reference to OpenAI's hosted API, the database
+    is a Cloud SQL instance, and both credentials are read from Secret Manager.
+spec:
+  mappings:
+    components:
+      type:
+        # Provider-qualified: each component type has a Recipe on more than one
+        # target, and the mapping is what chooses this one.
+        core/ai-agent/langgraph:1.2.1: terraform/langgraph-cloud-run:1.1.0
+        core/ai-model/openai:1.0.0: terraform/openai:1.0.0
+        core/datastore/postgres:1.0.0: terraform/postgres-cloud-sql:1.0.1
+    features:
+      type:
+        # One mapping per Feature type: both credential attachments, the one on
+        # the model connection and the one on the database connection, resolve
+        # through this line. The FeatureRecipe renders no resource; it publishes
+        # the Secret Manager secret version the Release names.
+        core/referenced-secret:1.0.0: terraform/google-secret-manager-secret:1.0.0
