@@ -142,6 +142,7 @@ the qualifier is the attachment's.
 
 `dist/models/helm/model--allowlist--networkpolicy.yaml`, from its `spec` on:
 
+<!-- quotes: models/helm/model--allowlist--networkpolicy.yaml -->
 ```yaml
 spec:
   podSelector:

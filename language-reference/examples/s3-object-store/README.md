@@ -146,6 +146,7 @@ under any other name halts the build, naming the slot. Each `origin` is a
 Compose variable reference, so the rendered file carries the reference rather
 than the key:
 
+<!-- quotes: release-compose-auth.yaml:app/compose/docker-compose.yaml -->
 ```yaml
 environment:
   AWS_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID}
@@ -159,6 +160,7 @@ Secret named after the component and the slot, and the StatefulSet references
 it through an env `secretKeyRef`, so neither key appears in the StatefulSet
 manifest — only in the Secrets:
 
+<!-- quotes: release-helm-synth-auth.yaml:app/helm/store-statefulset.yaml -->
 ```yaml
 env:
   - name: AWS_ACCESS_KEY_ID
