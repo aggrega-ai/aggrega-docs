@@ -32,6 +32,7 @@ internal components in the Release.
 | `aggregate.yaml` | Developer intent: imports the document-database module (`core/ferretdb`). |
 | `manifest-helm-synth.yaml` | Maps the proxy and backend types to their synth helm Recipes. |
 | `release-helm-synth.yaml` | Operator record for the Kubernetes target. Sizes the module's internal components by their module-scoped IDs; anything left to schema defaults renders self-contained. |
+| `.aggrega-config.yaml` | Makes the directory its own workspace and names the hub registry as the default registry. |
 
 ## What it demonstrates
 
@@ -79,9 +80,9 @@ cd ferretdb-stack
 
 ## Build
 
-This workspace carries no `.aggrega-config.yaml`, so the standard-library
-entities resolve from the hub registry, `hub.aggrega.ai`, and no catalog flag is
-needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
+The `.aggrega-config.yaml` beside the Release files makes this directory its own
+workspace and names the hub registry, `hub.aggrega.ai`, as the default registry,
+so the standard-library entities resolve from it and no catalog flag is needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
 
 ```sh
 aggrega build --release release-helm-synth.yaml --auto-pull
@@ -107,6 +108,7 @@ edge — the backend's in-cluster Service name, user, and database, with no
 password in the URL — and keeps FerretDB's debug listener on the pod's loopback
 address, where no other pod reaches it:
 
+<!-- quotes: app/helm/database-zdproxy-deployment.yaml -->
 ```yaml
 env:
   - name: FERRETDB_LISTEN_ADDR
@@ -125,15 +127,18 @@ connection; the liveness probe checks only that the wire port accepts
 connections, so a backend outage takes the proxy out of its Service without
 restarting it:
 
+<!-- quotes: app/helm/database-zdproxy-deployment.yaml -->
 ```yaml
 livenessProbe:
   tcpSocket:
     port: 27017
+  [… omitted: the liveness probe's timeout and periods]
 readinessProbe:
   exec:
     command:
       - /ferretdb
       - ping
+  [… omitted: the readiness probe's timeout and period]
 ```
 
 The backend renders as a StatefulSet with a persistent volume mounted at

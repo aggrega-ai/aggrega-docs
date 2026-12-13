@@ -32,6 +32,7 @@ the module's internal components in the Release.
 | `aggregate.yaml` | Developer intent: imports the API-gateway module (`core/kong`). |
 | `manifest-helm-synth.yaml` | Maps the gateway and backend types to their synth helm Recipes. |
 | `release-helm-synth.yaml` | Operator record for the Kubernetes target. Sizes the module's internal components by their module-scoped IDs; anything left to schema defaults renders self-contained. |
+| `.aggrega-config.yaml` | Makes the directory its own workspace and names the hub registry as the default registry. |
 
 ## What it demonstrates
 
@@ -80,9 +81,9 @@ cd kong-stack
 
 ## Build
 
-This workspace carries no `.aggrega-config.yaml`, so the standard-library
-entities resolve from the hub registry, `hub.aggrega.ai`, and no catalog flag is
-needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
+The `.aggrega-config.yaml` beside the Release files makes this directory its own
+workspace and names the hub registry, `hub.aggrega.ai`, as the default registry,
+so the standard-library entities resolve from it and no catalog flag is needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
 
 ```sh
 aggrega build --release release-helm-synth.yaml --auto-pull
@@ -108,6 +109,7 @@ carries a migrations init container that runs before the main container; both
 carry the connection composed from the backend edge — the backend's in-cluster
 Service name, user, and database:
 
+<!-- quotes: app/helm/gateway-zdgateway-deployment.yaml -->
 ```yaml
 env:
   - name: KONG_DATABASE
@@ -120,8 +122,7 @@ env:
     value: kong
   - name: KONG_PG_DATABASE
     value: kong
-  [… omitted: the gateway's own proxy, admin and status listen addresses, and
-   the allowlist file its Status API includes]
+  [… omitted: the gateway's own proxy, admin and status listen addresses, and the allowlist file its Status API includes]
   - name: KONG_PG_PASSWORD
     value: apppass
 ```

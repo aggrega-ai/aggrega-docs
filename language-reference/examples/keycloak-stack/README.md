@@ -33,6 +33,7 @@ the module's internal components in the Release.
 | `aggregate.yaml` | Developer intent: imports the identity-server module (`core/keycloak`). |
 | `manifest-helm-synth.yaml` | Maps the server and backend types to their synth helm Recipes, and the credential Feature the module attaches to the realization that emits a Secret from the module's credential parameters. |
 | `release-helm-synth.yaml` | Operator record for the Kubernetes target. Sizes the module's internal components by their module-scoped IDs; anything left to schema defaults renders self-contained. |
+| `.aggrega-config.yaml` | Makes the directory its own workspace and names the hub registry as the default registry. |
 
 ## What it demonstrates
 
@@ -92,9 +93,9 @@ cd keycloak-stack
 
 ## Build
 
-This workspace carries no `.aggrega-config.yaml`, so the standard-library
-entities resolve from the hub registry, `hub.aggrega.ai`, and no catalog flag is
-needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
+The `.aggrega-config.yaml` beside the Release files makes this directory its own
+workspace and names the hub registry, `hub.aggrega.ai`, as the default registry,
+so the standard-library entities resolve from it and no catalog flag is needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
 
 ```sh
 aggrega build --release release-helm-synth.yaml --auto-pull
@@ -121,6 +122,7 @@ self-contained HTTP settings, the health endpoints switched on and served on the
 management port, and the bootstrap admin account, with both passwords read from
 Secrets:
 
+<!-- quotes: app/helm/server-zdserver-deployment.yaml -->
 ```yaml
 env:
   - name: KC_DB_PASSWORD
