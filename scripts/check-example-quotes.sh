@@ -7,9 +7,11 @@
 #
 # Each Release the workspace holds (build-release.sh --list-releases) is built
 # with `build-release.sh --example COPY <release> -- --auto-pull --no-color EXTRA`,
-# where COPY is a fresh `cp -a` of DIR under this script's own work directory,
-# outside any workspace, so that discovery reaches no configuration above it
-# and every build writes COPY/dist. A build that exits 0 has that dist kept as a
+# where COPY is a fresh `cp -a` of DIR under this script's own work directory.
+# That directory is made under $TMPDIR (or /tmp), and the copy is outside every
+# workspace only while that directory is: workspace discovery belongs to the
+# binary, and this script does not repeat it. Where no configuration lies above
+# the copy, every build writes COPY/dist. A build that exits 0 has that dist kept as a
 # tree named after the Release file; a build that exits non-zero prints
 # "<release file>: did not complete (exit N)" and leaves no tree (that outcome
 # belongs to the build gate, not to this script). A build that exits 0 and
@@ -97,7 +99,7 @@ while IFS= read -r rel; do
   wait "$BUILD_PID"; rc=$?
   BUILD_PID=""
   if [ "$rc" -eq 0 ] && [ ! -d "$copy/dist" ]; then
-    die "$rel: the build exited 0 and wrote nothing under $copy/dist, so there is no output to compare"
+    die "$rel: the build exited 0 and wrote no dist/ in its copy of the example ($copy), so there is no output to compare. Check that the Release builds, and that the example's outputs land under its own dist/."
   fi
   if [ "$rc" -eq 0 ]; then
     mkdir -p "$WORK/trees/$rel"
