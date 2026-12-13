@@ -6,7 +6,7 @@ Attach a signed deprecation marker to an already-published artifact
 **Synopsis**
 
 ```
-aggrega deprecate <reference> [flags]
+aggrega deprecate <reference> | --from [flags]
 ```
 
 **Description**

@@ -62,7 +62,7 @@ can answer.
 **`aggrega cache evict` synopsis**
 
 ```
-aggrega cache evict --max-size <size> [flags]
+aggrega cache evict [flags]
 ```
 
 **`aggrega cache evict` description**

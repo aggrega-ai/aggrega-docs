@@ -194,7 +194,7 @@ Precedence is flag > environment > config > default. See [environment-variables.
 **Synopsis**
 
 ```
-aggrega push <entity-path> [flags]
+aggrega push [entity-path] | --list-kinds [flags]
 ```
 
 **Description**

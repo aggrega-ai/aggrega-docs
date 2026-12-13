@@ -6,7 +6,7 @@ Print the JSON Schema for an entity or contract kind
 **Synopsis**
 
 ```
-aggrega get-schema [kind] [flags]
+aggrega get-schema <kind> | --list [flags]
 ```
 
 **Description**
