@@ -77,7 +77,7 @@ Several theorems hold under a stated condition. A condition is enforced by a che
 | No two connections of a component name one key under one mechanism | `Wiring.edgePipe_complete` | `inject-key-collision` (E0155) |
 | A connection names no key the component's own injection block already delivers | `Wiring.edgePipe_complete` | `self-inject-key-collision` (E0059) |
 | An attachment's block names no key a source before it holds | `Wiring.attachmentPipe_complete` | `attachment-inject-key-collision` (E0034) |
-| Every `from:` entry reads a key its source publishes | the `_every_entry_delivered` theorems | `invalid-inject-key` (E0156) for a component's own block, a connection's and an attachment's, with `provides-contract-unfulfilled` (E0055) for a declared key the Recipe does not publish. E0156 does not refuse an entry where the attachment's FeatureRecipe reads its own `inject` entries itself: **no check enforces the condition in that case.** |
+| Every `from:` entry reads a key its source publishes | the `_every_entry_delivered` theorems | `invalid-inject-key` (E0156) for a component's own block, a connection's and an attachment's, with `provides-contract-unfulfilled` (E0055) for a declared key the Recipe does not publish. E0156 does not refuse an entry where the attachment's FeatureRecipe reads its own `inject` entries itself: **no check enforces the condition in that case.** An attachment rendering once for its boundary with no evaluation for the component does not arise: `boundary-scope-attachment-not-declared-at-a-boundary` (E0259) halts when no boundary holding the component declares it, and `feature-type-mismatch` (E0013) halts when the declarations of one attachment disagree on its Feature type. |
 | A boundary-scope attachment is declared at a boundary that holds the component | the attachment theorems | `boundary-scope-attachment-not-declared-at-a-boundary` (E0259) |
 | Contributions to one attachment name agree on its Feature type | `Emission.attachments_declared` | `feature-type-mismatch` (E0013) |
 | A component's `inject` entry names a key | all inject theorems | `inject-entry-names-no-key` (E0396) |
@@ -98,7 +98,7 @@ The inputs are the corpus of example Releases and two generators of random input
 The comparison runs in two places:
 
 - the `lean-model` job of the repository's full-checks workflow, which runs nightly when `main` has moved;
-- the full test of the release procedure (`scripts/build.sh --test-full`), which builds the proofs and runs the same tests before a release is cut.
+- the full test run before each release, which builds the proofs and runs the same tests.
 
 ### Scope of the comparison
 
