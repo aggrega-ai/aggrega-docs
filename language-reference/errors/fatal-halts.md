@@ -3492,6 +3492,8 @@ Where the reference resolves depends on where it lives. A Component-level self-i
 
 On a component's own `inject:` block a `value:` entry carries a literal and is resolved against nothing, so a literal that happens to read like a provides key is not refused there; on a connection a `value:` entry is refused, as "An `inject:` entry on a connection carries a literal" below describes. Only `from:` names a key.
 
+An empty `from:` on a connection (`from: ""`) names no key the target publishes, so it is refused here too, with the empty key at fault in the message. A component's own `inject:` block reads an empty `from:` as an entry that references nothing, as it does a `value:` entry.
+
 The Release's own per-edge `uses:` surface carries `target` and `infra` and no `inject:`, so a connection wired there dictates no delivery and has no `from:` key to check.
 
 Emitted message, for a `from:` read on a Component's own `inject:` block. The refusal comes first, then the key at fault, the component type it was resolved against, and that type's declared keys in sorted order — the alternatives to pick from:
@@ -3712,6 +3714,21 @@ Emitted message:
 > inject entry carries both `value:` and `from:`; schema requires exactly one (`"<mechanism>"`, `"<in-1>"`, `"<in-2>"`)
 
 **How to fix:** open each entry the message names and delete whichever of the two it does not need. Keep `from:` where the value should come from the component the connection points at — it names a key that component's `provides:` declares. Keep `value:` where the value is a literal this side supplies, on a component's own block; on a connection and on an attached Feature's own block a literal is refused, so keep `from:` there.
+
+### An `inject:` entry's `in:` is empty
+
+<!-- covers: pkg/resolver.ErrInjectEntryNamesNoKey -->
+
+An `inject:` entry delivers under the key its `in:` names: the environment variable, argument or file entry the consuming component reads. An entry written with `in: ""` names nothing to deliver under, so every reader of the block skips it and the delivery written there would be lost without a word. It is refused instead.
+
+The authoring schemas admit any string for `in:`, so the empty one is refused only here. The check reads every `inject:` block the Aggregate and the Release carry while the two documents are resolved: a component's own, an attachment's, and the one on each connection.
+
+Each delivery mechanism holding such an entry is reported as its own finding, positioned at that mechanism in the document that wrote it, and every one in the build is reported at once. The finding names the mechanism and then each offending entry by its position in that mechanism's list, counted from one.
+
+Emitted message:
+> inject entry's in: is empty, so it names nothing to deliver under (`"<mechanism>"`, `"entry <n>"`)
+
+**How to fix:** open each entry the message names and write the key it should deliver under in `in:`, or delete the entry.
 
 ### An `inject:` entry on a connection carries a literal
 
@@ -7242,6 +7259,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0393` | `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold` | A pillar's own entry schema declares sensitivity |
 | `E0394` | `a component's values or infra hold a value the build cannot carry: a non-finite number (.nan, .inf, -.inf) or a map with a key that is not text` | A node's values or infra hold a value the build cannot carry |
 | `E0395` | `a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels)` | A node's values or infra nest deeper than the build reads |
+| `E0396` | `inject entry's in: is empty, so it names nothing to deliver under` | An `inject:` entry's `in:` is empty |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)

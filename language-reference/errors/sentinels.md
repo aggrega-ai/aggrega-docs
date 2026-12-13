@@ -287,6 +287,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrInheritedBoundaryDirectoryIsLiteral()` | `inherited-boundary-directory-is-literal` | `inherited boundary directory carries no template variable, so it resolves to the path the extended Release writes to` |
 | `ErrInjectDeliveryShape()` | `inject-delivery-shape` | `` inject delivery: shape must be a list of entries, each `in:` with exactly one of `from:` or `value:` `` |
 | `ErrInjectEntryAmbiguous()` | `inject-entry-ambiguous` | ``inject entry carries both `value:` and `from:`; schema requires exactly one`` |
+| `ErrInjectEntryNamesNoKey()` | `inject-entry-names-no-key` | `inject entry's in: is empty, so it names nothing to deliver under` |
 | `ErrInjectKeyCollision()` | `inject-key-collision` | `duplicate delivery key across inject sources` |
 | `ErrInvalidInjectKey()` | `invalid-inject-key` | `invalid inject key: the from-key must name a provides key its source publishes` |
 | `ErrInvalidParameterRef()` | `invalid-parameter-ref` | `invalid parameter reference: a {{ .parameters.* }} expression does not parse as a Go template or reads a parameter nothing declares` |
@@ -892,6 +893,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0393` | `pillar-entry-schema-declares-sensitive` | `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold` |
 | `E0394` | `pillar-value-has-no-encoding` | `a component's values or infra hold a value the build cannot carry: a non-finite number (.nan, .inf, -.inf) or a map with a key that is not text` |
 | `E0395` | `pillar-value-nests-too-deep` | `a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels)` |
+| `E0396` | `inject-entry-names-no-key` | `inject entry's in: is empty, so it names nothing to deliver under` |
 
 - `E0002` is retired: nothing reports it now, and the number is never handed to a different condition. It named a catalog lookup that fails while the graph's static contracts are checked — a fault in the compiler rather than in an authored document — and the condition raised when a build resolves a component type the catalog it reads then holds no entry for reports that state now, and its code is `E0154`.
 - `E0134` is retired: nothing reports it now, and the number is never handed to a different condition. It named a publishable entity whose directory was not named after the version the entity declares; a publication does not judge a directory's name, and the condition raised when an entity shares its directory with another entity where its kind has a directory of its own is `E0303`.
