@@ -6,24 +6,30 @@
 # the README's marked quote blocks to the files those builds wrote.
 #
 # Each Release the workspace holds (build-release.sh --list-releases) is built
-# with `build-release.sh --example DIR <release> -- --auto-pull --no-color EXTRA`.
-# A build that exits 0 has its DIR/dist kept as a tree named after the Release
-# file; a build that does not prints "<release file>: did not complete (exit N)"
-# and leaves no tree (that outcome belongs to the build gate, not to this script).
-# Then check-quoted-blocks.sh compares DIR/README.md with the trees, with
-# --unmarked, so that a block reproducing built output is marked and compared.
+# with `build-release.sh --example COPY <release> -- --auto-pull --no-color EXTRA`,
+# where COPY is a fresh `cp -a` of DIR under this script's own work directory,
+# outside any workspace, so that discovery reaches no configuration above it
+# and every build writes COPY/dist. A build that exits 0 has that dist kept as a
+# tree named after the Release file; a build that exits non-zero prints
+# "<release file>: did not complete (exit N)" and leaves no tree (that outcome
+# belongs to the build gate, not to this script). A build that exits 0 and
+# leaves no COPY/dist stops the script with exit 2, naming the Release file: a
+# check that compared nothing must not pass. Then check-quoted-blocks.sh
+# compares DIR/README.md with the trees, with --unmarked, so that a block
+# reproducing built output is marked and compared.
 #
-# The reader's tree is left as found: an existing DIR/dist is moved into the work
-# directory before the first build and moved back when the script exits, whether
-# it finished, failed or was interrupted. The script deletes nothing outside its
-# own work directory. The catalog is the one the environment gives
-# (AGGREGA_CATALOG_DIRS); the script sets none.
+# The reader's tree is never written: DIR, its dist/ and its locks are only
+# read, and a lock a build writes lands in the copy. The catalog is the one the
+# environment gives (AGGREGA_CATALOG_DIRS); the script sets none. The script
+# deletes nothing outside its own work directory.
 #
 # Usage:
 #   check-example-quotes.sh --example DIR [-- EXTRA aggrega build args]
 #
 # Exit status: the checker's (0 the README quotes what it marks, 1 a difference);
-# 2 a usage error, a missing helper, or a Release list that could not be read.
+# 2 a usage error, a missing helper, a Release list that could not be read, a
+# copy that could not be made, or a build that exited 0 without writing a dist/
+# in its copy.
 set -uo pipefail
 
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -39,8 +45,8 @@ while [ "$#" -gt 0 ]; do
   case "$1" in
     -h|--help)
       usage
-      printf '  Builds each Release of DIR and compares the README'"'"'s marked quote blocks\n'
-      printf '  with the built files; DIR/dist is put back as found. Exit: the checker'"'"'s, or 2.\n'
+      printf '  Builds each Release of a copy of DIR and compares the README'"'"'s marked quote\n'
+      printf '  blocks with the built files; DIR is never written. Exit: the checker'"'"'s, or 2.\n'
       exit 0 ;;
     --example) [ "$#" -ge 2 ] || die "--example needs a directory"; EXAMPLE=$2; shift 2 ;;
     --) shift; EXTRA=("$@"); break ;;
@@ -55,47 +61,50 @@ done
 EXAMPLE="$(cd "$EXAMPLE" && pwd)"
 
 WORK="$(mktemp -d)" || die "no work directory"
-mkdir -p "$WORK/trees" "$WORK/spare"
+mkdir -p "$WORK/trees" "$WORK/copies"
 BUILD_PID=""
-RESTORED=0
+CLEANED=0
 
-# restore: stop a running build, move whatever DIR/dist holds into the work
-# directory, put the reader's own dist back, and remove the work directory.
+# cleanup: stop a running build and remove the work directory, which holds the
+# copies and the kept trees.
 # shellcheck disable=SC2329  # called through the traps below
-restore() {
-  [ "$RESTORED" -eq 0 ] || return 0
-  RESTORED=1
+cleanup() {
+  [ "$CLEANED" -eq 0 ] || return 0
+  CLEANED=1
   if [ -n "$BUILD_PID" ]; then kill -- "-$BUILD_PID" 2>/dev/null; wait "$BUILD_PID" 2>/dev/null; fi
-  if [ -e "$EXAMPLE/dist" ] || [ -L "$EXAMPLE/dist" ]; then mv "$EXAMPLE/dist" "$WORK/spare/leftover"; fi
-  if [ -e "$WORK/original-dist" ]; then mv "$WORK/original-dist" "$EXAMPLE/dist"; fi
   rm -rf "$WORK"
 }
-trap restore EXIT
-trap 'restore; exit 130' INT
-trap 'restore; exit 143' TERM
+trap cleanup EXIT
+trap 'cleanup; exit 130' INT
+trap 'cleanup; exit 143' TERM
 
 releases="$("$BUILD" --list-releases "$EXAMPLE")" || die "could not list the Releases of $EXAMPLE"
 [ -n "$releases" ] || die "$EXAMPLE holds no Release"
 
-if [ -e "$EXAMPLE/dist" ] || [ -L "$EXAMPLE/dist" ]; then
-  mv "$EXAMPLE/dist" "$WORK/original-dist" || die "could not move $EXAMPLE/dist aside"
-fi
-
 tree_args=()
+n=0
 while IFS= read -r rel; do
   [ -n "$rel" ] || continue
+  n=$((n + 1))
+  copy="$WORK/copies/$n/$(basename "$EXAMPLE")"
+  mkdir -p "$WORK/copies/$n" || die "could not make a work directory for $rel"
+  cp -a "$EXAMPLE" "$copy" || die "could not copy $EXAMPLE for $rel"
+  # The copy's own dist/ is the reader's built output; the build writes a fresh one.
+  rm -rf "$copy/dist"
   # Its own session, so that stopping this script stops the whole build.
-  setsid "$BUILD" --example "$EXAMPLE" "$rel" -- --auto-pull --no-color ${EXTRA[@]+"${EXTRA[@]}"} &
+  setsid "$BUILD" --example "$copy" "$rel" -- --auto-pull --no-color ${EXTRA[@]+"${EXTRA[@]}"} &
   BUILD_PID=$!
   wait "$BUILD_PID"; rc=$?
   BUILD_PID=""
-  if [ "$rc" -eq 0 ] && [ -d "$EXAMPLE/dist" ]; then
+  if [ "$rc" -eq 0 ] && [ ! -d "$copy/dist" ]; then
+    die "$rel: the build exited 0 and wrote nothing under $copy/dist, so there is no output to compare"
+  fi
+  if [ "$rc" -eq 0 ]; then
     mkdir -p "$WORK/trees/$rel"
-    mv "$EXAMPLE/dist" "$WORK/trees/$rel/dist" || die "could not keep the build of $rel"
+    mv "$copy/dist" "$WORK/trees/$rel/dist" || die "could not keep the build of $rel"
     tree_args+=(--tree "$rel=$WORK/trees/$rel/dist")
   else
     printf '%s: did not complete (exit %d)\n' "$rel" "$rc"
-    if [ -e "$EXAMPLE/dist" ]; then mv "$EXAMPLE/dist" "$WORK/spare/failed-$rel"; fi
   fi
 done <<< "$releases"
 
