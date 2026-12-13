@@ -85,9 +85,10 @@ What 0.9.0 adds:
   those for Cloud Run, Cloud SQL, Memorystore and Cloud Storage.
 - [ ] **A larger catalog.** More components, and Recipes for every target, Terraform and CloudFormation
   realizations of the base components included.
-- [ ] **A formally verified core.** The compiler's core properties proved as theorems in Lean: identical input
-  gives identical output, nothing is emitted that was not declared, and every connection value reaches
-  exactly the consumers its `uses` connections name. Property-based tests cover the built-in plugins.
+- [x] **A formally verified core.** Theorems in Lean over a model of the compiler's shared core state that identical
+  input gives identical output, that nothing is emitted that was not declared, and that every connection value
+  reaches exactly the consumers its `uses` connections name. A differential test holds the model to the compiler,
+  and property-based tests cover the built-in plugins. See [The Verified Core](architecture/17-verified-core.md).
 
 ## Further directions
 
