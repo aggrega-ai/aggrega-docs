@@ -1112,6 +1112,17 @@
     "status": "machine",
     "text": "Aggregate 元件實例"
   },
+  "0199a2636a145aa7": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "3573c0fb03cfb725",
+      "reviewed": false
+    },
+    "srcHash": "0199a2636a145aa7",
+    "status": "machine",
+    "text": "產生出的 Secret 與資料庫的 `secretKeyRef` 指名**同一個**資源，因為兩者都讀取 `.features.password.provides.name`——沒有重新衍生，也沒有慣例要兩邊去達成一致。該 Secret，取自 `dist/helm/helm/db--password--db-secret-db-password.yaml`："
+  },
   "01a0bbbc564db020": {
     "at": "2026-11-19T03:40:49.770Z",
     "job": "session-0068-20261119034049",
@@ -6141,6 +6152,13 @@
     "status": "machine",
     "text": "以一個請求帶有這段文字的呼叫端為例："
   },
+  "08c9f83e30603ea7": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "08c9f83e30603ea7",
+    "status": "machine",
+    "text": "而使用端在 `dist/stack/helm/app-deployment.yaml` 中以 `DB_HOST` 讀取它："
+  },
   "08cd43be1fff4695": {
     "at": "2026-11-19T08:52:30.848Z",
     "job": "session-0087-20261119085230",
@@ -7667,6 +7685,17 @@
     "status": "machine",
     "text": "必須符合最上層 volumes: 對應表中的鍵。"
   },
+  "0aff014e6c583d80": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "5a29bc53a12c4e20",
+      "reviewed": false
+    },
+    "srcHash": "0aff014e6c583d80",
+    "status": "machine",
+    "text": "`release-helm.yaml` 寫出兩個檔案，每個任務一個 CronJob，沒有其他東西。`data-fix` 是一個保持暫停的 CronJob，使用的排程是開發者從未寫過的，位於 `dist/helm/data-fix-cronjob.yaml`："
+  },
   "0afffb79cd7fc9d9": {
     "at": "2026-11-19T12:14:13.058Z",
     "job": "session-0105-20261119121413",
@@ -7945,6 +7974,13 @@
     "srcHash": "0b676b8015a8c6a9",
     "status": "machine",
     "text": "**依環境改變文件形狀的範本**。透過在剖析文件之前先對範本求值，讓某個鍵存在於一個環境而不存在於另一個環境。"
+  },
+  "0b68a843f2707dd3": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "0b68a843f2707dd3",
+    "status": "machine",
+    "text": "Secret，取自 `dist/helm/helm/db--user-zupassword--db-secret-db-user-password.yaml`："
   },
   "0b69bc451ec318da": {
     "at": "2026-11-19T11:55:10.134Z",
@@ -9204,6 +9240,17 @@
     "status": "machine",
     "text": "**CloudFormation 資源型別**——任何 `.json` 名稱、可解析為 JSON、在 `typeName` 帶有文字且在 `properties` 帶有物件的來源，即提供者結構描述；或在 `TypeName` 帶有文字且在 `Schema` 帶有文字，即 `aws cloudformation describe-type` 的輸出。"
   },
+  "0d577d89fb7489d9": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "57d383cb4ed08233",
+      "reviewed": false
+    },
+    "srcHash": "0d577d89fb7489d9",
+    "status": "machine",
+    "text": "執行個體在 AWS Backup 之外也保留自己的自動備份，就像沒有附加項目時一樣：保留 7 天，時段由 RDS 選擇，因為附加項目的排程是 AWS Backup 的，而不是執行個體的。以下取自同一次建置的\n`dist/terraform/modules/db/main.tf`："
+  },
   "0d5856667c424a59": {
     "at": "2026-11-19T11:21:58.910Z",
     "job": "session-0098-20261119112158",
@@ -9688,6 +9735,17 @@
     "srcHash": "0dea49d55782bf4c",
     "status": "machine",
     "text": "範圍第一個位元組在原始來源中的位元組偏移量，從零起算。"
+  },
+  "0ded112e72619ea4": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "2d9c672f353a191c",
+      "reviewed": false
+    },
+    "srcHash": "0ded112e72619ea4",
+    "status": "machine",
+    "text": "`release-terraform-aws-backup.yaml` 是由改為繫結 `terraform/backup-aws-backup` 的 Manifest 所建置。這個實現會在資料庫的模組旁，寫出附加項目自己的模組，其中包含一個備份保存庫、一個計畫，以及一個指名該執行個體的選取項目，位於 `dist/terraform/modules/db--backup/backup.tf`："
   },
   "0df01c35535d5542": {
     "at": "2026-11-18T17:53:15.721Z",
@@ -11397,6 +11455,13 @@
     "status": "machine",
     "text": "驗證中止了。草稿沒有為網站指定子網路，而 App Service Recipe 只透過識別碼讓網站加入你自己網路的某個子網路："
   },
+  "103d888491461fba": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "103d888491461fba",
+    "status": "machine",
+    "text": "`aggrega build --release release-single.yaml` 會將資料庫寫成\n`dist/stack/helm/db/innodbcluster.yaml`："
+  },
   "103eb3ed612edaf3": {
     "at": "2026-11-18T15:38:54.285Z",
     "job": "session-0018-20261118153854",
@@ -12148,6 +12213,17 @@
     "srcHash": "115bd82166cdb051",
     "status": "machine",
     "text": "**不論執行是否抵達終點，該發布都會發生。** 中途停止的執行，仍然找出了停止點之前的一切，而失去這些發現的讀者必須再執行一次才能看到，因此提示是依執行所到達之處發布，拒絕則在其後回傳。它是同一組、同樣的保真度，並定位在同樣的撰寫鍵上：拒絕不會把發現降級成一句話。被拒絕的外部參照也因同樣的理由，經同樣的路徑，在同一次發布中傳送。"
+  },
+  "115e5dfccbedf3c9": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "893eccd6c553a601",
+      "reviewed": false
+    },
+    "srcHash": "115e5dfccbedf3c9",
+    "status": "machine",
+    "text": "在 Compose 上，伺服器會寫出一個 `prometheus.yml`，每個已連接的 Grafana 一個工作，每個工作都指向該 Grafana 所發布的 `metrics_endpoint`——它的\ncompose 服務名稱與連接埠。它位於\n`dist/app/compose/docker-compose.yaml`："
   },
   "1161f336009c27d8": {
     "at": "2026-11-18T12:49:35.296Z",
@@ -13106,6 +13182,17 @@
     "status": "machine",
     "text": "**管線位置。** 外掛程式管線，在基底渲染與 FeatureRecipe 來源式渲染完成之後。"
   },
+  "12abbd47f7d7647d": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "7dd91bed4eb8e67d",
+      "reviewed": false
+    },
+    "srcHash": "12abbd47f7d7647d",
+    "status": "machine",
+    "text": "Recipe 會把該名稱作為 `host` 發布，取代 Terraform 參照，而應用程式會在 `dist/stack/helm/app-deployment.yaml` 中收到它："
+  },
   "12b08d439f593f8e": {
     "at": "2026-11-18T16:06:03.597Z",
     "job": "session-0024-20261118160603",
@@ -13223,6 +13310,17 @@
     "srcHash": "12dbd878dfa09de8",
     "status": "machine",
     "text": "**修正方式：** 讓 `$import:` 成為其對應表中唯一的鍵，並給它一個指向實體旁 YAML 檔案的相對路徑，該檔案的頂層是結構描述內容的對應表。若要使用 SchemaLibrary 發布的形狀，請改用 `$ref: <Library>#/schemas/<Entry>`——程式庫項目是被參照，而不是被匯入。"
+  },
+  "12ddc3977f376ff5": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "e606fa5b4ffdbf00",
+      "reviewed": false
+    },
+    "srcHash": "12ddc3977f376ff5",
+    "status": "machine",
+    "text": "伺服器的模組 `modules/api/` 是一個 Cloud Run 服務。它的容器以 Release 指定的服務帳戶，在 Release 指定的連接埠上執行 Release 的映像檔。該服務透過 Direct VPC egress 向網路傳送流量，其入口為內部。Aggregate 所要求的環境變數成為容器變數；`DB_HOST` 持有指向執行個體私有位址的 Terraform 參照，由根設定求值。`dist/infra/terraform/aggrega.modules.tf` 的 `api` 區塊："
   },
   "12de6a78035b686c": {
     "at": "2026-11-18T13:17:56.240Z",
@@ -17356,6 +17454,13 @@
     "srcHash": "19444483f694b4b3",
     "status": "machine",
     "text": "**無論該操作從哪裡叫用，這都適用，不只在終端機。**同樣的操作也能從編輯器工作階段與助理的工具呼叫觸及，而且基於同樣的理由，它們的回答帶有相同的涵蓋範圍。關於助理何時可以代你叫用它們，請見 [`aggrega mcp`](aggrega-mcp.md)。"
+  },
+  "1946aac67010f359": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "1946aac67010f359",
+    "status": "machine",
+    "text": "a component's values or infra hold a value the build cannot carry: a non-finite number (.nan, .inf, -.inf) or a map with a key that is not text (node `\"<node>\"`, pillar `<values|infra>`, key `<key path>`). write a finite number, a quoted string, or a map with text keys（元件的 values 或 infra 含有建置無法承載的值：非有限的數字（.nan、.inf、-.inf），或鍵不是文字的對應表；涉及節點、區塊與鍵路徑。請寫成有限的數字、加上引號的字串，或以文字為鍵的對應表）"
   },
   "19477b74fdf365e1": {
     "at": "2026-11-18T18:36:38.050Z",
@@ -22627,6 +22732,17 @@
     "status": "machine",
     "text": "拒絕是在每個元件的 Recipe 都已繫結、且每個提供者都已描述自身之後一次決定——在第一個元件渲染之前、任何項目被評估之前，因此在此被拒絕的建置不會渲染任何東西。每個出錯的 Recipe 會在一次建置中回報，其所渲染的每個元件各一次；若發現不止一個，會歸入 `Recipes declaring boundary artifacts whose provider does not accept them` 之下。繫結到建置無法解析之提供者的 Recipe 不會在此回報：該建置會在選定提供者之處中止，並指出該繫結。"
   },
+  "20b969062f83f5d9": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "4a8cc12e87b7a393",
+      "reviewed": false
+    },
+    "srcHash": "20b969062f83f5d9",
+    "status": "machine",
+    "text": "而每個 Deployment 參照自己的那一個。`dist/per-consumer/helm/researcher-deployment.yaml` 的 `env` 項目："
+  },
   "20baad6ef9335f44": {
     "at": "2026-11-19T08:42:24.489Z",
     "job": "session-0085-20261119084224",
@@ -25235,6 +25351,17 @@
     "status": "machine",
     "text": "寫入機器層級的設定檔。"
   },
+  "24907d7fad13bf5d": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "2bef335b48eab3d2",
+      "reviewed": false
+    },
+    "srcHash": "24907d7fad13bf5d",
+    "status": "machine",
+    "text": "不同的 API 群組、不同的種類、不同的內容。在本機目標上，認證內容在渲染出的文件中，任何能讀取該渲染出的檔案的人都能讀到——這就是為什麼在其中隨附內容適合本機與開發叢集，而不是正式環境的叢集。在儲存區目標上，渲染出的文件只帶有項目名稱；內容留在儲存區中，而 Operator 把它協調成名為 `db-password` 的 Secret。"
+  },
   "249859ab389d16de": {
     "at": "2026-11-19T04:25:53.489Z",
     "job": "session-0072-20261119042553",
@@ -27545,6 +27672,13 @@
     "status": "machine",
     "text": "結構描述 id：`https://aggrega.ai/schemas/schemalibrary-v1beta1.schema.json`"
   },
+  "2822d3fb476ea31f": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "2822d3fb476ea31f",
+    "status": "machine",
+    "text": "拒絕訊息定位在支柱撰寫的欄位與原始碼行號，位於撰寫該支柱的檔案中；無論是從建置、`aggrega validate`，還是從 `aggrega mcp` 公開的建置工具，都以相同方式引發。"
+  },
   "2825950cc7583a24": {
     "at": "2026-11-19T12:35:51.867Z",
     "job": "session-0107-20261119123551",
@@ -27674,6 +27808,17 @@
     "srcHash": "2848bc0ce5a99f7c",
     "status": "machine",
     "text": "`release.yaml` — 伺服器執行的映像檔。"
+  },
+  "284933f944797d6e": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "3c2b2586db860718",
+      "reviewed": false
+    },
+    "srcHash": "284933f944797d6e",
+    "status": "machine",
+    "text": "模組只有在被給予運算式時，才會宣告 EventBridge Scheduler 排程，因此 `data-fix` 的任務定義是獨立存在的，位於\n`dist/terraform/modules/data-fix/service/main.tf`："
   },
   "284a03c85d527a94": {
     "at": "2026-11-19T07:35:31.572Z",
@@ -28723,6 +28868,17 @@
     "status": "machine",
     "text": "匯入會把每個服務與工作區目錄中的 Components 比較，而 `--target` 會從它們的 Recipes 草擬 Manifest。工作區沒有指名目錄資料夾，所以匯入會從它擷取匯入器的登錄庫讀取標準程式庫目錄：已發布目錄的簽署快照，由第一次匯入擷取、驗證並保存在工作區的內容快取中，並在匯入寫於草稿旁的記錄中以其摘要來指名。指名自己目錄資料夾的工作區——在 `AGGREGA_CATALOG_DIRS` 中，或在 `workspace.catalog_dirs` 之下——會先讀取那些資料夾，再讀取其後的已發布快照。"
   },
+  "29cff6a8aa3b2365": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "08b440453ede384f",
+      "reviewed": false
+    },
+    "srcHash": "29cff6a8aa3b2365",
+    "status": "machine",
+    "text": "每個目標以自己的方式劃定範圍。在 Kubernetes 上，也就是此工作區所建置的目標，它是命名空間：工作負載只參照自己命名空間中的 Secret。這裡每個 Release 把它唯一的邊界放在一個命名空間中，`aggrega.ai/namespace: memory`，且每份渲染出的文件都帶有它——兩個 StatefulSet 的開頭。儲存區的，取自 `dist/matched/helm/memory-statefulset.yaml`："
+  },
   "29d148ae7d94794d": {
     "at": "2026-11-19T03:10:05.727Z",
     "job": "session-0063-20261119031005",
@@ -29121,6 +29277,17 @@
     "status": "machine",
     "text": "當客體已執行但無法完成作業時設定的失敗訊息；成功時不存在。主機把存在的錯誤呈現為失敗的外掛程式呼叫。"
   },
+  "2a6f91eb8ee70711": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "cef2ffb33f04f629",
+      "reviewed": false
+    },
+    "srcHash": "2a6f91eb8ee70711",
+    "status": "machine",
+    "text": "合成器為每個項目渲染一個環境 `secretKeyRef`。兩者都參照同一個 Secret（`provides.name`，也就是上方該 Secret 的 `metadata.name`），各自帶有自己的資料鍵。`dist/helm/helm/app-deployment.yaml` 的容器 `env`："
+  },
   "2a70875bb4993c09": {
     "at": "2026-11-19T09:34:43.752Z",
     "job": "session-0091-20261119093443",
@@ -29211,6 +29378,17 @@
     "srcHash": "2a9b17bcc8a707f1",
     "status": "machine",
     "text": "一個範本可以透過 `Microsoft.Resources/deployments` 資源部署另一個範本，被部署的範本內嵌於其中，或由 `templateLink.relativePath` 連結。匯入器把它所部署的範本中的資源讀成 Aggregate 的資源，每個都以部署它的資源為前綴命名，並帶有該資源賦予範本參數的值。連結只在被匯入的目錄內部跟隨：離開該目錄的連結不會被讀取，匯入會發出警告 `linked-source-not-read`，指名資源與路徑，然後把該資源當作獨立的資源草擬，所讀取範本的每個輸出都保留為在範本部署時對其求值的運算式。範本部署到另一個資源群組或訂閱中的內容以相同方式讀取，並發出警告 `deployment-scope-merged`，因為草稿只寫出一個邊界。"
+  },
+  "2a9cce5764a60253": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "c109a15ed20f1c0d",
+      "reviewed": false
+    },
+    "srcHash": "2a9cce5764a60253",
+    "status": "machine",
+    "text": "`dist/infra/terraform/aggrega.modules.tf` 中的 `module` 區塊繫結全部三個模組輸入："
   },
   "2a9ef29579f9a72d": {
     "at": "2026-11-18T11:36:26.060Z",
@@ -31812,6 +31990,13 @@
     "srcHash": "2e770ee0b3178a6d",
     "status": "machine",
     "text": "致命中止是編譯時期的錯誤，會在產生任何輸出之前停止建置。每個中止都會指出出錯的檔案、實體與欄位，說明編譯器無法解析的內容，並指向能修正問題的具體撰寫變更。編譯器絕不會悄悄修復或改寫你的輸入——若有任何錯誤，建置就會停止並告訴你位置。"
+  },
+  "2e7b28fbc88e19e7": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "2e7b28fbc88e19e7",
+    "status": "machine",
+    "text": "`dist/helm/helm/db-statefulset.yaml` 的容器與磁碟區，即設定了兩個值的 `release-config.yaml` 所渲染出的結果："
   },
   "2e7d3cabfe2395f4": {
     "at": "2026-11-19T08:37:17.957Z",
@@ -34982,6 +35167,17 @@
     "status": "machine",
     "text": "**宣告**認證槽位：它的名稱、是否為 `required`，以及它的 `inject:` 允許清單——附加項目可以指名的傳遞機制，透明槽位為 `[env]` 或 `[env, file]`，不透明槽位為 `[]`。"
   },
+  "3301351b88dc13f4": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "c7f842bbd0402794",
+      "reviewed": false
+    },
+    "srcHash": "3301351b88dc13f4",
+    "status": "machine",
+    "text": "同一個目錄實體可服務各使用端各自擁有的認證與共用的認證，而由**作者**選擇是哪一種："
+  },
   "3302c19c3ff09471": {
     "at": "2026-11-18T07:13:03.194Z",
     "job": "session-0002-20261118071303",
@@ -36752,6 +36948,13 @@
     "status": "machine",
     "text": "結構描述 ID：`https://aggrega.ai/schemas/featurerecipe-v1beta1.schema.json`"
   },
+  "35f1af1c2395e47c": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "35f1af1c2395e47c",
+    "status": "machine",
+    "text": "有一種形狀會被拒絕：寫在支柱自己節點上、宣告敏感度的元素或項目結構描述，例如 `values: { type: object, additionalProperties: { type: string, sensitive: true } }`，無論是直接寫在那裡、透過 `$ref` 觸及，或寫在支柱層級的分支中。沒有任何屬性承載這些項目，因此該宣告並未標記任何介面可遮蔽的內容，目錄載入會失敗，並回報 `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold`，指出該欄位與關鍵字。請改為在支柱的某個具名屬性之下宣告該對應表，承載它的屬性就會被遮蔽。"
+  },
   "35f1f0a46c0f250f": {
     "at": "2026-11-18T17:28:02.111Z",
     "job": "session-0038-20261118172802",
@@ -37006,6 +37209,17 @@
     "srcHash": "3651894143e2287c",
     "status": "machine",
     "text": "LintParams"
+  },
+  "3654c76d34cb1a6d": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "7abb8e6545cdce1f",
+      "reviewed": false
+    },
+    "srcHash": "3654c76d34cb1a6d",
+    "status": "machine",
+    "text": "這個範例在 `dist/infra/terraform/aggrega.modules.tf` 中發出的 `db` 區塊："
   },
   "365ca597197e89a4": {
     "at": "2026-11-19T12:14:13.058Z",
@@ -38082,6 +38296,17 @@
     "srcHash": "37f3550789d1035f",
     "status": "machine",
     "text": "**此處的檔案 `$import:` 會像 `artifacts:` 項目所匯入的檔案一樣被固定。** [實體鎖定檔](../cli/aggrega-pull.md#the-entity-lock) 將其摘要記錄在同一份 `artifactDigests` 清單中，位於 `boundary/<key>` 之下，而不是單獨位於鍵之下，因此以同一個鍵寫在兩個區塊中的項目會分開固定。固定步驟會記錄它，未固定的 pull 會在其固定項目缺少或不再相符時中止，而建置拒絕固定後被編輯過的檔案，與它拒絕 `artifacts:` 檔案的方式完全相同。"
+  },
+  "37f7f53b8c785ae1": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "664edc53214c6d85",
+      "reviewed": false
+    },
+    "srcHash": "37f7f53b8c785ae1",
+    "status": "machine",
+    "text": "`gateway` 的帶有 `interval: 10s`，也就是其 Release 項目所寫的值。`api` 所使用的 ServiceAccount，來自注入的 `aws-role`，位於 `dist/shop/helm/api--aws-role--api-serviceaccount-shop-api-aws-role.yaml`："
   },
   "37fa346760f86e17": {
     "at": "2026-11-18T13:54:14.793Z",
@@ -39391,6 +39616,17 @@
     "status": "machine",
     "text": "**`.workload`。**已解析的 Workload 物件，在渲染後的 `workload:` 文件被解碼並通過把關它的驗證後填入：Workload 結構描述、Component 對其容器所宣告之每個附加項目的 `featuresSchema`，以及每個附加項目所參照內容的可解析性。非合成 Recipe 為 `nil`；工作負載合成執行之前為 `nil`。"
   },
+  "39f52bda91a2ad74": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "c3cb27347662be6d",
+      "reviewed": false
+    },
+    "srcHash": "39f52bda91a2ad74",
+    "status": "machine",
+    "text": "連線上的附加項目會成為代理程式自己的附加項目之一，以連線與槽位命名 — 此處為 `gateway.credential` — 因此會發出兩個 Secrets，每個代理程式一個，各自攜帶該代理程式自己的素材。researcher 的位於\n`dist/per-consumer/helm/researcher--gateway-zdcredential--researcher-secret-researcher-gateway-credential.yaml`："
+  },
   "39f589bde8e663a5": {
     "at": "2026-11-18T16:47:58.833Z",
     "job": "session-0029-20261118164758",
@@ -39746,6 +39982,17 @@
     "srcHash": "3a60e8b5ab2daa59",
     "status": "machine",
     "text": "`PublishDiagnosticsParams`"
+  },
+  "3a63a1d1f6c1f263": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "325fc4631bdb10f1",
+      "reviewed": false
+    },
+    "srcHash": "3a63a1d1f6c1f263",
+    "status": "machine",
+    "text": "`release-cloudformation.yaml` 寫出一個堆疊範本。它包含每個任務的任務定義，以及只給 `report` 的排程，位於 `dist/cloudformation/cloudformation-stack.json`："
   },
   "3a64c6ab4ddf3ef6": {
     "at": "2026-11-19T12:35:51.867Z",
@@ -40981,6 +41228,13 @@
     "status": "machine",
     "text": "DaemonNotificationMethod"
   },
+  "3c45705cf77775bb": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "3c45705cf77775bb",
+    "status": "machine",
+    "text": "分支內的關鍵字回報時會在前面加上分支，例如 `allOf/0/additionalProperties`；模式則附上其鍵，例如 `patternProperties/^k`。Feature 以 `Feature \"<name>:<version>\"` 指名，插槽的契約則以它自己的欄位指名，例如 `spec.usesSchema.<socket>.valueSchema`。"
+  },
   "3c4623849a49a539": {
     "at": "2026-11-19T07:22:53.221Z",
     "job": "session-0077-20261119072253",
@@ -41043,6 +41297,17 @@
     "srcHash": "3c592d424caa6ce3",
     "status": "machine",
     "text": "**磁碟上沒有任何東西會變動。** 不會寫入或建立任何鎖定檔，不會寫入或移除任何實體鎖定檔，也不會建立或修改任何信任記錄。當某個能力由多個提供者外掛程式提供、而沒有任何東西在它們之間做出選擇時，執行會中止並指名該提供什麼，而不是提議把選擇寫入你的設定——預覽不會在經過時編輯設定檔。"
+  },
+  "3c59641173c55280": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "baa3b74487d39593",
+      "reviewed": false
+    },
+    "srcHash": "3c59641173c55280",
+    "status": "machine",
+    "text": "Release 檔案旁的 `.aggrega-config.yaml` 讓這個目錄成為獨立的工作區，並將 hub 登錄庫 `hub.aggrega.ai` 指定為預設登錄庫，因此標準程式庫實體會從它解析，不需要目錄旗標。Recipe 會擷取一個 chart，所以請先將相依性解析到鎖定檔中："
   },
   "3c5d305b668b6f4d": {
     "at": "2026-11-18T18:36:38.050Z",
@@ -41841,6 +42106,17 @@
     "status": "machine",
     "text": "Two components order one pair of transforms oppositely（兩個元件以相反順序排列同一對轉換）"
   },
+  "3d645e03c5a86f23": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "d73f8b9625b3ba09",
+      "reviewed": false
+    },
+    "srcHash": "3d645e03c5a86f23",
+    "status": "machine",
+    "text": "`release-terraform.yaml` 寫出一個根設定，每個任務有一個模組區塊，每個任務的模組就在它旁邊。每個區塊將其任務的值以一個 `config` 物件交給它的模組，兩個區塊的差別在排程。根設定 `dist/terraform/aggrega.modules.tf`："
+  },
   "3d6717dbeedfe6bc": {
     "at": "2026-11-19T11:21:58.910Z",
     "job": "session-0098-20261119112158",
@@ -42586,6 +42862,17 @@
     "status": "machine",
     "text": "預設的 `subDirectory:` 給每個提供者自己的子路徑，所以兩個提供者只有在宣告被寫成求值相同時才會到達同一個路徑：例如，兩個邊界共用 `directory:`，且都把 `subDirectory:` 固定為同一個字面值。"
   },
+  "3e8279912ed27e42": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "2700d2ed27a17b69",
+      "reviewed": false
+    },
+    "srcHash": "3e8279912ed27e42",
+    "status": "machine",
+    "text": "Release 把認證繫結到 `k8s-existing-secret`，它把 `origin` 讀作命名空間中已存在的 Secret 名稱。它完全不渲染 Secret — 只寫出閘道的 Service 與兩個 Deployment — 而且兩個 Deployment 都參照該參數所指名的同一個 Secret。`dist/shared/helm/researcher-deployment.yaml` 的 `env` 項目："
+  },
   "3e8402ccf42043ba": {
     "at": "2026-11-27T12:33:17.986Z",
     "job": "session-0016-20261127123317",
@@ -42856,6 +43143,13 @@
     "srcHash": "3edafd27c4ad60be",
     "status": "machine",
     "text": "`roadmap`: 路線圖"
+  },
+  "3edb205b642cb4b8": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "3edb205b642cb4b8",
+    "status": "machine",
+    "text": "An `inject:` entry's `in:` is empty（項目的 in 值為空）"
   },
   "3ee011bb9bbe4a34": {
     "at": "2026-11-19T07:22:53.221Z",
@@ -47693,6 +47987,17 @@
     "status": "machine",
     "text": "FeatureRecipe template references a per-component-only field with executionScope: boundary (`\"<dotted-path>\"`, written in `\"<field>\"`, the render context defines `\"<the roots the boundary-scope context defines>\"`)（FeatureRecipe 範本在 executionScope: boundary 下參照了僅限元件的欄位（點分路徑、寫在的欄位、渲染情境所定義的根））"
   },
+  "45de4164fd530cf4": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "f98544860286dc34",
+      "reviewed": false
+    },
+    "srcHash": "45de4164fd530cf4",
+    "status": "machine",
+    "text": "`release-cloudformation.yaml` 會寫出一個包含該執行個體的堆疊範本，並以 CloudFormation 的屬性名稱帶有相同的兩項設定，位於\n`dist/cloudformation/cloudformation-stack.json`："
+  },
   "45dfca086952b1de": {
     "at": "2026-11-19T09:43:54.120Z",
     "job": "session-0092-20261119094354",
@@ -47780,6 +48085,17 @@
     "srcHash": "45fa6c1253240ec9",
     "status": "machine",
     "text": "在 Docker Compose 上，依 [On Docker Compose](#on-docker-compose) 所示啟動後，Release 已在該位址發布 API，並在 `http://127.0.0.1:3001` 發布主控台。開啟 <http://127.0.0.1:3001/signin>，即主控台的登入頁面；`/` 會重新導向到那裡。該頁面將其請求傳送到 `http://127.0.0.1:5001` 的 API，而 Dify 的 API 只對來自草稿 `console_url` 所指名位址 `http://127.0.0.1:3001` 的頁面回應瀏覽器，所以請以擁有者身分在那裡登入。若在任何其他位址開啟，主控台的請求不會得到這樣的回應，瀏覽器會拒絕每個回覆；請將主控台發布在另一個連接埠，並隨之變更 `console_url`。"
+  },
+  "45fa78ccb6672d03": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "c26a6d549aebd15a",
+      "reviewed": false
+    },
+    "srcHash": "45fa78ccb6672d03",
+    "status": "machine",
+    "text": "一個開發者意圖，認證到達容器的兩種方式"
   },
   "45fcd65294e3a219": {
     "at": "2026-11-19T11:26:52.798Z",
@@ -48383,6 +48699,17 @@
     "srcHash": "46d1d577187aa170",
     "status": "machine",
     "text": "以及在限制本身無法被評估時："
+  },
+  "46d34ae08ab0dc04": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "6eadf1f1356d355c",
+      "reviewed": false
+    },
+    "srcHash": "46d34ae08ab0dc04",
+    "status": "machine",
+    "text": "資料庫自己的 Recipe 也會讀取附加項目，並將外掛程式指定為 Cluster 的預寫式記錄封存器，位於 `dist/helm/db/cluster.yaml`："
   },
   "46d5097be9bd74cc": {
     "at": "2026-11-19T12:35:51.867Z",
@@ -50784,6 +51111,17 @@
     "status": "machine",
     "text": "**本機來源內容透過主機取得——絕不從檔案系統取得。** 提供者渲染外掛程式絕不從磁碟讀取其來源；檔案系統呼叫會在呼叫邊界失敗。主機在渲染酬載之內交給客體一份**來源清單**——每個項目相對於來源根的路徑，以及它是否為目錄，依排序後的順序，不含檔案內容——客體對它套用自己的佈局邏輯，然後透過來源回呼讀回它所選取的檔案，回呼回傳的是主機在來源根之下讀取的位元組。各插槽的酬載形狀與回呼記載於 [`plugin-contract.md`](plugin-contract.md)。"
   },
+  "4a52fc96e8e60f7a": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "397d922077be1fe7",
+      "reviewed": false
+    },
+    "srcHash": "4a52fc96e8e60f7a",
+    "status": "machine",
+    "text": "兩次讀取都解析為附加項目實際發出的 ServiceAccount，位於\n`dist/helm/helm/app--identity--app-serviceaccount-app-workload-identity.yaml`："
+  },
   "4a54d8fad44d180c": {
     "at": "2026-11-19T12:14:13.058Z",
     "job": "session-0105-20261119121413",
@@ -52387,6 +52725,17 @@
     "status": "machine",
     "text": "**Several Recipes implement one Component type（多個 Recipes 實作同一種 Component 型別）**"
   },
+  "4cb630f2074cb08a": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "5d2a14f0822bc88d",
+      "reviewed": false
+    },
+    "srcHash": "4cb630f2074cb08a",
+    "status": "machine",
+    "text": "認證以兩種方式之一抵達容器：注入的值或可參照的資源，由附加項目的 FeatureRecipe 而不是開發者選擇："
+  },
   "4cb66aa640e06f75": {
     "at": "2026-11-18T17:28:02.111Z",
     "job": "session-0038-20261118172802",
@@ -52491,6 +52840,17 @@
     "srcHash": "4cebe4b42dc216ec",
     "status": "machine",
     "text": "**反過來——從你手上的代碼到它所指名的條件——下方的表格是已發布的清單。** 每一列把代碼與在 Go 中產生同一條件的存取函式放在一起，因此從結構化診斷讀到的代碼，解析到你可以比對的名稱以及條件所呈現的文字。這些表格涵蓋其存取函式可匯入的條件，而有兩種代碼在其外：類別代碼，指名的是一類提示而不是條件，因此沒有存取函式可以放在旁邊；以及其條件只宣告在你無法匯入的套件中、且不在任何地方重新匯出的代碼，那裡沒有可比對的名稱可以放在旁邊。第二種仍然指名條件，而該條件仍然有簡短代碼——本頁更下方所有條件的表格是以簡短代碼而不是可匯入的名稱為鍵，因此也涵蓋這些。"
+  },
+  "4cf8b3bf5d65a6ec": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "36c5470c6c8103c7",
+      "reviewed": false
+    },
+    "srcHash": "4cf8b3bf5d65a6ec",
+    "status": "machine",
+    "text": "標記不論是在這些關鍵字旁邊，還是在關鍵字所觸及的內容之內都會被讀取："
   },
   "4cf982fa4d7688ee": {
     "at": "2026-11-19T04:25:53.489Z",
@@ -53051,6 +53411,13 @@
     "srcHash": "4df6f9f686a2e071",
     "status": "machine",
     "text": "被 `count` 或 `for_each` 重複的資源、data source 或已發布模組呼叫，會對設定以字面形式給出的每個鍵產生一個實例，每個實例在降為值時把它的鍵讀作 `count.index`、`each.key` 和 `each.value`，並以其標籤和鍵作為識別，因此 `aws_sqs_queue.q` 在鍵 `a` 和 `b` 上就是 `q-a` 和 `q-b`，每個實例上方的註解會指明 Terraform 部署它所在的位址，即 `aws_sqs_queue.q[\"a\"]`："
+  },
+  "4df86344ec6c65e9": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "4df86344ec6c65e9",
+    "status": "machine",
+    "text": "元件的 `values`（寫在 Aggregate 中）、它的 `infra`（寫在 Release 中），或其 Component 的結構描述為兩者之一宣告的預設值，含有建置無法隨元件儲存的內容：非有限的數字（`.nan`、`.inf`、`-.inf`），或鍵不是文字的對應表，例如透過 YAML 別名讀入的數字鍵。建置會把每個元件的 `values` 與 `infra` 各存成一份文件，而這些值在其中沒有任何形式。"
   },
   "4df9a648fd393160": {
     "at": "2026-11-19T07:12:05.895Z",
@@ -61010,6 +61377,17 @@
     "status": "machine",
     "text": "如果你想知道……"
   },
+  "59227c321b4bbaf9": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "195c96349b6b9e29",
+      "reviewed": false
+    },
+    "srcHash": "59227c321b4bbaf9",
+    "status": "machine",
+    "text": "只有提交才能指明不會在你不知情下改變的內容。標籤或分支是存放庫可以重新指向另一個提交的名稱，所以 `aggrega pull` 會解析該參照，並在 `release-chart.lock` 中**同時**記錄兩者——你寫下的參照，以及它解析到的提交："
+  },
   "59243cb459774159": {
     "at": "2026-12-12T21:34:52.289Z",
     "job": "a40493ee2181",
@@ -61722,6 +62100,13 @@
     "srcHash": "5a228df793ff198e",
     "status": "machine",
     "text": "所使用的版本。"
+  },
+  "5a22969197c019b9": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "5a22969197c019b9",
+    "status": "machine",
+    "text": "介面是依攜帶某個值的屬性路徑來遮蔽該值，而支柱自身的節點並不是屬性。這項宣告標記不到任何介面能遮蔽的位置，項目會以明文印出，結構描述讀起來卻像是有保護它們。目錄載入時會拒絕該支柱，而不是讓這個標記留在原處。在支柱的具名屬性下宣告的相同項目結構描述則會被讀取，並遮蔽整個值。"
   },
   "5a29bc53a12c4e20": {
     "at": "2026-11-19T07:28:26.849Z",
@@ -62899,6 +63284,17 @@
     "srcHash": "5be1bf974d8f60ba",
     "status": "machine",
     "text": "No Recipe is mapped for a component or feature instance（元件或功能實例未對應任何 Recipe）"
+  },
+  "5be3a7803a31a978": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "644ceb9b971dace8",
+      "reviewed": false
+    },
+    "srcHash": "5be3a7803a31a978",
+    "status": "machine",
+    "text": "cert-manager 模式的樹包含一個 `Certificate` 與一個 `Issuer`，沒有 `Secret`。自有憑證模式的樹三者皆無：沒有 `Certificate` 與 `Issuer`，因為 chart 在該模式下兩者都不渲染；也沒有 `Secret`，因為 Recipe 的項目略去了 chart 所渲染的那一個。控制器改為掛載的是 Release 所指名的 Secret，見 `release-own-certificate.yaml` 建置出的 `dist/helm/ai-controller-deployment-envoy-ai-gateway-system-ai-controller.yaml`："
   },
   "5bf21d204a7899a7": {
     "at": "2026-11-18T17:53:16.128Z",
@@ -68654,6 +69050,13 @@
     "status": "machine",
     "text": "Recipe / FeatureRecipe"
   },
+  "643f5c834db544ce": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "643f5c834db544ce",
+    "status": "machine",
+    "text": "A node's values or infra nest deeper than the build reads（節點的 values 或 infra 巢狀深度超過建置所讀取的深度）"
+  },
   "64433e87252ebde0": {
     "at": "2026-11-19T04:25:53.489Z",
     "job": "session-0072-20261119042553",
@@ -69884,6 +70287,13 @@
     "status": "machine",
     "text": "只使用 Aggrega 工具，且不要自行建立任何資料夾。如果工作區資料夾中還沒有 `rabbitmq-broker` 資料夾，請呼叫一次 `draft` 工具，將 `example` 設為 `rabbitmq-broker`，且不指定 `dir`：它會把範例寫入新的 `rabbitmq-broker` 資料夾。接著依此順序為每個 Release 呼叫一次 `build` 工具——`release-compose.yaml`、`release-helm-synth.yaml`、`release-compose-auth.yaml` 與 `release-helm-synth-auth.yaml`——每次都將 `workspace_root` 設為 `rabbitmq-broker`，將 `release` 設為該檔案，將 `auto_pull` 設為 true，並將 `write` 設為 true。告訴我每次建置寫出了哪些檔案；它們位於 `rabbitmq-broker/dist/` 底下。"
   },
+  "664affc368f3d6fd": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "664affc368f3d6fd",
+    "status": "machine",
+    "text": "A node's values or infra hold a value the build cannot carry（節點的 values 或 infra 含有建置無法承載的值）"
+  },
   "664edc53214c6d85": {
     "at": "2026-11-19T07:12:05.895Z",
     "job": "session-0076-20261119071205",
@@ -70679,6 +71089,17 @@
     "status": "machine",
     "text": "`task`——執行一次直到完成。"
   },
+  "6774af78ffdc64e9": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "2087ffaeefd6301d",
+      "reviewed": false
+    },
+    "srcHash": "6774af78ffdc64e9",
+    "status": "machine",
+    "text": "本頁說明一個概念，也就是標準程式庫的認證 Features，以及 Manifest 如何選擇由什麼實現每一個，而不是可執行的工作區。[一個開發者意圖，認證送達容器的兩種方式](credential-shape-per-target/README.md)針對同一個認證的兩種實現方式建置一個 Aggregate；請用下列命令把它寫入你自己的資料夾："
+  },
   "6776d14f2613d8fa": {
     "at": "2026-11-19T11:07:07.888Z",
     "job": "session-0096-20261119110707",
@@ -70747,6 +71168,13 @@
     "srcHash": "6786eb22be9167e3",
     "status": "machine",
     "text": "**具備資源產生能力的 Features** — 當 RBAC 是橫切的（Workload-Identity FeatureRecipe 把繫結 IAM 的 ServiceAccount 附加到每個帶有特定標籤的元件）。"
+  },
+  "6787de326f56584a": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "6787de326f56584a",
+    "status": "machine",
+    "text": "a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold (Component `\"<type>:<version>\"`: spec.schema.values declares sensitivity in its own values entry schema, at `\"additionalProperties\"`). Declare the entries under a named property, and mark that property or its entry schema with `sensitive: true`.（支柱自身節點的項目結構描述中的敏感性宣告，標記不到任何介面能遮蔽的位置（Component 的值結構描述在其自身的值項目結構描述中宣告了敏感性）。請在具名屬性下宣告這些項目，並標記該屬性或其項目結構描述。）"
   },
   "67891ac06f76e32f": {
     "at": "2026-11-19T11:07:07.888Z",
@@ -72753,6 +73181,13 @@
     "status": "machine",
     "text": "**代理伺服器所斷言的，就是此伺服器所相信的，這就是這項交易。** 在此模式下，此伺服器不檢查任何簽章，也不把所斷言的呼叫端與任何東西比較，就如同它不把權杖的主體與任何東西比較一樣。代理伺服器是否驗證了它所轉送的內容，以及是否有任何東西能不經過代理伺服器就連到該監聽器，都要由部署自己做對；上述的限制，是讓它們有可能做對的原因，而不是它們已經做對的保證。"
   },
+  "6a66ab263117ad2a": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "6a66ab263117ad2a",
+    "status": "machine",
+    "text": "每個持有這類項目的傳遞機制各自回報為一項發現，定位在撰寫它的文件中的該機制，而建置中的每一項都會一次回報。發現會指名該機制，然後依每個違規項目在該機制清單中的位置（從 1 起算）指名它。"
+  },
   "6a6717bbaf5128a2": {
     "at": "2026-11-18T16:18:33.706Z",
     "job": "session-0026-20261118161833",
@@ -74574,6 +75009,17 @@
     "status": "machine",
     "text": "[架構不變式](05-invariants.md)"
   },
+  "6d1527ba545b6c5e": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "f869bfd23f01d86c",
+      "reviewed": false
+    },
+    "srcHash": "6d1527ba545b6c5e",
+    "status": "machine",
+    "text": "在 Kubernetes 上，同樣的兩個工作由合成的 StatefulSet 的啟動命令寫出，每個工作都指向該 Grafana 的 Service，helm\n提供者依元件及其 `default` 服務鍵來命名它。它位於\n`dist/app/helm/metrics-statefulset.yaml`："
+  },
   "6d16ae741beb59b2": {
     "at": "2026-11-19T11:47:01.109Z",
     "job": "session-0102-20261119114701",
@@ -75698,6 +76144,13 @@
     "srcHash": "6eadf1f1356d355c",
     "status": "machine",
     "text": "資料庫自己的 Recipe 也會讀取附加項目，並將外掛程式指定為 Cluster 的預寫式記錄封存器："
+  },
+  "6eb7cd46359a90c9": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "6eb7cd46359a90c9",
+    "status": "machine",
+    "text": "`inject:` 項目會在其 `in:` 所指名的鍵之下傳遞：也就是使用端元件所讀取的環境變數、引數或檔案項目。以 `in: \"\"` 撰寫的項目沒有指名任何可供傳遞的鍵，所以區塊的每個讀取者都會略過它，寫在那裡的傳遞會無聲無息地遺失。因此它會被拒絕。"
   },
   "6eba3a30ce0fc64f": {
     "at": "2026-11-18T18:17:18.645Z",
@@ -77627,6 +78080,13 @@
     "srcHash": "71914862b85708f3",
     "status": "machine",
     "text": "請指名存放庫之內的目錄：該值可以往存放庫頂層之下深入，但不可以往上爬出存放庫頂層之外。"
+  },
+  "71924acd36a338a2": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "71924acd36a338a2",
+    "status": "machine",
+    "text": "而 Deployment 讀取它的名稱兩次，位於 `dist/helm/helm/app-deployment.yaml`："
   },
   "7194871866612922": {
     "at": "2026-11-19T09:51:55.702Z",
@@ -79600,6 +80060,13 @@
     "status": "machine",
     "text": "是否覆寫已存在的設定文件。"
   },
+  "744e014a9ad2ad5b": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "744e014a9ad2ad5b",
+    "status": "machine",
+    "text": "若沒有這項拒絕，元件建置時整個 `values` 或 `infra` 區塊都會是空的，每個讀取它的範本都會什麼也看不到。建置因此改為在該元件中止，並指出該區塊與第一個有錯之值的鍵路徑。"
+  },
   "744e04c0fe120ca8": {
     "at": "2026-11-18T17:53:15.721Z",
     "job": "session-0040-20261118175315",
@@ -79691,6 +80158,17 @@
     "srcHash": "74712e9168c8c2d9",
     "status": "machine",
     "text": "顯示在標籤旁的簡短修飾詞。"
+  },
+  "7471dc7d938811f2": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "e674403d4a92f507",
+      "reviewed": false
+    },
+    "srcHash": "7471dc7d938811f2",
+    "status": "machine",
+    "text": "這兩種實現方式以相同的方式發布 Secret 的名稱，因此讀取認證的元件在任一個 Manifest 之下，都會渲染出相同的參照；[一個開發者意圖，認證送達容器的兩種方式](credential-shape-per-target/README.md)會建置兩者並加以比較。"
   },
   "74728bba0980f819": {
     "at": "2026-11-18T18:45:12.510Z",
@@ -79816,6 +80294,13 @@
     "srcHash": "74a8caa1458d7dc4",
     "status": "machine",
     "text": "因此，僅在標點位置上不同的三個名稱仍然各自分開："
+  },
+  "74b1bd9798d2870e": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "74b1bd9798d2870e",
+    "status": "machine",
+    "text": "Component 或 Feature 在支柱本身的節點上撰寫了元素或項目結構描述，且該結構描述宣告了 `sensitive: true`：也就是在實體的 `values`、`infra` 或 `provides` 上，或在插槽的 `valueSchema` 或 `infraSchema` 上，使用 `additionalProperties`、`patternProperties`、`items` 或其他描述值內容的關鍵字。該節點可以是支柱自己的節點、支柱透過 `$ref` 讀取的節點，或位於支柱層級 `allOf`、`anyOf`、`oneOf`、`if`、`then`、`else`、`not` 或 `dependentSchemas` 分支中的節點。"
   },
   "74b32b080f1c3f4a": {
     "at": "2026-11-19T11:38:44.163Z",
@@ -81881,6 +82366,17 @@
     "srcHash": "775ba655d090a97e",
     "status": "machine",
     "text": "根模組是匯入的起始目錄。匯入只包含一個目錄的設定時，該目錄就是根模組。包含多個目錄時，根是沒有其他目錄透過本機模組來源呼叫的那一個；兩個目錄都沒有被呼叫時，匯入會以 `source-refused` 停止，並指名這兩個目錄以及 `root` 設定，該設定指明根模組目錄在所匯入目錄內的路徑。若 `root` 不是文字，或未指名任何包含設定的目錄，同樣會使匯入以 `source-refused` 停止。匯入器的測試涵蓋每一種拒絕情形：`TestRootSeveralCandidatesAndNoRootRefused` 對應多個根且沒有 `root`，`TestReadSettingsRefusesARootThatIsNotText` 對應不是文字的 `root`，`TestSelectRoot` 對應未指名任何目錄的 `root`。"
+  },
+  "775df577e91ac2b2": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "f27ba71d4f036507",
+      "reviewed": false
+    },
+    "srcHash": "775df577e91ac2b2",
+    "status": "machine",
+    "text": "**這種不變性，正是讓兩個 FeatureRecipes 可以替換的原因。** 如果使用端自己衍生 Secret 名稱，那麼更換繫結後，它會指向一個在該名稱下已不存在的資源。"
   },
   "7767fecc17cbb3fd": {
     "at": "2026-11-19T12:14:13.058Z",
@@ -84374,6 +84870,17 @@
     "status": "machine",
     "text": "選擇在相依性被鎖定時執行一次。鎖定檔記錄參照所選擇的版本——範圍參照會記錄為它所解析成的版本，絕不記錄為範圍——連同取自該版本自己文件的內容指紋，之後的每次建置都依該記錄重現完全相同的成品——因此目錄新增較新的版本，絕不會悄悄改變已經鎖定的建置。重新鎖定是明確的動作。"
   },
+  "7b180af2b76ce62d": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "d1a989be98e92035",
+      "reviewed": false
+    },
+    "srcHash": "7b180af2b76ce62d",
+    "status": "machine",
+    "text": "`ExternalSecret` 是自訂資源。把儲存區目標的輸出套用到叢集，需要該處執行著機密儲存區 Operator，並且存在一個名為 `platform-secret-store` 的 `ClusterSecretStore`。此工作區沒有安裝其中任何一個：範例渲染的是這樣的叢集所使用的內容，並說明 FeatureRecipe 如何被選擇。"
+  },
   "7b20cc721a6c2eac": {
     "at": "2026-11-18T17:53:15.721Z",
     "job": "session-0040-20261118175315",
@@ -85894,6 +86401,13 @@
     "status": "machine",
     "text": "邊界的範本所部署到的 Azure 資源群組。指向部署在資源群組範圍之邊界的跨邊界參照，讀取它以建置生產端部署的資源 ID，而部署在訂用帳戶或管理群組範圍的邊界則把它的資源群組內容部署到其中。"
   },
+  "7d8c3f3c7f9e615c": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "7d8c3f3c7f9e615c",
+    "status": "machine",
+    "text": "inject entry's in: is empty, so it names nothing to deliver under (`\"<mechanism>\"`, `\"entry <n>\"`)（inject 項目的 in 值為空，因此未指名任何可供傳遞的鍵（機制、項目位置））"
+  },
   "7d8ccfa9c302d1f9": {
     "at": "2026-11-19T09:10:01.152Z",
     "job": "session-0089-20261119091001",
@@ -86730,6 +87244,13 @@
     "status": "machine",
     "text": "`aggregate.yaml`——標準程式庫之 Flowise 平台 `core/ai-agent/flowise` 的一個實例，帶著依匯出原樣的 chatflow（此處省略大部分內容），以及連接到其 `model` 插槽的模型："
   },
+  "7ed42102021ab634": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "7ed42102021ab634",
+    "status": "machine",
+    "text": "容器的 `env`，取自 `dist/helm/helm/db-statefulset.yaml`，其\n`name` 來自 Secret 的 `metadata.name`，其 `key` 來自 Secret 的資料鍵："
+  },
   "7ed786299a468a07": {
     "at": "2026-11-18T18:36:37.552Z",
     "job": "session-0050-20261118183637",
@@ -86904,12 +87425,30 @@
     "status": "machine",
     "text": "在未固定的外部輸入遭拒後發生的外掛程式失敗，現在會以 E0126 印出，其第一行 caused-by 會以 URL 與 `aggrega pull` 開頭。"
   },
+  "7f11d58ad828d0af": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "7f11d58ad828d0af",
+    "status": "machine",
+    "text": "A pillar's own entry schema declares sensitivity（支柱自身的項目結構描述宣告了敏感性）"
+  },
   "7f16e1ece616556e": {
     "at": "2026-11-19T12:25:33.980Z",
     "job": "session-0106-20261119122533",
     "srcHash": "7f16e1ece616556e",
     "status": "machine",
     "text": "Recipe 的 `provides:` 範本只對節點自己的資料封閉——`.values`、`.infra`、`.context.instance_id`、節點的提供者有回報時的 `.context.rendered_name`、節點已解析的 `.locals`，再加上靜態字串。禁止參照 `.context.inject` 與 `.context.uses`，因為 provides 求值會以任意順序執行這些範本；讀取跨節點資料會使它與拓撲迭代順序耦合，而設計刻意避免這一點。`.locals` 在可用介面之內而非之外：節點的 locals 在同一階段的前置部分、早於其 provides 解析，且它們僅限於節點自身，所以讀取它們在順序上沒有任何代價。指名 locals 區塊未宣告的鍵會中止。"
+  },
+  "7f1803b9651e8387": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "678a6681c238db31",
+      "reviewed": false
+    },
+    "srcHash": "7f1803b9651e8387",
+    "status": "machine",
+    "text": "**在組合關鍵字旁邊，或在分支自己的 `properties` 之內。** 分支會組合到承載它的物件上，因此每個分支都會被下降：`allOf`、`anyOf` 和 `oneOf`；條件分支 `if`、`then`、`else` 和 `not`；以及 `dependentSchemas` 的每個項目，當以其命名的屬性存在時，它會套用到承載它的物件上。分支內的宣告會在組合屬性自己的路徑加上其鏈處被收集。寫在支柱自己節點上的分支會組合到該支柱上，因此它所宣告的屬性會以該屬性自己的名稱被收集。"
   },
   "7f18eba7c6b12c35": {
     "at": "2026-11-19T09:14:54.815Z",
@@ -88128,6 +88667,17 @@
     "srcHash": "80d84157a8f3be89",
     "status": "machine",
     "text": "Recipe 形狀中止以相同方式組成。它以陳述規則的句子開頭，接著指出這個特定 Recipe 提供了什麼，再接上其專屬的細節："
+  },
+  "80d9c4ae811fefaf": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "116f3cb29f5cd8b3",
+      "reviewed": false
+    },
+    "srcHash": "80d9c4ae811fefaf",
+    "status": "machine",
+    "text": "它寫出的十二個檔案，與附加原則（於任一引擎）的 `release.yaml` 逐位元組相同；上面引用的兩個檔案即取自這次建置。該比較不排除任何東西：註記是否為注入，並未記錄在任何渲染出的檔案中。`check.sh` 每次執行都會比較這些目錄樹。"
   },
   "80da0c39320a0ff8": {
     "at": "2026-11-18T17:22:53.980Z",
@@ -89837,6 +90387,13 @@
     "status": "machine",
     "text": "**Component** 說明某一種元件是什麼：開發者可設定的值、操作員可設定的基礎架構設定、它發布給連接到它的元件的內容，以及它用來連線的插槽。標準程式庫目錄攜帶大多數應用程式所需的 Components，例如 `core/datastore/postgres` 與 `core/compute/server`，因此工作區通常不需要自己撰寫；"
   },
+  "838ed266a63ec59f": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "838ed266a63ec59f",
+    "status": "machine",
+    "text": "**修正方式：** 開啟訊息所指名的每個項目，在 `in:` 中寫入它應傳遞的鍵，或刪除該項目。"
+  },
   "8394f1ca447f361c": {
     "at": "2026-11-19T04:37:57.244Z",
     "job": "session-0074-20261119043757",
@@ -90096,6 +90653,17 @@
     "srcHash": "84072054384329d1",
     "status": "machine",
     "text": "當 `catalog_dirs:` 列出多個目錄時，該清單是一個有順序的**先到先贏優先順序堆疊**：同一個實體身分若存在於多個列出的目錄中，會解析為最先列出的目錄，後出現者則被遮蔽（被覆寫，而非錯誤）。因此專案可以把自己的目錄資料夾疊在共用目錄之前，依身分覆寫實體，而其餘的則往下落到後面的目錄。覆寫會在解析詳細資訊中回報。兩個檔案在*單一*目錄之內宣稱相同身分，仍是會中止載入的撰寫錯誤。"
+  },
+  "840733513aea042a": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "2e411a02c01ed104",
+      "reviewed": false
+    },
+    "srcHash": "840733513aea042a",
+    "status": "machine",
+    "text": "`helm/postgres-external` 完全不佈建任何東西。它的整個輸出是一個 Service，把叢集內名稱對應到 Release 所提供的位址，即 `dist/stack/helm/db-service.yaml`："
   },
   "8409f446234f7c09": {
     "at": "2026-12-09T06:07:50.824Z",
@@ -94279,6 +94847,17 @@
     "status": "machine",
     "text": "**修正方式：**有兩個方向，哪個正確取決於你的本意。參照正確時，要改的是填入該槽位的附加項目：附加一個 Feature，其 `schema.provides` 宣告了 `name`——以及 `key`，若項目沒有自己指名的話——如此就有定位器可指。當該材料從來不打算在輸出中以名稱定址時，請捨棄該參照，改以槽位的 `inject:` 管道遞送，它攜帶的是值，而不是指向值所在位置的指標。"
   },
+  "8a4bbba984f62b96": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "d0c8777c996c6856",
+      "reviewed": false
+    },
+    "srcHash": "8a4bbba984f62b96",
+    "status": "machine",
+    "text": "渲染出的 Deployment `dist/app/helm/web-deployment-web-hello-world.yaml` 帶有 Release 所提供的值，並對應到 chart 自己的值名稱："
+  },
   "8a4bbe18509220f9": {
     "at": "2026-11-19T07:12:05.895Z",
     "job": "session-0076-20261119071205",
@@ -97793,6 +98372,17 @@
     "status": "machine",
     "text": "**可重現的映像檔。**這裡的每個 Recipe 都從 `infra.engine_version` 固定它的映像檔標籤，所以渲染出的工作負載參照的是固定的映像檔。"
   },
+  "8f152f28edefbfff": {
+    "at": "2026-12-13T22:01:20.456Z",
+    "job": "dfe0dee1b948",
+    "revision": {
+      "from": "0e3c842b228edf78",
+      "reviewed": false
+    },
+    "srcHash": "8f152f28edefbfff",
+    "status": "machine",
+    "text": "`terraform/postgres-rds` 以 Terraform HCL 輸出一個 `aws_db_instance`，操作員的 `ha` 規模設定與 `core/backup` 附加項目會對應到執行個體的原生設定：附加項目的 `retention_days: 14` 會變成執行個體的 `backup_retention_period = 14`。\n`app` 元件仍然渲染到 Kubernetes：這個 Release 的兩端在資料庫已發布的契約處會合，而不是在共用的目標。使用端的 `DB_HOST`，位於 `dist/stack/helm/app-deployment.yaml`："
+  },
   "8f16746a335f0238": {
     "at": "2026-11-18T16:18:33.706Z",
     "job": "session-0026-20261118161833",
@@ -97868,6 +98458,13 @@
     "srcHash": "8f34f0b0ede4d097",
     "status": "machine",
     "text": "已解析的 Provider 渲染外掛程式版本，非空時蓋為 aggrega.ai/provider-version 標籤。"
+  },
+  "8f39864122df6236": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "8f39864122df6236",
+    "status": "machine",
+    "text": "控制器的 Deployment，`dist/stack/helm/mysql-operator/deployment.yaml`，\n不論從哪一個 Release 渲染，內容都相同："
   },
   "8f399cc1f3bd8acf": {
     "at": "2026-11-18T18:26:44.273Z",
@@ -100391,6 +100988,13 @@
     "status": "machine",
     "text": "依提供者與輸入種類的支援"
   },
+  "931e68f9fe29df70": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "931e68f9fe29df70",
+    "status": "machine",
+    "text": "**修正方式：** 在支柱的具名屬性下宣告這些項目，並以 `sensitive: true` 標記該屬性或其項目結構描述。例如將 `values: { type: object, additionalProperties: { type: string, sensitive: true } }` 改寫為 `values: { tokens: { type: object, additionalProperties: { type: string, sensitive: true } } }`。請參閱[將葉節點宣告為敏感](../vocabulary/compact-form-authoring.md#declaring-a-leaf-sensitive--sensitive)。"
+  },
   "931f2a7ccc85223c": {
     "at": "2026-11-19T09:14:54.815Z",
     "job": "session-0090-20261119091454",
@@ -101239,6 +101843,13 @@
     "status": "machine",
     "text": "登錄庫參照所讀取的內容：座標、它如何保存該實體，以及讀取時所經過的資訊清單。此物件出現之處，每個欄位都存在。"
   },
+  "945c41c343a1a5be": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "945c41c343a1a5be",
+    "status": "machine",
+    "text": "元件的 `values` 或 `infra`，連同其 Component 的結構描述所宣告的預設值，巢狀超過 100 層。建置最多只會讀回這些區塊到該深度。你撰寫的文件在讀取時也受相同限制，所以常見的來源是 Component 結構描述中的預設值。"
+  },
   "945ee2e57b4f5569": {
     "at": "2026-11-19T03:03:07.852Z",
     "job": "session-0062-20261119030307",
@@ -101776,6 +102387,13 @@
     "srcHash": "954dc49e12d2cba3",
     "status": "machine",
     "text": "Recipe。"
+  },
+  "9551466dfa64afe2": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "9551466dfa64afe2",
+    "status": "machine",
+    "text": "以及 `dist/per-consumer/helm/writer-deployment.yaml` 的："
   },
   "95516416699ea1a4": {
     "at": "2026-11-18T13:17:56.240Z",
@@ -104655,6 +105273,17 @@
     "status": "machine",
     "text": "chart 的範本以 `.Capabilities.KubeVersion` 讀取其渲染所依據的 Kubernetes 版本，許多範本會依它選擇 API 版本、欄位或整個機制——例如 1.21 起投射的服務帳戶權杖，以及更低版本的第一方權杖。建置時沒有叢集可詢問，因此版本由你指定，位置在 Release 說明元件部署位置的地方：邊界上的 `aggrega.ai/kubernetes-version` 註記，或元件上的此註記，元件上的優先於其邊界的，串接方式與 `aggrega.ai/namespace` 完全相同。"
   },
+  "9966f6636748ffbd": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "797cea0d71ae8a2a",
+      "reviewed": false
+    },
+    "srcHash": "9966f6636748ffbd",
+    "status": "machine",
+    "text": "Manifest 把 Feature 繫結到 `terraform/backup-native`，它自己什麼都不渲染：備份是實例的設定，因此 Recipe 讀取附加項目，並把它寫入它本來就會渲染的資源中。`dist/infra/terraform/modules/db/main.tf` 中 `aws_db_instance` 的備份區段："
+  },
   "9968a04262f8e99e": {
     "at": "2026-11-19T10:59:03.161Z",
     "job": "session-0095-20261119105903",
@@ -105220,6 +105849,13 @@
     "status": "machine",
     "text": "![驗證後在編輯器中開啟的草稿 Release，Aggrega 輸出與通知都回報未發現問題。](../../images/editor/import/dify/validate.png)"
   },
+  "9a3ffb4ef89c74d0": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "9a3ffb4ef89c74d0",
+    "status": "machine",
+    "text": "a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels) (node `\"<node>\"`, pillar `<values|infra>`, key `<key>`). flatten the schema default the Component declares at that key（元件的 values 或 infra 連同其 Component 結構描述所宣告的預設值，巢狀深度超過建置所讀取的深度（100 層）；涉及節點、區塊與鍵。請將該 Component 在該鍵宣告的結構描述預設值扁平化）"
+  },
   "9a4186edced0763b": {
     "at": "2026-11-18T07:13:03.194Z",
     "job": "session-0002-20261118071303",
@@ -105254,6 +105890,17 @@
     "srcHash": "9a4d16900a343ed3",
     "status": "machine",
     "text": "`DaemonNotificationMethod`"
+  },
+  "9a4d64c268a1c343": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "f73dcbd40cd0e4c5",
+      "reviewed": false
+    },
+    "srcHash": "9a4d64c268a1c343",
+    "status": "machine",
+    "text": "`helm/postgres` 在叢集中合成資料庫：一個 StatefulSet、一個 ClusterIP Service 和一個 headless Service。`provides.host` 是該 Service 的單純名稱，因此應用程式透過叢集內 DNS 連到它。使用端的 `DB_HOST`，位於 `dist/stack/helm/app-deployment.yaml`："
   },
   "9a58766c59aa9295": {
     "at": "2026-11-19T12:04:42.579Z",
@@ -107359,6 +108006,17 @@
     "srcHash": "9d60d09fb6215fde",
     "status": "machine",
     "text": "**修正方式：** 將文件的 `apiVersion` 行改為 `apiVersion: aggrega.ai/v1beta1`。各種類的欄位在這兩個版本之間沒有變動，因此改這一行就是全部的變更。"
+  },
+  "9d6229bc88aded7a": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "5bcc35e798437b0c",
+      "reviewed": false
+    },
+    "srcHash": "9d6229bc88aded7a",
+    "status": "machine",
+    "text": "Store Gateway 渲染為無狀態的 Deployment，加上公開其 StoreAPI gRPC 連接埠與 HTTP 連接埠的 ClusterIP Service。它的容器以 `thanos store` 以及單一內嵌的 `--objstore.config` 旗標啟動，旗標的值是從物件儲存體發布的端點建立的 S3 段落——即它的叢集內 Service 名稱與連接埠，並帶有 `insecure: true`，因為該端點是透過純 HTTP 提供的。該設定選用 AWS SDK 認證鏈，所以不帶任何機密；存取金鑰的兩半都以環境變數的形式抵達，從 Secrets 讀取。容器的 `args` 與 `env`，位於 `dist/app/helm/metrics-zdstore-deployment.yaml`："
   },
   "9d641929cfca7935": {
     "at": "2026-11-25T07:48:33.581Z",
@@ -112227,6 +112885,13 @@
     "status": "machine",
     "text": "umbrella-chart 組裝器在分派群組提供名稱時，用於組裝 chart 的 chart 名稱；組裝器從分派群組輸出路徑推導名稱時為空。"
   },
+  "a48b4e5b47403c87": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "a48b4e5b47403c87",
+    "status": "machine",
+    "text": "此中止會在 `CATALOG_ERROR` 之下回報，因為該深度來自 Component 的結構描述。"
+  },
   "a48e538978f9d4df": {
     "at": "2026-11-19T11:55:10.134Z",
     "job": "session-0103-20261119115510",
@@ -115864,6 +116529,13 @@
     "srcHash": "a9e0621ce8d8a5a2",
     "status": "machine",
     "text": "pipeline plugin is not compatible with the rendering provider (`\"<provider>\"`, plugin declares targets `\"<the providers the plugin declares, comma-separated>\"`)（管線外掛程式與渲染的提供者不相容（提供者、外掛程式宣告的目標）） > pipeline plugin is not compatible with the rendering provider (`\"<attachment>\"`, `\"<provider>\"`, plugin declares targets `\"<the providers the plugin declares, comma-separated>\"`)（管線外掛程式與渲染的提供者不相容（附加項目、提供者、外掛程式宣告的目標））"
+  },
+  "a9e0921f5bcc714f": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "a9e0921f5bcc714f",
+    "status": "machine",
+    "text": "連線上空的 `from:`（`from: \"\"`）不會指名目標所發布的任何鍵，所以在這裡也會被拒絕，訊息中會指出有錯的空鍵。元件自己的 `inject:` 區塊則把空的 `from:` 讀作不參照任何東西的項目，就如同它處理 `value:` 項目一樣。"
   },
   "a9e1ccb2be0ed388": {
     "at": "2026-11-19T07:35:31.572Z",
@@ -121173,6 +121845,13 @@
     "status": "machine",
     "text": "常數：`\"Recipe\"`"
   },
+  "b1156daf21c38e59": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "b1156daf21c38e59",
+    "status": "machine",
+    "text": "發出的訊息，指名實體、欄位及其中的關鍵字路徑："
+  },
   "b11cc43079d574c2": {
     "at": "2026-11-18T18:26:44.273Z",
     "job": "session-0049-20261118182644",
@@ -123037,6 +123716,13 @@
     "srcHash": "b38b7a116dd8420f",
     "status": "machine",
     "text": "每一條這樣的連線只會回報一次，位置在撰寫該連線的文件與鍵。"
+  },
+  "b38baf216cedaabc": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "b38baf216cedaabc",
+    "status": "machine",
+    "text": "Release 檔案旁的 `.aggrega-config.yaml` 讓這個目錄自成一個\n工作區，並將 hub 登錄庫 `hub.aggrega.ai` 指定為預設登錄庫，\n因此標準程式庫的實體會從中解析，不需要任何目錄旗標："
   },
   "b38c3a3cb06aa02b": {
     "at": "2026-11-18T17:28:02.111Z",
@@ -126104,6 +126790,13 @@
     "status": "machine",
     "text": "provides template evaluation failed (node `\"<instance>\"`, provides[`\"<key>\"`], `<what the evaluation reported>`)（提供項目範本求值失敗（節點、提供項目、求值所回報的內容））"
   },
+  "b82d12a67d3e3497": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "b82d12a67d3e3497",
+    "status": "machine",
+    "text": "讓這個目錄成為獨立的工作區，並將 hub 登錄庫指定為預設登錄庫。"
+  },
   "b82d349332aa3fc8": {
     "at": "2026-11-19T11:26:52.798Z",
     "job": "session-0099-20261119112652",
@@ -126988,6 +127681,13 @@
     "srcHash": "b98a2d7826db20e8",
     "status": "machine",
     "text": "**修正方式：** 改為指向元件的文件，而不是 Feature 自己的，這是在合併之後重播的形式；或是把元件放到不摺疊其分派群組的提供者上；或是移除該步驟。三者中哪一個正確，取決於步驟原本要變更什麼，而訊息會指名它所指向的範圍，讓你能分辨。變更 FeatureRecipe 自己的 `capability:` 不在其中：它不會改變合併後的重播所交付的範圍，而這正是這個條件所關乎的。"
+  },
+  "b98c4062ea2f707a": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "b98c4062ea2f707a",
+    "status": "machine",
+    "text": "**修正方式：** 將 Component 在訊息所指名之鍵宣告的預設值扁平化，或把深層結構移出結構描述的預設值。"
   },
   "b98df34e2f0b3002": {
     "at": "2026-11-19T04:45:51.548Z",
@@ -128948,6 +129648,13 @@
     "status": "machine",
     "text": "只使用 Aggrega 工具，並且不要自己建立任何資料夾。若工作區資料夾中尚未有 `nemo-guardrails-nemoguard-nims` 資料夾，請呼叫一次 `draft` 工具，將 `example` 設為 `nemo-guardrails-nemoguard-nims`，且不指定 `dir`：它會把範例寫入新的 `nemo-guardrails-nemoguard-nims` 資料夾。接著呼叫 `build` 工具，將 `workspace_root` 設為 `nemo-guardrails-nemoguard-nims`、`release` 設為 `release.yaml`、`auto_pull` 設為 true、`write` 設為 true。告訴我建置寫入了哪些檔案；它們位於 `nemo-guardrails-nemoguard-nims/dist/` 之下。"
   },
+  "bbec20e5511ba797": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "bbec20e5511ba797",
+    "status": "machine",
+    "text": "**修正方式：** 在訊息所指名的鍵上，寫成有限的數字、為文字加上引號（`\".nan\"` 是字串），或讓對應表使用文字鍵。"
+  },
   "bbede45cbc3a5230": {
     "at": "2026-11-19T02:58:11.752Z",
     "job": "session-0061-20261119025811",
@@ -129983,6 +130690,17 @@
     "status": "machine",
     "text": "a plugin could not resolve something it requires to exactly one value > synthesized StatefulSet declares more than one headless Service; the governing Service is ambiguous (declare exactly one type: Headless service): synthesized StatefulSet has more than one headless Service（外掛程式無法將它所需的某樣東西解析為恰好一個值 > synthesized StatefulSet declares more than one headless Service; the governing Service is ambiguous (declare exactly one type: Headless service): synthesized StatefulSet has more than one headless Service）"
   },
+  "bd6f216ac136bd3c": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "376a13ff3d131acb",
+      "reviewed": false
+    },
+    "srcHash": "bd6f216ac136bd3c",
+    "status": "machine",
+    "text": "`release-terraform.yaml` 只寫出資料庫的模組，沒有其他內容。附加項目的實現 `terraform/backup-native` 不渲染任何檔案：備份是 RDS 執行個體的一項設定，所以資料庫的 Recipe 會讀取附加項目，並將它寫在執行個體被寫出的地方，位於 `dist/terraform/modules/db/main.tf`："
+  },
   "bd7123d47ab67aa6": {
     "at": "2026-11-19T07:35:31.572Z",
     "job": "session-0079-20261119073531",
@@ -130148,6 +130866,17 @@
     "status": "machine",
     "text": "它只為你一人設定自動完成，不需要系統管理員權限，對象是你的 `SHELL` 設定所指名的 shell，或在 PowerShell 中則是它所執行的那個 PowerShell。它使用已安裝二進位檔自己的 `aggrega completion` 所寫出的指令碼，並指名它寫入或變更的每個檔案："
   },
+  "bdb249cac01b2ea4": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "5f5d21bf23dca47c",
+      "reviewed": false
+    },
+    "srcHash": "bdb249cac01b2ea4",
+    "status": "machine",
+    "text": "`release-helm-velero.yaml` 會寫出資料庫的 StatefulSet 與 Services、儲存貯體的對應物件、Velero 自己的 chart 所渲染的物件，以及附加項目的一個檔案 `dist/helm/db--backup--backup.yaml`，其中包含一個 Velero 儲存位置與一個排程："
+  },
   "bdb254aed841328b": {
     "at": "2026-11-19T11:55:10.134Z",
     "job": "session-0103-20261119115510",
@@ -130241,6 +130970,17 @@
     "srcHash": "bdcbbb0c7b5cb95a",
     "status": "machine",
     "text": "直接的 `x-aggrega-*` 擴充"
+  },
+  "bdceed7aab2ebf8f": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "1a5469a43b46cd69",
+      "reviewed": false
+    },
+    "srcHash": "bdceed7aab2ebf8f",
+    "status": "machine",
+    "text": "在 `dist/shop/helm/` 之下寫出十二個檔案：每個元件的 Deployment 與 Service、其監控註記所展開成的 ServiceMonitor，以及其 `aws-role` 註記所展開成的 ServiceAccount。`api` 的 ServiceMonitor 之 `spec`，來自原則所注入的註記，位於 `dist/shop/helm/api--feature-zdaggrega-zdai-zsmonitoring--api-servicemonitor-shop-api-scrape.yaml`："
   },
   "bdcf81ae40b2529e": {
     "at": "2026-11-19T11:07:07.888Z",
@@ -131195,6 +131935,17 @@
     "srcHash": "bf2dd9fa55ea29f4",
     "status": "machine",
     "text": "**輸出形狀（客體 → 主機）。** 一份 `ParseOutput` 文件，帶有 `tree`——以 JSON 文件表示的已剖析來源，其頂層可以是物件、陣列或純量——任何以共用的 `Diagnostic` 形狀表示的診斷、可選的用來在原始位元組中定位樹節點的來源範圍，以及在剖析無法完成時的失敗 `error`。每個欄位及其限制，都在產生的[剖析器插槽結構描述參考](../schema/plugins/wasm-parse.md)中。"
+  },
+  "bf2e239943d86719": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "8335c0e0214b397c",
+      "reviewed": false
+    },
+    "srcHash": "bf2e239943d86719",
+    "status": "machine",
+    "text": "覆寫的內容就是該連線所撰寫的；沒有任何東西會串接到它上面，而 `writer` 讓共用的 Secret 保持不變。`dist/composed/helm/researcher-deployment.yaml` 的 `env` 項目："
   },
   "bf30d2188de30961": {
     "at": "2026-11-19T12:04:42.579Z",
@@ -132887,6 +133638,13 @@
     "srcHash": "c159d819fc9b7f9a",
     "status": "machine",
     "text": "importer 項目做什麼"
+  },
+  "c159e392d088c1bd": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "c159e392d088c1bd",
+    "status": "machine",
+    "text": "以及 `dist/composed/helm/writer-deployment.yaml` 的："
   },
   "c15ca2d95a78cc2d": {
     "at": "2026-11-19T11:16:27.564Z",
@@ -135376,6 +136134,17 @@
     "status": "machine",
     "text": "貢獻給同一個分派群組的每個邊界，是否都必須同意該註記解析後的值。為 true 時，貢獻邊界把註記解析成不同值的群組會中止建置；為 false 時，外掛程式接受第一個解析出的值。"
   },
+  "c5250c14788ce9b9": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "74f7d4c8c31cc616",
+      "reviewed": false
+    },
+    "srcHash": "c5250c14788ce9b9",
+    "status": "machine",
+    "text": "附加到被路由 `query` 元件的抓取 Feature，會在同一個邊界之下渲染它自己的成品，並帶有操作員的抓取設定，位於 `dist/observability/helm/metrics-zdquery--scrape--metrics.query-servicemonitor-observability-metrics-zdquery-scrape.yaml`："
+  },
   "c5273e7ad57e9fd0": {
     "at": "2026-11-19T08:20:57.425Z",
     "job": "session-0083-20261119082057",
@@ -135505,6 +136274,17 @@
     "status": "machine",
     "text": "_此物件不宣告固定屬性，也不允許任何屬性。_"
   },
+  "c559e8524633b59b": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "df0f49cc8dc94b89",
+      "reviewed": false
+    },
+    "srcHash": "c559e8524633b59b",
+    "status": "machine",
+    "text": "`release-helm-cloudnative-pg.yaml` 會將資料庫寫成 CloudNativePG 的 Cluster，並寫出儲存貯體、外掛程式的 chart 所渲染的物件，以及附加項目的檔案（其中包含外掛程式的物件儲存區與一個排程備份），與 Cluster 一同放在它自己的命名空間中，位於 `dist/helm/db--backup--backup.yaml`："
+  },
   "c55d95f65c879770": {
     "at": "2026-11-19T08:52:30.848Z",
     "job": "session-0087-20261119085230",
@@ -135628,6 +136408,17 @@
     "srcHash": "c599c95c19add39e",
     "status": "machine",
     "text": "無：匯出檔沒有自己的名稱"
+  },
+  "c59b50662d30fa80": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "56020d8fa0299698",
+      "reviewed": false
+    },
+    "srcHash": "c59b50662d30fa80",
+    "status": "machine",
+    "text": "**那個 `module` 區塊沒有帶任何引數，原因在於這個範例的形式。** Recipe 撰寫了本文，因此它把 Release 的值直接代入資源；模組沒有宣告任何 `variable` 區塊，也沒有東西留給編譯器傳入。該區塊位於 `dist/infra/terraform/aggrega.modules.tf`："
   },
   "c59c9644a87014e1": {
     "at": "2026-11-19T07:22:53.221Z",
@@ -136946,6 +137737,17 @@
     "srcHash": "c7936de517a92a3b",
     "status": "machine",
     "text": "`E0217` 已停用：目前沒有任何東西會回報它，而且這個編號絕不會再交給不同的條件。它曾指稱無法針對特定欄位回報的結構描述驗證失敗，而在該條件被撤回之前，沒有任何建置回報過它。"
+  },
+  "c79381ca0f9ae46e": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "729c69c34ee62300",
+      "reviewed": false
+    },
+    "srcHash": "c79381ca0f9ae46e",
+    "status": "machine",
+    "text": "而附加的覆寫 `dist/infra/terraform/modules/store/aggrega_override.tf.json` 恰好只指名一個："
   },
   "c7994d7d52a3cd82": {
     "at": "2026-11-19T07:12:05.895Z",
@@ -138324,6 +139126,17 @@
     "status": "machine",
     "text": "請只使用 Aggrega 工具，且不要自行建立任何資料夾。如果工作區資料夾中還沒有 `import-n8n` 資料夾，請呼叫 `draft` 工具一次，將 `example` 設為 `import-n8n`，且不帶 `dir`：它會把範例寫入新的 `import-n8n` 資料夾，其 `source` 資料夾存放本頁所匯入的內容。接著呼叫 `import` 工具，將 `workspace_root` 設為 `import-n8n/source`、`source` 設為 `support-agent.json`、`target` 設為 `compose`：它會從 `support-agent.json` 旁的 `import-answers.yaml` 讀取所需的答案，把草稿寫入 `import-n8n/source`，並拉取它們所需的內容。接著呼叫 `validate` 工具，將 `workspace_root` 設為 `import-n8n/source`、`release` 設為 `release.yaml`，再呼叫 `build` 工具，將 `workspace_root` 設為 `import-n8n/source`、`release` 設為 `release.yaml`、`write` 設為 true。告訴我建置寫出了哪些檔案；它們位於 `import-n8n/source/dist/`。"
   },
+  "c972fbed509041a5": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "1e88b3ada7e0cd20",
+      "reviewed": false
+    },
+    "srcHash": "c972fbed509041a5",
+    "status": "machine",
+    "text": "Manifest 把 `core/referenced-secret-set` 對應到 `k8s-secret-set` FeatureRecipe，它會渲染一個帶有兩把金鑰的 Secret，位於 `dist/helm/helm/app--app-zucredentials--app-secret-app-app-credentials.yaml`："
+  },
   "c973dedcd908482f": {
     "at": "2026-11-19T08:04:12.886Z",
     "job": "session-0081-20261119080412",
@@ -138517,6 +139330,13 @@
     "srcHash": "c9b46b8b0c6b63c5",
     "status": "machine",
     "text": "可變性"
+  },
+  "c9b5954512aa48b0": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "c9b5954512aa48b0",
+    "status": "machine",
+    "text": "撰寫結構描述接受任何字串作為 `in:`，所以空字串只會在此處被拒絕。此檢查會在兩份文件被解析時讀取 Aggregate 與 Release 所帶有的每個 `inject:` 區塊：元件自己的、附加項目的，以及每個連線上的區塊。"
   },
   "c9b74ac98eb5e970": {
     "at": "2026-11-18T13:48:20.770Z",
@@ -140149,6 +140969,17 @@
     "status": "machine",
     "text": "Visual Studio Code 擴充功能會以文件所支援的語言顯示其本身的文字，並以 `aggrega-ai.aggrega` 發布。"
   },
+  "cbf89e611cceb7e9": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "6b37157a1b954e2b",
+      "reviewed": false
+    },
+    "srcHash": "cbf89e611cceb7e9",
+    "status": "machine",
+    "text": "這兩個層級並不是彼此方便的重複，而可參照的認證是顯示原因的實際案例。可參照的認證發布 `provides.name` 與 `provides.key`——資源的定位器，以及其中的資料鍵——而**兩者都不敏感**：Kubernetes Secret 的名稱是公開的，其中的鍵也是。兩者都以明文渲染到使用端自己的資訊清單中，成為 `secretKeyRef`。然而該認證所填入的槽位，無疑是在處理機密內容。單一層級無法同時表達這兩項事實：為了讓槽位讀起來是敏感的，而把已發布的定位器標為敏感，會對它們說出不實的事，並把這個錯誤帶到每個讀取該宣告之處。"
+  },
   "cbf9b305d862ca1a": {
     "at": "2026-11-18T16:47:58.833Z",
     "job": "session-0029-20261118164758",
@@ -140833,6 +141664,13 @@
     "srcHash": "ccf966d3b2ae081f",
     "status": "machine",
     "text": "這個精簡的範例將單一 **Redis** 記憶體內快取（Redis 線路通訊協定）從一個由開發者（Developer）撰寫的 `Aggregate` 編譯成兩種實現："
+  },
+  "ccf9cd0ab294218c": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "ccf9cd0ab294218c",
+    "status": "machine",
+    "text": "Release 檔案旁的 `.aggrega-config.yaml` 讓這個目錄成為獨立的工作區，並將 hub 登錄庫 `hub.aggrega.ai` 指定為預設登錄庫，\n因此標準程式庫的實體會從它解析，不需要任何目錄旗標；`--auto-pull` 會在建置期間寫入全新複製缺少的鎖定檔："
   },
   "ccfa469fbdd376fd": {
     "at": "2026-11-19T09:34:43.752Z",
@@ -142637,6 +143475,17 @@
     "status": "machine",
     "text": "**臨時插槽——宣告插槽帶來什麼，以及作者不宣告時能做什麼。** Aggregate 作者可以在自己的元件上，以此 `usesSchema` 未宣告的插槽名稱撰寫 `uses:` 項目，包括在完全未宣告 `usesSchema` 的 Component 上。邊會被建立。目錄對某個插槽保持沉默，表示該連線未被預期，而不是被禁止，且開發者擁有該 Aggregate 的拓撲。"
   },
+  "cf3bdff8930810bb": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "a6a5527f299faa3f",
+      "reviewed": false
+    },
+    "srcHash": "cf3bdff8930810bb",
+    "status": "machine",
+    "text": "`release-compose.yaml` 寫出一個 Compose 檔案。每個任務都是一個服務，在結束時 Compose 不會再次啟動它；`data-fix` 還帶有設定檔 `manual`，而 `report` 則沒有，位於 `dist/compose/docker-compose.yaml`："
+  },
   "cf3e394c52c343cf": {
     "at": "2026-11-18T18:17:18.156Z",
     "job": "session-0046-20261118181718",
@@ -143587,6 +144436,13 @@
     "status": "machine",
     "text": "關閉元件或模組：`active:`"
   },
+  "d094d0b2890bc13b": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "d094d0b2890bc13b",
+    "status": "machine",
+    "text": "發出的訊息，元件、區塊與鍵路徑位於結尾："
+  },
   "d09b2445ef80271e": {
     "at": "2026-11-18T12:33:55.728Z",
     "job": "session-0008-20261118123355",
@@ -144441,6 +145297,13 @@
     "srcHash": "d1adc8203c0616da",
     "status": "machine",
     "text": "side effect declares a kind the plugin contract does not define; a conforming side effect declares emit_file or emit_crd (node `\"<node>\"`, side effect `<index>`, kind `\"<value>\"`)（副作用宣告了外掛程式契約未定義的種類；符合規範的副作用宣告 emit_file 或 emit_crd（節點、副作用索引、種類值））"
+  },
+  "d1b12deb53ea1550": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "d1b12deb53ea1550",
+    "status": "machine",
+    "text": "若沒有這項拒絕，該區塊抵達範本時會在深層的鍵處被截斷，其後的每個鍵都會缺少。建置因此改為在該元件中止，並指出該區塊與第一個達到該深度的鍵。"
   },
   "d1b899ce4c9cf9d2": {
     "at": "2026-11-19T04:04:26.043Z",
@@ -146360,6 +147223,13 @@
     "status": "machine",
     "text": "服務層級的 `tmpfs:` 清單項目"
   },
+  "d4a5e8c56af0341b": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "d4a5e8c56af0341b",
+    "status": "machine",
+    "text": "發出的訊息，元件、區塊與鍵位於結尾："
+  },
   "d4a6531eba5e942f": {
     "at": "2026-11-19T01:03:08.499Z",
     "job": "session-0058-20261119010308",
@@ -147216,6 +148086,17 @@
     "srcHash": "d5feabf8b05253d1",
     "status": "machine",
     "text": "**快取角色的資料儲存體。** Valkey 在此作為記憶體內快取使用，不會持久儲存任何東西，因此元件的型別是單純的 `server`，而不是 `stateful-server`。在 Kubernetes 上，合成式 helm Recipe 渲染出的是 **Deployment**，而不是 StatefulSet，也不要求持久性磁碟區；在 Compose 上，服務不宣告資料磁碟區。"
+  },
+  "d6039a7403a893aa": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "bfb72841d83eff28",
+      "reviewed": false
+    },
+    "srcHash": "d6039a7403a893aa",
+    "status": "machine",
+    "text": "`report` 是依 Release 所填入的排程執行的 CronJob，並未暫停，位於 `dist/helm/report-cronjob.yaml`："
   },
   "d60666fa222ade61": {
     "at": "2026-11-19T09:14:54.815Z",
@@ -151216,6 +152097,13 @@
     "srcHash": "dbaa967228861848",
     "status": "machine",
     "text": "OpenAI 的 `gpt-4o-mini`，以參照的方式連到：叢集中不會為它執行任何東西"
+  },
+  "dbabefc7e09d0a05": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "dbabefc7e09d0a05",
+    "status": "machine",
+    "text": "資料庫容器的 `env`，取自 `dist/helm/helm/db-statefulset.yaml`，其 `name` 取自該 Secret 的 `metadata.name`，其 `key` 取自該 Secret 的資料鍵："
   },
   "dbae905ce4ec2ad0": {
     "at": "2026-11-19T07:12:05.895Z",
@@ -159237,6 +160125,17 @@
     "status": "machine",
     "text": "`aggrega/attachCandidates` — 哪些 Features 可以附加到節點：其宣告的適用性被該節點的標籤所滿足者。恰好傳送一個座標。`node` 以其 `metadata.name` 指名工作區文件；`graphNode` 指名 `release` 的已編譯圖上的節點，使用該圖用來作為其鍵的 id；`labels` 直接攜帶一組標籤且不指名任何東西，供已持有一組標籤的用戶端使用。回應會重複它所回答的座標——沒有可重複的時為空——帶有 `nodeLabels`，即比對所評估的標籤對，`labelSource` 說明那些是哪一種標籤集，以及每個候選以定址它的 `kind`、`name`、來源檔案與 `origin` 呈現。攜帶標籤回來，使答案可以憑自身稽核：用戶端可以說明為何提供某個 Feature，而不必形成自己對節點標籤的想法，而這正是用戶端的答案與編譯器的答案分歧的原因。對於圖節點，提供的 Features 是該節點的 Release 所觸及的那些。在 `graphNode` 旁邊，`connection` 指名該節點的元件所繪出的一個連線——它的 `socket` 與 `alias`——此時答案還帶有 `slots`，即該連線的插槽所宣告的每個槽位，以及可以填入它的 Features，或在沒有任何槽位可填時帶有 `noSlotReason`。請見 [附加候選回應告訴你什麼](#what-an-attach-candidate-response-tells-you)。"
   },
+  "e6772e3d948df056": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "a0bcb79139566bc0",
+      "reviewed": false
+    },
+    "srcHash": "e6772e3d948df056",
+    "status": "machine",
+    "text": "不帶旗標建置，同一個 Release 會完成。它的樹包含自有憑證 Release 所含的 chart 文件——但少了資源定義，那是教學 Recipe 不發出的——以及多出的一份，也就是 chart 產生的 Secret，\n`dist/helm/ai-controller-secret-envoy-ai-gateway-system-ai-gateway-webhook-tls.yaml`："
+  },
   "e67753394100a3b9": {
     "at": "2026-11-19T11:38:44.163Z",
     "job": "session-0101-20261119113844",
@@ -159411,6 +160310,17 @@
     "srcHash": "e6c6c5734278ed93",
     "status": "machine",
     "text": "Langflow"
+  },
+  "e6c8e4372b3904c5": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "fa2e9d88ca300154",
+      "reviewed": false
+    },
+    "srcHash": "e6c8e4372b3904c5",
+    "status": "machine",
+    "text": "每個資源都帶有路由邊界的命名空間，並記錄是哪個邊界放置了它。儲存閘道從未在路由項目中被指名，卻仍繼承兩者。其 Deployment 的 `metadata`，`dist/observability/helm/metrics-zdstore-deployment.yaml`："
   },
   "e6c9fa10cd7f8b7b": {
     "at": "2026-11-19T04:45:51.548Z",
@@ -161708,6 +162618,17 @@
     "srcHash": "ea7f5ae08f573e3a",
     "status": "machine",
     "text": "**Chart-name mismatch（chart 名稱不一致）**——組裝時期：合併的 helm-chart 組裝收到的貢獻者，其串接解析後的 `aggrega.ai/chart-name` 註記互相衝突。"
+  },
+  "ea812754835bcde1": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "14cb8ba3b400cf50",
+      "reviewed": false
+    },
+    "srcHash": "ea812754835bcde1",
+    "status": "machine",
+    "text": "`mariadb-bitnami` Recipe 從槽位發布的名稱連接 `auth.existingSecret`，所以渲染出的 StatefulSet 掛載認證所產生的 **同一個** Secret——兩側都讀取 `.features.root_password.provides.name`。StatefulSet 的認證磁碟區位於 `dist/app/helm/db-statefulset-default-db-mariadb.yaml`，其 `secretName` 取自所產生 Secret 的 `metadata.name`，而它列出的鍵是 chart 讀取的固定名稱："
   },
   "ea8150de8fd65c4f": {
     "at": "2026-11-19T11:55:10.134Z",
@@ -164723,6 +165644,13 @@
     "status": "machine",
     "text": "詞彙"
   },
+  "eec04dfa439b65d9": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "eec04dfa439b65d9",
+    "status": "machine",
+    "text": "渲染出的服務會原封不動地帶有這個覆寫，位於\n`dist/app/compose/docker-compose.yaml`："
+  },
   "eec292bde635e0a3": {
     "at": "2026-11-19T11:26:52.798Z",
     "job": "session-0099-20261119112652",
@@ -164743,6 +165671,13 @@
     "srcHash": "eecb648d5822b577",
     "status": "machine",
     "text": "template references a key the locals block does not declare (`\"<expression>\"`, the missing key is `\"<referenced>\"`, the block declares `\"<the keys it does declare>\"`, reached through the component `\"<component>\"`). correct the key name（範本參照了 locals 區塊未宣告的鍵（運算式、缺少的鍵、區塊所宣告的鍵、所經由的元件）。請更正鍵名）"
+  },
+  "eecbc760838e4ac7": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "eecbc760838e4ac7",
+    "status": "machine",
+    "text": "**在元素或項目結構描述之內。** 位於 `items`、`prefixItems`、`contains` 或 `unevaluatedItems` 之下的宣告描述陣列的元素；位於 `additionalProperties`、`patternProperties` 或 `unevaluatedProperties` 之下的宣告描述對應表的項目；而位於 `contentSchema` 之下的宣告描述字串解碼後的內容。這些都沒有自己的路徑，因此該宣告宣告的是承載它的屬性，整個陣列或對應表都會被遮蔽——包括寫在項目結構描述旁邊的具名屬性。"
   },
   "eecc8eb2c544b9f1": {
     "at": "2026-11-19T11:21:58.910Z",
@@ -166066,6 +167001,13 @@
     "srcHash": "f07e77f51b0c5f27",
     "status": "machine",
     "text": "`web-server`（透過渲染後的元件間接參照）——**kebab-case**。Aggregate 中使用者撰寫的實例名稱；開發者選擇了連字號形式。同樣可以是 `web_server`（snake_case）；依實例名稱模式，兩者皆有效。"
+  },
+  "f07ed42686573ee5": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "f07ed42686573ee5",
+    "status": "machine",
+    "text": "`values` 的錯誤會在 `DEVELOPER_ERROR` 之下回報，`infra` 的錯誤則在 `OPS_ERROR` 之下。鍵路徑中的清單位置以方括號表示，例如 `probe[0]`。"
   },
   "f07f62d5ea08de74": {
     "at": "2026-11-27T12:33:17.986Z",
@@ -167623,6 +168565,17 @@
     "status": "machine",
     "text": "remediation: aggrega login `<host>` (or docker login `<host>`) before re-running aggrega pull --release `<release>`（補救：在重新執行 pull 之前，先對該主機執行 aggrega login（或 docker login））"
   },
+  "f2d223ae11fe61c2": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "90d96f962cc736aa",
+      "reviewed": false
+    },
+    "srcHash": "f2d223ae11fe61c2",
+    "status": "machine",
+    "text": "該關鍵字是在它所在的節點上讀取，讀取接著沿著宣告可能到達該資料項的每條路徑進行：巢狀屬性對應表、每個組合分支、`$ref` 的目標，以及描述陣列元素或對應表項目的結構描述。分支與參照目標都會組合到承載它們的屬性上，因此透過任一者找到的宣告都會為該屬性收集；只有 `properties` 下降會延伸路徑。"
+  },
   "f2d29b1094c0aec7": {
     "at": "2026-11-18T17:22:53.980Z",
     "job": "session-0037-20261118172253",
@@ -168725,6 +169678,17 @@
     "srcHash": "f443028557a32ae4",
     "status": "machine",
     "text": "pkg/sourcekind"
+  },
+  "f4491d81b32f0841": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "bf7923f61cc5a435",
+      "reviewed": false
+    },
+    "srcHash": "f4491d81b32f0841",
+    "status": "machine",
+    "text": "`db` 元件將 `core/referenced-secret-set` 附加到它必要的 `root_password` 槽位，將 chart 的固定鍵名稱作為資料提供。Manifest 將該認證對應到 `k8s-secret-set`，它具體化一個 Kubernetes Secret，並將它的名稱發布為 `provides.name`。該 Secret 是 `dist/app/helm/db--root-zupassword--db-secret-db-root-password.yaml`："
   },
   "f44ab4084476d7d2": {
     "at": "2026-11-19T12:25:33.980Z",
@@ -171421,6 +172385,13 @@
     "status": "machine",
     "text": "除 mcp 以外的 ai-tool Components，以及 Keycloak、DocumentDB 與 FerretDB，帶有 `component.aggrega.ai/hosting: self-hosted`。"
   },
+  "f7e28ae2c3833f76": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "f7e28ae2c3833f76",
+    "status": "machine",
+    "text": "writer 的位於\n`dist/per-consumer/helm/writer--gateway-zdcredential--writer-secret-writer-gateway-credential.yaml`："
+  },
   "f7e49bc3c56a13b4": {
     "at": "2026-11-18T07:13:03.194Z",
     "job": "session-0002-20261118071303",
@@ -171489,6 +172460,17 @@
     "srcHash": "f7f3c3c11ab7a397",
     "status": "machine",
     "text": "說明匯入器為何做出此選擇、人類可讀的解釋。"
+  },
+  "f7f875dae1a16993": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "5dbfb8be5a3b1554",
+      "reviewed": false
+    },
+    "srcHash": "f7f875dae1a16993",
+    "status": "machine",
+    "text": "`valuesMapping:` 把該值寫入服務的標籤，因此渲染出的\n檔案 `dist/compose/docker-compose.yaml` 會顯示區塊的範本為這個 Release 產生的內容："
   },
   "f7f936bc44c7aa89": {
     "at": "2026-11-19T11:21:58.910Z",
@@ -171808,6 +172790,17 @@
     "srcHash": "f87ee0f6a887e0f2",
     "status": "machine",
     "text": "三個提供者——每個 Release 都宣告它"
+  },
+  "f8879fa58a2bd4e4": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "56a12ddeff20f65e",
+      "reviewed": false
+    },
+    "srcHash": "f8879fa58a2bd4e4",
+    "status": "machine",
+    "text": "兩個 Releases 宣告相同的 `environment`。這是刻意的：環境名稱會作為標籤蓋印在每份渲染出的文件上，所以讓它保持不動，就恰好只剩一件事可以自由移動——Manifest 所繫結的 FeatureRecipe。真實的一對 Releases 當然會指名各自的環境，而認證到達容器的兩種方式也會以完全相同的方式不同。"
   },
   "f887beb082ec49b1": {
     "at": "2026-11-19T04:45:51.548Z",
@@ -172135,6 +173128,13 @@
     "srcHash": "f905a507e821d673",
     "status": "machine",
     "text": "`feature-created-connection` — Feature 從它自己的相依性區塊繪製了該連線。附加項目只寫在元件或 Release 所繪製的連線上，所以不論插槽宣告了什麼，這裡都沒有東西。"
+  },
+  "f905eb404cae4844": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "f905eb404cae4844",
+    "status": "machine",
+    "text": "以及 `dist/shared/helm/writer-deployment.yaml` 的："
   },
   "f906c018588e8d98": {
     "at": "2026-11-19T03:10:05.727Z",
@@ -172587,6 +173587,17 @@
     "status": "machine",
     "text": "將 YAML 讀入樹狀結構並不會展開別名，因此這種形狀的文件讀取時不會有任何怨言，只有在有東西走訪它時才會失敗。所以拒絕發生在讀取與走訪之間——而建置在不只一處讀取撰寫的 YAML，因此同一條件可能在不只一處遇到。這些位置都會回報它，各自以能在該層面定位文件的內容來框住同一則說明："
   },
+  "f9ab8fd2af341c8c": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "b905039a3874f0d7",
+      "reviewed": false
+    },
+    "srcHash": "f9ab8fd2af341c8c",
+    "status": "machine",
+    "text": "Query 渲染為無狀態的 Deployment，加上在其 HTTP 連接埠上的 ClusterIP Service。它的容器以 `thanos query` 啟動，並在由 store 邊組成的端點上撥接 Store Gateway 的 StoreAPI。它的 `args`，位於 `dist/app/helm/metrics-zdquery-deployment.yaml`："
+  },
   "f9b3694bbc81fd70": {
     "at": "2026-11-18T15:58:06.819Z",
     "job": "session-0022-20261118155806",
@@ -172677,6 +173688,13 @@
     "srcHash": "f9d177ac0acc944e",
     "status": "machine",
     "text": "片段所寫的服務——合併了覆蓋層之後的來源式 compose 檔案，或 `artifacts:` 主體——可以在擴充鍵 `x-aggrega-networks-of` 之下指名組裝進同一個 compose 檔案的其他元件，來加入它們的網路：這是一份元件 ID 的清單，也就是 Aggregate 給它的元件的 ID，邊界範圍的 FeatureRecipe 會把它們讀作 `.boundary.components` 的鍵，以及它的 `.boundary` 邊清單的 `source` 與 `target`。提供者會把每個 ID 解析成該元件在此檔案中所放置的網路，依每個節點所得到的同一套放置方式，並把這些網路加到服務上，每個一次且依名稱順序，排在服務自己的網路之前，而服務仍會加入自己的網路。鍵本身不會出現在組裝後的檔案中。提供者把這些 ID 讀作要解析的參照，並不讀取服務做什麼，因此任何 Recipe 或 FeatureRecipe 都可以使用這個鍵；compose 橋接的閘道就是以這種方式加入它所轉送的兩端端點的網路。"
+  },
+  "f9d5804c537eb429": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "srcHash": "f9d5804c537eb429",
+    "status": "machine",
+    "text": "以及嵌入伺服器的，取自 `dist/matched/helm/embeddings-statefulset.yaml`："
   },
   "f9dbf5bf008cc5db": {
     "at": "2026-11-18T12:54:50.695Z",
@@ -176200,6 +177218,17 @@
     "srcHash": "febf6a29b69c31a6",
     "status": "machine",
     "text": "承載該範本之資源的 `kind`、`name` 與 `namespace`；`container`，即容器的名稱；`ports`，每個連接埠一個項目，帶有其 `name`、`container_port` 與 `protocol`"
+  },
+  "fec1f18a79704efb": {
+    "at": "2026-12-13T20:02:51.939Z",
+    "job": "181ebe7041a3",
+    "revision": {
+      "from": "762303314a97c8db",
+      "reviewed": false
+    },
+    "srcHash": "fec1f18a79704efb",
+    "status": "machine",
+    "text": "編譯器原封不動地傳遞該字串；它與某個字串屬於其中哪一種無關。這使得一個附加項目能不經開發者這一側任何編輯，就服務兩個 FeatureRecipes——也是更換繫結之前要檢查的事，因為同一個撰寫出的字串，必須對讀取它的任何 FeatureRecipe 都有意義。"
   },
   "fec656f17da2544f": {
     "at": "2026-11-18T15:53:57.460Z",
