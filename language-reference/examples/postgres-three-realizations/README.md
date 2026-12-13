@@ -123,7 +123,7 @@ that Service, so the application reaches it by in-cluster DNS. The consumer's
 operator's `ha` sizing and `core/backup` attachment map onto the instance's
 native settings: the attachment's `retention_days: 14` becomes the instance's
 `backup_retention_period = 14`.
-The application still renders to Kubernetes: the two sides of this deployment
+The `app` component still renders to Kubernetes: the two sides of this Release
 meet at the database's published contract, not at a shared target. The consumer's
 `DB_HOST`, in `dist/stack/helm/app-deployment.yaml`:
 
