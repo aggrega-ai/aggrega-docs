@@ -1,0 +1,45 @@
+case dedented-embedded-document
+exit 0
+| check-quoted-blocks: page.md quotes what it marks (1 marked blocks)
+case exact-run
+exit 0
+| check-quoted-blocks: page.md quotes what it marks (1 marked blocks)
+case literal-mismatch
+exit 1
+| check-quoted-blocks: page.md:3: quotes run-command as "run y", but the expected text is "run x"
+case missing-target
+exit 1
+| check-quoted-blocks: page.md:3: quotes nope.txt, which neither the root nor any tree holds
+case mixed-offsets
+exit 1
+| check-quoted-blocks: page.md:3: quotes data.txt with lines it does not hold at one indentation, in order: no place for the line: gamma
+case omission-gap
+exit 0
+| check-quoted-blocks: page.md quotes what it marks (1 marked blocks)
+case one-changed-line
+exit 1
+| check-quoted-blocks: page.md:3: quotes data.txt with lines it does not hold at one indentation, in order: no place for the line: B
+case qualified-tree-target
+exit 0
+| check-quoted-blocks: page.md quotes what it marks (1 marked blocks)
+case required-literal-absent
+exit 1
+| check-quoted-blocks: page.md: marks no block quoting run-command
+case unfenced-marker
+exit 1
+| check-quoted-blocks: page.md:3: marks a quote of data.txt with no fenced block on the next line
+case unmarked-three-lines
+exit 1
+| check-quoted-blocks: page.md:10: this unmarked block reproduces out:d.yaml; mark it with a quotes marker
+case unmarked-two-lines
+exit 0
+| check-quoted-blocks: page.md quotes what it marks (0 marked blocks)
+case unmarked-without-flag
+exit 0
+| check-quoted-blocks: page.md quotes what it marks (0 marked blocks)
+case unqualified-in-one-tree
+exit 0
+| check-quoted-blocks: page.md quotes what it marks (1 marked blocks)
+case unqualified-in-two-trees
+exit 1
+| check-quoted-blocks: page.md:3: quotes x.txt, which the trees a, b both hold; write the marker as NAME:PATH

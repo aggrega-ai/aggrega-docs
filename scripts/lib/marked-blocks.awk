@@ -10,17 +10,17 @@
 # same page is handed in as `blocks`, so the rules a fence is read by live in that
 # one file. For each marker, in the page's order, this prints
 #
-#   marker <n> fenced <target>      then "| <line as written>" for each line of
-#                                   the block, where a block opens on the next
-#                                   line; or
-#   marker <n> unfenced <target>    where none does.
+#   marker <n> fenced <target> <line>    then "| <line as written>" for each line
+#                                        of the block, where a block opens on the
+#                                        next line; or
+#   marker <n> unfenced <target> <line>  where none does.
 #
-# <n> counts the markers from 1.
+# <n> counts the markers from 1; <line> is the marker's own line in the page.
 #
 # Usage: awk -f scripts/lib/fenced-blocks.awk PAGE > BLOCKS
 #        awk -v blocks=BLOCKS -f scripts/lib/marked-blocks.awk PAGE
 #
-# check-import-example.sh compares what a walkthrough page quotes with it, and
+# check-quoted-blocks.sh compares what a page quotes with it, and
 # capture-editor-screenshots.sh reads an import page's command and quoted files
 # with it.
 
@@ -38,8 +38,8 @@ END {
     if (!match(line[i], /^<!-- quotes: [^ ]+ -->$/)) continue
     n++
     target = substr(line[i], 14, length(line[i]) - 17)
-    if (!((i + 1) in opens)) { print "marker " n " unfenced " target; continue }
-    print "marker " n " fenced " target
+    if (!((i + 1) in opens)) { print "marker " n " unfenced " target " " i; continue }
+    print "marker " n " fenced " target " " i
     for (k = 1; k <= lines[i + 1]; k++) print "| " body[i + 1, k]
   }
 }

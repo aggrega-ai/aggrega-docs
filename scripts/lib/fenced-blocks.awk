@@ -11,7 +11,7 @@
 #
 # Usage: awk -f scripts/lib/fenced-blocks.awk PAGE
 #
-# check-import-example.sh reads a walkthrough page's blocks with it, and
+# check-quoted-blocks.sh reads a page's blocks with it, and
 # check-fenced-block-parity.sh runs it over that check's fixture.
 #
 # 🔴 DELIBERATE NEAR-DUPLICATE of fencedBlocks() in
