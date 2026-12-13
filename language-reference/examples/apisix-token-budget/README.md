@@ -121,6 +121,7 @@ connection's alias.
 
 Here is the `apisix.yaml` key of that ConfigMap:
 
+<!-- quotes: helm/gateway/model-routes.yaml -->
 ```yaml
 services:
   - id: "model-budget"
@@ -185,6 +186,7 @@ bearer token through APISIX's `$env://` reference. From
 `dist/helm/gateway-deployment-default-gateway.yaml`, the `env` of the gateway's
 container:
 
+<!-- quotes: helm/gateway-deployment-default-gateway.yaml -->
 ```yaml
           env:
             - name: AI_PROXY_ASSISTANT_API_KEY
@@ -347,10 +349,7 @@ consumers:
   [… omitted: billing-agent, the same way]
 routes:
   - id: "model-assistant-chat"
-    uri: "/assistant/v1/chat/completions"
-    service_id: "model-budget"
-    methods:
-      - POST
+    [… omitted: the route's uri, service and method, as above]
     plugins:
       key-auth:
         header: Authorization

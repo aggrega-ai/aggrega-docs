@@ -123,6 +123,7 @@ contributes no resource of its own: what it sets lands inside `PaymentsDb`.
 Each resource carries a provenance block naming the contributor it came from, so
 the two halves stay distinguishable inside a stack both contributed to:
 
+<!-- quotes: one-stack/cloudformation/cloudformation-stack.json -->
 ```json
     "PaymentsDbStorageHeadroom": {
       "Metadata": {
@@ -165,6 +166,7 @@ is about.
 
 The alarm's own properties address the host by the host's derived name:
 
+<!-- quotes: one-stack/cloudformation/cloudformation-stack.json -->
 ```json
       "Properties": {
         "AlarmDescription": "Free storage below 21474836480 bytes on payments-db",
@@ -212,6 +214,7 @@ A Release supplies `infra` for an attachment the Aggregate declared, and never
 `values`. The two-stack release sets both; the one-stack release sets neither, and
 the difference is readable in the output. Set:
 
+<!-- quotes: two-stacks-data/cloudformation/cloudformation-stack.json -->
 ```json
       "Properties": {
         "AlarmActions": [
@@ -234,6 +237,7 @@ that surprises people.
 an attachment the publishing component is the host.** The alarm publishes one
 entry, `alarm-id`, and it surfaces as:
 
+<!-- quotes: one-stack/cloudformation/cloudformation-stack.json -->
 ```json
     "paymentsXzhdbXXalarmXzhid": {
       "Value": {
@@ -261,6 +265,7 @@ attachment's own keep them clear of the host's.
 component, and it renders **once** for that boundary — not once per component in
 it. The one-stack build holds two components and exactly one `AppSharedConfig`:
 
+<!-- quotes: one-stack/cloudformation/cloudformation-stack.json -->
 ```json
     "AppSharedConfig": {
       [… omitted: the provenance Metadata, whose shape is shown above]
@@ -278,6 +283,7 @@ Build the two-stack release and the point is sharper: each boundary gets its own
 carrying that boundary's own resolved settings. The `Properties` of the one in
 each of the two templates that build writes:
 
+<!-- quotes: two-stacks-data/cloudformation/cloudformation-stack.json -->
 ```json
       "Properties": {
         "Description": "Settings shared by every component in the data boundary",
@@ -287,6 +293,7 @@ each of the two templates that build writes:
       },
 ```
 
+<!-- quotes: two-stacks-app/cloudformation/cloudformation-stack.json -->
 ```json
       "Properties": {
         "Description": "Settings shared by every component in the app boundary",
@@ -315,6 +322,7 @@ separately, and the reference between them crosses a stack edge as a result.
 In the one-stack build the application receives the endpoint as a reference
 inside the single template:
 
+<!-- quotes: one-stack/cloudformation/cloudformation-stack.json -->
 ```json
       "Properties": {
         "Name": "/reporting/db-host",
@@ -331,6 +339,7 @@ inside the single template:
 
 In the two-stack build the producer stack publishes that value as an export:
 
+<!-- quotes: two-stacks-data/cloudformation/cloudformation-stack.json -->
 ```json
     "paymentsXzhdbXXhost": {
       "Value": {
@@ -347,6 +356,7 @@ In the two-stack build the producer stack publishes that value as an export:
 
 and the consumer stack reads it back by that same name:
 
+<!-- quotes: two-stacks-app/cloudformation/cloudformation-stack.json -->
 ```json
       "Properties": {
         "Name": "/reporting/db-host",

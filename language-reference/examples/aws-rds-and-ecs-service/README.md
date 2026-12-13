@@ -173,6 +173,7 @@ in the directory its `module` block points at: the vendored RDS module under
 catalog, under `modules/api/`, whose `service/` directory holds the resources.
 The whole root configuration:
 
+<!-- quotes: one-root/terraform/aggrega.modules.tf -->
 ```hcl
 # Root configuration for this boundary. Each component rendered here is one
 # module block below, and the directory that block points at holds that
@@ -267,6 +268,7 @@ resources: `Db`, the RDS instance; `Api`, the ECS service; and
 `ApiTaskDefinition`, the task definition it runs. The container's environment in
 `ApiTaskDefinition`:
 
+<!-- quotes: one-stack/cloudformation/cloudformation-stack.json -->
 ```json
             "Environment": [
               {
@@ -319,6 +321,7 @@ stack, `dist/two-stacks-data/cloudformation/cloudformation-stack.json`,
 publishes each entry the edge consumes as an output with an `Export`. Its
 `Outputs`:
 
+<!-- quotes: two-stacks-data/cloudformation/cloudformation-stack.json -->
 ```json
   "Outputs": {
     "dbXXdatabase": {
@@ -360,6 +363,7 @@ publishes each entry the edge consumes as an output with an `Export`. Its
 The server's stack, `dist/two-stacks-app/cloudformation/cloudformation-stack.json`,
 reads each of the four back by the same name:
 
+<!-- quotes: two-stacks-app/cloudformation/cloudformation-stack.json -->
 ```json
             "Environment": [
               {
@@ -407,6 +411,7 @@ Manifest selects hands the password to RDS: `manage_master_user_password = true`
 on the module block above, and `ManageMasterUserPassword` on the instance in
 each stack. The database's `Properties` in the one-stack template:
 
+<!-- quotes: one-stack/cloudformation/cloudformation-stack.json -->
 ```json
       "Properties": {
         "AllocatedStorage": 50,

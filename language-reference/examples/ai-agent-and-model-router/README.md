@@ -194,6 +194,7 @@ The router's reason to exist is its map, and the map reaches the rendered output
 rather than staying in the authored file. Here is the whole `data` block of
 `dist/helm/router/litellm-gateway-config/configmap.yaml`:
 
+<!-- quotes: helm/router/litellm-gateway-config/configmap.yaml -->
 ```yaml
 data:
   config.yaml: |
@@ -218,6 +219,7 @@ and the `data` block of the second ConfigMap,
 `dist/helm/router/request-guard/request-guard.yaml`, with the text of the files
 it carries left out:
 
+<!-- quotes: helm/router/request-guard/request-guard.yaml -->
 ```yaml
 data:
   request_field_filter.py: |
@@ -319,6 +321,7 @@ not satisfy.
 The address is the Service the router's own Recipe emits — the whole `spec` of
 `dist/helm/router-default-service.yaml`:
 
+<!-- quotes: helm/router-default-service.yaml -->
 ```yaml
 spec:
   type: ClusterIP
@@ -361,6 +364,7 @@ The agent's Recipe reads both of its edges and the agent's own values, and turns
 them into container environment. Here is the whole `env` block of
 `dist/helm/agent-deployment.yaml`:
 
+<!-- quotes: helm/agent-deployment.yaml -->
 ```yaml
           env:
             - name: OPENAI_API_KEY
@@ -415,6 +419,7 @@ key it holds is the one LiteLLM calls its master key. It renders its own Secret,
 and the router's container references it. From
 `dist/helm/router--api-zukey--router-secret-router-api-key.yaml`:
 
+<!-- quotes: helm/router--api-zukey--router-secret-router-api-key.yaml -->
 ```yaml
 stringData:
   master-key: "dev-router-admin-key-change-me"
@@ -422,6 +427,7 @@ stringData:
 
 and in the router's container `env`, from `dist/helm/router-deployment.yaml`:
 
+<!-- quotes: helm/router-deployment.yaml -->
 ```yaml
             - name: LITELLM_MASTER_KEY
               valueFrom:
@@ -441,6 +447,7 @@ the point of the router. It is the one credential of the entries typed into
 socket presents the key its own connection carries instead, never this one. From
 `dist/helm/router--provider-zukey--router-secret-router-provider-key.yaml`:
 
+<!-- quotes: helm/router--provider-zukey--router-secret-router-provider-key.yaml -->
 ```yaml
 stringData:
   provider-key: "upstream-provider-key-change-me"
@@ -448,6 +455,7 @@ stringData:
 
 and in the same container `env`:
 
+<!-- quotes: helm/router-deployment.yaml -->
 ```yaml
             - name: LITELLM_PROVIDER_API_KEY
               valueFrom:
@@ -496,6 +504,7 @@ uses:
 From
 `dist/helm/agent--router-zumodel-zdcredential--agent-secret-agent-router-model-credential.yaml`:
 
+<!-- quotes: helm/agent--router-zumodel-zdcredential--agent-secret-agent-router-model-credential.yaml -->
 ```yaml
 stringData:
   api-key: "dev-router-admin-key-change-me"
@@ -524,6 +533,7 @@ not the resource.
 resource the router's Recipe knows nothing about. The whole `spec` of
 `dist/helm/router--published--router-ingress-router-ingress.yaml`:
 
+<!-- quotes: helm/router--published--router-ingress-router-ingress.yaml -->
 ```yaml
 spec:
   rules:
@@ -574,6 +584,7 @@ does not mention it:
 The whole `spec` of
 `dist/helm/router--metrics--router-servicemonitor-router-scrape.yaml`:
 
+<!-- quotes: helm/router--metrics--router-servicemonitor-router-scrape.yaml -->
 ```yaml
 spec:
   selector:
@@ -621,6 +632,7 @@ It renders no file of its own. Its realization writes one setting into the
 routing table the router's Recipe renders — the last two lines of the `data`
 block above:
 
+<!-- quotes: helm/router/litellm-gateway-config/configmap.yaml -->
 ```yaml
     router_settings:
       routing_strategy: latency-based-routing
