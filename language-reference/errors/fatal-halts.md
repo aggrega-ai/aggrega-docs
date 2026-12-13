@@ -3440,6 +3440,36 @@ or the result of applying it was not the view the host handed over:
 
 **How to fix:** the fault is the plugin's rather than your documents'. Correct it so every operation it returns addresses an entry under some node's `labels`, and sets only string values — a numeric or boolean label value is the common one, since the surface accepts strings alone. Removing the attachment from `plugins.governance` is the immediate way to unblock a build while the plugin is corrected.
 
+### A node's values or infra hold a value the build cannot carry
+
+<!-- covers: internal/compiler/ir.ErrPillarValueHasNoEncoding -->
+
+A component's `values` (written in the Aggregate), its `infra` (written in the Release), or a default its Component's schema declares for either, holds something the build cannot store with the component: a number that is not finite (`.nan`, `.inf`, `-.inf`), or a map with a key that is not text, such as a number key read through a YAML alias. The build stores each component's `values` and `infra` as one document, and these have no form in it.
+
+Without this refusal the component would be built with that whole `values` or `infra` block empty, and every template reading it would see nothing. The build stops instead, at the component, naming the block and the key path of the first value at fault.
+
+Emitted message, with the component, the block and the key path at the end:
+> a component's values or infra hold a value the build cannot carry: a non-finite number (.nan, .inf, -.inf) or a map with a key that is not text (node `"<node>"`, pillar `<values|infra>`, key `<key path>`). write a finite number, a quoted string, or a map with text keys
+
+A `values` fault is reported under `DEVELOPER_ERROR`, an `infra` fault under `OPS_ERROR`. A list position in the key path is written in brackets, such as `probe[0]`.
+
+**How to fix:** at the key the message names, write a finite number, quote the text (`".nan"` is a string), or give the map text keys.
+
+### A node's values or infra nest deeper than the build reads
+
+<!-- covers: internal/compiler/ir.ErrPillarValueNestsTooDeep -->
+
+A component's `values` or `infra`, together with the defaults its Component's schema declares, nest more than 100 levels deep. The build reads these blocks back at that depth at most. A document you write is held to the same limit when it is read, so the usual source is a default in a Component's schema.
+
+Without this refusal the block would reach the templates cut off at the deep key, with every key after it missing. The build stops instead, at the component, naming the block and the first key that carries the depth.
+
+Emitted message, with the component, the block and the key at the end:
+> a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels) (node `"<node>"`, pillar `<values|infra>`, key `<key>`). flatten the schema default the Component declares at that key
+
+The halt is reported under `CATALOG_ERROR`, because the depth comes from the Component's schema.
+
+**How to fix:** flatten the default the Component declares at the key the message names, or move the deep structure out of the schema's default.
+
 **Intentional omission: the topology is not required to be acyclic**
 
 Aggrega allows cycles in the topology: it does not require the dependency graph to be a Directed Acyclic Graph. Agent-to-agent architectures, callback patterns, and mutual-authentication pairs all produce cyclic edges, and the compiler accepts them. Ordering at deploy time is the renderer's concern (through per-boundary `syncWave` or equivalent), not the IR graph's.
@@ -7210,6 +7240,8 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0391` | `an importer socket attachment sets a field with no referent on that socket` | A plugin binding sets a key the socket it attaches to does not read |
 | `E0392` | `an attachment slot declares that it handles secret material but admits a fill of any kind` | An attachment slot declares it handles secret material but admits a fill of any kind |
 | `E0393` | `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold` | A pillar's own entry schema declares sensitivity |
+| `E0394` | `a component's values or infra hold a value the build cannot carry: a non-finite number (.nan, .inf, -.inf) or a map with a key that is not text` | A node's values or infra hold a value the build cannot carry |
+| `E0395` | `a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels)` | A node's values or infra nest deeper than the build reads |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)
