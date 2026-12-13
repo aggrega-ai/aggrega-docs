@@ -6,6 +6,24 @@ This page lists the changes of each Aggrega release (the compiler, its documenta
 
 ## Aggrega releases
 
+### `0.10.6 - 2026-12-11`
+
+#### Added
+
+- A project sets a plugin's timeout and memory limits, core plugins included, with `plugins.runtime` in `.aggrega-config.yaml`; the execution-ceiling halt names it.
+- A Terraform import writes each variable's default and supplied value in its declared type, and warns of text a number variable cannot hold.
+- The home site, documentation, catalog, editor extension and demo-video subtitles are in Bengali.
+- The home site, documentation, catalog, editor extension and demo-video subtitles are in Urdu.
+- A CloudFormation or Terraform import of an RDS instance attaches core/generated-secret on its password slot; any other unfilled required credential slot is named and answerable.
+
+#### Fixed
+
+- Eight core governance and provider plugins, compose and terraform among them, again run up to 300 s in 4096 memory pages.
+
+#### Security
+
+- The aggrega binary is built with Go 1.26.12 and golang.org/x/net 0.64.0, which fix the advisories reported against their earlier versions.
+
 ### `0.10.5 - 2026-12-10`
 
 #### Added
@@ -427,6 +445,19 @@ This page lists the changes of each Aggrega release (the compiler, its documenta
 Earlier releases are in the [full changelog](https://github.com/aggrega-ai/aggrega-cli/blob/main/CHANGELOG.md).
 
 ## Catalog releases
+
+### `2026.12.11 - 2026-12-11`
+
+#### Added
+
+- Terraform Cloud SQL for MySQL 1.0.1 refuses a `user_labels` label Google Cloud rejects, naming it, instead of failing when Terraform applies.
+
+### `2026.12.10 - 2026-12-10`
+
+#### Fixed
+
+- The Dify server keeps encryption keys and uploads on a volume, admitting 1000 connections; upgrading on Kubernetes, copy `/app/api/storage` over, then delete the old Deployment.
+- On Kubernetes, `kubectl apply -R` now creates the ConfigMap of the Dify egress proxy, nginx, Fluent Bit and Fluentd, which a `.conf` file name hid.
 
 ### `2026.12.09 - 2026-12-09`
 

@@ -160,7 +160,7 @@ mapped Mailer (AWS::SES::ConfigurationSet) to imported/component/aws-ses-configu
 mapped OrdersDb (AWS::RDS::DBInstance) to core/datastore/postgres as a reference, HIGH at 0.9
 mapped OrdersExports (AWS::S3::Bucket) to core/storage/s3-object-store as a reference, HIGH at 0.87
 mapped OrdersApi (AWS::Serverless::Function) to core/compute/function as a reference, HIGH at 0.9
-Pull complete: <workspace>/release.lock (entities=10, source_artifacts=0, external_inputs=0)
+Pull complete: <workspace>/release.lock (entities=12, source_artifacts=0, external_inputs=0)
 ```
 
 - **The `warn` line**, which the output above leaves out, says the function's
@@ -250,6 +250,9 @@ spec:
       values:
         database: "orders"
         user: "orders_app"
+      features:
+        password:
+          type: core/generated-secret
     # The resource OrdersExports.
     orders-exports:
       type: core/storage/s3-object-store
@@ -281,7 +284,12 @@ A logical ID becomes the instance's name in lower case with hyphens, `OrdersDb`
 to `orders-db`, and the built stack names the resource from the instance's name
 again, in capitalized words, so the two agree here. The values the Component takes
 from the template are `values`: the database `orders` and its user
-`orders_app`. The configuration set is a Component of a type the import drafted,
+`orders_app`. The instance also attaches `core/generated-secret` at its `password`
+slot: the PostgreSQL Recipe has RDS generate the master password and keep it in
+AWS Secrets Manager, and admits no other credential there, so the import declares
+the attachment, with no value, whether the template asks RDS to manage the password
+or writes one, and the Manifest maps the type to `cloudformation/generated-secret`.
+The configuration set is a Component of a type the import drafted,
 `imported/component/aws-ses-configurationset`, with the `name` the template gives
 it.
 
@@ -366,6 +374,9 @@ spec:
         orders-db: cloudformation/postgres-rds
         orders-exports: cloudformation/s3-object-store-amazon-s3
         orders-api: cloudformation/function-lambda
+    features:
+      type:
+        core/generated-secret: cloudformation/generated-secret
 ```
 
 The configuration set has no Component of the standard library, so the import

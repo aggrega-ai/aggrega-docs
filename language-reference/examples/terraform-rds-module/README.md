@@ -39,19 +39,19 @@ module "db" {
   allocated_storage       = 100
   backup_retention_period = 14
   db_name                 = "appdb"
+  db_subnet_group_name    = "production-private-db-subnets"
   engine_version          = "11.4"
   instance_class          = "db.t3.small"
   multi_az                = true
   port                    = 3306
   skip_final_snapshot     = false
   storage_type            = "gp3"
-  subnet_id               = "production-private-db-subnets"
 }
 ```
 
 Two of those arguments are worth following back to where they were authored.
-`subnet_id` is the DB subnet group name the Release supplies under
-`infra.overrides` — the group is operated outside this deployment, its name
+`db_subnet_group_name` is the DB subnet group name the Release supplies under
+`infra.overrides` — the group is operated outside this Release, its name
 differs per environment, and the module's own declaration carries no default, so
 the Recipe asserts it and the build halts loudly when it is missing rather than
 planning against the wrong network. `instance_class` comes from the same pillar

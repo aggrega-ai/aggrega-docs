@@ -207,7 +207,7 @@ the team's warning, and still completes:
 
 ```text
   info: policy plugin "rego": db runs core/datastore/mariadb 1.0.0, upstream licensing osi-approved
-  info: policy plugin "rego": web runs core/devtool/adminer 1.0.0, upstream licensing osi-approved
+  info: policy plugin "rego": web runs core/devtool/adminer 1.1.0, upstream licensing osi-approved
   policy plugin "rego" warning: db runs with high availability off
   policy plugin "rego" warning: web runs core/devtool/adminer, in the devtool category, which the organization does not ship
 Pull complete: release.lock (entities=11, source_artifacts=0, external_inputs=0)
@@ -231,7 +231,7 @@ aggrega build --release release.yaml --auto-pull --config org/config.yaml
 [… omitted: the overlay's warning shown above]
 [… omitted: the lines printed while the lockfile is resolved, which carry the verdicts below once more, the refusal among them]
   info: policy plugin "rego": db runs core/datastore/mariadb 1.0.0, upstream licensing osi-approved
-  info: policy plugin "rego": web runs core/devtool/adminer 1.0.0, upstream licensing osi-approved
+  info: policy plugin "rego": web runs core/devtool/adminer 1.1.0, upstream licensing osi-approved
   policy plugin "rego" warning: db runs with high availability off
   policy plugin "rego" warning: web runs core/devtool/adminer, in the devtool category, which the organization does not ship
   notice: LINT: Feature "core/secret-value" at core/secret-value:1.0.0 declares property "origin" in both values: and infra: pillars (path: origin)
@@ -290,7 +290,7 @@ team:
 
 team + organization:
   info     db runs core/datastore/mariadb 1.0.0, upstream licensing osi-approved
-  info     web runs core/devtool/adminer 1.0.0, upstream licensing osi-approved
+  info     web runs core/devtool/adminer 1.1.0, upstream licensing osi-approved
   warn     db runs with high availability off
   warn     web runs core/devtool/adminer, in the devtool category, which the organization does not ship
 
@@ -302,7 +302,7 @@ team + pipeline:
 all three:
   ignored  auto_pull
   info     db runs core/datastore/mariadb 1.0.0, upstream licensing osi-approved
-  info     web runs core/devtool/adminer 1.0.0, upstream licensing osi-approved
+  info     web runs core/devtool/adminer 1.1.0, upstream licensing osi-approved
   warn     db runs with high availability off
   warn     web runs core/devtool/adminer, in the devtool category, which the organization does not ship
   halt     web runs core/devtool/adminer, in the devtool category, which the organization does not ship

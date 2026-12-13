@@ -275,6 +275,68 @@ syntax is the one used, and two of different names serving one syntax are refuse
 [A parse or import format is advertised by more than one plugin](../errors/fatal-halts.md#a-parse-or-import-format-is-advertised-by-more-than-one-plugin)
 describes.
 
+### How long and in how much memory a plugin may run
+
+Every plugin runs under two limits: how long its own code may run during one call, and how much
+linear memory it may use. A Plugin entity declares its own in `spec.runtime`, as the
+[Plugin](../entities/plugin.md#specruntime) page describes, and where it declares none the platform
+defaults apply. A plugin you do not author — one of the compiler's core plugins, or one a catalog
+publishes — runs under the limits its entity declares, and a `plugins.runtime` entry is how a
+project changes them:
+
+```yaml
+# <project>/.aggrega-config.yaml
+workspace: {}
+plugins:
+  runtime:
+    - uri: provider/helm
+      timeoutMs: 600000
+      maxMemoryPages: 8192
+```
+
+Each entry names one plugin by its identity — the Plugin entity's `metadata.pluginType` and
+`metadata.name` joined by a slash — and sets `timeoutMs`, `maxMemoryPages` or both, with the meaning
+and the unit those fields have in a Plugin entity: milliseconds of the plugin's own execution in one
+call, and Wasm pages of 64 KiB.
+
+**A limit an entry sets is the limit the plugin runs under, whichever way it moves it.** Raise one
+for a machine slower than the plugin's author measured on, or for a chart or a module larger than the
+entity's limits allow for; lower one so that a pipeline stops a plugin that runs away sooner. A
+limit the entry leaves out keeps the entity's own value, or the platform default where the entity
+declares none. When a call runs past its execution ceiling, the build halts and the message names
+both ways of raising it: the plugin's own `spec.runtime.timeoutMs`, and this list.
+
+**It reaches every plugin loaded through its Plugin entity** — a provider, a governance, linter or
+importer attachment, a parser and a pipeline step, from your catalog or carried inside the compiler
+— and the publishing linter an unconfigured linter socket runs, `linter/publishing`. A plugin
+attached by a file path, such as a `plugins.linter` entry naming `./lint/api-rules.wasm`, or given to
+`aggrega lint --plugin`, has no identity an entry could name, and no entry reaches it.
+
+**A version narrows an entry.** `uri: provider/helm` applies to every version of the plugin,
+`uri: provider/helm:1.4.0` to that version only, and `uri: provider/helm:^1.4.0` to the versions of
+that major at or above it. A plugin the compiler carries runs at the compiler's own version, so a
+version written on an entry for one of those applies only when it admits that version; the
+publishing linter an unconfigured linter socket runs carries no version, so only an entry without
+one reaches it.
+
+**One entry names a plugin.** Two entries naming the same identity, at one version or at two, are
+refused when the configuration loads, naming both. So is an entry whose `uri` is no plugin identity —
+a registry location such as `oci://hub.aggrega.ai/plugin/provider/helm`, a file path, a bare name, or
+a first segment that is no plugin type, such as `provder/helm` — and one whose version is malformed,
+such as `:latest`. An entry that sets neither limit, or writes either as zero, is refused too. An
+entry naming a plugin no build of the project loads is legal and is reported as nothing: the list is
+written once for the whole project, while a build is of one Release.
+
+**An edit takes effect at the next build, with no pull.** The limits are no input a plugin renders
+from — they bound how long and in how much memory it may run, and a call that passes either bound
+halts the build — so no lockfile records them, and every build reads the list as it runs.
+
+**The list is replaced, not extended.** A nearer file that writes `plugins.runtime` replaces the list
+a farther file wrote, the global file's included, so a project's list repeats any entry of the
+global file it still wants. The list has no append companion, and a pipeline's
+`.aggrega-config-append-ci.yaml` that writes it is not read for it: the key is named in a warning,
+as every key that file cannot add to is.
+
 ### Starting from nothing
 
 A freshly installed `aggrega` has neither file, and that is a working state rather than a broken
@@ -499,6 +561,10 @@ block marks its own directory as the project root, so a subproject's file that w
 `workspace.catalog_dirs_append` would start a project of its own rather than add to the enclosing
 one. The catalog-directory companion composes between your global file and the project's root file.
 
+The `plugins.runtime` list has no companion either: a nearer file that writes it replaces the
+farther list, as [How long and in how much memory a plugin may run](#how-long-and-in-how-much-memory-a-plugin-may-run)
+describes.
+
 The `plugins.cli` list composes across files on its own and has no companion: a command extension
 declared in the global file registers its command in every project, one declared in a project
 registers only there, and both register together. Each entry pins one plugin: the `uri` it resolves
@@ -561,7 +627,8 @@ wholesale without ever touching what a person wrote.
 
 It is additive only. Its entries for the five list settings above are concatenated onto the
 resolved lists; it cannot remove anything or override a scalar. A scalar or map key written in it
-has no additive meaning, so it is ignored and named in a warning rather than quietly applied. It
+has no additive meaning, so it is ignored and named in a warning rather than quietly applied, and so
+is `plugins.runtime`, a list that replaces rather than adds. It
 never marks a project root either, so dropping one into a directory adds attachments without
 moving where the project begins.
 

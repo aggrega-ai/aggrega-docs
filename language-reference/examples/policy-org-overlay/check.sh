@@ -68,7 +68,7 @@ done
 HA='db runs with high availability off'
 SHIP='web runs core/devtool/adminer, in the devtool category, which the organization does not ship'
 LIC_DB='db runs core/datastore/mariadb 1.0.0, upstream licensing osi-approved'
-LIC_WEB='web runs core/devtool/adminer 1.0.0, upstream licensing osi-approved'
+LIC_WEB='web runs core/devtool/adminer 1.1.0, upstream licensing osi-approved'
 
 # What each build prints: one "severity message" line per verdict, and
 # "ignored key" for a key the pipeline's file carries that is not read.

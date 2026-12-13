@@ -127,7 +127,7 @@ with the module's template omitted:
           "aggrega.ai/environment": "production",
           "aggrega.ai/provider": "arm",
           [… omitted: a provider-version entry, which moves with the build]
-          "aggrega.ai/recipe-uri": "server-container-apps:1.0.0"
+          "aggrega.ai/recipe-uri": "server-container-apps:1.2.0"
         }
       },
       "name": "[format('OrdersApi-{0}', uniqueString(deployment().name))]",

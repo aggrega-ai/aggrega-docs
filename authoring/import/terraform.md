@@ -187,7 +187,7 @@ mapped aws_db_instance.orders (aws_db_instance) to core/datastore/postgres as a 
 mapped aws_kinesis_stream.events (aws_kinesis_stream) to core/messaging/kinesis-data-streams as a reference, HIGH at 0.8675
 mapped aws_ses_configuration_set.mail (aws_ses_configuration_set) to imported/component/aws-ses-configuration-set as a draft, NONE at 0.1
 made no choice for aws_vpc.main (aws_vpc)
-Pull complete: <workspace>/release.lock (entities=8, source_artifacts=0, external_inputs=0)
+Pull complete: <workspace>/release.lock (entities=10, source_artifacts=0, external_inputs=0)
 ```
 
 - **The `warn` lines**, which the output above leaves out, say two things. The
@@ -255,6 +255,9 @@ spec:
       values:
         database: "orders"
         user: "orders"
+      features:
+        password:
+          type: core/generated-secret
     # The resource aws_kinesis_stream.events.
     events:
       type: core/messaging/kinesis-data-streams
@@ -272,7 +275,11 @@ carried nowhere: the configuration uses it only inside the instance's
 resource or the module call, in lower case with hyphens, and the resource
 `aws_ses_configuration_set.mail` becomes `mail`. The values a Component takes
 from the configuration are `values`: the database `orders` and its user. The
-configuration set is a Component of a type the import drafted,
+instance also attaches `core/generated-secret` at its `password` slot: the
+PostgreSQL Recipe has RDS generate the master password and keep it in AWS Secrets
+Manager, and admits no other credential there, so the import declares the
+attachment, with no value, and the Manifest maps the type to
+`terraform/generated-secret`. The configuration set is a Component of a type the import drafted,
 `imported/component/aws-ses-configuration-set`.
 
 `release.yaml` — the environment, each instance's settings:
@@ -335,6 +342,9 @@ spec:
         orders: terraform/postgres-rds
         events: terraform/kinesis-data-streams
         mail: terraform/aws-ses-configuration-set
+    features:
+      type:
+        core/generated-secret: terraform/generated-secret
 ```
 
 The configuration set has no Component of the standard library, so the import
