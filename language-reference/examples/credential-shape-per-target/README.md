@@ -96,6 +96,7 @@ the targets differ.
 **Local target**, from `k8s-secret-from-parameter`, at
 `dist/helm/helm/db--password--db-secret-db-password.yaml`:
 
+<!-- quotes: release-local.yaml:helm/helm/db--password--db-secret-db-password.yaml -->
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -109,6 +110,7 @@ stringData:
 **Store target**, from `k8s-external-secret`, at
 `dist/helm/helm/db--password--db-externalsecret-db-password.yaml`:
 
+<!-- quotes: release-store.yaml:helm/helm/db--password--db-externalsecret-db-password.yaml -->
 ```yaml
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
@@ -164,6 +166,7 @@ are identical rather than merely similar.
 The database container reads both credentials as environment variables backed by
 a `secretKeyRef`. This block is byte-identical in both targets:
 
+<!-- quotes: release-local.yaml:helm/helm/db-statefulset.yaml -->
 ```yaml
 - name: POSTGRES_PASSWORD
   valueFrom:
@@ -208,6 +211,7 @@ object name may not contain an underscore, so the published `provides.name`
 normalizes underscores to hyphens, and the resource lands as
 `db-app-user-password`:
 
+<!-- quotes: release-local.yaml:helm/helm/db-statefulset.yaml -->
 ```yaml
 - name: APP_USER_PASSWORD
   valueFrom:

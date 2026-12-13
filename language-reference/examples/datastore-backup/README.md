@@ -194,10 +194,11 @@ can do the same: paste this prompt into it.
 
 `release-helm-velero.yaml` writes the database's StatefulSet and Services, the
 bucket's, the objects Velero's own chart renders, and one file for the
-attachment, holding a Velero storage location and a schedule:
+attachment, `dist/helm/db--backup--backup.yaml`, holding a Velero storage
+location and a schedule:
 
+<!-- quotes: release-helm-velero.yaml:helm/db--backup--backup.yaml -->
 ```yaml
-# dist/helm/db--backup--backup.yaml
 apiVersion: velero.io/v1
 kind: BackupStorageLocation
 metadata:
@@ -250,10 +251,11 @@ publishes `us-east-1`. The 14 days are Velero's time to live, in hours.
 `release-helm-cloudnative-pg.yaml` writes the database as a CloudNativePG
 Cluster, the bucket, the objects the plugin's chart renders, and the
 attachment's file, holding the plugin's object store and a scheduled backup,
-beside the Cluster in its own namespace:
+beside the Cluster in its own namespace, in
+`dist/helm/db--backup--backup.yaml`:
 
+<!-- quotes: release-helm-cloudnative-pg.yaml:helm/db--backup--backup.yaml -->
 ```yaml
-# dist/helm/db--backup--backup.yaml
 apiVersion: barmancloud.cnpg.io/v1
 kind: ObjectStore
 metadata:
@@ -299,10 +301,10 @@ here, after the object store itself, since the attachment sets no
 `infra.credentials_secret`.
 
 The database's own Recipe reads the attachment too, and names the plugin as the
-Cluster's write-ahead-log archiver:
+Cluster's write-ahead-log archiver, in `dist/helm/db/cluster.yaml`:
 
+<!-- quotes: release-helm-cloudnative-pg.yaml:helm/db/cluster.yaml -->
 ```yaml
-# dist/helm/db/cluster.yaml
 [… omitted: apiVersion, kind and metadata]
 spec:
   [… omitted: the instance count, the image, the storage and the resources]
@@ -323,10 +325,11 @@ point-in-time recovery, which this realization keeps on.
 `release-terraform.yaml` writes the database's module and nothing else. The
 attachment's realization, `terraform/backup-native`, renders no file: the
 backup is a setting of the RDS instance, so the database's Recipe reads the
-attachment and writes it where the instance is written:
+attachment and writes it where the instance is written, in
+`dist/terraform/modules/db/main.tf`:
 
+<!-- quotes: release-terraform.yaml:terraform/modules/db/main.tf -->
 ```hcl
-# dist/terraform/modules/db/main.tf
 [… omitted: the provenance comment, the provider requirement, and the instance's engine, compute, storage, database and HA arguments]
   ## ── Backup ───────────────────────────────────────────────
   backup_retention_period = 14
@@ -341,10 +344,11 @@ shortest RDS takes.
 ## CloudFormation
 
 `release-cloudformation.yaml` writes one stack template holding the instance,
-with the same two settings under their CloudFormation property names:
+with the same two settings under their CloudFormation property names, in
+`dist/cloudformation/cloudformation-stack.json`:
 
+<!-- quotes: cloudformation/cloudformation-stack.json -->
 ```json
-# dist/cloudformation/cloudformation-stack.json
 [… omitted: the template's format version, the outputs carrying what the database publishes, and the opening of its resources]
     "Db": {
       [… omitted: the deletion policy and the provenance metadata]
@@ -368,10 +372,10 @@ with the same two settings under their CloudFormation property names:
 `release-terraform-aws-backup.yaml` is built from a Manifest binding
 `terraform/backup-aws-backup` instead. This realization writes a module of the
 attachment's own beside the database's, holding a backup vault, a plan and a
-selection naming the instance:
+selection naming the instance, in `dist/terraform/modules/db--backup/backup.tf`:
 
+<!-- quotes: terraform/modules/db--backup/backup.tf -->
 ```hcl
-# dist/terraform/modules/db--backup/backup.tf
 [… omitted: the provenance comment, the provider requirement, and the partition, Region and account lookups]
 resource "aws_backup_vault" "backup" {
   name = "db-backup"
@@ -411,10 +415,11 @@ passed through as written.
 
 The instance keeps its own automated backups beside AWS Backup's, as it does
 with no attachment: for 7 days, in a window RDS chooses, since the attachment's
-schedule is AWS Backup's rather than the instance's:
+schedule is AWS Backup's rather than the instance's. From
+`dist/terraform/modules/db/main.tf` of the same build:
 
+<!-- quotes: release-terraform-aws-backup.yaml:terraform/modules/db/main.tf -->
 ```hcl
-# dist/terraform/modules/db/main.tf
 [… omitted: the provenance comment, the provider requirement, and the instance's engine, compute, storage, database and HA arguments]
   ## ── Backup ───────────────────────────────────────────────
   backup_retention_period = 7

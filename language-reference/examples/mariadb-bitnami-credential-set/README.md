@@ -70,10 +70,11 @@ can do the same: paste this prompt into it.
 The `db` component attaches `core/referenced-secret-set` to its required
 `root_password` slot, supplying the chart's fixed key names as data. The
 Manifest maps that credential to `k8s-secret-set`, which materializes one
-Kubernetes Secret and publishes its name as `provides.name`:
+Kubernetes Secret and publishes its name as `provides.name`. The Secret is
+`dist/app/helm/db--root-zupassword--db-secret-db-root-password.yaml`:
 
+<!-- quotes: app/helm/db--root-zupassword--db-secret-db-root-password.yaml -->
 ```yaml
-# dist/app/helm/db--root-zupassword--db-secret-db-root-password.yaml
 [… omitted: the apiVersion and the Secret kind]
 metadata:
   name: db-root-password
@@ -87,15 +88,19 @@ stringData:
 
 The `mariadb-bitnami` Recipe wires `auth.existingSecret` from the slot's
 published name, so the rendered StatefulSet mounts the **same** Secret the
-credential produced — both sides read `.features.root_password.provides.name`:
+credential produced — both sides read `.features.root_password.provides.name`.
+The StatefulSet's credential volume, in
+`dist/app/helm/db-statefulset-default-db-mariadb.yaml`, takes its `secretName`
+from the produced Secret's `metadata.name`, and the keys it lists are fixed
+names the chart reads:
 
+<!-- quotes: app/helm/db-statefulset-default-db-mariadb.yaml -->
 ```yaml
-# dist/app/helm/db-statefulset-default-db-mariadb.yaml (credential volume)
 - name: mariadb-credentials
   secret:
-    secretName: db-root-password        # == the produced Secret's metadata.name
+    secretName: db-root-password
     items:
-      - key: mariadb-root-password       # a fixed key the chart reads
+      - key: mariadb-root-password
         path: mariadb-root-password
       - key: mariadb-password
         path: mariadb-password

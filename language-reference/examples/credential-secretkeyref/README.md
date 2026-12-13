@@ -67,26 +67,32 @@ the synthesizer renders as an env `secretKeyRef`.
 aggrega build --release release-helm.yaml --auto-pull
 ```
 
-The generated Secret (`dist/helm/helm/db--password--db-secret-db-password.yaml`) and the
-database's `secretKeyRef` (`dist/helm/helm/db-statefulset.yaml`) name the **same**
+The generated Secret and the database's `secretKeyRef` name the **same**
 resource, because both read `.features.password.provides.name` — there is no
-re-derivation and no convention for the two sides to agree on:
+re-derivation and no convention for the two sides to agree on. The Secret, from
+`dist/helm/helm/db--password--db-secret-db-password.yaml`:
 
+<!-- quotes: helm/helm/db--password--db-secret-db-password.yaml -->
 ```yaml
-# db--password--db-secret-db-password.yaml
 [… omitted: the apiVersion and the Secret kind]
 metadata:
   name: db-password
   [… omitted: the labels and annotations every rendered document carries]
 stringData:
   POSTGRES_PASSWORD: "dev-pw-change-me"
+```
 
-# db-statefulset.yaml (container env)
+The database's container `env`, from `dist/helm/helm/db-statefulset.yaml`, takes
+its `name` from that Secret's `metadata.name` and its `key` from the Secret's
+data key:
+
+<!-- quotes: helm/helm/db-statefulset.yaml -->
+```yaml
 - name: POSTGRES_PASSWORD
   valueFrom:
     secretKeyRef:
-      name: db-password        # == the Secret's metadata.name
-      key: POSTGRES_PASSWORD    # == the Secret's data key
+      name: db-password
+      key: POSTGRES_PASSWORD
 ```
 
 ## Compose — an inject-value credential
