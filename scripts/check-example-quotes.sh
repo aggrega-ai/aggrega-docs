@@ -7,8 +7,8 @@
 #
 # Each Release the workspace holds (build-release.sh --list-releases) is built
 # with `build-release.sh --example COPY <release> -- --auto-pull --no-color EXTRA`,
-# where COPY is a fresh `cp -a` of DIR under this script's own work directory.
-# That directory is made under $TMPDIR (or /tmp), and the copy is outside every
+# where COPY is a fresh copy of DIR under this script's own work directory.
+# That work directory is made under $TMPDIR (or /tmp), and the copy is outside every
 # workspace only while that directory is: workspace discovery belongs to the
 # binary, and this script does not repeat it. Where no configuration lies above
 # the copy, every build writes COPY/dist. A build that exits 0 has that dist kept as a
@@ -19,6 +19,13 @@
 # check that compared nothing must not pass. Then check-quoted-blocks.sh
 # compares DIR/README.md with the trees, with --unmarked, so that a block
 # reproducing built output is marked and compared.
+#
+# The copy holds what a checkout of the example holds: the tracked files and the
+# untracked files git does not ignore (`git ls-files -co --exclude-standard`),
+# with their modes, and no ignored file. A lock, a cache or a dist/ that git
+# ignores never reaches the copy, because the build gate builds a fresh checkout;
+# a reader's uncommitted edit to a README or a Release does reach it. DIR must lie
+# inside a git work tree.
 #
 # The reader's tree is never written: DIR, its dist/ and its locks are only
 # read, and a lock a build writes lands in the copy. The catalog is the one the
@@ -61,6 +68,8 @@ done
 [ -x "$BUILD" ] || die "missing helper $BUILD"
 [ -x "$CHECK" ] || die "missing helper $CHECK"
 EXAMPLE="$(cd "$EXAMPLE" && pwd)"
+git -C "$EXAMPLE" rev-parse --is-inside-work-tree >/dev/null 2>&1 \
+  || die "$EXAMPLE is not inside a git work tree; the check reads the example as a checkout of it holds it, which needs git to say which files those are"
 
 WORK="$(mktemp -d)" || die "no work directory"
 mkdir -p "$WORK/trees" "$WORK/copies"
@@ -90,8 +99,13 @@ while IFS= read -r rel; do
   n=$((n + 1))
   copy="$WORK/copies/$n/$(basename "$EXAMPLE")"
   mkdir -p "$WORK/copies/$n" || die "could not make a work directory for $rel"
-  cp -a "$EXAMPLE" "$copy" || die "could not copy $EXAMPLE for $rel"
-  # The copy's own dist/ is the reader's built output; the build writes a fresh one.
+  mkdir -p "$copy" || die "could not make the copy directory for $rel"
+  # Files only (-z: paths may hold spaces); a tracked file deleted in the work tree
+  # is absent from a checkout of the working state, so tar skips it.
+  (cd "$EXAMPLE" && git ls-files -z -co --exclude-standard --deduplicate \
+     | tar --null --ignore-failed-read -T - -cf -) 2>/dev/null \
+    | tar -xf - -C "$copy" || die "could not copy $EXAMPLE for $rel"
+  # A tracked dist/ file is built output; the build writes a fresh one.
   rm -rf "$copy/dist"
   # Its own session, so that stopping this script stops the whole build.
   setsid "$BUILD" --example "$copy" "$rel" -- --auto-pull --no-color ${EXTRA[@]+"${EXTRA[@]}"} &
