@@ -50,8 +50,10 @@ values:
   secret_access_key: { type: string, required: true, sensitive: true }
 ```
 
-The `module` block binds all three module inputs:
+The `module` block in `dist/infra/terraform/aggrega.modules.tf` binds all three
+module inputs:
 
+<!-- quotes: infra/terraform/aggrega.modules.tf -->
 ```hcl
 module "store" {
   source = "./modules/store"
@@ -62,8 +64,10 @@ module "store" {
 }
 ```
 
-and the appended override names exactly one:
+and the appended override, `dist/infra/terraform/modules/store/aggrega_override.tf.json`,
+names exactly one:
 
+<!-- quotes: infra/terraform/modules/store/aggrega_override.tf.json -->
 ```json
 {
   "variable": {

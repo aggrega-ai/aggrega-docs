@@ -81,13 +81,14 @@ Release names. The service sends traffic to the network through Direct VPC
 egress, and its ingress is internal. The environment variables the
 Aggregate asks for become container variables; `DB_HOST` holds a Terraform
 reference to the instance's private address, which the root configuration
-evaluates:
+evaluates. The `api` block of `dist/infra/terraform/aggrega.modules.tf`:
 
+<!-- quotes: infra/terraform/aggrega.modules.tf -->
 ```hcl
 module "api" {
   source = "./modules/api"
 
-  config = {"cpu":"1","environment":{"DB_HOST":"${module.db.private_ip_address}", ...}, ...}
+  config = {"cpu":"1","environment":{"DB_HOST":"${module.db.private_ip_address}","DB_NAME":"orders","DB_PORT":"5432","DB_USER":"orders_admin"},"image":"europe-west1-docker.pkg.dev/example-project/example-repo/orders-api:1.0.0","location":"europe-west1","manual_instance_count":1,"memory":"512Mi","name":"api","network":"projects/example-project/global/networks/example-network","port":8080,"project_id":"example-project","service_account":"orders-api@example-project.iam.gserviceaccount.com"}
 }
 ```
 

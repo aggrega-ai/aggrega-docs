@@ -28,6 +28,7 @@ it.
 | `aggregate.yaml` | Developer intent: imports the metrics module (`core/thanos`) and the document-database module (`core/ferretdb`). |
 | `manifest.yaml` | Maps every component type the two modules contribute to its synth helm Recipe, the credential Feature the metrics module attaches to the realization that emits a Secret from each of the module's two key parameters, and the scrape Feature to its FeatureRecipe. |
 | `release.yaml` | Operator record: routes each module into its own boundary, sizes one component of one module, and attaches the scrape Feature to it. |
+| `.aggrega-config.yaml` | Makes the directory its own workspace and names the hub registry as the default registry. |
 
 ## What it demonstrates
 
@@ -73,9 +74,9 @@ cd module-boundary-routing
 
 ## Build
 
-This workspace carries no `.aggrega-config.yaml`, so the standard-library
-entities resolve from the hub registry, `hub.aggrega.ai`, and no catalog flag is
-needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
+The `.aggrega-config.yaml` beside the Release files makes this directory its own
+workspace and names the hub registry, `hub.aggrega.ai`, as the default registry,
+so the standard-library entities resolve from it and no catalog flag is needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
 
 ```sh
 aggrega build --release release.yaml --auto-pull
@@ -111,8 +112,10 @@ is spelled the same in both places.
 
 Every resource carries the routing boundary's namespace and records which
 boundary placed it. The store gateway is never named in the routing entry and
-still inherits both:
+still inherits both. The `metadata` of its Deployment,
+`dist/observability/helm/metrics-zdstore-deployment.yaml`:
 
+<!-- quotes: observability/helm/metrics-zdstore-deployment.yaml -->
 ```yaml
 metadata:
   name: metrics-zdstore
@@ -129,8 +132,10 @@ it: each lands under `observability` with that namespace, beside the workload
 that reads it.
 
 The scrape Feature attached to the routed `query` component renders its own
-artifact under that same boundary, carrying the operator's scrape settings:
+artifact under that same boundary, carrying the operator's scrape settings, in
+`dist/observability/helm/metrics-zdquery--scrape--metrics.query-servicemonitor-observability-metrics-zdquery-scrape.yaml`:
 
+<!-- quotes: observability/helm/metrics-zdquery--scrape--metrics.query-servicemonitor-observability-metrics-zdquery-scrape.yaml -->
 ```yaml
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor

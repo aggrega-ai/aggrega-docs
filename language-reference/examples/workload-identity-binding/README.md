@@ -119,10 +119,11 @@ containers:
       IDENTITY_SERVICE_ACCOUNT: {{ .features.identity.provides.name }}
 ```
 
-Both reads resolve to the ServiceAccount the attachment actually emitted:
+Both reads resolve to the ServiceAccount the attachment actually emitted, in
+`dist/helm/helm/app--identity--app-serviceaccount-app-workload-identity.yaml`:
 
+<!-- quotes: helm/helm/app--identity--app-serviceaccount-app-workload-identity.yaml -->
 ```yaml
-# app--identity--app-serviceaccount-app-workload-identity.yaml
 [… omitted: the apiVersion]
 kind: ServiceAccount
 metadata:
@@ -132,8 +133,10 @@ metadata:
     [… omitted: the boundary and recipe annotations, and the labels, that every rendered document carries]
 ```
 
+and the Deployment reads its name twice, in `dist/helm/helm/app-deployment.yaml`:
+
+<!-- quotes: helm/helm/app-deployment.yaml -->
 ```yaml
-# app-deployment.yaml
 [… omitted: the Deployment's metadata, selector and pod template up to the containers]
       containers:
         - name: main

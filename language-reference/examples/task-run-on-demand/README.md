@@ -147,10 +147,11 @@ can do the same: paste this prompt into it.
 ## Kubernetes
 
 `release-helm.yaml` writes two files, one CronJob per task, and nothing else.
-`data-fix` is a CronJob held suspended, on a schedule the developer never wrote:
+`data-fix` is a CronJob held suspended, on a schedule the developer never wrote,
+in `dist/helm/data-fix-cronjob.yaml`:
 
+<!-- quotes: helm/data-fix-cronjob.yaml -->
 ```yaml
-# dist/helm/data-fix-cronjob.yaml
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -177,10 +178,10 @@ which to start one. Without the attachment a task with no schedule would be a
 Job, which runs as soon as it is deployed.
 
 `report` is a CronJob on the schedule the Release fulfilled, and is not
-suspended:
+suspended, in `dist/helm/report-cronjob.yaml`:
 
+<!-- quotes: helm/report-cronjob.yaml -->
 ```yaml
-# dist/helm/report-cronjob.yaml
 [… omitted: apiVersion, kind and metadata, as in data-fix-cronjob.yaml under report's name]
 spec:
   schedule: 30 2 * * 1-5
@@ -202,10 +203,10 @@ The same command, given `--from=cronjob/report`, starts an extra run of
 
 `release-compose.yaml` writes one Compose file. Each task is a service that
 Compose does not start again when it exits; `data-fix` also carries the profile
-`manual`, and `report` carries none:
+`manual`, and `report` carries none, in `dist/compose/docker-compose.yaml`:
 
+<!-- quotes: compose/docker-compose.yaml -->
 ```yaml
-# dist/compose/docker-compose.yaml
 services:
   data-fix:
     image: registry.example.com/orders-data-fix:2.0.1
@@ -235,10 +236,11 @@ docker compose -f dist/compose/docker-compose.yaml run --rm data-fix
 
 `release-terraform.yaml` writes a root configuration with one module block per
 task, and each task's module beside it. Each block hands its task's values to its
-module as one `config` object, and the two blocks differ in the schedule:
+module as one `config` object, and the two blocks differ in the schedule. The
+root configuration, `dist/terraform/aggrega.modules.tf`:
 
+<!-- quotes: terraform/aggrega.modules.tf -->
 ```hcl
-# dist/terraform/aggrega.modules.tf
 # Root configuration for this boundary. Each component rendered here is one
 # module block below, and the directory that block points at holds that
 # component's own files. One configuration means one dependency graph, which is
@@ -258,10 +260,11 @@ module "report" {
 ```
 
 The module declares the EventBridge Scheduler schedule only while it is given an
-expression, so `data-fix`'s task definition stands alone:
+expression, so `data-fix`'s task definition stands alone, in
+`dist/terraform/modules/data-fix/service/main.tf`:
 
+<!-- quotes: terraform/modules/data-fix/service/main.tf -->
 ```hcl
-# dist/terraform/modules/data-fix/service/main.tf
 [… omitted: the provider requirement, the Region lookup, the task definition and the comments on each]
 resource "aws_scheduler_schedule" "this" {
   count = var.config.schedule_expression == null ? 0 : 1
@@ -275,10 +278,11 @@ numbered from Sunday as 1, in UTC because the Release names no time zone.
 ## CloudFormation
 
 `release-cloudformation.yaml` writes one stack template. It holds a task
-definition for each task and a schedule for `report` alone:
+definition for each task and a schedule for `report` alone, in
+`dist/cloudformation/cloudformation-stack.json`:
 
+<!-- quotes: cloudformation/cloudformation-stack.json -->
 ```json
-# dist/cloudformation/cloudformation-stack.json
 {
   "AWSTemplateFormatVersion": "2010-09-09",
   "Resources": {

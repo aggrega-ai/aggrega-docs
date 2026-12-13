@@ -108,10 +108,11 @@ can do the same: paste this prompt into it.
 
 `helm/postgres` synthesizes the database in the cluster: a StatefulSet, a
 ClusterIP Service and a headless Service. `provides.host` is the bare name of
-that Service, so the application reaches it by in-cluster DNS.
+that Service, so the application reaches it by in-cluster DNS. The consumer's
+`DB_HOST`, in `dist/stack/helm/app-deployment.yaml`:
 
+<!-- quotes: release-selfhosted.yaml:stack/helm/app-deployment.yaml -->
 ```yaml
-# dist/stack/helm/app-deployment.yaml
 - name: DB_HOST
   value: db-default
 ```
@@ -123,10 +124,11 @@ operator's `ha` sizing and `core/backup` attachment map onto the instance's
 native settings: the attachment's `retention_days: 14` becomes the instance's
 `backup_retention_period = 14`.
 The application still renders to Kubernetes: the two sides of this deployment
-meet at the database's published contract, not at a shared target.
+meet at the database's published contract, not at a shared target. The consumer's
+`DB_HOST`, in `dist/stack/helm/app-deployment.yaml`:
 
+<!-- quotes: release-managed.yaml:stack/helm/app-deployment.yaml -->
 ```yaml
-# dist/stack/helm/app-deployment.yaml
 - name: DB_HOST
   value: ${module.db.address}
 ```
@@ -173,10 +175,10 @@ db:
 ```
 
 The Recipe publishes that name as `host` in place of the Terraform reference,
-and the application receives it:
+and the application receives it, in `dist/stack/helm/app-deployment.yaml`:
 
+<!-- quotes: release-managed-dns.yaml:stack/helm/app-deployment.yaml -->
 ```yaml
-# dist/stack/helm/app-deployment.yaml
 - name: DB_HOST
   value: db.internal.example.net
 ```
@@ -205,10 +207,11 @@ database's `directory:` and carries a later `syncWave:` restores the order.
 ### External — nobody in this deployment runs the server
 
 `helm/postgres-external` provisions nothing at all. Its whole output is one
-Service that maps an in-cluster name onto the address the Release supplies:
+Service that maps an in-cluster name onto the address the Release supplies,
+`dist/stack/helm/db-service.yaml`:
 
+<!-- quotes: release-external.yaml:stack/helm/db-service.yaml -->
 ```yaml
-# dist/stack/helm/db-service.yaml
 [… omitted: the Service's apiVersion, kind and metadata — its name, db, and the labels and annotations every rendered document carries]
 spec:
   type: ExternalName
@@ -227,8 +230,10 @@ db:
       host: postgres.data.example.net
 ```
 
+and the consumer reads it as `DB_HOST`, in `dist/stack/helm/app-deployment.yaml`:
+
+<!-- quotes: release-external.yaml:stack/helm/app-deployment.yaml -->
 ```yaml
-# dist/stack/helm/app-deployment.yaml
 - name: DB_HOST
   value: postgres.data.example.net
 ```

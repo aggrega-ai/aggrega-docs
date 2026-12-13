@@ -33,6 +33,7 @@ connection and from where each Grafana says it serves its metrics.
 | `manifest-compose.yaml` | Maps the Prometheus type to the Compose Recipe (`compose/prometheus`) and the Grafana type to the Grafana Compose Recipe (`compose/grafana`). |
 | `manifest-helm-synth.yaml` | Maps the Prometheus type to the synthesized helm Recipe (`helm/prometheus`) and the Grafana type to the synthesized Grafana helm Recipe (`helm/grafana`). Neither fetches a chart. |
 | `release-compose.yaml` / `release-helm-synth.yaml` | Operator records for the two targets. |
+| `.aggrega-config.yaml` | Makes the directory its own workspace and names the hub registry as the default registry. |
 
 ## Wiring two targets on one socket
 
@@ -133,9 +134,9 @@ cd prometheus-scrape
 
 ## Build
 
-This workspace carries no `.aggrega-config.yaml`, so the standard-library
-entities resolve from the hub registry, `hub.aggrega.ai`, and no catalog flag is
-needed:
+The `.aggrega-config.yaml` beside the Release files makes this directory its own
+workspace and names the hub registry, `hub.aggrega.ai`, as the default registry,
+so the standard-library entities resolve from it and no catalog flag is needed:
 
 ```sh
 # Local development (Docker Compose)
@@ -164,8 +165,10 @@ can do the same: paste this prompt into it.
 
 On Compose, the server writes a `prometheus.yml` holding one job per wired
 Grafana, each addressing the `metrics_endpoint` that Grafana publishes — its
-compose service name and port:
+compose service name and port. It sits in
+`dist/app/compose/docker-compose.yaml`:
 
+<!-- quotes: app/compose/docker-compose.yaml -->
 ```yaml
 scrape_configs:
   - job_name: ops-grafana
@@ -186,8 +189,10 @@ scrape_configs:
 
 On Kubernetes, the same two jobs are written by the synthesized StatefulSet's
 start-up command, each addressing that Grafana's Service, which the helm
-provider names after the component and its `default` service key:
+provider names after the component and its `default` service key. It sits in
+`dist/app/helm/metrics-statefulset.yaml`:
 
+<!-- quotes: app/helm/metrics-statefulset.yaml -->
 ```yaml
 scrape_configs:
   - job_name: ops-grafana

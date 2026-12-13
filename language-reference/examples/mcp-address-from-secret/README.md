@@ -117,6 +117,7 @@ address, and emits one file for the tool: an `ExternalName` Service mapping an
 in-cluster name onto the host. The whole `spec` of
 `dist/kubernetes/helm/search-service.yaml`:
 
+<!-- quotes: kubernetes/helm/search-service.yaml -->
 ```yaml
 spec:
   type: ExternalName
@@ -189,6 +190,7 @@ kubectl -n agents create secret generic search-mcp-address \
 The agent's container reads the address from it. The `env` of
 `dist/kubernetes/helm/agent-deployment.yaml`:
 
+<!-- quotes: kubernetes/helm/agent-deployment.yaml -->
 ```yaml
 env:
   - name: MCP_URL_SEARCH
@@ -228,6 +230,7 @@ service carries it. The `environment` of the `agent` service in
 `dist/local/compose/docker-compose.yaml`, which defines that service and no
 other:
 
+<!-- quotes: local/compose/docker-compose.yaml -->
 ```yaml
 environment:
   MCP_HOST_SEARCH: mcp.example.com

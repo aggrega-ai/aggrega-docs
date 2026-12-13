@@ -125,8 +125,11 @@ whole into a different container path:
   config_file=/etc/postgresql/postgresql.conf`. Settings the fragment omits keep
   their built-in defaults.
 
+The container and volumes of `dist/helm/helm/db-statefulset.yaml`, as
+`release-config.yaml`, which sets both values, renders it:
+
+<!-- quotes: release-config.yaml:helm/helm/db-statefulset.yaml -->
 ```yaml
-# db-statefulset.yaml (container)
 containers:
   - name: main
     image: postgres:16

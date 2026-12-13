@@ -39,10 +39,11 @@ source:
   `valuesMapping:` as `.source.image_tag`.
 
 The `valuesMapping:` writes that value into the service's labels, so the rendered
-file shows what the block's template produced for this Release:
+file, `dist/compose/docker-compose.yaml`, shows what the block's template produced
+for this Release:
 
+<!-- quotes: compose/docker-compose.yaml -->
 ```yaml
-# dist/compose/docker-compose.yaml
 services:
   web:
     image: nginx:1.27.3
