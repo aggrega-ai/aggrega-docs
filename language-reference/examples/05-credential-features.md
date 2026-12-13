@@ -2,7 +2,7 @@
 
 This page explains one idea, the standard library's credential Features and how a Manifest chooses what realizes
 each, and is not a runnable workspace.
-[One developer intent, two credential delivery shapes](credential-shape-per-target/README.md) builds one Aggregate
+[One developer intent, two ways a credential reaches a container](credential-shape-per-target/README.md) builds one Aggregate
 against two realizations of the same credential; write it into a folder of your own with:
 
 ```sh
