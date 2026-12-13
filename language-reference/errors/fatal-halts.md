@@ -1597,6 +1597,23 @@ A Feature is named `Feature "<name>:<version>"`, a socket's contract by its own 
 
 **How to fix:** open the field the diagnostic names and correct the fragment at the reported key and line — most often a mistyped keyword, checked against the keyword vocabulary in [`vocabulary/compact-form-authoring.md`](../vocabulary/compact-form-authoring.md), or a value written where a nested schema belongs. Where the failure names a format that is not supported, write one of the [named formats](../vocabulary/compact-form-authoring.md#named-formats) or remove the `format:`; a field carrying secret material declares [`sensitive: true`](../vocabulary/compact-form-authoring.md#declaring-a-leaf-sensitive--sensitive) instead, since `password` is not a format. For a SchemaLibrary entry, the correction goes in the library file the diagnostic names. Where the failure names a cross-document reference, confirm the SchemaLibrary entry exists and that the library is reachable from the Release's dependency closure. If the configuration that field covers genuinely needs no validation, remove the field rather than leaving a contract nothing can read.
 
+### A pillar's own entry schema declares sensitivity
+
+<!-- covers: pkg/resolver.ErrPillarEntrySchemaDeclaresSensitive -->
+
+A Component or Feature writes an element or entry schema on the node of a pillar itself, and that schema declares `sensitive: true`: `additionalProperties`, `patternProperties`, `items` or another keyword describing the contents of the value, on `values`, `infra` or `provides` of the entity, or on a socket's `valueSchema` or `infraSchema`. The node may be the pillar's own, one the pillar reads through a `$ref`, or one in a pillar-level `allOf`, `anyOf`, `oneOf`, `if`, `then`, `else`, `not` or `dependentSchemas` branch.
+
+A surface withholds a value by the path of the property that carries it, and a pillar's own node is no property. The declaration would mark no position a surface can withhold, and the entries would print in clear while the schema reads as though it protected them. The catalog load refuses the pillar rather than leave that marker in place. The same entry schema declared under a named property of the pillar is read, and withholds the whole value.
+
+The refusal is located at the pillar's authored field and source line, in the file the pillar is written in, and it is raised the same way from a build, from `aggrega validate` and from the build tool `aggrega mcp` exposes.
+
+Emitted message, naming the entity, the field and the keyword path inside it:
+> a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold (Component `"<type>:<version>"`: spec.schema.values declares sensitivity in its own values entry schema, at `"additionalProperties"`). Declare the entries under a named property, and mark that property or its entry schema with `sensitive: true`.
+
+A keyword inside a branch is reported with the branch in front of it, such as `allOf/0/additionalProperties`, and a pattern with its key, such as `patternProperties/^k`. A Feature is named `Feature "<name>:<version>"`, and a socket's contract by its own field, such as `spec.usesSchema.<socket>.valueSchema`.
+
+**How to fix:** declare the entries under a named property of the pillar, and mark that property or its entry schema with `sensitive: true`. For `values: { type: object, additionalProperties: { type: string, sensitive: true } }`, write `values: { tokens: { type: object, additionalProperties: { type: string, sensitive: true } } }`. See [Declaring a leaf sensitive](../vocabulary/compact-form-authoring.md#declaring-a-leaf-sensitive--sensitive).
+
 ### Recipe `source:` is an empty string
 
 <!-- covers: pkg/validator.ErrEmptySource -->
@@ -7192,6 +7209,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0390` | `a name a plugin derived for its output is longer than the product admits` | A stack output name is longer than CloudFormation admits |
 | `E0391` | `an importer socket attachment sets a field with no referent on that socket` | A plugin binding sets a key the socket it attaches to does not read |
 | `E0392` | `an attachment slot declares that it handles secret material but admits a fill of any kind` | An attachment slot declares it handles secret material but admits a fill of any kind |
+| `E0393` | `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold` | A pillar's own entry schema declares sensitivity |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)

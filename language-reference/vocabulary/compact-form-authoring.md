@@ -580,7 +580,7 @@ values:
     additionalProperties: { type: string, sensitive: true }
 ```
 
-One shape is not read: an element or entry schema written on the pillar's own node, such as `values: { type: object, additionalProperties: { type: string, sensitive: true } }`. No property carries those entries, so the declaration marks nothing and nothing is withheld for it. Declare the map as a named property under the pillar instead, where the property carrying it is withheld.
+One shape is refused: an element or entry schema written on the pillar's own node that declares sensitivity, such as `values: { type: object, additionalProperties: { type: string, sensitive: true } }`, whether written there, reached through a `$ref`, or written in a pillar-level branch. No property carries those entries, so the declaration marks nothing a surface can withhold, and the catalog load fails with `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold`, naming the field and the keyword. Declare the map under a named property of the pillar instead, where the property carrying it is withheld.
 
 ### `parameters:` is a different vocabulary
 
