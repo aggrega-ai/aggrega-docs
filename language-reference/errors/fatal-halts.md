@@ -3402,12 +3402,12 @@ A module publishes part of itself by exporting components under aliases, and an 
 
 A chain that revisits an alias before reaching a component never lands. The walk stops rather than following it forever, and names the chain it walked so the link that closes the loop is visible.
 
-Nothing you can write produces such a chain. The import tree is acyclic, and each link names something nested more deeply than the link before it, so a chain assembled from imports descends and ends. This therefore backstops an alias table assembled by something other than the ordinary authoring path rather than a shape an Aggregate can declare.
+A module can write one without meaning to: its export list holds `a: b` and `b: a`, each naming an alias of the same list where an export names a component. Used directly, that stops at the connection that names it, which the build reports as a target that does not exist. When an Aggregate that imports the module re-publishes one of the two, the chain is walked and loops, and the build halts here.
 
 Emitted message:
 > re-exported component alias forms a cycle (alias chain `<first> -> <second> -> <first>`)
 
-**How to fix:** nothing in your files produces it, and there is no authoring change that clears it. Report it with the command you ran and the alias chain the message names, which is the detail that says where the loop closed.
+**How to fix:** in the module whose exports the message names, make each exported alias name a component the module declares, not another alias of its own export list. The alias chain in the message shows where the loop closes.
 
 ### An Aggregate reached graph building without being normalised
 
