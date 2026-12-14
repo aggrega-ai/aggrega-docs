@@ -205,7 +205,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrReferrerDiscoveryUnavailable()` | `referrer-discovery-unavailable` | `oci: referrer discovery could not be completed` |
 | `ErrRegistryTooBusy()` | `registry-too-busy` | `oci: the registry kept asking to slow down` |
 | `ErrRetiredMediaType()` | `retired-media-type` | `oci: artifact carries a media type this compiler no longer reads` |
-| `ErrSignatureBundleDigestMismatch()` | `signature-bundle-digest-mismatch` | `cached signature bundle does not match its recorded digest` |
+| `ErrSignatureBundleDigestMismatch()` | `signature-bundle-digest-mismatch` | `cached signature bundle is missing or does not match its recorded digest` |
 | `ErrSignatureForAnotherArtifact()` | `signature-for-another-artifact` | `signing: the recorded signature was made for a different artifact` |
 | `ErrUnknownEntityKind()` | `unknown-entity-kind` | `oci: unknown entity kind for mediatype dispatch` |
 
@@ -668,7 +668,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0141` | `oci-location-collision` | `oci: distinct catalog identities map to the same OCI repository location` |
 | `E0142` | `referrer-discovery-unavailable` | `oci: referrer discovery could not be completed` |
 | `E0143` | `unknown-entity-kind` | `oci: unknown entity kind for mediatype dispatch` |
-| `E0144` | `signature-bundle-digest-mismatch` | `cached signature bundle does not match its recorded digest` |
+| `E0144` | `signature-bundle-digest-mismatch` | `cached signature bundle is missing or does not match its recorded digest` |
 | `E0145` | `plugin-entity-not-found` | `plugin reference is not a Plugin entity` |
 | `E0146` | `reference-cycle` | `circular reference expansion` |
 | `E0147` | `malformed-trust-policy` | `registrytrust: advertised trust config is malformed` |
