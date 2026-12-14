@@ -6,7 +6,7 @@ Attach a signed deprecation marker to an already-published artifact
 **Synopsis**
 
 ```
-aggrega deprecate <reference> | --from [flags]
+aggrega deprecate <reference> | --from <file> [flags]
 ```
 
 **Description**
@@ -19,7 +19,7 @@ Deprecate amends an already-published artifact by attaching a deprecation marker
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--from` | — | Batch file (YAML, or JSON as a subset) whose top-level list attaches one marker per entry. Each entry carries reference and severity and reason, plus optional replacement and message. Mutually exclusive with a positional reference and with --severity, --reason, --replacement and --message. |
+| `--from` | — | Batch `file` (YAML, or JSON as a subset) whose top-level list attaches one marker per entry. Each entry carries reference and severity and reason, plus optional replacement and message. Mutually exclusive with a positional reference and with --severity, --reason, --replacement and --message. |
 | `--fulcio-url` | — | Fulcio certificate-authority URL for keyless signing. When omitted, the workspace signing configuration supplies it, from the block of the registry the reference names and then the top-level signing block; the public-good Fulcio instance is used when neither sets it. |
 | `--identity-token` | — | OIDC identity token for keyless signing. Optional at an interactive terminal (a browser flow acquires one) and on GitHub Actions (the workflow OIDC token is minted automatically); required for other non-interactive/CI use, where it may instead be exported as AGGREGA_IDENTITY_TOKEN or SIGSTORE_ID_TOKEN. |
 | `--key` | — | Path to a held ECDSA P-256 private key PEM for offline keyed signing. When omitted, keyless signing is used. |
