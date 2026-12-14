@@ -116,10 +116,10 @@ Several theorems hold under a stated condition. A condition is enforced by a che
 A theorem about a model says nothing about the compiler until the two are compared. The comparison is a differential test:
 
 1. A build run with the `verification` build tag captures a record of what the compiler computed: the documents flattening read and the composition it built, where each component is placed, the Release's boundary tree, the annotation side table, each Feature type's declared defaults, each component's contributions in merge order and its merged attachments, the connection entries of the five authoring surfaces after templates, the attachments' inject blocks, each component's provides, the output paths with their producers.
-2. The model reads the record and computes its own answer: the flattened composition, the connections derived whole, each component's attachment cascade, the verdict, the node list, the edge list, each inject pipe and `uses` view, the verdict on the output paths.
+2. The model reads the record and computes its own answer: the flattened composition, the connections derived whole, each component's attachment cascade, the verdict on flattening's and the cascade's halts, the node list, the edge list, each inject pipe and `uses` view, the verdict on the output paths.
 3. The test compares the two section by section and fails on the first difference, naming the Release.
 
-The inputs are the corpus of example Releases, now including nested imports, a module switched off and a re-export chain, and generators of random inputs: random wiring, random compositions, random nested compositions and random attachment cascades. A Release whose build halts compares only the sections its build reached; a build whose outcome differs from the one recorded for its row fails.
+The inputs are the corpus of example Releases, which includes nested imports, a module switched off and a re-export chain, and generators of random inputs: random wiring, random compositions, random nested compositions and random attachment cascades. A Release whose build halts compares only the sections its build reached; a build whose outcome differs from the one recorded for its row fails.
 
 The comparison runs in two places:
 
@@ -132,7 +132,7 @@ The comparison bridges the **composition**, the **connections**, the **attachmen
 
 The comparison cannot exercise which of authority and reach the cascade compares first. On every record the compiler produces, the contributions to one leaf share one authority: a module's component reads only its module's document, a component of the root Aggregate reads only the root Aggregate, and the Release supplies only infrastructure. The theorem still states and proves the order.
 
-The `pgregory.net/rapid` property tests in the `internal/compiler/ir` package stay among the core's tests. A property test samples inputs; it is not a proof.
+The `pgregory.net/rapid` property tests in the `internal/compiler/ir` package are among the core's tests. A property test samples inputs; it is not a proof.
 
 ## Property Tests for the Built-in Plugins
 
