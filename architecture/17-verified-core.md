@@ -31,7 +31,7 @@ The groups below follow the invariants. Each name is a theorem the audit lists; 
 
 Stated for readers who rely on it: identical input, built from the same workspace location relative to its sources, gives identical output. An outside source's path depends on where the workspace sits, so the location is part of the input.
 
-The inject pipe's custom mechanisms are visited in the order the code has: sorted within one connection, and across connections in the order the consumer's connections first name them. `.all` alone merges them sorted. The model reproduces that order and the theorems state it; nothing here claims why it is the order.
+The inject pipe's custom mechanisms keep author order: within one connection as its mapping names them, and across connections in the order the consumer's connections first name them. A component's own block delivers a custom mechanism's keys in the order the author wrote them, as it does for env, file and arg. `.all` merges the custom mechanisms in that same order, after arg, env and file, so where two of them deliver one key the one written later gives its value. The model computes that order and the theorems state it.
 
 ### Nothing undeclared is emitted
 
