@@ -229,7 +229,7 @@ The directory layout is per-boundary, per-instance:
 Each slot captures a specific compiler state:
 
 - `01-pillars-initial.yaml` — the per-node snapshot of the context a template reads, taken after resolution and before any per-stage mutation. Carries `.values`, `.infra`, `.context`, `.parameters`, `.metadata`.
-- `02-provides-evaluation.yaml` — the resolved `provides:` outputs after provides evaluation.
+- `02-provides-evaluation.yaml` — the component's resolved `provides:` outputs after provides evaluation, beside the pillars of slot 01. A key its Component declares sensitive is written as `<redacted>`.
 - `03-inject-hydration.yaml` — the merged `.context.inject` pipe after inject hydration (consumer-side view of upstream `provides`).
 - `04-inject-mapping.yaml` — the `.context.inject` pipe after the FeatureRecipe `injectMapping` rewrites.
 - `05-source-resolution.yaml` — the parsed `source:` content the provider will consume. Present only when the Recipe declares `source:`.
