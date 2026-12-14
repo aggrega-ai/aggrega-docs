@@ -68,6 +68,8 @@ To maintain architectural purity and prevent scope creep, Aggrega operates under
 
 Aggrega is not an AI agent that "writes Terraform for you". It is a deterministic Go compiler that parses a strict Domain-Specific Language (DSL) to guarantee reproducible, auditable deployment artifacts. It does not hallucinate infrastructure.
 
+Three of its invariants (identical output, nothing emitted that was not declared, and every connection value reaching the consumers its connections name) are stated as theorems in Lean about a model of the compiler's shared core, and a differential test compares the model with the compiler; they are not a proof about the Go code. [The Verified Core](17-verified-core.md) states what is proved and what is not.
+
 ### 2. No Cognitive Logic or Application Code
 
 Aggrega's domain split follows Conway's Law as guidance rather than enforcing it, and Aggrega does not ask teams to adopt a proprietary language. It never forces developers to rewrite their AI reasoning logic, LangGraph nodes, or Python embeddings into a platform-specific cloud language. The compiler treats the application as a black box. It configures the secure roads and walls; the application frameworks drive the cars.
