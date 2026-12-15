@@ -3398,16 +3398,16 @@ Emitted message:
 
 <!-- covers: internal/compiler/topology.ErrReexportCycle -->
 
-A module publishes part of itself by exporting components under aliases, and an Aggregate that imports it may re-publish one of those aliases under a name of its own. Resolving such an alias follows the chain of re-publications to the component it ultimately names, so that an edge pointing at the public name reaches a real component.
+A module publishes part of itself by exporting components under aliases. An alias may name a component the module declares, another alias of the module's own list, or an alias a module it imports exports, and an Aggregate that imports the module may re-publish one of its aliases under a name of its own. Resolving an alias follows that chain to the component it ultimately names as the module is brought into the composition, so a connection to the alias and a module re-publishing it reach the same component.
 
 A chain that revisits an alias before reaching a component never lands. The walk stops rather than following it forever, and names the chain it walked so the link that closes the loop is visible.
 
-A module can write one without meaning to: its export list holds `a: b` and `b: a`, each naming an alias of the same list where an export names a component. Used directly, that stops at the connection that names it, which the build reports as a target that does not exist. When an Aggregate that imports the module re-publishes one of the two, the chain is walked and loops, and the build halts here.
+A module can write one without meaning to: its export list holds `a: b` and `b: a`, each naming an alias of the same list, neither of which leads to a component. The build halts here as soon as an Aggregate imports the module, whether a connection names one of the two, an Aggregate importing the module re-publishes one, or nothing names either. An alias that names itself, `db: db`, is not a loop: it publishes the component `db` under its own name.
 
 Emitted message:
 > re-exported component alias forms a cycle (alias chain `<first> -> <second> -> <first>`)
 
-**How to fix:** in the module whose exports the message names, make each exported alias name a component the module declares, not another alias of its own export list. The alias chain in the message shows where the loop closes.
+**How to fix:** in the module whose exports the message names, make each exported alias lead to a component, one the module declares or one a module it imports exports, so that no chain of aliases in its list comes back on itself. The alias chain in the message shows where the loop closes.
 
 ### An Aggregate reached graph building without being normalised
 
