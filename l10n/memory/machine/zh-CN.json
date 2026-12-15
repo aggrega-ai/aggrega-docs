@@ -104500,6 +104500,17 @@
     "status": "machine",
     "text": "这是发布时的拒绝，而不是构建时的。每种可发布的实体类型，对其制品的两种形式（单独的文档，或文档及其声明的文件组成的归档）各有一个媒体类型，打包实体时按类型查找。此情况报告的是没有对应条目的类型。"
   },
+  "7e87edb697daf474": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "5eeb1d1c86ff7dbb",
+      "reviewed": false
+    },
+    "srcHash": "7e87edb697daf474",
+    "status": "machine",
+    "text": "`Flatten.exports_resolved`：每个导出值都是沿别名经由其模块自身的导出列表及其下层模块的别名追溯到的终点：要么是一个组件 id，要么是一个命名自身的别名的名称，要么是一个既不命名组件也不命名别名的目标，留给作用于图的规则处理；重新访问某个别名的链会以 `reexport-cycle`（E0070）中止。"
+  },
   "7e8aab14f04e249f": {
     "at": "2026-10-30T01:37:02.922Z",
     "job": "session-0048-20261030013702",
@@ -109405,6 +109416,13 @@
     "srcHash": "84b25c7279c340e3",
     "status": "machine",
     "text": "![验证后在编辑器中打开的生成的 Release，Aggrega 输出和一条通知都报告未发现问题。](../../images/editor/import/langgraph/validate.png)"
+  },
+  "84b5857f7cafdaae": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "srcHash": "84b5857f7cafdaae",
+    "status": "machine",
+    "text": "连接可能通过模块导出的别名到达被移除的组件，无论该别名使用的是组件自身的名称还是其他名称，也无论连接指定的是该模块的别名，还是导入该模块的模块重新发布的别名。此时消息会以组件在组合中的 id 引用被移除的组件，例如对 `q.d` 的连接会引用 `\"q.m.db\"`，因此它指出的是需要检查其开关的组件，而不是编写连接时所针对的别名。"
   },
   "84b936725fa1d620": {
     "at": "2026-12-14T22:40:45.927Z",
@@ -153178,6 +153196,17 @@
     "status": "machine",
     "text": "表达式降级"
   },
+  "b94d48c470eb211b": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "b50f90995c5fad40",
+      "reviewed": false
+    },
+    "srcHash": "b94d48c470eb211b",
+    "status": "machine",
+    "text": "**修复方法：**在消息所指导出的模块中，使每个导出的别名都通向一个组件，即该模块声明的组件或其导入的模块所导出的组件，从而使其列表中没有任何别名链绕回自身。消息中的别名链显示了环路闭合之处。"
+  },
   "b94d8115067f723c": {
     "at": "2026-10-22T03:00:38.891470+00:00",
     "job": "msgbatch_018TuANWNnugzXZUxyABeHjT",
@@ -177056,6 +177085,17 @@
     "status": "machine",
     "text": "Cyclic extends chain（循环的 extends 链）; Cyclic extends on Components or Features（Components 或 Features 上的循环 extends）"
   },
+  "d55749a7d5e82334": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "7e728e7165bf668c",
+      "reviewed": false
+    },
+    "srcHash": "d55749a7d5e82334",
+    "status": "machine",
+    "text": "模块通过以别名导出组件来发布自身的一部分。别名可以指向模块声明的组件、模块自身列表中的另一个别名，或其导入的模块所导出的别名；导入该模块的 Aggregate 可以用自己的名称重新发布其中某个别名。在模块被引入组合时，解析别名会沿着这条链一直追溯到它最终指向的组件，因此指向该别名的连接与重新发布它的模块会到达同一个组件。"
+  },
   "d55bf91a9b65abef": {
     "at": "2026-10-22T03:31:15.615761+00:00",
     "job": "msgbatch_011cmDQ3j2qXo4wRgZxr6pvJ",
@@ -177179,6 +177219,17 @@
     "srcHash": "d5822cc37cd4bf4a",
     "status": "machine",
     "text": "Workload YAML 不作为独立的目录实体编写。不存在 `catalog/workload/` 目录；Workload 语法仅作为 Recipe 或 FeatureRecipe 所使用的内容存在——以内联方式编写、写在其旁边的文件中，或写在 WorkloadLibrary 条目中。YAML 中的 apiVersion 和 kind 声明（`apiVersion: aggrega.ai/v1beta1`、`kind: Workload`）用于在 schema 校验时标识嵌入的内容；它们并不使 Workload 可被独立寻址。"
+  },
+  "d583e6222a018c8a": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "9a63576cc4f6e9ac",
+      "reviewed": false
+    },
+    "srcHash": "d583e6222a018c8a",
+    "status": "machine",
+    "text": "模块可能无意中写出这样的链：其导出列表中有 `a: b` 和 `b: a`，二者都指向同一列表中的另一个别名，都不通向任何组件。只要有 Aggregate 导入该模块，构建就会在此中止，无论是有连接指向二者之一、导入该模块的 Aggregate 重新发布了其中之一，还是两者都无人指向。指向自身的别名 `db: db` 不是环路：它以组件 `db` 自身的名称发布该组件。"
   },
   "d594867aaf4ebc18": {
     "at": "2026-10-22T03:31:15.615761+00:00",

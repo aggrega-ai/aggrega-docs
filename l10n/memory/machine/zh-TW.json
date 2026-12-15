@@ -87830,6 +87830,17 @@
     "status": "machine",
     "text": "對發布的拒絕，而不是對建置的。每個可發布的實體種類，對其成品所採取的兩種形狀各有一個媒體類型——僅有它的文件，或是文件與它所宣告檔案的封存檔——而打包實體時會依種類查詢它。此條件回報的是沒有項目的種類。"
   },
+  "7e87edb697daf474": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "5eeb1d1c86ff7dbb",
+      "reviewed": false
+    },
+    "srcHash": "7e87edb697daf474",
+    "status": "machine",
+    "text": "`Flatten.exports_resolved`：每個匯出值都是沿著別名，經由其模組自身的匯出清單及其下層模組的別名追蹤後最終抵達之處：一個元件 id、一個指名其自身的別名名稱，或是一個既不指名元件也不指名別名、留待圖上規則處理的目標；重新造訪某個別名的鏈會以 `reexport-cycle`（E0070）中止。"
+  },
   "7e8aab14f04e249f": {
     "at": "2026-11-19T10:59:03.161Z",
     "job": "session-0095-20261119105903",
@@ -91921,6 +91932,13 @@
     "srcHash": "84b25c7279c340e3",
     "status": "machine",
     "text": "![驗證後在編輯器中開啟的草稿 Release，Aggrega 輸出與通知都回報未發現問題。](../../images/editor/import/langgraph/validate.png)"
+  },
+  "84b5857f7cafdaae": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "srcHash": "84b5857f7cafdaae",
+    "status": "machine",
+    "text": "連線可能透過模組所匯出的別名到達被移除的元件，無論該別名帶有元件自己的名稱或其他名稱，也無論連線指名的是模組的別名，或是匯入該模組的模組所重新發布的別名。此時訊息會以元件在組合中的 id 引述被移除的元件，例如連線到 `q.d` 時引述 `\"q.m.db\"`，所以它指名的是你該檢查其切換開關的元件，而不是連線撰寫時所針對的別名。"
   },
   "84b936725fa1d620": {
     "at": "2026-12-14T22:40:45.927Z",
@@ -128648,6 +128666,17 @@
     "status": "machine",
     "text": "運算式降階"
   },
+  "b94d48c470eb211b": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "b50f90995c5fad40",
+      "reviewed": false
+    },
+    "srcHash": "b94d48c470eb211b",
+    "status": "machine",
+    "text": "**修正方式：** 在訊息所指名其匯出的模組中，讓每個匯出的別名都通往一個元件，也就是該模組所宣告的元件，或它所匯入之模組匯出的元件，使清單中沒有任何別名鏈繞回自身。訊息中的別名鏈會顯示循環閉合之處。"
+  },
   "b94d8115067f723c": {
     "at": "2026-11-19T01:10:37.674Z",
     "job": "session-0059-20261119011037",
@@ -148959,6 +148988,17 @@
     "status": "machine",
     "text": "Cyclic extends chain（循環的 extends 鏈）; Cyclic extends on Components or Features（Components 或 Features 上的循環 extends）"
   },
+  "d55749a7d5e82334": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "7e728e7165bf668c",
+      "reviewed": false
+    },
+    "srcHash": "d55749a7d5e82334",
+    "status": "machine",
+    "text": "模組以別名匯出元件的方式發布自己的一部分。別名可以指名模組所宣告的元件、模組自身清單中的另一個別名，或模組所匯入之模組匯出的別名，而匯入該模組的 Aggregate 可以用自己的名稱重新發布其中一個別名。在模組被帶入組合時，解析別名會沿著該鏈走到它最終指名的元件，使連往該別名的連線與重新發布它的模組都到達同一個元件。"
+  },
   "d55bf91a9b65abef": {
     "at": "2026-11-19T04:17:55.611Z",
     "job": "session-0071-20261119041755",
@@ -149061,6 +149101,17 @@
     "srcHash": "d5822cc37cd4bf4a",
     "status": "machine",
     "text": "Workload YAML 不是以獨立目錄實體的形式撰寫的。沒有 `catalog/workload/` 目錄；Workload 文法只作為 Recipe 或 FeatureRecipe 所使用的內容而存在——內嵌撰寫、寫在旁邊的檔案中，或寫在 WorkloadLibrary 項目中。YAML 內的 apiVersion 與 kind 宣告（`apiVersion: aggrega.ai/v1beta1`、`kind: Workload`）標識嵌入的內容以供結構描述驗證；它們不會讓 Workload 可獨立定址。"
+  },
+  "d583e6222a018c8a": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "9a63576cc4f6e9ac",
+      "reviewed": false
+    },
+    "srcHash": "d583e6222a018c8a",
+    "status": "machine",
+    "text": "模組可能在無意間寫出這樣的鏈：它的匯出清單含有 `a: b` 與 `b: a`，各自指名同一份清單中的別名，兩者都不通往任何元件。只要有 Aggregate 匯入該模組，建置就會在此中止，無論是有連線指名兩者之一、匯入該模組的 Aggregate 重新發布其中一個，或兩者都沒有被指名。指名自己的別名 `db: db` 不是循環：它以自己的名稱發布元件 `db`。"
   },
   "d594867aaf4ebc18": {
     "at": "2026-11-19T03:40:49.770Z",

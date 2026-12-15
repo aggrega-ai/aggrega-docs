@@ -95415,6 +95415,17 @@
     "status": "machine",
     "text": "Un refus lors de la publication, et non lors d’un build. Chaque type d’entité publiable a un type de média pour chacune des deux formes que prend son artefact — son document seul, ou une archive du document et des fichiers qu’il déclare — et l’empaquetage d’une entité le recherche par type. Cette condition signale un type sans entrée."
   },
+  "7e87edb697daf474": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "5eeb1d1c86ff7dbb",
+      "reviewed": false
+    },
+    "srcHash": "7e87edb697daf474",
+    "status": "machine",
+    "text": "`Flatten.exports_resolved` : chaque valeur d’export est le point où aboutit le suivi de l’alias à travers la propre liste d’exports de son module et les alias des modules situés en dessous : un id de composant, le nom d’un alias qui se nomme lui-même, ou une cible qui ne nomme ni un composant ni un alias et qui est laissée telle quelle pour les règles portant sur le graphe ; une chaîne qui revisite un alias s’arrête avec `reexport-cycle` (E0070)."
+  },
   "7e8aab14f04e249f": {
     "at": "2026-11-04T03:52:13.350Z",
     "job": "session-0199-20261104035213",
@@ -99960,6 +99971,13 @@
     "srcHash": "84b25c7279c340e3",
     "status": "machine",
     "text": "![La Release rédigée, ouverte dans l’éditeur après sa validation, la sortie Aggrega et une notification signalant toutes deux qu’aucun problème n’a été trouvé.](../../images/editor/import/langgraph/validate.png)"
+  },
+  "84b5857f7cafdaae": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "srcHash": "84b5857f7cafdaae",
+    "status": "machine",
+    "text": "Une connexion peut atteindre le composant retiré par l’alias exporté d’un module, que l’alias porte le propre nom du composant ou un autre, et que la connexion nomme l’alias du module ou un alias que republie un module qui l’importe. Le message cite alors le composant retiré par son id dans la composition, par exemple `\"q.m.db\"` pour une connexion vers `q.d`, de sorte qu’il nomme le composant dont il faut examiner l’interrupteur plutôt que l’alias vers lequel la connexion a été écrite."
   },
   "84b936725fa1d620": {
     "at": "2026-12-14T22:40:45.927Z",
@@ -139969,6 +139987,17 @@
     "status": "machine",
     "text": "Abaissement des expressions"
   },
+  "b94d48c470eb211b": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "b50f90995c5fad40",
+      "reviewed": false
+    },
+    "srcHash": "b94d48c470eb211b",
+    "status": "machine",
+    "text": "**Comment corriger :** dans le module dont le message nomme les exportations, faites en sorte que chaque alias exporté mène à un composant, que le module déclare ou qu’exporte un module qu’il importe, afin qu’aucune chaîne d’alias de sa liste ne revienne sur elle-même. La chaîne d’alias du message montre où la boucle se ferme."
+  },
   "b94d8115067f723c": {
     "at": "2026-11-03T06:21:54.160Z",
     "job": "session-0064-20261103062154",
@@ -161831,6 +161860,17 @@
     "status": "machine",
     "text": "Cyclic extends chain (Chaîne extends cyclique); Cyclic extends on Components or Features (Extends cyclique sur des Components ou des Features)"
   },
+  "d55749a7d5e82334": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "7e728e7165bf668c",
+      "reviewed": false
+    },
+    "srcHash": "d55749a7d5e82334",
+    "status": "machine",
+    "text": "Un module publie une partie de lui-même en exportant des composants sous des alias. Un alias peut nommer un composant que le module déclare, un autre alias de la propre liste du module, ou un alias qu’exporte un module qu’il importe, et un Aggregate qui importe le module peut republier l’un de ses alias sous un nom qui lui est propre. Résoudre un alias suit cette chaîne jusqu’au composant qu’il nomme en définitive au moment où le module est intégré à la composition, de sorte qu’une connexion vers l’alias et un module qui le republie atteignent le même composant."
+  },
   "d55bf91a9b65abef": {
     "at": "2026-11-03T13:21:01.958Z",
     "job": "session-0111-20261103132101",
@@ -161943,6 +161983,17 @@
     "srcHash": "d5822cc37cd4bf4a",
     "status": "machine",
     "text": "Le YAML d’un Workload ne se rédige pas comme une entité de catalogue autonome. Il n’existe aucun répertoire `catalog/workload/` ; la grammaire Workload n’existe que comme contenu qu’une Recipe ou une FeatureRecipe consomme — écrit en ligne, dans un fichier à côté, ou dans une entrée d’une WorkloadLibrary. Les déclarations apiVersion et kind à l’intérieur du YAML (`apiVersion: aggrega.ai/v1beta1`, `kind: Workload`) identifient le contenu intégré pour la validation du schéma ; elles ne rendent pas le Workload adressable de manière indépendante."
+  },
+  "d583e6222a018c8a": {
+    "at": "2026-12-15T08:25:30.613Z",
+    "job": "633db09786f5",
+    "revision": {
+      "from": "9a63576cc4f6e9ac",
+      "reviewed": false
+    },
+    "srcHash": "d583e6222a018c8a",
+    "status": "machine",
+    "text": "Un module peut en écrire une sans le vouloir : sa liste d’exportations contient `a: b` et `b: a`, chacun nommant un alias de la même liste, et aucun des deux ne mène à un composant. La build s’arrête ici dès qu’un Aggregate importe le module, qu’une connexion nomme l’un des deux, qu’un Aggregate qui importe le module en republie un, ou que rien ne nomme ni l’un ni l’autre. Un alias qui se nomme lui-même, `db: db`, n’est pas une boucle : il publie le composant `db` sous son propre nom."
   },
   "d594867aaf4ebc18": {
     "at": "2026-11-03T13:03:35.411Z",
