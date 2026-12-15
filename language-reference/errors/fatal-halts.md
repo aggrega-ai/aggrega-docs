@@ -3310,6 +3310,8 @@ Emitted message:
 
 The sibling of the dangling-target halt above, reported separately so the author is told *why* the target is missing. The target is not absent because it was never declared — it is declared, and it was deliberately removed from this build because its `active:` toggle resolved to false, taking its edges with it. A component that survived still depends on it, and letting the edge vanish would leave that consumer's injected values silently empty at deploy time.
 
+A connection may reach the removed component through a module's exported alias, whether the alias carries the component's own name or another, and whether the connection names the module's alias or an alias a module importing it re-publishes. The message then quotes the removed component by its id in the composition, such as `"q.m.db"` for a connection to `q.d`, so it names the component whose toggle to look at rather than the alias the connection was written against.
+
 Emitted message. The refusal comes first, then the target the toggle removed and the socket the connection was wired into — then what to do about it:
 > uses edge target was pruned because its active toggle resolved to false (`"<target>"`, wired into socket `"<socket>"`). Keep the target's `active` toggle true, or drop the dependency on it.
 
