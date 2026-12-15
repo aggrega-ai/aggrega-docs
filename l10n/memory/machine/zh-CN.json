@@ -2062,6 +2062,13 @@
     "status": "machine",
     "text": "包含点号的小写主机名，例如 `registry.example.com`；"
   },
+  "0270ee2a37fbd1d4": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "0270ee2a37fbd1d4",
+    "status": "machine",
+    "text": "**修复方法：**在配置该附加项的每个块中以同一种方式写入该叶子：要么处处使用含点的键，要么处处使用嵌套路径。如果 Feature 在嵌套路径处声明了默认值，请使用嵌套路径。"
+  },
   "0274b5ba035f08c0": {
     "at": "2026-10-22T08:23:20.000561+00:00",
     "job": "msgbatch_01HzD7wD8iu4mXKJLFLJkdaf",
@@ -24483,6 +24490,13 @@
     "status": "machine",
     "text": "每个 Release 都在 `infra.overrides` 下列出运维人员已在运行、供 Recipes 读取的资源：RDS 数据库子网组和数据库的安全组，以及 ECS 集群、任务所接入的子网和安全组，还有 ECS 用于拉取镜像和写入日志的执行角色。服务器的镜像为 `infra.image`。两个服务器 Recipes 都要求提供镜像、集群、子网、安全组和执行角色，Terraform 数据库 Recipe 还要求提供子网组：缺少其中任何一项的构建会停止并指出该键，而不会替你选择网络或角色。"
   },
+  "1dafba6a34d12a4a": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "1dafba6a34d12a4a",
+    "status": "machine",
+    "text": "`values` 中的错误在 `DEVELOPER_ERROR` 下报告，`infra` 中的错误在 `OPS_ERROR` 下报告。"
+  },
   "1db1c82e50f20396": {
     "at": "2026-12-09T04:24:51.901166+00:00",
     "job": "msgbatch_01UsJDPX1DQTcxwJypT4EPVn",
@@ -40721,6 +40735,13 @@
     "status": "machine",
     "text": "内存数量（例如 '128Mi'、'1Gi'）。helm 将其原样输出到 resources.{requests,limits}.memory 下。compose 将其映射为 deploy.resources.{reservations,limits}.memory，以精确字节数表示。结果为整数字节的数量会被精确转换（1.5Gi 变为 1610612736）；结果不是整数字节或本身不是数量的值会显式中止，而不是取整。"
   },
+  "3112632ab7a39761": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "3112632ab7a39761",
+    "status": "machine",
+    "text": "附加项的 `values`（在 Aggregate 中编写）或 `infra`（在 Release 中编写）由配置它的每个块合并而成：组件自身的块、其上方的作用域块、Release 的边界及其中该组件的条目。其中两个块以两种写法写入了同一个叶子：一个块中是含点的键 `\"a.b\"`，另一个块中是该键所表示的嵌套路径 `a: {b: ...}`。同一个块同时写入两种写法，或附加项的 Feature 在嵌套路径处声明了默认值而某个块写入了含点的键时，也会出现同样的情况。"
+  },
   "3114081fc7f2bfc2": {
     "at": "2026-10-22T05:14:14.914265+00:00",
     "job": "msgbatch_01SJr5F7Uh6g5vmdkzNw4vuV",
@@ -54843,6 +54864,13 @@
     "srcHash": "42a99220e885d0f3",
     "status": "machine",
     "text": "`org/config.yaml` — 组织的全局配置文件及其挂载。"
+  },
+  "42aa20dc130a07ef": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "42aa20dc130a07ef",
+    "status": "machine",
+    "text": "An attachment's configuration writes one leaf two ways（附加项的配置以两种方式写入同一个叶子）"
   },
   "42ad3b641c97fed7": {
     "at": "2026-10-22T02:48:40.419851+00:00",
@@ -77679,6 +77707,13 @@
     "srcHash": "5e7c1e14718bc970",
     "status": "machine",
     "text": "**注解展开与转换。** 侧表是一项输入：模型读取展开和任何转换所写入的内容，即构建交给级联时的文档和侧表。"
+  },
+  "5e7e3afcf6578238": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "5e7e3afcf6578238",
+    "status": "machine",
+    "text": "an attachment's configuration writes one leaf both as a key holding a dot and as a nested path (node `\"<node>\"`, attachment `\"<attachment>\"`, pillar `<values|infra>`, `<the first spelling>` written in `<block>`, `<the second spelling>` written in `<block>`). write the key the same way in every block that configures this attachment（附加项的配置将同一个叶子既写成含点的键，又写成嵌套路径。请在配置该附加项的每个块中以相同方式写入该键）"
   },
   "5e80a201c711160e": {
     "at": "2026-10-22T03:06:36.769432+00:00",
@@ -145961,6 +145996,13 @@
     "status": "machine",
     "text": "保持作者顺序是 Workload 模型的一项关键契约：编译器在每次构建中都按 Recipe 作者声明的顺序分别生成 `containers`、`volumes`、`services`、容器 `ports`、容器 `variables` 和容器 `attachments`。Recipe 作者可以依赖这一有序形态：当运行时发生的事情依赖顺序时（sidecar 启动、环境变量中的 `$(VAR)` 链式引用、引用先前声明卷的 `volumeMounts`），在上述每个集合内，编写顺序就是运行时顺序。容器的环境由其中两个集合组合而成，在两者之间，执行合成的 provider 先写入读取 attachment 的条目（以 `as: env` 交付的 `attachments`），再写入普通 `variables`，每类条目内按编写顺序。因此在 Kubernetes 目标上，变量可以用 `$(NAME)` 引用其容器中任何读取 attachment 的变量以及在它之前声明的任何变量（见 [helm provider 的环境变量顺序](../providers/helm.md#provider-specific-quirks)）。如果容器把同一个名称既作为 `variables` 条目、又作为以 `as: env` 交付的 `attachments` 条目给出，构建会中止，因为仅凭该顺序就会决定进程看到两个值中的哪一个（见 [A container gives one environment variable two values（容器为一个环境变量提供了两个值）](../errors/fatal-halts.md#a-container-gives-one-environment-variable-two-values)）。"
   },
+  "b0d0454ff7c3546d": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "b0d0454ff7c3546d",
+    "status": "machine",
+    "text": "发出的消息，末尾为组件、附加项、块和两种写法："
+  },
   "b0d5a1bb921b0cb9": {
     "at": "2026-10-30T02:04:27.098Z",
     "job": "session-0050-20261030020427",
@@ -158758,6 +158800,13 @@
     "srcHash": "bfd9794d1b6cdfa7",
     "status": "machine",
     "text": "以守护进程已为某个文档持有的检查结果作答，不再重新检查。"
+  },
+  "bfdb1431d21472c2": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "bfdb1431d21472c2",
+    "status": "machine",
+    "text": "`attachment-leaf-spelled-two-ways`（E0397）会中止同时写出两种写法的构建，无论两种写法位于两个块中还是同一个块中，或是与 Feature 声明的默认值相冲突"
   },
   "bfdcdd07ab150a22": {
     "at": "2026-11-05T19:55:49.195Z",
@@ -180307,6 +180356,13 @@
     "srcHash": "d96f60cd575c0d66",
     "status": "machine",
     "text": "如何使用本参考"
+  },
+  "d971cc4194f8b049": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "d971cc4194f8b049",
+    "status": "machine",
+    "text": "构建以用点连接的路径来命名叶子，而这对两种写法是相同的，因此这两个叶子会以同一个名称承载，一个块的写入会被报告为另一个块的写入。含点的键是合法的，并按原样承载；只有双重写法才会导致中止。构建会在该组件处中止，并指出附加项、块以及这两种写法和各自所在的块，或该 Feature 声明的默认值。"
   },
   "d973780fcb7f40a0": {
     "at": "2026-10-22T02:30:34.989739+00:00",

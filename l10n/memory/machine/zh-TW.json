@@ -1661,6 +1661,13 @@
     "status": "machine",
     "text": "含有點的小寫主機名稱，例如 `registry.example.com`；"
   },
+  "0270ee2a37fbd1d4": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "0270ee2a37fbd1d4",
+    "status": "machine",
+    "text": "**修正方式：** 在每個設定該附加項目的區塊中，以同一種方式撰寫該葉節點：全部使用含有點號的鍵，或全部使用巢狀路徑。若 Feature 在巢狀路徑宣告了預設值，請寫成巢狀路徑。"
+  },
   "0274b5ba035f08c0": {
     "at": "2026-11-19T12:25:33.980Z",
     "job": "session-0106-20261119122533",
@@ -20581,6 +20588,13 @@
     "status": "machine",
     "text": "每個 Release 在 `infra.overrides` 之下指名操作員已在執行、且 Recipes 讀取的東西：RDS 資料庫子網路群組與資料庫的安全群組，以及 ECS 叢集、任務所附加的子網路與安全群組，還有 ECS 用來拉取映像檔並寫入記錄的執行角色。伺服器的映像檔是 `infra.image`。兩個伺服器 Recipes 都要求映像檔、叢集、子網路、安全群組與執行角色，而 Terraform 資料庫 Recipe 要求子網路群組：缺少其中一個的建置會中止，並指名該鍵，而不是替你選擇網路或角色。"
   },
+  "1dafba6a34d12a4a": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "1dafba6a34d12a4a",
+    "status": "machine",
+    "text": "`values` 的錯誤會在 `DEVELOPER_ERROR` 之下回報，`infra` 的錯誤則在 `OPS_ERROR` 之下。"
+  },
   "1db1c82e50f20396": {
     "at": "2026-12-09T04:56:18.716400+00:00",
     "job": "msgbatch_01EahUDDLt8tgJYNAkY2Kp3B",
@@ -34236,6 +34250,13 @@
     "status": "machine",
     "text": "記憶體數量（例如 '128Mi'、'1Gi'）。helm 會將它原樣輸出在 resources.{requests,limits}.memory 之下。compose 將它對應到 deploy.resources.{reservations,limits}.memory，作為精確的位元組數。可換算成整數位元組的數量會被精確轉換（1.5Gi 變成 1610612736）；無法換算成整數，或不是數量的值，會明確中止，而不是進位。"
   },
+  "3112632ab7a39761": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "3112632ab7a39761",
+    "status": "machine",
+    "text": "附加項目的 `values`（寫在 Aggregate 中）或 `infra`（寫在 Release 中），會從每個設定它的區塊合併而來：元件自己的區塊、其上層的範圍區塊，以及 Release 的邊界與其中該元件的項目。其中兩個區塊以兩種拼寫寫入同一個葉節點：一個寫成含有點號的鍵 `\"a.b\"`，另一個寫成該鍵所拼出的巢狀路徑 `a: {b: ...}`。若同一個區塊同時寫了兩者，或附加項目的 Feature 在巢狀路徑宣告了預設值，而某個區塊寫了含有點號的鍵，也會發生相同情況。"
+  },
   "3114081fc7f2bfc2": {
     "at": "2026-11-19T11:07:07.888Z",
     "job": "session-0096-20261119110707",
@@ -46044,6 +46065,13 @@
     "srcHash": "42a99220e885d0f3",
     "status": "machine",
     "text": "`org/config.yaml` — 組織的全域設定檔及其附加項目。"
+  },
+  "42aa20dc130a07ef": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "42aa20dc130a07ef",
+    "status": "machine",
+    "text": "An attachment's configuration writes one leaf two ways（附加項目的設定以兩種方式寫入同一個葉節點）"
   },
   "42ad3b641c97fed7": {
     "at": "2026-11-18T18:36:37.552Z",
@@ -65431,6 +65459,13 @@
     "srcHash": "5e7c1e14718bc970",
     "status": "machine",
     "text": "**註記展開與轉換。** 側表是輸入：模型讀取展開與任何轉換所寫入的內容，即建置交給串接處理的文件與側表。"
+  },
+  "5e7e3afcf6578238": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "5e7e3afcf6578238",
+    "status": "machine",
+    "text": "an attachment's configuration writes one leaf both as a key holding a dot and as a nested path (node `\"<node>\"`, attachment `\"<attachment>\"`, pillar `<values|infra>`, `<the first spelling>` written in `<block>`, `<the second spelling>` written in `<block>`). write the key the same way in every block that configures this attachment（附加項目的設定將同一個葉節點同時寫成含有點號的鍵與巢狀路徑；涉及節點、附加項目、區塊，以及兩種拼寫與各自寫入的區塊。請在每個設定此附加項目的區塊中以相同方式撰寫該鍵）"
   },
   "5e80a201c711160e": {
     "at": "2026-11-19T01:10:37.674Z",
@@ -122685,6 +122720,13 @@
     "status": "machine",
     "text": "作者順序的保留是 Workload 模型的關鍵契約——編譯器在每次建置中，將 `containers`、`volumes`、`services`、容器 `ports`、容器 `variables` 與容器 `attachments` 各依 Recipe 作者宣告的順序輸出。Recipe 作者可以倚賴有序的形狀：當執行階段發生的事取決於順序（sidecar 啟動、環境變數中的 `$(VAR)` 串連、`volumeMounts` 參照先前宣告的磁碟區）時，在這些集合各自之內，撰寫順序就是執行階段順序。容器的環境結合其中兩者，而跨兩者，合成的提供者先寫入附加項目讀取項（以 `as: env` 傳遞的 `attachments`），再寫入一般的 `variables`，每一類各依撰寫順序——因此在 Kubernetes 目標上，變數可以 `$(NAME)` 參照其容器的任何由附加項目讀取的變數以及在它之前宣告的任何變數（見 [helm 提供者的環境順序](../providers/helm.md#provider-specific-quirks)）。容器若將同一個名稱同時作為 `variables` 項目與以 `as: env` 傳遞的 `attachments` 項目，會中止建置，因為單靠該順序就會決定處理程序看到兩個值中的哪一個（見 [A container gives one environment variable two values（容器為同一個環境變數給了兩個值）](../errors/fatal-halts.md#a-container-gives-one-environment-variable-two-values)）。"
   },
+  "b0d0454ff7c3546d": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "b0d0454ff7c3546d",
+    "status": "machine",
+    "text": "發出的訊息，元件、附加項目、區塊與兩種拼寫位於結尾："
+  },
   "b0d5a1bb921b0cb9": {
     "at": "2026-11-19T11:21:58.910Z",
     "job": "session-0098-20261119112158",
@@ -133580,6 +133622,13 @@
     "srcHash": "bfd9794d1b6cdfa7",
     "status": "machine",
     "text": "以常駐程式已為某份文件保存的發現回答，不重新檢查它。"
+  },
+  "bfdb1431d21472c2": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "bfdb1431d21472c2",
+    "status": "machine",
+    "text": "`attachment-leaf-spelled-two-ways`（E0397）會中止同時寫出兩種拼寫的建置，無論是寫在兩個區塊或同一個區塊中，或是與該 Feature 宣告的預設值相衝突"
   },
   "bfdd4d0c42c2c409": {
     "at": "2026-11-18T16:06:03.597Z",
@@ -151753,6 +151802,13 @@
     "srcHash": "d96f60cd575c0d66",
     "status": "machine",
     "text": "如何使用本參考"
+  },
+  "d971cc4194f8b049": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "d971cc4194f8b049",
+    "status": "machine",
+    "text": "建置以點號串接的路徑來命名葉節點，而兩種拼寫得出的名稱相同，因此這兩個葉節點會以同一個名稱承載，一個區塊的寫入會被回報成另一個區塊的寫入。含有點號的鍵是合法的，並會依原樣承載；只有雙重拼寫才會中止。建置會在該元件中止，並指出附加項目、區塊，以及兩種拼寫與各自寫入的區塊，或 Feature 所宣告的預設值。"
   },
   "d973780fcb7f40a0": {
     "at": "2026-11-18T17:28:02.525Z",

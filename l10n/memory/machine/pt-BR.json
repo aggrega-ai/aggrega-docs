@@ -1851,6 +1851,13 @@
     "status": "machine",
     "text": "um nome de host em minúsculas contendo um ponto, como `registry.example.com`;"
   },
+  "0270ee2a37fbd1d4": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "0270ee2a37fbd1d4",
+    "status": "machine",
+    "text": "**Como corrigir:** escreva a folha de uma única maneira em todos os blocos que configuram a vinculação: a chave que contém um ponto em todos eles, ou o caminho aninhado em todos eles. Onde a Feature declara o padrão no caminho aninhado, escreva o caminho aninhado."
+  },
   "0274b5ba035f08c0": {
     "at": "2026-11-04T13:01:09.618Z",
     "job": "session-0245-20261104130109",
@@ -22306,6 +22313,13 @@
     "status": "machine",
     "text": "Cada Release nomeia, em `infra.overrides`, coisas que o operador já executa e que as Recipes leem: o grupo de sub-redes de banco de dados do RDS e os grupos de segurança do banco de dados, e o cluster do ECS, as sub-redes e os grupos de segurança aos quais as tarefas se conectam, e a função de execução com a qual o ECS baixa a imagem e escreve os logs. A imagem do servidor é `infra.image`. Ambas as Recipes do servidor exigem a imagem, o cluster, as sub-redes, os grupos de segurança e a função de execução, e a Recipe do Terraform do banco de dados exige o grupo de sub-redes: um build ao qual falte um deles é interrompido, nomeando a chave, em vez de escolher uma rede ou uma função por você."
   },
+  "1dafba6a34d12a4a": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "1dafba6a34d12a4a",
+    "status": "machine",
+    "text": "Uma falha em `values` é relatada sob `DEVELOPER_ERROR`, e uma falha em `infra` sob `OPS_ERROR`."
+  },
   "1db1c82e50f20396": {
     "at": "2026-12-09T04:32:07.361416+00:00",
     "job": "msgbatch_017XS7XQ827xoZ6PjXoiLTus",
@@ -37230,6 +37244,13 @@
     "status": "machine",
     "text": "Quantidade de memória (por exemplo, '128Mi', '1Gi'). O helm a emite sem alterações em resources.{requests,limits}.memory. O compose a mapeia para deploy.resources.{reservations,limits}.memory como uma contagem exata de bytes. Uma quantidade que resulta em um número inteiro de bytes é convertida exatamente (1.5Gi se torna 1610612736); uma que não resulta, ou que não é uma quantidade, interrompe o build de forma explícita em vez de ser arredondada."
   },
+  "3112632ab7a39761": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "3112632ab7a39761",
+    "status": "machine",
+    "text": "Os `values` (escritos no Aggregate) ou a `infra` (escrita na Release) de uma vinculação são mesclados a partir de cada bloco que a configura: o próprio bloco do componente, os blocos de escopo acima dele, a fronteira da Release e sua entrada para o componente. Dois desses blocos escrevem uma mesma folha com duas grafias: uma chave que contém um ponto, `\"a.b\"`, em um, e o caminho aninhado que essa chave representa, `a: {b: ...}`, no outro. O mesmo acontece quando um único bloco escreve ambas, e quando a Feature da vinculação declara um padrão no caminho aninhado enquanto um bloco escreve a chave que contém o ponto."
+  },
   "3114081fc7f2bfc2": {
     "at": "2026-11-04T05:31:23.845Z",
     "job": "session-0204-20261104053123",
@@ -50081,6 +50102,13 @@
     "srcHash": "42a99220e885d0f3",
     "status": "machine",
     "text": "`org/config.yaml` — o arquivo de configuração global da organização e a sua vinculação."
+  },
+  "42aa20dc130a07ef": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "42aa20dc130a07ef",
+    "status": "machine",
+    "text": "An attachment's configuration writes one leaf two ways (A configuração de uma vinculação escreve uma folha de duas maneiras)"
   },
   "42ad3b641c97fed7": {
     "at": "2026-11-03T01:42:04.421Z",
@@ -71012,6 +71040,13 @@
     "srcHash": "5e7c1e14718bc970",
     "status": "machine",
     "text": "**Expansão de anotações e transformações.** A tabela auxiliar é uma entrada: o modelo lê o que a expansão e qualquer transformação escreveram, os documentos e a tabela, tal como o build os entrega à cascata."
+  },
+  "5e7e3afcf6578238": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "5e7e3afcf6578238",
+    "status": "machine",
+    "text": "an attachment's configuration writes one leaf both as a key holding a dot and as a nested path (node `\"<node>\"`, attachment `\"<attachment>\"`, pillar `<values|infra>`, `<the first spelling>` written in `<block>`, `<the second spelling>` written in `<block>`). write the key the same way in every block that configures this attachment (a configuração de uma vinculação escreve uma folha tanto como uma chave que contém um ponto quanto como um caminho aninhado (com o nó, a vinculação, o pilar e as duas grafias com seus blocos indicados). escreva a chave da mesma forma em todos os blocos que configuram essa vinculação)"
   },
   "5e80a201c711160e": {
     "at": "2026-11-03T06:41:13.291Z",
@@ -133304,6 +133339,13 @@
     "status": "machine",
     "text": "A preservação da ordem do autor é um contrato fundamental do modelo de Workload — o compilador emite `containers`, `volumes`, `services`, as `ports` dos contêineres, as `variables` dos contêineres e os `attachments` dos contêineres, cada um na ordem em que o autor da Recipe os declarou, a cada build. Os autores de Recipe podem confiar na forma ordenada: quando o que acontece em tempo de execução depende da ordem (inicialização de sidecars, encadeamento `$(VAR)` em variáveis de ambiente, `volumeMounts` que referenciam volumes declarados anteriormente), a ordem de autoria É a ordem em tempo de execução dentro de cada uma dessas coleções. O ambiente de um contêiner combina duas delas e, entre as duas, os provedores que sintetizam escrevem primeiro as entradas lidas de vinculações (`attachments` entregues `as: env`) e depois as `variables` simples, cada tipo na ordem escrita — de modo que, em um destino Kubernetes, uma variável pode referenciar, como `$(NAME)`, qualquer variável lida de uma vinculação do seu contêiner e qualquer variável declarada antes dela (veja a [ordem do ambiente do provedor helm](../providers/helm.md#provider-specific-quirks)). Um contêiner que dá um mesmo nome tanto como entrada de `variables` quanto como entrada de `attachments` entregue `as: env` interrompe o build, porque só essa ordem decidiria qual dos dois valores o processo vê (veja [A container gives one environment variable two values (Um contêiner dá dois valores a uma mesma variável de ambiente)](../errors/fatal-halts.md#a-container-gives-one-environment-variable-two-values))."
   },
+  "b0d0454ff7c3546d": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "b0d0454ff7c3546d",
+    "status": "machine",
+    "text": "Mensagem emitida, com o componente, a vinculação, o bloco e as duas grafias no final:"
+  },
   "b0d5a1bb921b0cb9": {
     "at": "2026-11-04T07:09:44.037Z",
     "job": "session-0213-20261104070944",
@@ -145119,6 +145161,13 @@
     "srcHash": "bfd9794d1b6cdfa7",
     "status": "machine",
     "text": "Responde com os achados que o daemon já mantém para um documento, sem verificá-lo novamente."
+  },
+  "bfdb1431d21472c2": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "bfdb1431d21472c2",
+    "status": "machine",
+    "text": "`attachment-leaf-spelled-two-ways` (E0397) interrompe uma build que escreve as duas grafias, em dois blocos ou em um só, ou em confronto com um padrão que a Feature declara"
   },
   "bfdcdd07ab150a22": {
     "at": "2026-11-05T18:07:43.144Z",
@@ -164745,6 +164794,13 @@
     "srcHash": "d96f60cd575c0d66",
     "status": "machine",
     "text": "Como usar esta referência"
+  },
+  "d971cc4194f8b049": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "d971cc4194f8b049",
+    "status": "machine",
+    "text": "A build nomeia uma folha pelo seu caminho unido por pontos, que é o mesmo para as duas grafias, então as duas folhas seriam transportadas sob um único nome e a escrita de um bloco seria relatada como a do outro. Uma chave que contém um ponto é válida e é transportada como foi escrita; apenas a grafia dupla interrompe a build. A build para no componente, nomeando a vinculação, o bloco e as duas grafias com o bloco em que cada uma foi escrita, ou os padrões declarados da Feature."
   },
   "d973780fcb7f40a0": {
     "at": "2026-10-30T19:53:23.628Z",

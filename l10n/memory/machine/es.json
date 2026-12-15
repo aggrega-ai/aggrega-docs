@@ -1851,6 +1851,13 @@
     "status": "machine",
     "text": "un nombre de host en minúsculas que contiene un punto, como `registry.example.com`;"
   },
+  "0270ee2a37fbd1d4": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "0270ee2a37fbd1d4",
+    "status": "machine",
+    "text": "**Cómo corregirlo:** escribe la hoja de una sola manera en cada bloque que configura la vinculación: la clave que contiene un punto en todas partes, o la ruta anidada en todas partes. Donde la Feature declare el valor predeterminado en la ruta anidada, escribe la ruta anidada."
+  },
   "0274b5ba035f08c0": {
     "at": "2026-11-04T13:01:09.618Z",
     "job": "session-0245-20261104130109",
@@ -22300,6 +22307,13 @@
     "status": "machine",
     "text": "Cada Release nombra, bajo `infra.overrides`, cosas que el operador ya ejecuta y que leen las Recipes: el grupo de subredes de base de datos de RDS y los grupos de seguridad de la base de datos, y el clúster de ECS, las subredes y los grupos de seguridad a los que se conectan las tareas, y el rol de ejecución con el que ECS descarga la imagen y escribe los registros. La imagen del servidor es `infra.image`. Ambas Recipes del servidor requieren la imagen, el clúster, las subredes, los grupos de seguridad y el rol de ejecución, y la Recipe de Terraform de la base de datos requiere el grupo de subredes: una compilación a la que le falta alguno se detiene, nombrando la clave, en lugar de elegir una red o un rol por ti."
   },
+  "1dafba6a34d12a4a": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "1dafba6a34d12a4a",
+    "status": "machine",
+    "text": "Un fallo en `values` se notifica bajo `DEVELOPER_ERROR`, y uno en `infra` bajo `OPS_ERROR`."
+  },
   "1db1c82e50f20396": {
     "at": "2026-12-09T04:10:06.240671+00:00",
     "job": "msgbatch_01EKYoGe5kjvoNAHfLfjprep",
@@ -37218,6 +37232,13 @@
     "status": "machine",
     "text": "Cantidad de memoria (p. ej., '128Mi', '1Gi'). helm la emite tal cual en resources.{requests,limits}.memory. compose la asigna a deploy.resources.{reservations,limits}.memory como un recuento exacto de bytes. Una cantidad que equivale a un número entero de bytes se convierte exactamente (1.5Gi pasa a ser 1610612736); una que no lo es, o que no es una cantidad, detiene la compilación de forma explícita en lugar de redondearse."
   },
+  "3112632ab7a39761": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "3112632ab7a39761",
+    "status": "machine",
+    "text": "Los `values` (escritos en el Aggregate) o la `infra` (escrita en la Release) de una vinculación se fusionan a partir de cada bloque que la configura: el propio bloque del componente, los bloques de ámbito que están por encima, el límite de la Release y su entrada para el componente. Dos de esos bloques escriben una misma hoja con dos grafías: en uno, una clave que contiene un punto, `\"a.b\"`, y en el otro, la ruta anidada que esa clave representa, `a: {b: ...}`. Lo mismo ocurre cuando un bloque escribe ambas, y cuando la Feature de la vinculación declara un valor predeterminado en la ruta anidada mientras un bloque escribe la clave que contiene el punto."
+  },
   "3114081fc7f2bfc2": {
     "at": "2026-11-04T05:31:23.845Z",
     "job": "session-0204-20261104053123",
@@ -50069,6 +50090,13 @@
     "srcHash": "42a99220e885d0f3",
     "status": "machine",
     "text": "`org/config.yaml` — el archivo de configuración global de la organización y su vinculación."
+  },
+  "42aa20dc130a07ef": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "42aa20dc130a07ef",
+    "status": "machine",
+    "text": "An attachment's configuration writes one leaf two ways (La configuración de una vinculación escribe una misma hoja de dos maneras)"
   },
   "42ad3b641c97fed7": {
     "at": "2026-11-03T01:42:04.421Z",
@@ -71006,6 +71034,13 @@
     "srcHash": "5e7c1e14718bc970",
     "status": "machine",
     "text": "**Expansión de anotaciones y transformaciones.** La tabla auxiliar es una entrada: el modelo lee lo que escribieron la expansión y cualquier transformación, los documentos y la tabla, tal como la compilación los entrega a la cascada."
+  },
+  "5e7e3afcf6578238": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "5e7e3afcf6578238",
+    "status": "machine",
+    "text": "an attachment's configuration writes one leaf both as a key holding a dot and as a nested path (node `\"<node>\"`, attachment `\"<attachment>\"`, pillar `<values|infra>`, `<the first spelling>` written in `<block>`, `<the second spelling>` written in `<block>`). write the key the same way in every block that configures this attachment (la configuración de una vinculación escribe una misma hoja como una clave que contiene un punto y como una ruta anidada (con el nodo, la vinculación, el pilar y las dos grafías indicados, cada una con el bloque en que se escribió). escribe la clave de la misma manera en cada bloque que configura esta vinculación)"
   },
   "5e80a201c711160e": {
     "at": "2026-11-03T06:41:13.291Z",
@@ -133292,6 +133327,13 @@
     "status": "machine",
     "text": "La preservación del orden del autor es un contrato fundamental del modelo Workload — el compilador emite `containers`, `volumes`, `services`, los `ports` de los contenedores, las `variables` de los contenedores y los `attachments` de los contenedores, cada uno en el orden en que el autor de la Recipe los declaró, en cada compilación. Los autores de Recipe pueden confiar en la forma ordenada: cuando lo que ocurre en tiempo de ejecución depende del orden (arranque de sidecars, encadenamiento `$(VAR)` en variables de entorno, `volumeMounts` que hacen referencia a volúmenes declarados previamente), el orden de autoría ES el orden en tiempo de ejecución dentro de cada una de esas colecciones. El entorno de un contenedor combina dos de ellas, y entre ambas los proveedores que sintetizan escriben primero las entradas leídas de vinculaciones (`attachments` entregados `as: env`) y después las `variables` simples, cada tipo en el orden escrito — de modo que, en un destino Kubernetes, una variable puede hacer referencia, como `$(NAME)`, a cualquier variable leída de una vinculación de su contenedor y a cualquier variable declarada antes que ella (consulta el [orden del entorno del proveedor helm](../providers/helm.md#provider-specific-quirks)). Un contenedor que da un mismo nombre tanto como entrada de `variables` como entrada de `attachments` entregada `as: env` detiene la compilación, porque solo ese orden decidiría cuál de los dos valores ve el proceso (consulta [A container gives one environment variable two values (Un contenedor da dos valores a una misma variable de entorno)](../errors/fatal-halts.md#a-container-gives-one-environment-variable-two-values))."
   },
+  "b0d0454ff7c3546d": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "b0d0454ff7c3546d",
+    "status": "machine",
+    "text": "Mensaje emitido, con el componente, la vinculación, el bloque y las dos grafías al final:"
+  },
   "b0d5a1bb921b0cb9": {
     "at": "2026-11-04T07:09:44.037Z",
     "job": "session-0213-20261104070944",
@@ -145107,6 +145149,13 @@
     "srcHash": "bfd9794d1b6cdfa7",
     "status": "machine",
     "text": "Responde con los hallazgos que el daemon ya conserva para un documento, sin volver a comprobarlo."
+  },
+  "bfdb1431d21472c2": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "bfdb1431d21472c2",
+    "status": "machine",
+    "text": "`attachment-leaf-spelled-two-ways` (E0397) detiene una compilación que escribe ambas formas, en dos bloques o en uno, o frente a un valor predeterminado que declara la Feature"
   },
   "bfdcdd07ab150a22": {
     "at": "2026-11-05T16:17:32.939Z",
@@ -164733,6 +164782,13 @@
     "srcHash": "d96f60cd575c0d66",
     "status": "machine",
     "text": "Cómo usar esta referencia"
+  },
+  "d971cc4194f8b049": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "d971cc4194f8b049",
+    "status": "machine",
+    "text": "La compilación nombra una hoja por su ruta unida con puntos, que es la misma para ambas grafías, así que las dos hojas se llevarían bajo un mismo nombre y la escritura de un bloque se notificaría como la del otro. Una clave que contiene un punto es válida y se lleva tal como está escrita; solo la doble grafía detiene la compilación. La compilación se detiene en el componente, nombrando la vinculación, el bloque y las dos grafías con el bloque en que se escribió cada una, o los valores predeterminados declarados de la Feature."
   },
   "d973780fcb7f40a0": {
     "at": "2026-10-30T19:53:23.628Z",

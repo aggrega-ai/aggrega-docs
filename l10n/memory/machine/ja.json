@@ -2056,6 +2056,13 @@
     "status": "machine",
     "text": "`registry.example.com` のような、ドットを含む小文字のホスト名。"
   },
+  "0270ee2a37fbd1d4": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "0270ee2a37fbd1d4",
+    "status": "machine",
+    "text": "**修正方法：** アタッチメントを設定するすべてのブロックで、リーフを 1 通りの方法で記述してください。すべてでドットを含むキーを使うか、すべてでネストされたパスを使います。Feature がネストされたパスでデフォルトを宣言している場合は、ネストされたパスで記述してください。"
+  },
   "0274b5ba035f08c0": {
     "at": "2026-10-22T08:23:20.000561+00:00",
     "job": "msgbatch_01HzD7wD8iu4mXKJLFLJkdaf",
@@ -24387,6 +24394,13 @@
     "status": "machine",
     "text": "各 Release は、オペレーターがすでに運用していて Recipes が読み取るものを `infra.overrides` の下に指定します。RDS の DB サブネットグループとデータベースのセキュリティグループ、ECS クラスター、タスクが接続するサブネットとセキュリティグループ、そして ECS がイメージのプルとログの書き込みに使う実行ロールです。\nサーバーのイメージは `infra.image` です。サーバーの Recipes はどちらも、イメージ、クラスター、サブネット、セキュリティグループ、実行ロールを必須とし、Terraform のデータベース Recipe はサブネットグループを必須とします。いずれかが欠けたビルドは、ネットワークやロールを代わりに選ぶことはせず、そのキーを示して停止します。"
   },
+  "1dafba6a34d12a4a": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "1dafba6a34d12a4a",
+    "status": "machine",
+    "text": "`values` の不備は `DEVELOPER_ERROR` として、`infra` の不備は `OPS_ERROR` として報告されます。"
+  },
   "1db1c82e50f20396": {
     "at": "2026-12-09T04:17:26.164151+00:00",
     "job": "msgbatch_01JdLuPFw8xPx29Qegp8hbXV",
@@ -40585,6 +40599,13 @@
     "status": "machine",
     "text": "メモリ量（例: '128Mi'、'1Gi'）。helm はこれを resources.{requests,limits}.memory の下にそのまま出力します。compose はこれを deploy.resources.{reservations,limits}.memory に正確なバイト数としてマッピングします。整数のバイト数になる量は正確に変換されます（1.5Gi は 1610612736 になります）。整数にならない量や量でない値は、丸めるのではなく明示的に停止します。"
   },
+  "3112632ab7a39761": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "3112632ab7a39761",
+    "status": "machine",
+    "text": "アタッチメントの `values`（Aggregate に記述）または `infra`（Release に記述）は、それを設定するすべてのブロックからマージされます。対象となるのは、コンポーネント自身のブロック、その上位のスコープブロック、Release の境界、そしてそのコンポーネントに対する Release のエントリです。これらのブロックのうち 2 つが、1 つのリーフを 2 通りの表記で記述しています。一方ではドットを含むキー `\"a.b\"` として、もう一方ではそのキーが表すネストされたパス `a: {b: ...}` として記述しています。1 つのブロックが両方を記述する場合や、アタッチメントの Feature がネストされたパスでデフォルトを宣言し、ブロックがドットを含むキーを記述する場合も同様です。"
+  },
   "3114081fc7f2bfc2": {
     "at": "2026-10-22T05:14:14.914265+00:00",
     "job": "msgbatch_01SJr5F7Uh6g5vmdkzNw4vuV",
@@ -54669,6 +54690,13 @@
     "srcHash": "42a99220e885d0f3",
     "status": "machine",
     "text": "`org/config.yaml` — 組織のグローバル設定ファイルとそのアタッチメント。"
+  },
+  "42aa20dc130a07ef": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "42aa20dc130a07ef",
+    "status": "machine",
+    "text": "An attachment's configuration writes one leaf two ways（アタッチメントの設定が 1 つのリーフを 2 通りに記述している）"
   },
   "42ad3b641c97fed7": {
     "at": "2026-10-22T02:48:40.419851+00:00",
@@ -77411,6 +77439,13 @@
     "srcHash": "5e7c1e14718bc970",
     "status": "machine",
     "text": "**アノテーションの展開と変換。** サイドテーブルは入力です。モデルは、展開と変換が書き込んだもの、つまりドキュメントとテーブルを、ビルドがカスケードに渡すとおりに読み取ります。"
+  },
+  "5e7e3afcf6578238": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "5e7e3afcf6578238",
+    "status": "machine",
+    "text": "an attachment's configuration writes one leaf both as a key holding a dot and as a nested path (node `\"<node>\"`, attachment `\"<attachment>\"`, pillar `<values|infra>`, `<the first spelling>` written in `<block>`, `<the second spelling>` written in `<block>`). write the key the same way in every block that configures this attachment（アタッチメントの設定が、1 つのリーフをドットを含むキーとネストされたパスの両方で記述しています。このアタッチメントを設定するすべてのブロックで、キーを同じ方法で記述してください）"
   },
   "5e80a201c711160e": {
     "at": "2026-10-22T03:06:36.769432+00:00",
@@ -145449,6 +145484,13 @@
     "status": "machine",
     "text": "作成者の記述順の保持は Workload モデルの重要な契約です。コンパイラは `containers`、`volumes`、`services`、コンテナの `ports`、コンテナの `variables`、コンテナの `attachments` を、どのビルドでも、それぞれ Recipe の作成者が宣言した順序で出力します。Recipe の作成者はこの順序付きの形に依存できます。実行時に起こることが順序に依存する場合（サイドカーの起動、環境変数での `$(VAR)` の連鎖、先に宣言したボリュームを参照する `volumeMounts`）、それぞれのコレクション内では記述順がそのまま実行時の順序です。コンテナの環境はそのうち 2 つを組み合わせ、2 つにまたがって、合成を行う provider はアタッチメント読み取りのエントリ（`as: env` で届けられる `attachments`）を先に、通常の `variables` をその後に、それぞれ記述順で書き込みます。そのため Kubernetes ターゲットでは、変数は `$(NAME)` として、そのコンテナのアタッチメント読み取り変数と、自身より前に宣言された変数を参照できます（[helm provider の環境の順序](../providers/helm.md#provider-specific-quirks)を参照）。1 つの名前を `variables` エントリと `as: env` で届けられる `attachments` エントリの両方に与えたコンテナは、プロセスがどちらの値を見るかがその順序だけで決まってしまうため、ビルドを停止します（[A container gives one environment variable two values（コンテナが 1 つの環境変数に 2 つの値を与えている）](../errors/fatal-halts.md#a-container-gives-one-environment-variable-two-values)を参照）。"
   },
+  "b0d0454ff7c3546d": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "b0d0454ff7c3546d",
+    "status": "machine",
+    "text": "出力されるメッセージ（末尾にコンポーネント、アタッチメント、ブロック、2 つの表記が示されます）："
+  },
   "b0d5a1bb921b0cb9": {
     "at": "2026-10-30T02:04:27.098Z",
     "job": "session-0050-20261030020427",
@@ -158190,6 +158232,13 @@
     "srcHash": "bfd9794d1b6cdfa7",
     "status": "machine",
     "text": "デーモンがドキュメントについてすでに保持している検出結果を、再検査せずに返します。"
+  },
+  "bfdb1431d21472c2": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "bfdb1431d21472c2",
+    "status": "machine",
+    "text": "`attachment-leaf-spelled-two-ways` (E0397) は、2 つのブロックでも 1 つのブロックでも、または Feature が宣言するデフォルトに対してでも、両方の書き方を記述するビルドを停止させる"
   },
   "bfdcdd07ab150a22": {
     "at": "2026-11-05T19:55:49.195Z",
@@ -179647,6 +179696,13 @@
     "srcHash": "d96f60cd575c0d66",
     "status": "machine",
     "text": "このリファレンスの使い方"
+  },
+  "d971cc4194f8b049": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "d971cc4194f8b049",
+    "status": "machine",
+    "text": "ビルドはリーフをドットで連結したパスで命名します。この名前はどちらの表記でも同じになるため、2 つのリーフが 1 つの名前で扱われ、一方のブロックの書き込みがもう一方のものとして報告されてしまいます。ドットを含むキーは有効であり、記述どおりに扱われます。停止するのは二重の表記の場合だけです。ビルドはそのコンポーネントで停止し、アタッチメント、ブロック、そして 2 つの表記とそれぞれが記述されたブロック（または Feature が宣言したデフォルト）を示します。"
   },
   "d973780fcb7f40a0": {
     "at": "2026-10-22T02:30:34.989739+00:00",

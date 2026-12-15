@@ -1895,6 +1895,13 @@
     "status": "machine",
     "text": "um nome de anfitrião em minúsculas que contenha um ponto, como `registry.example.com`;"
   },
+  "0270ee2a37fbd1d4": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "0270ee2a37fbd1d4",
+    "status": "machine",
+    "text": "**Como corrigir:** escrever a folha de uma única maneira em todos os blocos que configuram o anexo: a chave que contém um ponto em todo o lado, ou o caminho aninhado em todo o lado. Quando a Feature declara o valor predefinido no caminho aninhado, escrever o caminho aninhado."
+  },
   "0274b5ba035f08c0": {
     "at": "2026-11-04T13:01:09.618Z",
     "job": "session-0245-20261104130109",
@@ -22568,6 +22575,13 @@
     "status": "machine",
     "text": "Cada Release nomeia, em `infra.overrides`, coisas que o operador já executa e que as Recipes leem: o grupo de sub-redes de base de dados do RDS e os grupos de segurança da base de dados, e o cluster do ECS, as sub-redes e os grupos de segurança a que as tarefas se ligam, e a função de execução com a qual o ECS obtém a imagem e escreve os registos. A imagem do servidor é `infra.image`. Ambas as Recipes do servidor exigem a imagem, o cluster, as sub-redes, os grupos de segurança e a função de execução, e a Recipe do Terraform da base de dados exige o grupo de sub-redes: uma compilação à qual falte um deles é interrompida, nomeando a chave, em vez de escolher uma rede ou uma função pelo utilizador."
   },
+  "1dafba6a34d12a4a": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "1dafba6a34d12a4a",
+    "status": "machine",
+    "text": "Um defeito em `values` é comunicado sob `DEVELOPER_ERROR`, um defeito em `infra` sob `OPS_ERROR`."
+  },
   "1db1c82e50f20396": {
     "at": "2026-12-09T05:03:29.487368+00:00",
     "job": "msgbatch_01D7SKCVNLpwqj3VPj1tmiYx",
@@ -37657,6 +37671,13 @@
     "status": "machine",
     "text": "Quantidade de memória (por exemplo, '128Mi', '1Gi'). O helm emite-a tal como está em resources.{requests,limits}.memory. O compose fá-la corresponder a deploy.resources.{reservations,limits}.memory como uma contagem exata de bytes. Uma quantidade que resulta num número inteiro de bytes é convertida exatamente (1.5Gi passa a 1610612736); uma que não resulta, ou que não é uma quantidade, interrompe a compilação de forma explícita em vez de ser arredondada."
   },
+  "3112632ab7a39761": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "3112632ab7a39761",
+    "status": "machine",
+    "text": "Os `values` (escritos no Aggregate) ou a `infra` (escrita na Release) de um anexo são combinados a partir de cada bloco que o configura: o próprio bloco do componente, os blocos de âmbito acima dele, a fronteira da Release e a sua entrada para o componente. Dois desses blocos escrevem uma mesma folha com duas grafias: uma chave que contém um ponto, `\"a.b\"`, num deles, e o caminho aninhado que essa chave representa, `a: {b: ...}`, no outro. O mesmo acontece quando um único bloco escreve ambas, e quando a Feature do anexo declara um valor predefinido no caminho aninhado enquanto um bloco escreve a chave que contém o ponto."
+  },
   "3114081fc7f2bfc2": {
     "at": "2026-11-04T05:31:23.845Z",
     "job": "session-0204-20261104053123",
@@ -50649,6 +50670,13 @@
     "srcHash": "42a99220e885d0f3",
     "status": "machine",
     "text": "`org/config.yaml` — o ficheiro de configuração global da organização e o seu anexo."
+  },
+  "42aa20dc130a07ef": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "42aa20dc130a07ef",
+    "status": "machine",
+    "text": "An attachment's configuration writes one leaf two ways (A configuração de um anexo escreve uma folha de duas maneiras)"
   },
   "42ad3b641c97fed7": {
     "at": "2026-11-03T01:42:04.421Z",
@@ -71739,6 +71767,13 @@
     "srcHash": "5e7c1e14718bc970",
     "status": "machine",
     "text": "**Expansão de anotações e transformações.** A tabela auxiliar é uma entrada: o modelo lê o que a expansão e qualquer transformação escreveram, os documentos e a tabela, tal como a compilação os entrega à cascata."
+  },
+  "5e7e3afcf6578238": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "5e7e3afcf6578238",
+    "status": "machine",
+    "text": "an attachment's configuration writes one leaf both as a key holding a dot and as a nested path (node `\"<node>\"`, attachment `\"<attachment>\"`, pillar `<values|infra>`, `<the first spelling>` written in `<block>`, `<the second spelling>` written in `<block>`). write the key the same way in every block that configures this attachment (a configuração de um anexo escreve uma folha tanto como uma chave que contém um ponto como como um caminho aninhado (com o nó, o anexo, o pilar e as duas grafias indicados, cada uma com o bloco em que foi escrita). escrever a chave da mesma maneira em todos os blocos que configuram este anexo)"
   },
   "5e80a201c711160e": {
     "at": "2026-11-03T06:41:13.291Z",
@@ -134654,6 +134689,13 @@
     "status": "machine",
     "text": "A preservação da ordem do autor é um contrato essencial do modelo de Workload — o compilador emite `containers`, `volumes`, `services`, os `ports` dos contentores, as `variables` dos contentores e os `attachments` dos contentores, cada um pela ordem em que o autor da Recipe os declarou, em cada compilação. Os autores de Recipes podem confiar na forma ordenada: quando o que acontece em runtime depende da ordem (arranque de sidecars, encadeamento `$(VAR)` em variáveis de ambiente, `volumeMounts` que referenciam volumes declarados anteriormente), a ordem de autoria É a ordem de runtime dentro de cada uma dessas coleções. O ambiente de um contentor combina duas delas, e entre as duas os fornecedores de síntese escrevem primeiro as entradas lidas de anexos (`attachments` entregues `as: env`) e depois as `variables` simples, cada tipo pela ordem escrita — pelo que, num destino Kubernetes, uma variável pode referenciar, como `$(NAME)`, qualquer variável lida de anexos do seu contentor e qualquer variável declarada antes dela (consulte a [ordem do ambiente do fornecedor helm](../providers/helm.md#provider-specific-quirks)). Um contentor que dê um nome tanto como entrada de `variables` como como entrada de `attachments` entregue `as: env` interrompe a compilação, porque só essa ordem decidiria qual dos dois valores o processo vê (consulte [A container gives one environment variable two values (Um contentor dá dois valores a uma mesma variável de ambiente)](../errors/fatal-halts.md#a-container-gives-one-environment-variable-two-values))."
   },
+  "b0d0454ff7c3546d": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "b0d0454ff7c3546d",
+    "status": "machine",
+    "text": "Mensagem emitida, com o componente, o anexo, o bloco e as duas grafias no fim:"
+  },
   "b0d5a1bb921b0cb9": {
     "at": "2026-11-04T07:09:44.037Z",
     "job": "session-0213-20261104070944",
@@ -146642,6 +146684,13 @@
     "srcHash": "bfd9794d1b6cdfa7",
     "status": "machine",
     "text": "Responde com as conclusões que o daemon já guarda para um documento, sem o verificar de novo."
+  },
+  "bfdb1431d21472c2": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "bfdb1431d21472c2",
+    "status": "machine",
+    "text": "`attachment-leaf-spelled-two-ways` (E0397) interrompe uma compilação que escreve ambas as grafias, em dois blocos ou num só, ou face a uma predefinição que a Feature declara"
   },
   "bfdcdd07ab150a22": {
     "at": "2026-11-05T18:07:43.144Z",
@@ -166539,6 +166588,13 @@
     "srcHash": "d96f60cd575c0d66",
     "status": "machine",
     "text": "Como utilizar esta referência"
+  },
+  "d971cc4194f8b049": {
+    "at": "2026-12-15T07:35:02.773Z",
+    "job": "19fe64565375",
+    "srcHash": "d971cc4194f8b049",
+    "status": "machine",
+    "text": "A compilação nomeia uma folha pelo seu caminho unido por pontos, que é o mesmo para ambas as grafias, pelo que as duas folhas seriam transportadas sob um único nome e a escrita de um bloco seria comunicada como sendo a do outro. Uma chave que contém um ponto é válida e é transportada tal como foi escrita; só a dupla grafia interrompe a compilação. A compilação para no componente, nomeando o anexo, o bloco e as duas grafias com o bloco em que cada uma foi escrita, ou os valores predefinidos declarados pela Feature."
   },
   "d973780fcb7f40a0": {
     "at": "2026-10-23T02:44:41.029Z",
