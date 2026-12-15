@@ -3475,6 +3475,21 @@ The halt is reported under `CATALOG_ERROR`, because the depth comes from the Com
 
 **How to fix:** flatten the default the Component declares at the key the message names, or move the deep structure out of the schema's default.
 
+### An attachment's configuration writes one leaf two ways
+
+<!-- covers: internal/compiler/ir.ErrAttachmentLeafSpelledTwoWays -->
+
+An attachment's `values` (written in the Aggregate) or `infra` (written in the Release) are merged from every block that configures it: the component's own block, the scope blocks above it, the Release's boundary and its entry for the component. Two of those blocks write one leaf in two spellings: a key that holds a dot, `"a.b"`, in one, and the nested path that key spells, `a: {b: ...}`, in the other. The same happens when one block writes both, and when the attachment's Feature declares a default at the nested path while a block writes the key holding the dot.
+
+The build names a leaf by its path joined with dots, which is the same for both spellings, so the two leaves would be carried under one name and one block's write would be reported as the other's. A key holding a dot is legal and is carried as written; only the double spelling halts. The build stops at the component, naming the attachment, the block and the two spellings with the block each was written in, or the Feature's declared defaults.
+
+Emitted message, with the component, the attachment, the block and the two spellings at the end:
+> an attachment's configuration writes one leaf both as a key holding a dot and as a nested path (node `"<node>"`, attachment `"<attachment>"`, pillar `<values|infra>`, `<the first spelling>` written in `<block>`, `<the second spelling>` written in `<block>`). write the key the same way in every block that configures this attachment
+
+A `values` fault is reported under `DEVELOPER_ERROR`, an `infra` fault under `OPS_ERROR`.
+
+**How to fix:** write the leaf one way in every block that configures the attachment: the key holding a dot everywhere, or the nested path everywhere. Where the Feature declares the default at the nested path, write the nested path.
+
 **Intentional omission: the topology is not required to be acyclic**
 
 Aggrega allows cycles in the topology: it does not require the dependency graph to be a Directed Acyclic Graph. Agent-to-agent architectures, callback patterns, and mutual-authentication pairs all produce cyclic edges, and the compiler accepts them. Ordering at deploy time is the renderer's concern (through per-boundary `syncWave` or equivalent), not the IR graph's.
@@ -7265,6 +7280,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0394` | `a component's values or infra hold a value the build cannot carry: a non-finite number (.nan, .inf, -.inf) or a map with a key that is not text` | A node's values or infra hold a value the build cannot carry |
 | `E0395` | `a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels)` | A node's values or infra nest deeper than the build reads |
 | `E0396` | `inject entry's in: is empty, so it names nothing to deliver under` | An `inject:` entry's `in:` is empty |
+| `E0397` | `an attachment's configuration writes one leaf both as a key holding a dot and as a nested path` | An attachment's configuration writes one leaf two ways |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)
