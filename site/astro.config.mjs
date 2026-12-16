@@ -171,6 +171,16 @@ const sidebar = labelSidebar([
       "authoring/import/resource-schemas",
     ],
   }),
+  // Running a whole product on your own Kubernetes cluster: what the run
+  // guides are, then one guide for each product. The pages live in the
+  // authoring guide's folder and are listed nowhere else in the sidebar.
+  ...present({
+    key: "kubernetes",
+    items: [
+      "authoring/kubernetes",
+      "authoring/kubernetes/dify",
+    ],
+  }),
   // Working with Aggrega in Visual Studio Code: what the extension needs,
   // then one page for each part of it. The pages live in the authoring
   // guide's folder and are listed nowhere else in the sidebar.
@@ -189,8 +199,8 @@ const sidebar = labelSidebar([
       "authoring/editor/language-server",
     ],
   }),
-  // The authoring guide's pages other than those Start here, Import and
-  // Visual Studio Code list.
+  // The authoring guide's pages other than those Start here, Import, Run on
+  // Kubernetes and Visual Studio Code list.
   ...present({
     key: "authoring",
     items: [

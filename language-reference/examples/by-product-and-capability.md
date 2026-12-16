@@ -72,6 +72,7 @@ Tier `catalog-only`: assembled from catalog entities, with nothing authored but 
 - [task-run-on-demand](task-run-on-demand/README.md) (`start`) — A task carrying `core/manual-trigger`, deployed without starting on Kubernetes, Docker Compose, Terraform and CloudFormation, beside a task carrying nothing, with the command that starts a run on each target.
 - [datastore-backup](datastore-backup/README.md) (`start`) — A PostgreSQL database backed up on Kubernetes through Velero and through CloudNativePG, and on AWS through Amazon RDS's own automated backups, on Terraform and on CloudFormation, and through AWS Backup, from one `core/backup` attachment the operator writes in each Release, with the refusal on a target that has no backup product.
 - [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 
 ### Authoring
 
@@ -144,30 +145,37 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 
 ### `core/ai-agent/dify`
 
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
 
 ### `core/ai-agent/dify-plugin-daemon`
 
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
 
 ### `core/ai-agent/dify-sandbox`
 
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
 
 ### `core/ai-agent/dify-ssrf-proxy`
 
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
 
 ### `core/ai-agent/dify-web`
 
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
 
 ### `core/ai-agent/dify-worker`
 
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
 
 ### `core/ai-agent/dify-worker-beat`
 
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
 
 ### `core/ai-agent/flowise`
@@ -319,6 +327,7 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 - [credential-shape-per-target](credential-shape-per-target/README.md) (`authoring`) — How a credential reaches a running container is a property of **where you deploy**, not of the application.
 - [cross-boundary-networking](cross-boundary-networking/README.md) (`advanced`) — A two-component stack — an **Adminer** database UI and a **PostgreSQL** database — split across **two boundaries**, where Adminer must reach the database across the boundary seam.
 - [datastore-backup](datastore-backup/README.md) (`start`) — A PostgreSQL database backed up on Kubernetes through Velero and through CloudNativePG, and on AWS through Amazon RDS's own automated backups, on Terraform and on CloudFormation, and through AWS Backup, from one `core/backup` attachment the operator writes in each Release, with the refusal on a target that has no backup product.
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [import-cloudformation](import-cloudformation/README.md) (`advanced`) — An AWS CloudFormation template that declares the AWS Serverless Application Model transform — a Lambda function, an S3 bucket, an RDS PostgreSQL instance reading two exports of another stack, and an Amazon SES configuration set — drafted into Aggrega files by `aggrega import`: the function, the bucket and the instance mapped to the standard library's Components, the configuration set, which no catalog Component stands for, drafted from the template.
 - [import-compose](import-compose/README.md) (`start`) — A Compose file running an API, the PostgreSQL database it keeps its notes in and a Redis cache, drafted into Aggrega files by `aggrega import` — the connections, the database's settings, the password as a variable reference and each image's tag carried over — and built for Docker Compose.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
@@ -335,6 +344,7 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 ### `core/datastore/redis`
 
 - [ai-gateway-semantic-cache](ai-gateway-semantic-cache/README.md) (`start`) — A support assistant is asked the same questions all day in slightly different words.
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [envoy-ai-gateway-token-budget](envoy-ai-gateway-token-budget/README.md) (`start`) — A team puts OpenAI's `gpt-4o-mini` behind an in-cluster gateway, wants a ceiling on the tokens the gateway spends on it each calendar month, and points its agent at the gateway rather than at OpenAI.
 - [import-compose](import-compose/README.md) (`start`) — A Compose file running an API, the PostgreSQL database it keeps its notes in and a Redis cache, drafted into Aggrega files by `aggrega import` — the connections, the database's settings, the password as a variable reference and each image's tag carried over — and built for Docker Compose.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
@@ -353,6 +363,7 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 
 ### `core/datastore/weaviate`
 
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
 
 ### `core/devtool/adminer`
@@ -575,6 +586,7 @@ the Manifest choosing which Recipe realizes a component, or which FeatureRecipe 
 
 - [credential-shape-per-target](credential-shape-per-target/README.md) (`authoring`) — How a credential reaches a running container is a property of **where you deploy**, not of the application.
 - [datastore-backup](datastore-backup/README.md) (`start`) — A PostgreSQL database backed up on Kubernetes through Velero and through CloudNativePG, and on AWS through Amazon RDS's own automated backups, on Terraform and on CloudFormation, and through AWS Backup, from one `core/backup` attachment the operator writes in each Release, with the refusal on a target that has no backup product.
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [import-agent-framework](import-agent-framework/README.md) (`start`) — A declarative agent of Microsoft Agent Framework — one agent on an OpenAI model, searching documentation through an MCP server — drafted into Aggrega files by `aggrega import`, with the application's image answered once in an answers file, and built for Docker Compose.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
 - [import-mcp](import-mcp/README.md) (`start`) — A Claude Code `.mcp.json` listing three Model Context Protocol servers — two started from a command line and one someone else runs — drafted into Aggrega files by `aggrega import`, each server mapped to the realization of how it runs, and built for Kubernetes.
@@ -586,6 +598,7 @@ the Manifest choosing which Recipe realizes a component, or which FeatureRecipe 
 a catalog Aggregate imported as a module.
 
 - [apisix-stack](apisix-stack/README.md) (`start`) — This example compiles a small, real stack — a **dynamic API gateway** — to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [ferretdb-stack](ferretdb-stack/README.md) (`start`) — This example compiles a small, real stack — a **document database** exposing the MongoDB wire protocol — to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [harbor-stack](harbor-stack/README.md) (`start`) — This example compiles a real container registry to Kubernetes manifests from one Developer-authored `Aggregate`.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
@@ -650,6 +663,7 @@ credential attachments and how each target delivers them.
 - [connection-credentials](connection-credentials/README.md) (`start`) — A semantic-memory store reaching two models and presenting a different key to each, compiled to Kubernetes manifests.
 - [credential-secretkeyref](credential-secretkeyref/README.md) (`start`) — A single PostgreSQL database whose password is supplied by the credential subsystem, shown per provider.
 - [credential-shape-per-target](credential-shape-per-target/README.md) (`authoring`) — How a credential reaches a running container is a property of **where you deploy**, not of the application.
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [grafana-dashboards](grafana-dashboards/README.md) (`start`) — This example compiles a single **Grafana** dashboards and visualization server from one Developer-authored `Aggregate` to two realizations.
 - [harbor-stack](harbor-stack/README.md) (`start`) — This example compiles a real container registry to Kubernetes manifests from one Developer-authored `Aggregate`.
 - [import-agent-framework](import-agent-framework/README.md) (`start`) — A declarative agent of Microsoft Agent Framework — one agent on an OpenAI model, searching documentation through an MCP server — drafted into Aggrega files by `aggrega import`, with the application's image answered once in an answers file, and built for Docker Compose.
@@ -693,6 +707,7 @@ values hoisted to parameters that a Release fulfils.
 - [apisix-stack](apisix-stack/README.md) (`start`) — This example compiles a small, real stack — a **dynamic API gateway** — to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [connection-credentials](connection-credentials/README.md) (`start`) — A semantic-memory store reaching two models and presenting a different key to each, compiled to Kubernetes manifests.
 - [datastore-backup](datastore-backup/README.md) (`start`) — A PostgreSQL database backed up on Kubernetes through Velero and through CloudNativePG, and on AWS through Amazon RDS's own automated backups, on Terraform and on CloudFormation, and through AWS Backup, from one `core/backup` attachment the operator writes in each Release, with the refusal on a target that has no backup product.
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [harbor-stack](harbor-stack/README.md) (`start`) — This example compiles a real container registry to Kubernetes manifests from one Developer-authored `Aggregate`.
 - [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [model-api-key-sharing](model-api-key-sharing/README.md) (`start`) — Two CrewAI agents behind one OpenAI-compatible gateway.
@@ -711,6 +726,7 @@ Features attached for something other than a credential, such as routing, monito
 - [apisix-token-budget](apisix-token-budget/README.md) (`start`) — A team puts two OpenAI models behind one gateway and wants a ceiling on what the gateway spends on them each day, counted in tokens.
 - [cloudformation-rds-stack](cloudformation-rds-stack/README.md) (`advanced`) — A managed database and the application that reads it, authored once as developer intent and assembled into AWS CloudFormation stack templates.
 - [datastore-backup](datastore-backup/README.md) (`start`) — A PostgreSQL database backed up on Kubernetes through Velero and through CloudNativePG, and on AWS through Amazon RDS's own automated backups, on Terraform and on CloudFormation, and through AWS Backup, from one `core/backup` attachment the operator writes in each Release, with the refusal on a target that has no backup product.
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [envoy-ai-gateway-token-budget](envoy-ai-gateway-token-budget/README.md) (`start`) — A team puts OpenAI's `gpt-4o-mini` behind an in-cluster gateway, wants a ceiling on the tokens the gateway spends on it each calendar month, and points its agent at the gateway rather than at OpenAI.
 - [model-server-caller-allowlist](model-server-caller-allowlist/README.md) (`start`) — A model server running in a cluster answers whoever reaches its address.
 - [nemo-guardrails-nemoguard-nims](nemo-guardrails-nemoguard-nims/README.md) (`start`) — An agent's model requests pass through NVIDIA NeMo Guardrails, which checks each one with two of NVIDIA's NemoGuard models, licensed NVIDIA products that need a licence from NVIDIA, an NGC API key and a GPU node to run.
@@ -729,6 +745,7 @@ components or modules placed in boundaries, and what crosses between them.
 - [annotation-driven-monitoring](annotation-driven-monitoring/README.md) (`advanced`) — This example attaches a monitoring Feature to **six services across a nested topology** without writing a single per-component `features:` block.
 - [cloudformation-rds-stack](cloudformation-rds-stack/README.md) (`advanced`) — A managed database and the application that reads it, authored once as developer intent and assembled into AWS CloudFormation stack templates.
 - [cross-boundary-networking](cross-boundary-networking/README.md) (`advanced`) — A two-component stack — an **Adminer** database UI and a **PostgreSQL** database — split across **two boundaries**, where Adminer must reach the database across the boundary seam.
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [import-dify](import-dify/README.md) (`start`) — A Dify chat application, exported in Dify's DSL, imported by `aggrega import` into an Aggregate, a Release and a Manifest that build the standard library's Dify installation, carrying it, for Kubernetes as written.
 - [module-boundary-routing](module-boundary-routing/README.md) (`advanced`) — This example compiles two capabilities — a **Thanos metrics read tier** over object storage and a **document database** speaking the MongoDB wire protocol — from one Developer-authored `Aggregate`, and places each into a boundary of its own from the Release.
 
@@ -755,6 +772,7 @@ a Release that is meant to halt, and the message it halts with.
 - [cloudformation-rds-stack](cloudformation-rds-stack/README.md) (`advanced`) — A managed database and the application that reads it, authored once as developer intent and assembled into AWS CloudFormation stack templates.
 - [credential-secretkeyref](credential-secretkeyref/README.md) (`start`) — A single PostgreSQL database whose password is supplied by the credential subsystem, shown per provider.
 - [datastore-backup](datastore-backup/README.md) (`start`) — A PostgreSQL database backed up on Kubernetes through Velero and through CloudNativePG, and on AWS through Amazon RDS's own automated backups, on Terraform and on CloudFormation, and through AWS Backup, from one `core/backup` attachment the operator writes in each Release, with the refusal on a target that has no backup product.
+- [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [extends-wrapper](extends-wrapper/README.md) (`authoring`) — This example teaches one thing: a Component that `extends` another inherits that base's whole data contract, so every Recipe written for the base already implements the extending Component.
 - [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [memcached-cache](memcached-cache/README.md) (`start`) — This lean example compiles a single **Memcached** in-memory cache from one Developer-authored `Aggregate` to two realizations.

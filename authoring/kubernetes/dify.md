@@ -1,0 +1,684 @@
+# Run a Dify installation on Kubernetes
+
+Aggrega builds the full Dify installation that the standard library's
+`core/dify` module composes into Kubernetes manifests for your own cluster:
+Dify's API server, its worker, its scheduler, its web front end, its code
+sandbox, its plugin runtime, the egress proxy its outbound requests leave
+through, PostgreSQL, a Redis-compatible cache and Weaviate. This guide goes from
+an empty folder to a running installation reached from your machine, then
+answers four questions a cluster raises: network policies around the sandbox
+and the rest, more than one plugin runtime, a PostgreSQL or Redis server you
+already run, and publishing the console and the API through the Gateway API or
+an Ingress. Where the catalog writes what a question needs, the section shows
+the Release and what its build writes; where it does not, the section says
+what is missing and what the build does instead.
+
+This guide is tested against Dify 1.17.0, its plugin runtime 0.6.10-local and
+its code sandbox 0.2.15, the image versions the catalog's Dify Components run
+by default; [Dify's licence at that version](https://github.com/langgenius/dify/blob/1.17.0/LICENSE)
+is quoted under [Dify's licence](#difys-licence).
+
+Every file and every block of build output below comes from the
+[dify-on-kubernetes](../../language-reference/examples/dify-on-kubernetes/README.md)
+example, whose check script builds each Release this guide shows and compares
+the quoted blocks with what the builds write. To bring an application you
+built in Dify into the installation, see
+[Import a Dify application](../import/dify.md), which drafts an Aggregate, a
+Release and a Manifest for the same installation from the application's
+export.
+
+## Write the files
+
+Write the example into a new folder named after it:
+
+<!-- quotes: command-draft -->
+```bash
+aggrega draft --example dify-on-kubernetes
+```
+
+It then prints the commands to run next. The first changes into the new folder:
+
+<!-- quotes: command-enter -->
+```bash
+cd dify-on-kubernetes
+```
+
+The folder holds the files below, and the Releases each section of this guide
+builds. You can also write them yourself, in a folder holding an
+`.aggrega-config.yaml` that makes it a workspace reading the catalog from the
+hub registry:
+
+<!-- quotes: .aggrega-config.yaml -->
+```yaml
+# The workspace key marks this directory as the workspace root, so a build run
+# here writes dist/ beside this file.
+workspace: {}
+# The hub registry supplies every catalog entity this workspace does not
+# carry itself.
+default_registry: hub.aggrega.ai
+```
+
+`aggregate.yaml` imports `core/dify` whole, under the name `dify`, and passes
+down its five credentials, each as a parameter of its own under the name the
+module gives it, so the Release says where each comes from:
+
+<!-- quotes: aggregate.yaml -->
+```yaml
+apiVersion: aggrega.ai/v1beta1
+kind: Aggregate
+metadata:
+  name: dify-on-kubernetes
+[… omitted: the version and the description]
+spec:
+  parameters:
+    [… omitted: the comment above the parameters]
+    secret_key:
+      type: string
+      required: true
+      minLength: 1
+      [… omitted: the description of each parameter, and the four others, declared the same way]
+  aggregates:
+    dify:
+      type: core/dify
+      parameters:
+        secret_key: "{{ .parameters.secret_key }}"
+        db_password: "{{ .parameters.db_password }}"
+        code_execution_key: "{{ .parameters.code_execution_key }}"
+        plugin_daemon_key: "{{ .parameters.plugin_daemon_key }}"
+        inner_api_key: "{{ .parameters.inner_api_key }}"
+```
+
+The module gives four of the five a development default every reader of the
+catalog holds, for evaluation only; declaring them here with no default means a
+Release that leaves one out halts the build rather than running on it.
+
+`manifest.yaml` maps each component the module composes to its Helm Recipe,
+and `core/referenced-secret`, the Feature each credential is attached through,
+to the realization that reads it from a Secret already in the namespace. It
+also maps the Features the sections below attach:
+
+<!-- quotes: manifest.yaml -->
+```yaml
+apiVersion: aggrega.ai/v1beta1
+kind: Manifest
+metadata:
+  name: dify-on-kubernetes
+[… omitted: the version and the description]
+spec:
+  mappings:
+    components:
+      type:
+        core/datastore/postgres: helm/postgres
+        core/datastore/redis: helm/redis
+        core/datastore/weaviate: helm/weaviate
+        core/ai-agent/dify-ssrf-proxy: helm/dify-ssrf-proxy
+        core/ai-agent/dify-sandbox: helm/dify-sandbox
+        core/ai-agent/dify-plugin-daemon: helm/dify-plugin-daemon
+        core/ai-agent/dify: helm/dify
+        core/ai-agent/dify-worker: helm/dify-worker
+        core/ai-agent/dify-worker-beat: helm/dify-worker-beat
+        core/ai-agent/dify-web: helm/dify-web
+    features:
+      type:
+        core/referenced-secret: helm/k8s-existing-secret
+        core/caller-allowlist: helm/caller-allowlist
+        core/egress-allowlist: helm/egress-allowlist
+        core/http-route: helm/http-route
+        core/public-ingress: helm/public-ingress
+```
+
+`release.yaml` names the Secret every credential is read from,
+`dify-credentials`, places the installation in a boundary, `platform`, whose
+annotation puts it in the namespace `dify`, and sets the two addresses a
+browser on your machine uses:
+
+<!-- quotes: release.yaml -->
+```yaml
+apiVersion: aggrega.ai/v1beta1
+kind: Release
+metadata:
+  name: dify-on-kubernetes
+  environment: production
+  version: "1.0.0"
+spec:
+  aggregate: dify-on-kubernetes
+  manifest: dify-on-kubernetes
+  # Each credential is read from the Secret dify-credentials, under the data
+  # key core/dify names for it.
+  parameters:
+    secret_key: dify-credentials
+    db_password: dify-credentials
+    code_execution_key: dify-credentials
+    plugin_daemon_key: dify-credentials
+    inner_api_key: dify-credentials
+  boundaries:
+    platform:
+      annotations:
+        aggrega.ai/namespace: dify
+      aggregates:
+        dify:
+          components:
+            # A browser opens the console at the API server's console_url and
+            # calls the API at the console's external_base_url: the two local
+            # ports a port forward to each Service serves.
+            api:
+              infra:
+                console_url: "http://127.0.0.1:3000"
+            console:
+              infra:
+                external_base_url: "http://127.0.0.1:5001"
+```
+
+The API server answers credentialed requests from a browser only for pages
+served at its `console_url`, so the console is opened at exactly that address.
+
+## Run it
+
+The cluster needs a default storage class: the API server, the database, the
+plugin runtime and the vector store each claim a volume and name no class.
+Create the namespace, and the Secret holding the five credentials, each under
+the data key `core/dify` names for it, with a random value of its own:
+
+<!-- quotes: command-secret -->
+```bash
+kubectl create namespace dify
+kubectl create secret generic dify-credentials -n dify \
+  --from-literal=secret-key="$(openssl rand -hex 32)" \
+  --from-literal=db-password="$(openssl rand -hex 32)" \
+  --from-literal=code-execution-key="$(openssl rand -hex 32)" \
+  --from-literal=plugin-daemon-key="$(openssl rand -hex 32)" \
+  --from-literal=inner-api-key="$(openssl rand -hex 32)"
+```
+
+Each value is generated inside the command and goes straight to the cluster,
+so it is written in no file. `secret-key` is the key Dify signs sessions with
+and encrypts the model-provider keys it stores under: keep the Secret, since a
+new value makes the stored keys unreadable.
+
+Build:
+
+<!-- quotes: command-build-release -->
+```bash
+aggrega build --release release.yaml --auto-pull
+```
+
+<!-- quotes: output:release.txt -->
+```text
+Pull complete: release.lock (entities=33, source_artifacts=0, external_inputs=0)
+  notice: LINT: Feature "core/referenced-secret" at core/referenced-secret:1.0.0 declares property "origin" in both values: and infra: pillars (path: origin)
+[… omitted: the total build time, which differs per run]
+Build completed: 23 files written to <workspace>/dist
+```
+
+`<workspace>` stands for your folder. `--auto-pull` resolves the catalog
+entities the Release reaches and records them in `release.lock`, which later
+builds read with no flag. The `notice` line is advisory: the secret Feature
+accepts its `origin` from the Aggregate's `values` or the Release's `infra`,
+and the notice reports that one leaf is declared in both. It changes no
+verdict.
+
+The build writes a workload and its Services for each of the ten components
+under `dist/boundaries/platform/helm/`, each in the namespace `dify` except one:
+the egress proxy's configuration, a ConfigMap in `dify.proxy/config/`, names no
+namespace. Applying with `-n dify` places it beside the proxy, and `-R` reaches
+it in its folder. Apply, then wait for each workload to report its pods ready:
+
+<!-- quotes: command-apply -->
+```bash
+kubectl apply -n dify -R -f dist/boundaries/platform/helm/
+kubectl get deploy,sts -n dify -o name | xargs -n1 kubectl rollout status -n dify --timeout=15m
+```
+
+Forward a local port to the API server's Service, and leave the command
+running in a terminal of its own:
+
+<!-- quotes: command-forward-api -->
+```bash
+kubectl port-forward -n dify svc/dify-zdapi-default 5001:5001
+```
+
+and another to the console's, in a second one:
+
+<!-- quotes: command-forward-console -->
+```bash
+kubectl port-forward -n dify svc/dify-zdconsole-default 3000:3000
+```
+
+The API server answers its health check at `/health` with the Dify version it
+runs, under `version`:
+
+<!-- quotes: command-health -->
+```bash
+curl -sS http://127.0.0.1:5001/health
+```
+
+Dify's own instructions for a new installation read:
+"Open `http://localhost/install` in your browser and create the administrator
+account, then sign in at `http://localhost`."
+([Dify documentation, Deploy with Docker Compose](https://docs.dify.ai/en/getting-started/install-self-hosted/docker-compose#access)).
+Here the console is at the address the Release names instead: open
+<http://127.0.0.1:3000/install>, create the administrator account, then sign
+in at <http://127.0.0.1:3000>. Use `127.0.0.1` rather than `localhost`: the
+browser treats the two as different origins, and the API server answers the
+console's requests only from the one `console_url` names.
+
+## Network policies
+
+The sandbox runs the Python and JavaScript of a workflow's code nodes, and its
+outbound requests, with the API server's and the worker's requests to the
+addresses a workflow names, leave through the egress proxy, which refuses
+private, loopback, link-local and multicast destinations. That proxy is part of
+the module: every Release here runs it.
+
+On a cluster whose network plugin enforces network policy, two Features write
+one policy per workload: `core/caller-allowlist` admits connections to a
+component only from the components whose connections reach it, its own pods and
+the sources the attachment names; `core/egress-allowlist` lets a component
+connect only to the components its connections reach, its own pods and the
+cluster's DNS. The Release attaches them to the module's components through the
+boundary entry that places the module, affirms with `control_plane_present`
+that the cluster enforces them, and keeps the namespace annotation: a policy
+names the pods it admits together with their namespace. A caller allowlist goes
+on every component that serves a port, which leaves out the worker and the
+scheduler:
+
+<!-- quotes: release-network-policies.yaml -->
+```yaml
+            api:
+              infra:
+                console_url: "http://127.0.0.1:3000"
+              features:
+                callers:
+                  type: core/caller-allowlist
+                  infra:
+                    control_plane_present: true
+                    # The namespace of the gateway in front of the API and the
+                    # console, which is outside the installation.
+                    admitted_sources:
+                      - namespace: gateway-system
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true
+[… omitted: the console, attached the same way, and the other eight components, each with the two attachments or, for the worker and the scheduler, the egress one alone]
+```
+
+The API server and the console also admit the pods of the namespace
+`gateway-system`, where the gateway of [Gateway API and Ingress](#gateway-api-and-ingress)
+runs; name the namespace your gateway or ingress controller runs in.
+
+<!-- quotes: command-build-release-network-policies -->
+```bash
+aggrega build --release release-network-policies.yaml --auto-pull
+```
+
+<!-- quotes: output:release-network-policies.txt -->
+```text
+  warning: node "dify.db" (provider "helm"): target "helm" does not support annotation aggrega.ai/namespace on artifacts-only input and ignored it for attachment "callers"
+[… omitted: the same warning for each of the other seventeen attachments]
+Pull complete: release-network-policies.lock (entities=33, source_artifacts=0, external_inputs=0)
+  notice: LINT: Feature "core/referenced-secret" at core/referenced-secret:1.0.0 declares property "origin" in both values: and infra: pillars (path: origin)
+[… omitted: the total build time, which differs per run]
+Build completed: 41 files written to <workspace>/dist
+```
+
+The build writes 18 network policies beside the installation. Each warning says
+that the boundary's namespace annotation is not applied to the attachment on its
+own; each policy is written into the namespace of the pods it selects, `dify`,
+as every policy file shows. Every connection the module wires is admitted at
+both ends: the API server, for one, reaches the database, the cache, the vector
+store, the sandbox, the plugin runtime and the proxy, and each of those admits
+it.
+
+**What the build does not write: egress to addresses outside the cluster.**
+`core/egress-allowlist` admits an address range only for the target of one of
+the component's own connections, and no component of the module has a
+connection to an address outside the cluster. So the proxy's policy admits its
+own pods and the cluster's DNS and nothing else:
+
+<!-- quotes: release-network-policies:boundaries/platform/helm/dify-zdproxy--egress--networkpolicy.yaml -->
+```yaml
+spec:
+  podSelector:
+    matchLabels:
+      "app": "dify-zdproxy"
+  policyTypes:
+    - Egress
+  egress:
+    - to:
+        -
+          namespaceSelector:
+            matchLabels:
+              "kubernetes.io/metadata.name": "dify"
+          podSelector:
+            matchLabels:
+              "app": "dify-zdproxy"
+      ports:
+        - port: 3128
+          protocol: "TCP"
+    - to:
+        -
+          namespaceSelector:
+            matchLabels:
+              "kubernetes.io/metadata.name": "kube-system"
+          podSelector:
+            matchLabels:
+              "k8s-app": "kube-dns"
+      ports:
+        - port: 53
+          protocol: "UDP"
+        - port: 53
+          protocol: "TCP"
+```
+
+With these policies applied, a workflow's request to an address on the internet
+stops at the proxy, and the plugin runtime reaches neither Dify's plugin
+marketplace nor a model provider outside the installation. An attachment that
+names an address range for the proxy halts the build, since the proxy has no
+connection for it to belong to. The catalog writes no rule for that traffic;
+the policies the build writes cover the connections inside the installation.
+
+## Plugin runtime replicas
+
+The plugin runtime runs as one replica. It keeps the plugins it installs, and
+the Python environments it prepares for them, on a volume of its own:
+
+<!-- quotes: release:boundaries/platform/helm/dify-zdplugins-statefulset.yaml -->
+```yaml
+spec:
+  replicas: 1
+[… omitted: the pod template up to the storage settings]
+            - name: PLUGIN_STORAGE_TYPE
+              value: local
+            - name: PLUGIN_STORAGE_LOCAL_ROOT
+              value: /app/storage
+[… omitted: the rest of the container]
+  volumeClaimTemplates:
+    - apiVersion: v1
+      kind: PersistentVolumeClaim
+      metadata:
+        name: storage
+```
+
+**What the catalog does not offer: more than one plugin runtime.** Its
+Component has no replica setting, and the Recipe offers no shared store for the
+installed plugins. A Release asking for two halts the build:
+
+<!-- quotes: release-plugin-replicas.yaml -->
+```yaml
+            plugins:
+              infra:
+                replicas: 2
+```
+
+<!-- quotes: command-build-release-plugin-replicas -->
+```bash
+aggrega build --release release-plugin-replicas.yaml --auto-pull
+```
+
+<!-- quotes: output:release-plugin-replicas.txt -->
+```text
+[OPS_ERROR E0168] .spec.boundaries.platform.aggregates.dify.components.plugins.infra.replicas
+  authored pillar does not conform to its declared schema (Release dify-on-kubernetes-plugin-replicas, at .spec.boundaries.platform.aggregates.dify.components.plugins.infra.replicas, component "dify.plugins" at "infra.replicas": infra pillar does not conform to the Component schema: unexpected property: "replicas" (additionalProperties))
+sub-aggregate conformance: 1 sub-aggregate refusal(s)
+```
+
+The build writes nothing. Every other component of the module runs one replica
+too.
+
+## External PostgreSQL and Redis
+
+**PostgreSQL** can be a server you already run. A second Manifest,
+`manifest-external-postgres.yaml`, maps `core/datastore/postgres` to
+`helm/postgres-external`, which runs no database:
+
+<!-- quotes: manifest-external-postgres.yaml -->
+```yaml
+        # The referenced realization: it runs no database and points the
+        # installation at the server the Release names.
+        core/datastore/postgres: helm/postgres-external
+```
+
+and its Release names that Manifest and the address the server answers on, on
+the module's `db` component:
+
+<!-- quotes: release-external-postgres.yaml -->
+```yaml
+  manifest: dify-on-kubernetes-external-postgres
+[… omitted: the parameters and the boundary, as in release.yaml]
+            # The address the existing PostgreSQL server answers on.
+            db:
+              infra:
+                overrides:
+                  host: postgres.example.com
+```
+
+<!-- quotes: command-build-release-external-postgres -->
+```bash
+aggrega build --release release-external-postgres.yaml --auto-pull
+```
+
+The build writes an `ExternalName` Service in place of the database:
+
+<!-- quotes: release-external-postgres:boundaries/platform/helm/dify-zddb-service.yaml -->
+```yaml
+spec:
+  type: ExternalName
+  externalName: postgres.example.com
+  ports:
+    - port: 5432
+```
+
+and every component that connects to the database reaches it at that address,
+as the user `dify`, with the password read from `dify-credentials`:
+
+<!-- quotes: release-external-postgres:boundaries/platform/helm/dify-zdapi-statefulset.yaml -->
+```yaml
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: dify-credentials
+                  key: db-password
+[… omitted: the other variables]
+            - name: DB_HOST
+              value: postgres.example.com
+            - name: DB_PORT
+              value: "5432"
+            - name: DB_USERNAME
+              value: dify
+            - name: DB_DATABASE
+              value: dify
+```
+
+The module fixes the names: the user `dify`, the database `dify`, and the
+database `dify_plugin`, where the plugin runtime keeps its catalogue. On the
+server, create the user and the two databases it owns, and put the user's
+password in `dify-credentials` under `db-password`.
+
+**What the catalog does not offer: a Redis server you already run.** No Helm
+Recipe realizes `core/datastore/redis` as an existing server, and the Dify
+components' connections to the cache carry no credential, only the authority
+that signs a cache's certificate. A Redis server that asks for a password
+cannot be reached, so every Release here runs the cache the module composes,
+with no authentication.
+
+## Gateway API and Ingress
+
+The console and the API can each be published on a hostname of its own.
+`core/http-route` writes an HTTP route for a gateway the cluster's Gateway API
+implementation runs; the Release attaches it to the module's `api` and
+`console` components, names the gateway, and sets the addresses a browser uses
+to those hostnames:
+
+<!-- quotes: release-gateway-api.yaml -->
+```yaml
+            api:
+              infra:
+                console_url: "https://dify.example.com"
+                external_base_url: "https://api.dify.example.com"
+              features:
+                route:
+                  type: core/http-route
+                  infra:
+                    control_plane_present: true
+                    host: api.dify.example.com
+                    gateway_name: dify-gateway
+                    gateway_namespace: gateway-system
+                    service_port: 5001
+            console:
+              infra:
+                external_base_url: "https://api.dify.example.com"
+              features:
+                route:
+                  type: core/http-route
+                  infra:
+                    control_plane_present: true
+                    host: dify.example.com
+                    gateway_name: dify-gateway
+                    gateway_namespace: gateway-system
+                    service_port: 3000
+```
+
+<!-- quotes: command-build-release-gateway-api -->
+```bash
+aggrega build --release release-gateway-api.yaml --auto-pull
+```
+
+Each route sends every path on its hostname to the component's Service:
+
+<!-- quotes: release-gateway-api:boundaries/platform/helm/dify-zdapi--route--dify.api-httproute-dify-dify-zdapi-route.yaml -->
+```yaml
+spec:
+  parentRefs:
+    - name: dify-gateway
+      namespace: gateway-system
+  hostnames:
+    - api.dify.example.com
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: dify-zdapi-default
+          port: 5001
+```
+
+The console's route is the same for `dify.example.com`, to
+`dify-zdconsole-default` on port 3000. A route carries no certificate: TLS for
+the two hostnames is configured on the gateway's listener, and a gateway in
+another namespace accepts the routes from `dify` only where that listener
+admits routes from other namespaces.
+
+On a cluster with an Ingress controller instead, `release-ingress.yaml`
+attaches `core/public-ingress` to the same two components, with the same
+hostnames and addresses, and names the Secret holding the certificate for both,
+`dify-tls`, in the namespace `dify`:
+
+<!-- quotes: release-ingress.yaml -->
+```yaml
+                ingress:
+                  type: core/public-ingress
+                  infra:
+                    control_plane_present: true
+                    host: api.dify.example.com
+                    service_port_name: http
+                    tls_secret: dify-tls
+```
+
+<!-- quotes: command-build-release-ingress -->
+```bash
+aggrega build --release release-ingress.yaml --auto-pull
+```
+
+<!-- quotes: release-ingress:boundaries/platform/helm/dify-zdapi--ingress--dify.api-ingress-dify-dify-zdapi-ingress.yaml -->
+```yaml
+spec:
+  tls:
+    - secretName: dify-tls
+      hosts:
+        - api.dify.example.com
+  rules:
+    - host: api.dify.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: dify-zdapi-default
+                port:
+                  name: http
+```
+
+**What the catalog does not offer: one hostname, with paths routed to each
+component,** the layout Dify's own Compose installation serves through
+[its reverse proxy](https://github.com/langgenius/dify/blob/main/docker/nginx/conf.d/default.conf.template):
+the console's API paths and the application API to the API
+server, the plugin endpoint path `/e/` to the plugin runtime, and the rest to
+the front end. A route's path is a value of the attachment, and a Release
+writes no `values`: one that writes a `path` halts the build at the Release's
+schema. Nor can either Feature be attached to the plugin runtime, a stateful
+server, since both apply to servers alone: the build halts, naming the
+selector the plugin runtime does not satisfy. With two hostnames, the API
+server composes every external address but the console's from
+`external_base_url`, among them `APP_WEB_URL`, which Dify describes as the
+"Base URL for the web application, used for frontend references"
+([Dify's configuration](https://github.com/langgenius/dify/blob/main/api/configs/feature/__init__.py)):
+the build writes the API's hostname there.
+
+## What the installation leaves out
+
+The description of `core/dify`
+([the module as published](https://github.com/aggrega-ai/aggrega-hub/blob/main/aggrega-catalog/aggregate/core/dify/1.0.1/aggregate.yaml))
+says what it does not compose:
+
+> It ships no reverse proxy, no agent shell-workspace tier and no real-time
+> workflow collaboration, and it wires no shared file storage, so document
+> upload and dataset indexing need a storage backend this module does not
+> compose.
+
+and how its cache and vector store run:
+
+> The cache and the vector datastore run without authentication.
+
+## Dify's licence
+
+Dify is published under a modified Apache License 2.0. Its `LICENSE` file at
+the tested version, linked at the top of this page, opens its additional
+conditions with these:
+
+> 1. Dify may be utilized commercially, including as a backend service for
+> other applications or as an application development platform for
+> enterprises. Should the conditions below be met, a commercial license must be
+> obtained from the producer:
+>
+> a. Multi-tenant service: Unless explicitly authorized by Dify in writing, you
+> may not use the Dify source code to operate a multi-tenant environment.
+>
+> - Tenant Definition: Within the context of Dify, one tenant corresponds to
+>   one workspace. The workspace provides a separated area for each tenant's
+>   data and configurations.
+>
+> b. LOGO and copyright information: In the process of using Dify's frontend,
+> you may not remove or modify the LOGO or copyright information in the Dify
+> console or applications. This restriction is inapplicable to uses of Dify
+> that do not involve its frontend.
+>
+> - Frontend Definition: For the purposes of this license, the "frontend" of
+>   Dify includes all components located in the `web/` directory when running
+>   Dify from the raw source code, or the "web" image when running Dify with
+>   Docker.
+
+The installation this guide builds has one workspace, the one its first-time
+setup creates, and runs Dify's `web` image as published.
+
+## Remove it
+
+Deleting the namespace removes the installation, the volumes it claimed and the
+Secret:
+
+<!-- quotes: command-remove -->
+```bash
+kubectl delete namespace dify
+```

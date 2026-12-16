@@ -11,6 +11,11 @@ example, where a check script runs the import again, compares what it writes,
 what it prints and the blocks this page quotes with the files kept there, and
 validates and builds what the import wrote.
 
+[Run a Dify installation on Kubernetes](../kubernetes/dify.md) runs the same
+installation on a cluster of your own, with no application imported, and
+takes up network policies, Gateway API routes and an existing PostgreSQL
+server.
+
 ## Draft the example
 
 You can run this import with the commands on this page, or
