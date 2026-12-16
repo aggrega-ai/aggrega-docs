@@ -264,8 +264,8 @@ console's requests only from the one `console_url` names.
 
 ## Network policies
 
-The sandbox runs the Python and JavaScript of a workflow's code nodes, and its
-outbound requests, with the API server's and the worker's requests to the
+The sandbox runs the Python and JavaScript of a workflow's code nodes. Its
+outbound requests, like the API server's and the worker's requests to the
 addresses a workflow names, leave through the egress proxy, which refuses
 private, loopback, link-local and multicast destinations. That proxy is part of
 the module: every Release here runs it.
@@ -305,7 +305,10 @@ scheduler:
 
 The API server and the console also admit the pods of the namespace
 `gateway-system`, where the gateway of [Gateway API and Ingress](#gateway-api-and-ingress)
-runs; name the namespace your gateway or ingress controller runs in.
+runs; name the namespace your gateway or ingress controller runs in. A caller
+allowlist attached to the worker halts the build, since the worker "declares no
+container port in its render", so there is no port to admit its callers on; the
+example holds that Release as `release-worker-callers.yaml`.
 
 <!-- quotes: command-build-release-network-policies -->
 ```bash
@@ -326,9 +329,10 @@ The build writes 18 network policies beside the installation. Each warning says
 that the boundary's namespace annotation is not applied to the attachment on its
 own; each policy is written into the namespace of the pods it selects, `dify`,
 as every policy file shows. Every connection the module wires is admitted at
-both ends: the API server, for one, reaches the database, the cache, the vector
-store, the sandbox, the plugin runtime and the proxy, and each of those admits
-it.
+both ends: each component's egress policy admits the components it connects to,
+and each of those admits it in its caller allowlist. The API server, for one,
+reaches the database, the cache, the vector store, the sandbox, the plugin
+runtime and the proxy, and each of those admits it.
 
 **What the build does not write: egress to addresses outside the cluster.**
 `core/egress-allowlist` admits an address range only for the target of one of
@@ -373,9 +377,11 @@ spec:
 
 With these policies applied, a workflow's request to an address on the internet
 stops at the proxy, and the plugin runtime reaches neither Dify's plugin
-marketplace nor a model provider outside the installation. An attachment that
-names an address range for the proxy halts the build, since the proxy has no
-connection for it to belong to. The catalog writes no rule for that traffic;
+marketplace nor a model provider outside the installation. An egress
+allowlist on the proxy that names a destination such as `internet` halts the
+build, because the proxy has no connection to it: the refusal reads `entry 1 of
+infra.admitted_destinations names the target "internet", but "dify-zdproxy" has
+no connection to it`. The catalog writes no rule for that traffic;
 the policies the build writes cover the connections inside the installation.
 
 ## Plugin runtime replicas
@@ -495,12 +501,13 @@ database `dify_plugin`, where the plugin runtime keeps its catalogue. On the
 server, create the user and the two databases it owns, and put the user's
 password in `dify-credentials` under `db-password`.
 
-**What the catalog does not offer: a Redis server you already run.** No Helm
-Recipe realizes `core/datastore/redis` as an existing server, and the Dify
-components' connections to the cache carry no credential, only the authority
-that signs a cache's certificate. A Redis server that asks for a password
-cannot be reached, so every Release here runs the cache the module composes,
-with no authentication.
+**What the catalog does not offer: a Redis server you already run.** The
+connection from a Dify component to the cache has one slot for an attachment,
+for the authority that signs a cache's certificate, and none for a password. A
+Release that attaches a credential to it halts the build, naming the slot the
+socket declares, `server_ca`. A Redis server that asks for a password cannot be
+reached, so every Release here runs the cache the module composes, with no
+authentication.
 
 ## Gateway API and Ingress
 
@@ -617,10 +624,11 @@ component,** the layout Dify's own Compose installation serves through
 the console's API paths and the application API to the API
 server, the plugin endpoint path `/e/` to the plugin runtime, and the rest to
 the front end. A route's path is a value of the attachment, and a Release
-writes no `values`: one that writes a `path` halts the build at the Release's
-schema. Nor can either Feature be attached to the plugin runtime, a stateful
-server, since both apply to servers alone: the build halts, naming the
-selector the plugin runtime does not satisfy. With two hostnames, the API
+writes no `values`: one that writes a `path` there halts the build at the
+Release's schema, with `unexpected property: "values"`. Nor can either Feature
+be attached to the plugin runtime, a stateful server, since both apply to
+servers alone: each halts the build with a selector violation, naming
+`component.aggrega.ai/type=server` as what the plugin runtime does not satisfy. With two hostnames, the API
 server composes every external address but the console's from
 `external_base_url`, among them `APP_WEB_URL`, which Dify describes as the
 "Base URL for the web application, used for frontend references"

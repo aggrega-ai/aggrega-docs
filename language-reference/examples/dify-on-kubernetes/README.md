@@ -35,6 +35,12 @@ Release places the installation in the boundary `platform`, in the namespace
 | `release-ingress.yaml` | `manifest.yaml` | `core/public-ingress` on the same two | completes |
 | `release-external-postgres.yaml` | `manifest-external-postgres.yaml` | the database as an existing server, through `helm/postgres-external` | completes |
 | `release-plugin-replicas.yaml` | `manifest.yaml` | two plugin runtimes, which the plugin runtime's Component does not offer | halts |
+| `release-proxy-destination.yaml` | `manifest.yaml` | an egress allowlist on the proxy admitting a destination it has no connection to | halts |
+| `release-worker-callers.yaml` | `manifest.yaml` | a caller allowlist on the worker, which serves no port | halts |
+| `release-plugin-route.yaml` | `manifest.yaml` | `core/http-route` on the plugin runtime, which is not a server | halts |
+| `release-plugin-ingress.yaml` | `manifest.yaml` | `core/public-ingress` on the plugin runtime, which is not a server | halts |
+| `release-route-path.yaml` | `manifest.yaml` | a route's `path` written as a `values` entry, which a Release does not take | halts |
+| `release-cache-credential.yaml` | `manifest.yaml` | a password credential on the connection to the cache, which has no slot for it | halts |
 
 ## Draft the example
 
@@ -65,7 +71,7 @@ Each other Release builds the same way, named in place of `release.yaml`.
 
 In a checkout of the documentation repository, which holds the shared build
 helper a copy written by `aggrega draft --example` does not carry,
-`./check.sh` builds all six Releases, checks each outcome, and compares the
+`./check.sh` builds every Release, checks each outcome, and compares the
 blocks the guide quotes with what the builds wrote. It prints one line per
 Release and one for the guide, and exits 0 only when each ended as the guide
 describes:
@@ -79,6 +85,12 @@ release-gateway-api.yaml             0     complete  OK: completed, as the guide
 release-ingress.yaml                 0     complete  OK: completed, as the guide shows
 release-external-postgres.yaml       0     complete  OK: completed, as the guide shows
 release-plugin-replicas.yaml         1     halt      OK: halted with the expected refusal
+release-proxy-destination.yaml       1     halt      OK: halted with the expected refusal
+release-worker-callers.yaml          1     halt      OK: halted with the expected refusal
+release-plugin-route.yaml            1     halt      OK: halted with the expected refusal
+release-plugin-ingress.yaml          1     halt      OK: halted with the expected refusal
+release-route-path.yaml              1     halt      OK: halted with the expected refusal
+release-cache-credential.yaml        1     halt      OK: halted with the expected refusal
 authoring/kubernetes/dify.md         -     quotes    OK: names the tested versions and quotes what it marks
 
 check: every build ended as expected, and the guide quotes what it marks.

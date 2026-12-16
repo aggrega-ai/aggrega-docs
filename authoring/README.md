@@ -14,6 +14,8 @@ The guide is written for two audiences at once: a person authoring by hand in an
 
 [Import](import/README.md) starts from a project you already have in another format and drafts these files from it, for you to review and build.
 
+[Run on Kubernetes](kubernetes/README.md) runs a whole product on a cluster of your own, from an empty folder to an installation you reach from your machine, and takes the questions a shared cluster raises one at a time.
+
 [Learn Aggrega](../learn.md) places this guide in a path through the whole documentation.
 
 ## Working with an AI assistant

@@ -27,9 +27,16 @@
 #   - release-external-postgres.yaml runs no database: it writes an
 #     ExternalName Service for the existing server, and the API server reads
 #     the database password from dify-credentials.
-#   - release-plugin-replicas.yaml halts, exiting non-zero and writing no
-#     dist/, with the refusal written below for it. The refusal is written as
-#     the parts each of its lines carries, in order.
+#   - The Releases that halt exit non-zero and write no dist/, with the
+#     refusal written below for it, which names the one fault the Release
+#     carries (release-plugin-replicas.yaml: two plugin runtimes;
+#     release-proxy-destination.yaml: a destination the proxy has no connection
+#     to; release-worker-callers.yaml: a caller allowlist on the worker;
+#     release-plugin-route.yaml and release-plugin-ingress.yaml: a route and an
+#     Ingress on the plugin runtime; release-route-path.yaml: a path written
+#     as a value; release-cache-credential.yaml: a password on the connection
+#     to the cache). Each refusal is written as the parts each of its lines
+#     carries, in order.
 #   - The guide names the tested versions below in one sentence, and every
 #     block it marks with a quotes marker matches what it names
 #     (scripts/check-quoted-blocks.sh): a file of this folder; a file a build
@@ -70,7 +77,7 @@ while [ "$#" -gt 0 ]; do
     --) shift; EXTRA=("$@"); break ;;
     -h|--help)
       printf 'Usage: ./check.sh [-- EXTRA aggrega build args]\n'
-      printf '  Builds the six Releases and checks each outcome against the guide\n'
+      printf '  Builds every Release and checks each outcome against the guide\n'
       printf '  authoring/kubernetes/dify.md: what each Release that completes writes,\n'
       printf '  and the refusal the one that halts prints. Then checks the blocks the\n'
       printf '  guide quotes. Exits 1 on any mismatch. The binary is the one\n'
@@ -106,12 +113,12 @@ guide_command command-forward-console 'kubectl port-forward -n dify svc/dify-zdc
 guide_command command-health 'curl -sS http://127.0.0.1:5001/health'
 guide_command command-remove 'kubectl delete namespace dify'
 
-RELEASES="release release-network-policies release-gateway-api release-ingress release-external-postgres release-plugin-replicas"
+RELEASES="release release-network-policies release-gateway-api release-ingress release-external-postgres release-plugin-replicas release-proxy-destination release-worker-callers release-plugin-route release-plugin-ingress release-route-path release-cache-credential"
 
 # What each Release does: complete, or halt with this refusal.
 expectation() {
   case "$1" in
-    release-plugin-replicas) printf 'halt' ;;
+    release-plugin-replicas|release-proxy-destination|release-worker-callers|release-plugin-route|release-plugin-ingress|release-route-path|release-cache-credential) printf 'halt' ;;
     *) printf 'complete' ;;
   esac
 }
@@ -123,6 +130,24 @@ refusal() {
     release-plugin-replicas)
       printf '%s\t%s\n' '[OPS_ERROR E0168]' '.spec.boundaries.platform.aggregates.dify.components.plugins.infra.replicas'
       printf '%s\t%s\n' 'component "dify.plugins" at "infra.replicas"' 'infra pillar does not conform to the Component schema: unexpected property: "replicas"' ;;
+    release-proxy-destination)
+      printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.proxy'
+      printf '%s\t%s\t%s\n' 'core/egress-allowlist attachment "egress" on "dify-zdproxy"' 'entry 1 of infra.admitted_destinations names the target "internet"' 'but "dify-zdproxy" has no connection to it' ;;
+    release-worker-callers)
+      printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.worker'
+      printf '%s\t%s\n' 'core/caller-allowlist attachment "callers" on "dify-zdworker"' '"dify-zdworker" declares no container port in its render' ;;
+    release-plugin-route)
+      printf '%s\t%s\n' '[OPS_ERROR E0007]' 'release-plugin-route.yaml'
+      printf '%s\t%s\t%s\n' 'selector violation ("component.aggrega.ai/type=server"' 'declared by Feature "core/http-route"' 'not satisfied by the labels of "dify.plugins"' ;;
+    release-plugin-ingress)
+      printf '%s\t%s\n' '[OPS_ERROR E0007]' 'release-plugin-ingress.yaml'
+      printf '%s\t%s\t%s\n' 'selector violation ("component.aggrega.ai/type=server"' 'declared by Feature "core/public-ingress"' 'not satisfied by the labels of "dify.plugins"' ;;
+    release-route-path)
+      printf '%s\t%s\n' '[OPS_ERROR E0215]' 'release-route-path.yaml'
+      printf '%s\t%s\t%s\n' 'document envelope validation failed (Release' 'components.api.features.route.values' 'unexpected property: "values"' ;;
+    release-cache-credential)
+      printf '%s\t%s\n' '[OPS_ERROR E0315]' 'components.worker.uses.cache.redis'
+      printf '%s\t%s\t%s\n' 'a connection carries an attachment under a name its socket declares no slot for' '"credential", on the connection "redis"' 'the socket declaring the slots "server_ca"' ;;
   esac
 }
 
@@ -145,11 +170,12 @@ carries() {
   return 1
 }
 
+ls "$HERE"/release*.lock > /dev/null 2>&1 && die "$HERE holds a release*.lock; remove it first: two refusals write one while they halt"
 [ -e "$HERE/dist" ] && die "$HERE/dist exists; remove it first — the builds write dist/ and this script reads each tree it gets"
 [ -f "$GUIDE" ] || die "no guide at $GUIDE"
 
 WORK="$(mktemp -d)"
-trap 'rm -rf "$WORK" "$HERE/dist"' EXIT
+trap 'rm -rf "$WORK" "$HERE/dist"; rm -f "$HERE"/release*.lock' EXIT
 mkdir -p "$WORK/bin" "$WORK/output"
 
 # One binary for every build, resolved once by the shared helper the builds
@@ -248,6 +274,27 @@ inspect() {
         want "$text" "\"app\": \"dify-zd$t\"" "the API server's egress policy does not admit dify-zd$t"
         read_file "$d" "$H/dify-zd$t--callers--networkpolicy.yaml"
         want "$text" '"app": "dify-zdapi"' "dify-zd$t's caller allowlist does not admit the API server"
+      done
+      # Every connection is admitted at both ends: each component an egress
+      # policy admits, other than the component itself, admits it in its
+      # caller allowlist, and each component a caller allowlist admits, other
+      # than itself, admits it in its egress policy.
+      local ef cf self peer
+      for ef in "$d/$H"/*--egress--networkpolicy.yaml; do
+        self="$(basename "$ef" --egress--networkpolicy.yaml)"
+        for peer in $(sed -n 's/^ *"app": "\(dify-zd[a-z]*\)"$/\1/p' "$ef" | sort -u); do
+          [ "$peer" = "$self" ] && continue
+          grep -qF "\"app\": \"$self\"" "$d/$H/$peer--callers--networkpolicy.yaml" 2>/dev/null \
+            || problem "$self's egress policy admits $peer, whose caller allowlist does not admit $self"
+        done
+      done
+      for cf in "$d/$H"/*--callers--networkpolicy.yaml; do
+        self="$(basename "$cf" --callers--networkpolicy.yaml)"
+        for peer in $(sed -n 's/^ *"app": "\(dify-zd[a-z]*\)"$/\1/p' "$cf" | sort -u); do
+          [ "$peer" = "$self" ] && continue
+          grep -qF "\"app\": \"$self\"" "$d/$H/$peer--egress--networkpolicy.yaml" 2>/dev/null \
+            || problem "$self's caller allowlist admits $peer, whose egress policy does not admit $self"
+        done
       done
       read_file "$d" "$H/dify-zdproxy--egress--networkpolicy.yaml"
       [ "$(sed -n '/^  egress:/,$p' <<< "$text")" = "$(cat <<'EOF'

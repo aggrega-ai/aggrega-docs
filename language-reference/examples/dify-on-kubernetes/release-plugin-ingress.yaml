@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Release
+metadata:
+  name: dify-on-kubernetes-plugin-ingress
+  environment: production
+  version: "1.0.0"
+spec:
+  aggregate: dify-on-kubernetes
+  manifest: dify-on-kubernetes
+  # Each credential is read from the Secret dify-credentials, under the data
+  # key core/dify names for it.
+  parameters:
+    secret_key: dify-credentials
+    db_password: dify-credentials
+    code_execution_key: dify-credentials
+    plugin_daemon_key: dify-credentials
+    inner_api_key: dify-credentials
+  boundaries:
+    platform:
+      annotations:
+        aggrega.ai/namespace: dify
+      aggregates:
+        dify:
+          components:
+            # A browser opens the console at the API server's console_url and
+            # calls the API at the console's external_base_url: the two local
+            # ports a port forward to each Service serves.
+            api:
+              infra:
+                console_url: "http://127.0.0.1:3000"
+            console:
+              infra:
+                external_base_url: "http://127.0.0.1:5001"
+            plugins:
+              features:
+                ingress:
+                  type: core/public-ingress
+                  infra:
+                    control_plane_present: true
+                    host: dify.example.com
