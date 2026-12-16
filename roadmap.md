@@ -63,7 +63,7 @@ What 0.9.0 adds:
 - [x] **The standard-library catalog and its public hub.** Components for agents, models, gateways,
   datastores, messaging, observability, security and storage, organized by type, category and capability
   labels and served from `hub.aggrega.ai`.
-- [x] **`aggrega import`.** Importer plugins draft Aggrega files from Langflow, Flowise, n8n, Dify, CrewAI,
+- [x] **`aggrega import`.** Importer plugins draft Aggrega files from Langflow, n8n, Dify, CrewAI,
   LangGraph, Google ADK, Microsoft Agent Framework, MCP and Docker Compose projects and from Azure
   Resource Manager and AWS CloudFormation templates and from Terraform and OpenTofu configurations, scoring each mapping against the catalog; `--sync` keeps the drafts in step with their source.
 - [x] **A gentle start.** A Release or an Aggregate with a single scope needs no boundaries or subsystems, and

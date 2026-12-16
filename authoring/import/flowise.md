@@ -11,6 +11,11 @@ example, where a check script runs the import again, compares what it writes,
 what it prints and the blocks this page quotes with the files kept there, and
 validates and builds what the import wrote.
 
+Flowise's feature development stopped on 29 July 2026 and its GitHub repository
+is archived ([the Flowise announcement](https://flowiseai.com/sunset),
+[the repository](https://github.com/FlowiseAI/Flowise)). The importer and this
+walkthrough continue to work on exported chatflows.
+
 ## Draft the example
 
 You can run this import with the commands on this page, or
