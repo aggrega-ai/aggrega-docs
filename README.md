@@ -93,6 +93,8 @@ User-facing documentation for the Aggrega language and compiler, written in Engl
 
 The Aggrega compiler is open source under [Apache-2.0](https://github.com/aggrega-ai/aggrega-cli/blob/main/LICENSE), and stays that way: the whole compiler, every feature, today and in every future release.
 
+[About Aggrega](https://aggrega.ai/about/) says who builds it, how to reach them and how to report a problem.
+
 The ecosystem is built on four pillars:
 
 1. **The Separation Model (OAM-Inspired):** Design guidance that separates Developer Intent (the abstract "What" and "How much") from Platform Ops physical reality (the physical "How" and "Where"). The compiler does not enforce the split: it accepts any authoring pattern that passes schema validation.
