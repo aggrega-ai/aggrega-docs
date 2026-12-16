@@ -159,6 +159,7 @@ const sidebar = labelSidebar([
     items: [
       "authoring/import",
       "authoring/import/compose",
+      "authoring/import/compose-compared",
       "authoring/import/mcp",
       "authoring/import/langflow",
       "authoring/import/flowise",
