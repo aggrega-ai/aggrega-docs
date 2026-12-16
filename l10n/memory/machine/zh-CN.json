@@ -3184,6 +3184,13 @@
     "status": "machine",
     "text": "`injectMapping` 字段**为 FeatureRecipes 专属**——基础 `Recipe` schema 中有意不包含该字段。这种专属性将变量拦截与 `valuesMapping` 隔离开来：基础 Recipe 的 `valuesMapping` 在不知情的情况下消费由 FeatureRecipe 的 `injectMapping` 块生成的、已改写的 `.context.inject` 字符串，从而实现完全解耦。该机制的运行方式见下文的 inject-mapping 拦截一节，完整的渲染前拦截语义见 [architecture/10-compilation-pipeline.md](../../architecture/10-compilation-pipeline.md) 中关于 inject mapping 的内容。"
   },
+  "03a9064b5f834b3f": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "03a9064b5f834b3f",
+    "status": "machine",
+    "text": "来自两个作用域、同名的附件标量与映射，现在按优先级解析，而不是按到达的先后。"
+  },
   "03ae16da17a20d6e": {
     "at": "2026-10-22T05:07:43.448651+00:00",
     "job": "msgbatch_017U8zLucNunw6USSWNfR6c8",
@@ -10980,6 +10987,13 @@
     "status": "machine",
     "text": "节点的组件实例在 Aggregate 中声明的值，按作者书写的键和作者的顺序排列。Aggregate 中的每个模板都已根据其参数求值，因此提升为参数的值以 Release 提供的值或参数的默认值的形式到达。这里只有该实例自身的值：Component 的 schema 声明的默认值，以及 Recipe 或 Feature 贡献的任何内容，都不在其中。Component 声明为敏感的值以隐去的形式到达，与整个图上的治理裁决接收它的方式完全相同：在其位置上是该裁决携带的同一个单键隐去标记对象，指明所声明的原因；没有任何声明触及的同级值则按原样到达。插件读取这些值来决定添加哪些标签；补丁无法触及它们。实例未声明任何值时不存在。"
   },
+  "0d37983d84c6986f": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "0d37983d84c6986f",
+    "status": "machine",
+    "text": "CI 覆盖层可通过 `plugins.runtime_append` 添加插件运行时限制，而不会丢弃其他文件的设置；同一插件以后加载文件中的条目为准。"
+  },
   "0d37a2cc3ac2eb9c": {
     "at": "2026-11-05T20:48:59.984Z",
     "job": "session-0022-20261105204859",
@@ -15593,6 +15607,13 @@
     "status": "machine",
     "text": "当两个标识组成一个 chart 名称时——由 aggregate 名称限定 boundary 路径——它们用 `--` 连接。单个编码标识从不包含这对字符，因此连接后的名称能无歧义地表明各部分分别是哪个标识。"
   },
+  "12a2048a2fb27010": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "12a2048a2fb27010",
+    "status": "machine",
+    "text": "Dify 导入示例中的助手现在基于三种支持方案作答，其演练说明了控制台在 Integrations 页面上的调试密钥提示。"
+  },
   "12a354699f8569bb": {
     "at": "2026-10-22T05:07:43.448651+00:00",
     "job": "msgbatch_017U8zLucNunw6USSWNfR6c8",
@@ -16417,6 +16438,13 @@
     "srcHash": "139815582950af3c",
     "status": "machine",
     "text": "Recipe 和 FeatureRecipe 的 schema 为这三个字段中的每一个都声明了同样的两种形式，因此包含上述任一情况的文件会先遇到文档信封检查，归于 `E0215`，该检查会指明字段并说明每种形式为何失败——第一个分支是就地编写的形式，第二个是 `$import:` 形式："
+  },
+  "139bb841d1ab0fcb": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "139bb841d1ab0fcb",
+    "status": "machine",
+    "text": "空的 Feature 值或 infra 键现在保留自己的来源条目，因此其下的子项 `x` 不再与键 `x` 共用条目。"
   },
   "139c4fc6ef12eaac": {
     "at": "2026-11-27T18:56:08.108Z",
@@ -24728,6 +24756,13 @@
     "status": "machine",
     "text": "会中止的构建"
   },
+  "1df377278c529818": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "1df377278c529818",
+    "status": "machine",
+    "text": "某个组件的 Feature 附件写入的嵌套值，不再影响其他组件上的同一附件或边界自身的附件。"
+  },
   "1df5df970905478b": {
     "at": "2026-10-22T03:00:38.891470+00:00",
     "job": "msgbatch_018TuANWNnugzXZUxyABeHjT",
@@ -28154,6 +28189,13 @@
     "status": "machine",
     "text": "**Go 模板上下文**（位于 Recipe 的 `valuesMapping:` 块标量、FeatureRecipe 的 `injectMapping:` 块标量、SchemaLibrary 的 `$templates:` 主体、MappingLibrary 的映射条目、断言块的 `assertions:` 主体之内）：模板注释使用 `{{/* ... */}}`，模板引擎会识别它并在渲染时将其去除；模板主体之外的 YAML 级注释则使用 `#`。"
   },
+  "220c23c6755b2e0e": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "220c23c6755b2e0e",
+    "status": "machine",
+    "text": "当注解转换插件注入同名注解时，Release 附件会保留其显式来源。"
+  },
   "22106db828a47078": {
     "at": "2026-10-22T02:48:40.419851+00:00",
     "job": "msgbatch_01GfagNcas3ixJ7ofku3W8dE",
@@ -30352,6 +30394,13 @@
     "srcHash": "247ccce641d2e9da",
     "status": "machine",
     "text": "**`helm/k8s-external-secret`** 渲染一个 `ExternalSecret`，指向密钥存储中的某个条目，由集群中的 External Secrets Operator 将其协调为 Secret。"
+  },
+  "247d52b4a476758c": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "247d52b4a476758c",
+    "status": "machine",
+    "text": "无法加载的模块现在以“不可加载”代码 E0072 中止，并在其下打印原因，而不是原因的代码。"
   },
   "247de49317df3491": {
     "at": "2026-10-22T04:49:50.527667+00:00",
@@ -35262,6 +35311,13 @@
     "status": "machine",
     "text": "三个不同的问题，三个不同的答案。该附件确实处理已声明为敏感的材料（`sensitive`）。`DATABASE_PASSWORD` 环境键是携带该材料的键（`sensitive_inject`）。而该附件的载荷具体在 `values.literalPassword` 处携带了一个值（`sensitive_payload_leaves`）——而 `values.secretName` 作为 Feature 有意不加标记的定位符，即使载荷同样携带它，也不在该列表中。作者写的密码以被扣留的形式到达，而旁边的定位符按原样到达：标记告诉策略那里有一个值，而值本身从不会到达策略。"
   },
+  "2a8cc47a3ea2a6a7": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "2a8cc47a3ea2a6a7",
+    "status": "machine",
+    "text": "Recipe 的边界文件若落在其自身组件输出已占用的路径上，现在会作为组装输出冲突而中止，而不是替换该输出。"
+  },
   "2a8fdb04efe06c91": {
     "at": "2026-10-22T01:56:20.260469+00:00",
     "job": "msgbatch_019deoLCSd6FfqmJJpRt7haV",
@@ -38473,6 +38529,13 @@
     "status": "machine",
     "text": "`check.sh` — 进行五次构建并核对每个结果。"
   },
+  "2e84e3f84303dbf5": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "2e84e3f84303dbf5",
+    "status": "machine",
+    "text": "连接的注入条目若 `from:` 为空，现在会作为无效注入键而中止，而不是什么也不提供。"
+  },
   "2e857b6b2b13740c": {
     "at": "2026-10-22T03:31:15.615761+00:00",
     "job": "msgbatch_011cmDQ3j2qXo4wRgZxr6pvJ",
@@ -40433,6 +40496,13 @@
     "srcHash": "30aa8e3ac20cd5da",
     "status": "machine",
     "text": "**`provided-secret`** 以同一个名称为 `helm` 和 `compose` 实现 `core/secret-provided`。它将 `origin` 作为 `value` provides 键发布，自身不交付任何内容，因此由透明插槽上该附件自己的 `inject:` 块决定值的去向；没有该块的附件不会将值交付到任何地方。"
+  },
+  "30ac9ccfa2842dd8": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "30ac9ccfa2842dd8",
+    "status": "machine",
+    "text": "`exportedComponents` 别名形成循环（`a: b`、`b: a`）的模块，现在即使没有任何连接指向它们，也会以 `reexport-cycle`（E0070）中止。"
   },
   "30b5db2826209ae1": {
     "at": "2026-11-08T12:51:16.665Z",
@@ -47624,6 +47694,13 @@
     "status": "machine",
     "text": "**CloudFormation** 写出一个模板，其资源在 `Resources` 下按逻辑 ID 设键，每个资源带有其 `Type` 和 `Properties`："
   },
+  "39cc375cb33ae964": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "39cc375cb33ae964",
+    "status": "machine",
+    "text": "助手工具不再为 `aggrega cache evict` 提供位置参数，并且每个命令工具都会说明其命令接受多少个参数。"
+  },
   "39d0e991ea8ddffb": {
     "at": "2026-10-22T05:07:43.448651+00:00",
     "job": "msgbatch_017U8zLucNunw6USSWNfR6c8",
@@ -53630,6 +53707,13 @@
     "status": "machine",
     "text": "记录于"
   },
+  "40fff22e88065804": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "40fff22e88065804",
+    "status": "machine",
+    "text": "通过模块的别名或重新导出到达已被 `active: false` 开关移除的组件的连接，现在会以 `uses-target-not-active`（E0077）中止并指出该组件。"
+  },
   "4106df07eac9f992": {
     "at": "2026-10-22T03:12:40.354254+00:00",
     "job": "msgbatch_014XaJkkEi3rvZLnLM2UmemD",
@@ -56939,6 +57023,13 @@
     "srcHash": "4504131d12dddb69",
     "status": "machine",
     "text": "`PluginGenCatalogParams`"
+  },
+  "4507e35f858b87d8": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "4507e35f858b87d8",
+    "status": "machine",
+    "text": "当密钥遇到由服务生成的槽时，导入不再声称构建会中止；其决定改为说明读取方不会被带入。"
   },
   "450d604ccf75fdb0": {
     "at": "2026-10-22T08:03:58.541373+00:00",
@@ -76785,6 +76876,13 @@
     "status": "machine",
     "text": "[为渲染的资源命名](templates/rendered-resource-names.md)——两个标识键分别命名什么、`uses` **目标**与生产者发布的**引用**之间的区别、哪些 provider 会为其渲染的资源报告名称以及其他 provider 为何不报告，以及在不存在此类名称时拒绝该键的中止。"
   },
+  "5d5e1db26c00b3c4": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "5d5e1db26c00b3c4",
+    "status": "machine",
+    "text": "用法行会列出命令必需的标志以及选择类标志的值；`cache evict` 现在会将缺少 `--max-size` 作为缺少必需标志而拒绝。"
+  },
   "5d5e69a4e4988240": {
     "at": "2026-10-22T01:39:34.791258+00:00",
     "job": "msgbatch_01NzZHjUiYAJW3BfQRFzEVzQ",
@@ -77306,6 +77404,17 @@
     "srcHash": "5dfd66e858534160",
     "status": "machine",
     "text": "插件标识符：Plugin 实体的裸标识（即 `<socket>/<name>` 路径，例如 `governance/redact` 或 `provider/helm`）、本地文件系统路径或注册表别名。可选：条目也可以改为通过 `capability` 选择插件。可选的尾部 `:version` 用于固定版本，其形式与任何版本固定相同，共三种（裸版本、精确版本 `:1.0.0` 或主版本兼容范围 `:^1.0.0`）。"
+  },
+  "5e012f7be9d84755": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "revision": {
+      "from": "04760e2ed7b0fc4c",
+      "reviewed": false
+    },
+    "srcHash": "5e012f7be9d84755",
+    "status": "machine",
+    "text": "`0.10.7 - 2026-12-16`"
   },
   "5e05249ff1aff8d9": {
     "at": "2026-11-01T15:15:25.467Z",
@@ -105434,6 +105543,13 @@
     "status": "machine",
     "text": "5 — Release 级组合（按 provider 的边界装配）"
   },
+  "7f90630720896ff8": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "7f90630720896ff8",
+    "status": "machine",
+    "text": "用法行按命令实际的强制方式显示可选参数和无参数的标志形式；参数数量被拒绝时会说明该命令接受的参数。"
+  },
   "7f934f8ec54c6799": {
     "at": "2026-11-14T23:16:25.017Z",
     "job": "session-0001-20261114231625",
@@ -109473,6 +109589,13 @@
     "srcHash": "84bd5ad5b17901ad",
     "status": "machine",
     "text": "如果 Recipe 声明了其绑定的 provider 不渲染的输入类型，构建会在节点渲染时停止，并且无论 Recipe 在该类型之外还声明了什么都会停止——将 `workload:` 与 provider *能够*渲染的 `source:` 搭配，并不能让 workload 通过。停止信息会指明 provider、它无法渲染的类型以及它能渲染的类型："
+  },
+  "84bffe852573a493": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "84bffe852573a493",
+    "status": "machine",
+    "text": "为某个组件写入的结构化注解嵌套值，不再影响携带该注解的其他组件，也不再影响所编写的注解本身。"
   },
   "84c03dcf5d94193e": {
     "at": "2026-10-22T03:00:38.891470+00:00",
@@ -118060,6 +118183,13 @@
     "srcHash": "8f2a53111603c5c3",
     "status": "machine",
     "text": "而 `import-answers.yaml` 保存的是任何流程都无法保存的内容的答案。面向 Docker Compose 的导入不需要其中任何一个：它通过变量引用附加每个机密，由 Docker Compose 从你的 shell 中填充。面向 Kubernetes 的导入通过 Kubernetes Secret 的名称附加每个机密，而这个名称只有你能指定，因此该文件指定了该导入所要求的两个 Secret（参见 [在 Kubernetes 上](#on-kubernetes)）："
+  },
+  "8f2c48874b69fd15": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "8f2c48874b69fd15",
+    "status": "machine",
+    "text": "HCL 源码中格式错误的数字字面量现在会产生对应的中止诊断，而不会使 HCL 解析器崩溃。"
   },
   "8f34f0b0ede4d097": {
     "at": "2026-10-22T08:03:58.541373+00:00",
@@ -127820,6 +127950,13 @@
     "status": "machine",
     "text": "**导出的摄取契约。** 该组件通过 `uses` 拓扑导出其集群内服务主机和端口，日志采集器据此连接并推送日志流。"
   },
+  "9b2d461b830a0c40": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "9b2d461b830a0c40",
+    "status": "machine",
+    "text": "组件的 values 或 infra 中若包含 `.nan`、`.inf` 或带有非文本键的映射，现在会中止构建，而不是渲染出空支柱。"
+  },
   "9b325fd366f6753e": {
     "at": "2026-11-19T14:16:29.118Z",
     "job": "session-0016-20261119141629",
@@ -128163,6 +128300,13 @@
     "srcHash": "9b9d3057f83744bd",
     "status": "machine",
     "text": "**请求容器，而不是自行拼装。** 节点的 id 和包含它的子系统路径都用点分隔各部分，而点在作者输入的名称中是合法字符——因此从文档外部无法区分结构性的点与名称内部的点。自行组装路径的客户端会得到一个看似正确、却指向无人编写的键的结果，随后的编辑会创建该键，而不是被拒绝。两条路径都由编译器拼装，因此也由编译器拆解。"
+  },
+  "9b9e28cb8fe7ea7f": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "9b9e28cb8fe7ea7f",
+    "status": "machine",
+    "text": "Release 可以通过模块组件在组合中的标识（例如 `data.store`）指定其连接目标，并配置该连接。"
   },
   "9ba24ca33b98e7da": {
     "at": "2026-10-22T01:56:20.260469+00:00",
@@ -129806,6 +129950,13 @@
     "srcHash": "9d81030760d45beb",
     "status": "machine",
     "text": "`extending-component-must-declare-schema-inherited`"
+  },
+  "9d822c6b66703963": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "9d822c6b66703963",
+    "status": "machine",
+    "text": "助手工具的 `validate` 现在会像 `aggrega validate` 一样，显示被拒绝的实体或插件的简短代码。"
   },
   "9d84a04ba5343791": {
     "at": "2026-11-19T14:16:29.118Z",
@@ -132833,6 +132984,13 @@
     "status": "machine",
     "text": "**阶段 3 — 跨文档 `$ref:` 展开。** 对于通过 `$ref:`（标识形式 `<Library>#/schemas/<entry>`）进行的 SchemaLibrary 引用，编译器在编译期借助解析栈传递遍历引用链；被引用的内容内联到使用方的 schema 中。展开过程保留循环检测（循环会以指明引用链的错误中止构建）、“按标识而非位置”护栏（携带注册表主机的引用会中止构建，并提示改用标识形式——引用按标识而非物理位置定位库），以及单源组合（`$ref:` 块只接受裸引用；使用方的覆盖通过 JSON Schema 的 `allOf:` 组合）。解析语义参见 [`language-reference/vocabulary/cross-document-ref.md`](../language-reference/vocabulary/cross-document-ref.md)。"
   },
+  "a14d657f781b0b87": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "a14d657f781b0b87",
+    "status": "machine",
+    "text": "arm 提供程序拒绝不含任何 ASCII 字母或数字的实例 id 时，现在会指出该规则。"
+  },
   "a14eb2a73cc549f8": {
     "at": "2026-10-17T19:24:15.582Z",
     "job": "2b8dc6806d5e",
@@ -134599,6 +134757,13 @@
     "srcHash": "a35da543e175f3d6",
     "status": "machine",
     "text": "string[] 或 null"
+  },
+  "a35dee8c8a929568": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "a35dee8c8a929568",
+    "status": "machine",
+    "text": "数组项、映射的条目 schema 或组合分支中的 `sensitive: true` 现在会生效：整个数组或映射都会被隐去。"
   },
   "a361cd2d33ab93f1": {
     "at": "2026-10-22T04:31:59.273856+00:00",
@@ -144902,6 +145067,13 @@
     "status": "machine",
     "text": "文档包发布在 `docs/` 仓库段下：`--name aggrega-docs` 将产物放在 `docs/aggrega-docs`，`--tag` 选择版本，因此拉取坐标为 `<registry>/docs/<name>:<tag>`，例如\n`hub.aggrega.ai/docs/aggrega-docs:1.0.0`。由于该包是普通的数据产物而非目录实体，任何兼容 OCI 的客户端都可以使用该引用和媒体类型获取它。发布的文件带有通过 `--name` 指定的名称，因此按名称写入文件的客户端会以该名称写入：\n`oras pull hub.aggrega.ai/docs/aggrega-docs:1.0.0` 会在当前目录留下 `aggrega-docs`，与发布时逐字节相同。"
   },
+  "af8a9049222c5a49": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "af8a9049222c5a49",
+    "status": "machine",
+    "text": "包含点号的 Feature 值或 infra 键在每一层中都保持为一个键，不再被拆分为嵌套键。"
+  },
   "af8ae9468bf2eb9b": {
     "at": "2026-10-23T00:18:02.017487+00:00",
     "job": "msgbatch_01WWSdKvrWpurqxfMfC3PmVX",
@@ -146462,6 +146634,13 @@
     "status": "machine",
     "text": "每个附加项的定位符只能写在一个支柱中。若某附加项在两处都携带它——同一槽位上 Aggregate 的 `values` 和 Release 的 `infra`——或两处都不携带，则会在该 Feature 自身的断言（`E0033`）处中止，指出该 Feature、附加项和组件，并说明属于哪种情况。该规则属于这些 Features 的目录实体，而非编译器；编译器像评估任何 Feature 的断言一样评估它们的断言。定位符以外的字段保持其支柱：`key` 仍是 `values` 叶子，因此仅由 Release 创建的附加项读取该 Feature 的默认数据键 `value`。`values:` 禁令不变——运维人员的定位符属于 `infra`。"
   },
+  "b1613662c9a8062f": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "b1613662c9a8062f",
+    "status": "machine",
+    "text": "`in:` 为空的注入条目现在会中止并指出该机制和条目，而不是被丢弃。"
+  },
   "b16247b4ac8946dd": {
     "at": "2026-10-22T01:50:22.319444+00:00",
     "job": "msgbatch_01VwQyd4vfmNKqBKVTg2vP5W",
@@ -147159,6 +147338,13 @@
     "srcHash": "b2132265b8e89919",
     "status": "machine",
     "text": "构建以 `1` 退出，且不写入 `dist/`。使用缩小后的策略，`release-staging.yaml` 仍然可以构建：其节点标记为 `staging`，裁决对它们不作任何要求。`check.sh` 在工作区的副本中进行这次构建，因此无需编辑这里的任何内容即可看到它。"
+  },
+  "b2139fa1ae76b5d6": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "b2139fa1ae76b5d6",
+    "status": "machine",
+    "text": "已为经验证的核心编写文档：基于编译器核心模型的 Lean 定理，已对照编译器检查，并可通过 `scripts/verification-report.sh` 重新运行。"
   },
   "b21dcb3115dc7051": {
     "at": "2026-10-22T01:50:22.319444+00:00",
@@ -150909,6 +151095,13 @@
     "srcHash": "b640b8188e09c71a",
     "status": "machine",
     "text": "**基础渲染（基础 Recipe 的 `valuesMapping`）：** 编译器对 Base Recipe 的 `valuesMapping` 模板求值。该模板从 `.context.inject` 管道（在注入映射期间被重写）中读取被拦截的字符串，生成的 values 字典被交给 Recipe 的 `capability` 所指定的 provider——helm 和 helm-chart provider 都通过 Helm 渲染——以渲染基础基础设施制品。"
+  },
+  "b640d3b1458931ef": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "b640d3b1458931ef",
+    "status": "machine",
+    "text": "组件的 values 或 infra 连同其 Component 的 schema 默认值嵌套超过 100 层时，现在会中止，而不是丢失键。"
   },
   "b6455fff4b90287d": {
     "at": "2026-10-22T01:28:14.340357+00:00",
@@ -158933,6 +159126,13 @@
     "status": "machine",
     "text": "AWS Backup"
   },
+  "bff02c630eb5e1aa": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "bff02c630eb5e1aa",
+    "status": "machine",
+    "text": "若附件将同一叶子既写为含点号的键又写为嵌套路径，现在会中止并指出这两个块。"
+  },
   "bff31fa0a763ca50": {
     "at": "2026-10-22T08:03:58.541373+00:00",
     "job": "msgbatch_01JG3MCod2kUphSC2Zwegw3H",
@@ -161601,6 +161801,13 @@
     "srcHash": "c303f55b5c44f435",
     "status": "machine",
     "text": "与 2 优先级相同——作用于 feature 挂载"
+  },
+  "c305e03d4b963b76": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "c305e03d4b963b76",
+    "status": "machine",
+    "text": "自定义注入机制及其键保持你编写时的顺序；两个机制提供同一个键时，`.context.inject.all` 取后者的值。"
   },
   "c306c2e47367ad2f": {
     "at": "2026-10-22T04:05:10.557953+00:00",
@@ -169849,6 +170056,13 @@
     "status": "machine",
     "text": "**如何修复：**对于 compose 目标，将端口的传输协议声明为 compose 能表示的两种之一，或不声明，让条目不带后缀发布。若该传输协议正是你的本意，请通过目标能够表达它的提供者来渲染该边界。"
   },
+  "ccdf10a6394cf3ae": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "ccdf10a6394cf3ae",
+    "status": "machine",
+    "text": "因内存达到页数上限而失败的插件调用现在会说明这一点，并指出可通过 `maxMemoryPages` 和 `plugins.runtime` 提高上限。"
+  },
   "cce8d8c79fcb2016": {
     "at": "2026-10-22T08:23:20.000561+00:00",
     "job": "msgbatch_01HzD7wD8iu4mXKJLFLJkdaf",
@@ -174242,6 +174456,13 @@
     "srcHash": "d1b8d439bcf77f09",
     "status": "machine",
     "text": "不写入 `recursion_limit`，因此沿用该 Component 的默认值 25。配置没有指定模型，因此草稿包含一个键为 `model` 的 `core/ai-model/openai` 实例，每个图都会调用它：即交给 agent 的 OpenAI 客户端的模型。其 `values.model` 写为空值，上方有一条注释说明配置未指定任何模型，导入会将其列为待提供的值。"
+  },
+  "d1b943c26a2ed2e0": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "d1b943c26a2ed2e0",
+    "status": "machine",
+    "text": "针对本地目录的拉取会删除没有任何依据的锁文件签名行，因此下一次构建不再以 E0144 中止。"
   },
   "d1c19534f5836ff6": {
     "at": "2026-10-22T08:15:42.630087+00:00",
@@ -181804,6 +182025,13 @@
     "status": "machine",
     "text": "provider 对其在所渲染的各节点上执行的编译期渲染行为的自我声明：它接受的输入类型、是否以及如何将一个分派组的逐节点输出组装为单个产物、它应用于导入的产物文件的 Go 模板分隔符对、它是否接受 Recipe 向其边界共享输出贡献的文件，以及其生态系统从不随源一起分发的文件。它描述的是整个 provider，而不是某一个导出。加载关卡会将其与实体中编写的声明进行交叉核对。"
   },
+  "db0d507c1cba721e": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "db0d507c1cba721e",
+    "status": "machine",
+    "text": "构建的跟踪现在会将每个组件解析后的 provides 写入 `02-provides-evaluation.yaml`，声明为敏感的键写为 `<redacted>`。"
+  },
   "db0f3dbce210834a": {
     "at": "2026-10-22T02:30:34.989739+00:00",
     "job": "msgbatch_01BHgKyqG71NKP39yT1pobDo",
@@ -185879,6 +186107,13 @@
     "status": "machine",
     "text": "**范围。** 在 Release 边界 / 边界组件或 Aggregate 子系统 / 组件实例上编写的注解值，前提是 `mappings.features.annotations.<key>` 下的 Manifest 绑定声明了通过 `maps.infra` 和/或 `maps.values` 点分路径列表进行路由。每条声明的路径沿目标 Feature 的 `spec.schema.<pillar>` 导航到一个叶属性；注解值在该叶上的贡献依据 Feature schema 声明的类型进行验证。验证通过 Feature 自身的 JSON Schema 2020-12 声明进行——绑定只声明路由，不声明验证片段。"
   },
+  "df75e9f256535279": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "df75e9f256535279",
+    "status": "machine",
+    "text": "第三方声明仅列出嵌入式 Rust 插件的发布构建所链接的 crate，不再包含仅用于构建、其他平台或未使用的 crate。"
+  },
   "df7671bfadf207bd": {
     "at": "2026-10-22T02:02:14.297198+00:00",
     "job": "msgbatch_016CHyieYQChUE1r8UVGktgV",
@@ -187493,6 +187728,13 @@
     "srcHash": "e122ceaed27f56c7",
     "status": "machine",
     "text": "此次构建解析的某个引用带有其发布者记录的弃用标记，且该标记的严重级别达到或高于工作区配置的停止阈值。标记是在制品发布之后才附加上去的，因此昨天还能干净构建的制品，今天可能就带上了标记，而你自己的文件没有任何改动。"
+  },
+  "e127b96faaf65040": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "e127b96faaf65040",
+    "status": "machine",
+    "text": "模块的导出别名现在可以指向其自身列表中的另一个别名：直接连接到它与通过重新导出到达的是同一个组件。"
   },
   "e128c06fb915a737": {
     "at": "2026-10-29T23:25:30.396Z",
@@ -189646,6 +189888,13 @@
     "srcHash": "e3ab3469aa1b7d09",
     "status": "machine",
     "text": "`1006` — 该文件的验证当前正在运行，且未能在等待中的请求所允许的时限内完成。客户端等待后再次请求，期间不发送任何内容。"
+  },
+  "e3ad87a921076e3c": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "e3ad87a921076e3c",
+    "status": "machine",
+    "text": "自身条目 schema 声明了 `sensitive: true` 的支柱现在会在加载目录时被拒绝；请改为在命名属性下声明这些条目。"
   },
   "e3ae2b0f639da42b": {
     "at": "2026-10-22T04:31:59.273856+00:00",
@@ -204652,6 +204901,13 @@
     "status": "machine",
     "text": "需要留意的是手写的 `volumes:` 条目，因为它可能带有自己的主体：`driver`、`driver_opts` 或 `labels`。当两个贡献者以**不同**的主体声明同一名称时，构建会以 `TRANSLATION_ERROR` 中止，并列出该卷及每个参与贡献的 `(boundary, node)` 元组。两位作者对同一个卷意见不一，组装器无从选择：保留任一主体都会丢弃另一位作者所写的内容，而构建本来可以成功。如果两位作者指的是同一个卷，就让两个声明保持一致；如果指的是两个卷，就重命名其中一个。顶层网络按每个参与贡献的边界各一个，命名方式见[网络名如何派生](#how-a-network-name-is-derived)；带有相同 `aggrega.ai/namespace` 注解的两个参与贡献的边界会合并为一个由二者共享的网络。"
   },
+  "f5d61ccb2b37ed22": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "f5d61ccb2b37ed22",
+    "status": "machine",
+    "text": "助手现在可以向 CLI 插件添加的命令传递参数；该命令的用法行显示 `[<argument>...]`。"
+  },
   "f5d7c78d61f186f8": {
     "at": "2026-11-01T00:38:27.292Z",
     "job": "session-0005-20261101003827",
@@ -207610,6 +207866,13 @@
     "srcHash": "f967b16e09463ce2",
     "status": "machine",
     "text": "各 provider 发出的集合，会附加到 helm provider 渲染的每个 Kubernetes 清单、helm-chart provider 添加到子 chart 的每个通过 `$import:` 加载的 artifact，以及 compose 发出的每个服务上——helm-chart 子 chart 自身的模板按其作者编写的原样复制，因此它们带有该作者所写的任何内容："
+  },
+  "f968424f95a6ddb4": {
+    "at": "2026-12-16T07:09:47.894Z",
+    "job": "9d08d31d91f6",
+    "srcHash": "f968424f95a6ddb4",
+    "status": "machine",
+    "text": "Feature 附件中由更窄作用域填充的空映射，不再在其他组件或该块本身上取得该值。"
   },
   "f96c83981afa1166": {
     "at": "2026-10-22T03:12:40.354254+00:00",
