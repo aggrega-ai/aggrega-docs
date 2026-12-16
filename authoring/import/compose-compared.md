@@ -73,8 +73,8 @@ variable, so each tool's row says what it did with that variable.
 ## What each tool says it does
 
 Kompose's README: "`kompose` takes a [Compose Specification](https://compose-spec.io/)
-file and translates it into Kubernetes resources." It adds that "transformation
-of the Compose Specification format to Kubernetes resources manifest may not be
+file and translates it into Kubernetes resources." It adds that the transformation
+of the Compose Specification format to Kubernetes resources manifest "may not be
 exact" ([the README at the tested tag](https://github.com/kubernetes/kompose/tree/v1.39.0)).
 
 Compose Bridge's documentation: "Compose Bridge includes a built-in transformation
