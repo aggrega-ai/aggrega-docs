@@ -519,9 +519,12 @@ spec:
         name: storage
 ```
 
-**What the catalog does not offer: more than one plugin runtime.** Its
-Component has no replica setting, and the Recipe offers no shared store for the
-installed plugins. A Release asking for two halts the build:
+**More than one plugin runtime needs an object store.** The Component's
+`replicas` setting runs several only with an S3-API object store wired to its
+`package_store` connection: the replicas share the plugins installed through
+the store's bucket, and each prepares their Python environments on its own
+volume. This example wires no store, so a Release asking for two halts the
+build, naming the connection to wire:
 
 <!-- quotes: release-plugin-replicas.yaml -->
 ```yaml
@@ -537,9 +540,11 @@ aggrega build --release release-plugin-replicas.yaml --auto-pull
 
 <!-- quotes: output:release-plugin-replicas.txt -->
 ```text
-[OPS_ERROR E0168] .spec.boundaries.platform.aggregates.dify.components.plugins.infra.replicas
-  authored pillar does not conform to its declared schema (Release dify-on-kubernetes-plugin-replicas, at .spec.boundaries.platform.aggregates.dify.components.plugins.infra.replicas, component "dify.plugins" at "infra.replicas": infra pillar does not conform to the Component schema: unexpected property: "replicas" (additionalProperties))
-sub-aggregate conformance: 1 sub-aggregate refusal(s)
+[… omitted: the same refusal, reported while the lockfile is written, and the pull's lines]
+[CATALOG_ERROR E0364] instance dify.plugins
+  rendering node "dify.plugins"
+[… omitted: where in the catalog the Recipe's template stopped]
+        template: workload[dify-plugin-daemon]:97:4: executing "workload[dify-plugin-daemon]" at <fail (printf "infra.replicas is %d on %q, and with nothing wired to its package_store socket each plugin runtime keeps the plugins installed through it on its own volume, so the replicas would run different plugins: wire an S3-API object store, such as core/storage/s3-object-store, to the package_store socket, or set infra.replicas to 1" $replicas .context.instance_id)>: error calling fail: infra.replicas is 2 on "dify-zdplugins", and with nothing wired to its package_store socket each plugin runtime keeps the plugins installed through it on its own volume, so the replicas would run different plugins: wire an S3-API object store, such as core/storage/s3-object-store, to the package_store socket, or set infra.replicas to 1
 ```
 
 The build writes nothing. Every other component of the module runs one replica

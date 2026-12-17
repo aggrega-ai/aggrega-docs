@@ -33,7 +33,7 @@
 #     the database password from dify-credentials.
 #   - The Releases that halt exit non-zero and write no dist/, with the
 #     refusal written below for it, which names the one fault the Release
-#     carries (release-plugin-replicas.yaml: two plugin runtimes;
+#     carries (release-plugin-replicas.yaml: two plugin runtimes and no store;
 #     release-proxy-destination.yaml: a destination the proxy has no connection
 #     to; release-worker-callers.yaml: a caller allowlist on the worker;
 #     release-plugin-route.yaml and release-plugin-ingress.yaml: a route and an
@@ -141,8 +141,8 @@ expectation() {
 refusal() {
   case "$1" in
     release-plugin-replicas)
-      printf '%s\t%s\n' '[OPS_ERROR E0168]' '.spec.boundaries.platform.aggregates.dify.components.plugins.infra.replicas'
-      printf '%s\t%s\n' 'component "dify.plugins" at "infra.replicas"' 'infra pillar does not conform to the Component schema: unexpected property: "replicas"' ;;
+      printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.plugins'
+      printf '%s\t%s\t%s\n' 'infra.replicas is 2 on "dify-zdplugins"' 'nothing wired to its package_store socket' 'wire an S3-API object store, such as core/storage/s3-object-store, to the package_store socket, or set infra.replicas to 1' ;;
     release-proxy-destination)
       printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.proxy'
       printf '%s\t%s\t%s\n' 'core/egress-allowlist attachment "egress" on "dify-zdproxy"' 'entry 1 of infra.admitted_destinations names the target "internet"' 'but "dify-zdproxy" has no connection to it' ;;

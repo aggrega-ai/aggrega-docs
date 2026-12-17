@@ -35,7 +35,7 @@ Release places the installation in the boundary `platform`, in the namespace
 | `release-gateway-api.yaml` | `manifest.yaml` | `core/http-route` on the API server and the console, one hostname each | completes |
 | `release-ingress.yaml` | `manifest.yaml` | `core/public-ingress` on the same two | completes |
 | `release-external-postgres.yaml` | `manifest-external-postgres.yaml` | the database as an existing server, through `helm/postgres-external` | completes |
-| `release-plugin-replicas.yaml` | `manifest.yaml` | two plugin runtimes, which the plugin runtime's Component does not offer | halts |
+| `release-plugin-replicas.yaml` | `manifest.yaml` | two plugin runtimes with no object store wired to their `package_store` connection | halts |
 | `release-proxy-destination.yaml` | `manifest.yaml` | an egress allowlist on the proxy admitting a destination it has no connection to | halts |
 | `release-worker-callers.yaml` | `manifest.yaml` | a caller allowlist on the worker, which serves no port | halts |
 | `release-plugin-route.yaml` | `manifest.yaml` | `core/http-route` on the plugin runtime, which is not a server | halts |
