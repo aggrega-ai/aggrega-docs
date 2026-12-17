@@ -21,8 +21,9 @@
 #   - release-network-policies.yaml writes 18 network policies: a caller
 #     allowlist on each component but the worker and the scheduler, an egress
 #     allowlist on all ten. The API server's connections are admitted at both
-#     ends; the proxy's egress policy admits its own pods and the cluster's DNS
-#     and nothing else; no policy admits an address range; and the API
+#     ends; the egress policies of the proxy and the plugin runtime each admit
+#     0.0.0.0/0 except the private, loopback, link-local and multicast
+#     ranges, and no other policy admits an address range; and the API
 #     server's and the console's caller allowlists admit the namespace
 #     gateway-system.
 #   - release-gateway-api.yaml writes one HTTP route for the API server and
@@ -34,8 +35,7 @@
 #   - The Releases that halt exit non-zero and write no dist/, with the
 #     refusal written below for it, which names the one fault the Release
 #     carries (release-plugin-replicas.yaml: two plugin runtimes and no store;
-#     release-proxy-destination.yaml: a destination the proxy has no connection
-#     to; release-worker-callers.yaml: a caller allowlist on the worker;
+#     release-worker-callers.yaml: a caller allowlist on the worker;
 #     release-plugin-route.yaml and release-plugin-ingress.yaml: a route and an
 #     Ingress on the plugin runtime; release-route-path.yaml: a path written
 #     as a value; release-cache-credential.yaml: a password on the connection
@@ -126,12 +126,12 @@ guide_command command-forward-console 'kubectl port-forward -n dify svc/dify-zdc
 guide_command command-health 'curl -sS http://127.0.0.1:5001/health'
 guide_command command-remove 'kubectl delete namespace dify'
 
-RELEASES="release release-marketplace release-network-policies release-gateway-api release-ingress release-external-postgres release-plugin-replicas release-proxy-destination release-worker-callers release-plugin-route release-plugin-ingress release-route-path release-cache-credential"
+RELEASES="release release-marketplace release-network-policies release-gateway-api release-ingress release-external-postgres release-plugin-replicas release-worker-callers release-plugin-route release-plugin-ingress release-route-path release-cache-credential"
 
 # What each Release does: complete, or halt with this refusal.
 expectation() {
   case "$1" in
-    release-plugin-replicas|release-proxy-destination|release-worker-callers|release-plugin-route|release-plugin-ingress|release-route-path|release-cache-credential) printf 'halt' ;;
+    release-plugin-replicas|release-worker-callers|release-plugin-route|release-plugin-ingress|release-route-path|release-cache-credential) printf 'halt' ;;
     *) printf 'complete' ;;
   esac
 }
@@ -143,9 +143,6 @@ refusal() {
     release-plugin-replicas)
       printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.plugins'
       printf '%s\t%s\t%s\n' 'infra.replicas is 2 on "dify-zdplugins"' 'nothing wired to its package_store socket' 'wire an S3-API object store, such as core/storage/s3-object-store, to the package_store socket, or set infra.replicas to 1' ;;
-    release-proxy-destination)
-      printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.proxy'
-      printf '%s\t%s\t%s\n' 'core/egress-allowlist attachment "egress" on "dify-zdproxy"' 'entry 1 of infra.admitted_destinations names the target "internet"' 'but "dify-zdproxy" has no connection to it' ;;
     release-worker-callers)
       printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.worker'
       printf '%s\t%s\n' 'core/caller-allowlist attachment "callers" on "dify-zdworker"' '"dify-zdworker" declares no container port in its render' ;;
@@ -218,6 +215,19 @@ want() { case "$1" in *"$2"*) ;; *) problem "$3" ;; esac; }
 refuse() { case "$1" in *"$2"*) problem "$3" ;; *) ;; esac; }
 
 H=boundaries/platform/helm
+
+# The address range the network policies of release-network-policies.yaml admit
+# for the proxy and the plugin runtime, as the policy writes it.
+IP_BLOCK='          ipBlock:
+            cidr: "0.0.0.0/0"
+            except:
+              - "10.0.0.0/8"
+              - "100.64.0.0/10"
+              - "127.0.0.0/8"
+              - "169.254.0.0/16"
+              - "172.16.0.0/12"
+              - "192.168.0.0/16"
+              - "224.0.0.0/4"'
 
 # read_file <dir> <file>: records a problem when dir/file is missing, and sets
 # text to the file's content, or to nothing when it is missing.
@@ -293,7 +303,14 @@ inspect() {
       [ "$(find "$d/$H" -name '*--callers--networkpolicy.yaml' | wc -l | tr -d ' ')" = 8 ] || problem "wrote a caller allowlist for other than eight components"
       [ "$(find "$d/$H" -name '*--egress--networkpolicy.yaml' | wc -l | tr -d ' ')" = 10 ] || problem "wrote an egress allowlist for other than ten components"
       refuse "$(find "$d/$H" -name 'dify-zdworker--callers*' -o -name 'dify-zdscheduler--callers*')" 'callers' "wrote a caller allowlist for the worker or the scheduler"
-      [ "$(count "$d" 'ipBlock')" = 0 ] || problem "a policy admits an address range"
+      # Two policies admit an address range, the proxy's and the plugin
+      # runtime's, each the whole internet but the private, loopback,
+      # link-local and multicast ranges.
+      [ "$(count "$d" 'ipBlock')" = 2 ] || problem "$(count "$d" 'ipBlock') policies admit an address range instead of two"
+      for t in proxy plugins; do
+        read_file "$d" "$H/dify-zd$t--egress--networkpolicy.yaml"
+        want "$text" "$IP_BLOCK" "dify-zd$t's egress policy does not admit 0.0.0.0/0 except the private, loopback, link-local and multicast ranges"
+      done
       for t in db cache vector sandbox plugins proxy; do
         read_file "$d" "$H/dify-zdapi--egress--networkpolicy.yaml"
         want "$text" "\"app\": \"dify-zd$t\"" "the API server's egress policy does not admit dify-zd$t"
@@ -322,7 +339,7 @@ inspect() {
         done
       done
       read_file "$d" "$H/dify-zdproxy--egress--networkpolicy.yaml"
-      [ "$(sed -n '/^  egress:/,$p' <<< "$text")" = "$(cat <<'EOF'
+      [ "$(sed -n '/^  egress:/,$p' <<< "$text")" = "$(cat <<EOF
   egress:
     - to:
         -
@@ -348,8 +365,11 @@ inspect() {
           protocol: "UDP"
         - port: 53
           protocol: "TCP"
+    - to:
+        -
+$IP_BLOCK
 EOF
-)" ] || problem "the proxy's egress policy admits more than its own pods and the cluster's DNS"
+)" ] || problem "the proxy's egress policy admits more than its own pods, the cluster's DNS and the internet range"
       read_file "$d" "$H/dify-zdapi--callers--networkpolicy.yaml"
       want "$text" $'          namespaceSelector:\n            matchLabels:\n              "kubernetes.io/metadata.name": "gateway-system"\n      ports:\n        - port: 5001' "the API server's caller allowlist does not admit the namespace gateway-system on 5001"
       read_file "$d" "$H/dify-zdconsole--callers--networkpolicy.yaml"

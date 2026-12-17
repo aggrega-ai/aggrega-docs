@@ -36,7 +36,6 @@ Release places the installation in the boundary `platform`, in the namespace
 | `release-ingress.yaml` | `manifest.yaml` | `core/public-ingress` on the same two | completes |
 | `release-external-postgres.yaml` | `manifest-external-postgres.yaml` | the database as an existing server, through `helm/postgres-external` | completes |
 | `release-plugin-replicas.yaml` | `manifest.yaml` | two plugin runtimes with no object store wired to their `package_store` connection | halts |
-| `release-proxy-destination.yaml` | `manifest.yaml` | an egress allowlist on the proxy admitting a destination it has no connection to | halts |
 | `release-worker-callers.yaml` | `manifest.yaml` | a caller allowlist on the worker, which serves no port | halts |
 | `release-plugin-route.yaml` | `manifest.yaml` | `core/http-route` on the plugin runtime, which is not a server | halts |
 | `release-plugin-ingress.yaml` | `manifest.yaml` | `core/public-ingress` on the plugin runtime, which is not a server | halts |
@@ -87,7 +86,6 @@ release-gateway-api.yaml             0     complete  OK: completed, as the guide
 release-ingress.yaml                 0     complete  OK: completed, as the guide shows
 release-external-postgres.yaml       0     complete  OK: completed, as the guide shows
 release-plugin-replicas.yaml         1     halt      OK: halted with the expected refusal
-release-proxy-destination.yaml       1     halt      OK: halted with the expected refusal
 release-worker-callers.yaml          1     halt      OK: halted with the expected refusal
 release-plugin-route.yaml            1     halt      OK: halted with the expected refusal
 release-plugin-ingress.yaml          1     halt      OK: halted with the expected refusal
