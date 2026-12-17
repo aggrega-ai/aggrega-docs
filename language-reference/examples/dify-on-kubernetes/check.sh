@@ -42,6 +42,12 @@
 #   - release-external-postgres.yaml runs no database: it writes an
 #     ExternalName Service for the existing server, and the API server reads
 #     the database password from dify-credentials.
+#   - release-external-redis.yaml runs no cache: it writes an ExternalName
+#     Service for the existing server, and the API server, the worker and the
+#     scheduler read REDIS_PASSWORD from the Secret dify-cache before the
+#     broker address that names it, which the plugin runtime reads alone.
+#     release-external-redis-image.yaml names a container image on the cache,
+#     which the reference refuses.
 #   - release-plugin-replicas.yaml writes two plugin runtimes over an object
 #     store (aggregate-plugin-replicas.yaml composes it, manifest-plugin-
 #     replicas.yaml maps it): two replicas, the bucket, the endpoint and path
@@ -50,8 +56,8 @@
 #   - The Releases that halt exit non-zero and write no dist/, with the
 #     refusal written below for it, which names the one fault the Release
 #     carries (release-worker-callers.yaml: a caller allowlist on the worker;
-#     release-cache-credential.yaml: a password on the connection to the
-#     cache). Each refusal is written as the parts each of its lines
+#     release-external-redis-image.yaml: a container image on a cache this
+#     Release does not run). Each refusal is written as the parts each of its lines
 #     carries, in order.
 #   - The guide names the tested versions in one sentence, and every
 #     block it marks with a quotes marker matches what it names
@@ -60,6 +66,8 @@
 #     printed, as output:<Release file without .yaml>.txt, with this folder
 #     written <workspace>; or a command, by the name the commands below give
 #     it, each Release's build command among them.
+#   - The guide says the cache's password goes into an address unescaped and
+#     generates it with openssl rand -hex, which this script reads.
 #
 # Every build runs through ./build-release.sh, with the aggrega binary that
 # helper resolves -- AGGREGA_BIN, when it is set. Each build passes
@@ -136,6 +144,9 @@ guide_command command-store-secret 'kubectl create secret generic dify-store-key
   --from-literal=value="$(openssl rand -hex 16)"
 kubectl create secret generic dify-store-secret-key -n dify \
   --from-literal=value="$(openssl rand -hex 32)"'
+# shellcheck disable=SC2016
+guide_command command-cache-secret 'kubectl create secret generic dify-cache -n dify \
+  --from-literal=value="$(openssl rand -hex 32)"'
 guide_command command-apply 'kubectl apply -n dify -R -f dist/boundaries/platform/helm/
 kubectl get deploy,sts -n dify -o name | xargs -n1 kubectl rollout status -n dify --timeout=15m'
 guide_command command-forward-api 'kubectl port-forward -n dify svc/dify-zdapi-default 5001:5001'
@@ -144,12 +155,12 @@ guide_command command-forward-proxy 'kubectl port-forward -n dify svc/proxy-defa
 guide_command command-health 'curl -sS http://127.0.0.1:5001/health'
 guide_command command-remove 'kubectl delete namespace dify'
 
-RELEASES="release release-marketplace release-network-policies release-one-hostname release-one-hostname-ingress release-gateway-api release-ingress release-external-postgres release-plugin-replicas release-worker-callers release-cache-credential"
+RELEASES="release release-marketplace release-network-policies release-one-hostname release-one-hostname-ingress release-gateway-api release-ingress release-external-postgres release-external-redis release-external-redis-image release-plugin-replicas release-worker-callers"
 
 # What each Release does: complete, or halt with this refusal.
 expectation() {
   case "$1" in
-    release-worker-callers|release-cache-credential) printf 'halt' ;;
+    release-worker-callers|release-external-redis-image) printf 'halt' ;;
     *) printf 'complete' ;;
   esac
 }
@@ -161,9 +172,10 @@ refusal() {
     release-worker-callers)
       printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.worker'
       printf '%s\t%s\n' 'core/caller-allowlist attachment "callers" on "dify-zdworker"' '"dify-zdworker" declares no container port in its render' ;;
-    release-cache-credential)
-      printf '%s\t%s\n' '[OPS_ERROR E0315]' 'components.worker.uses.cache.redis'
-      printf '%s\t%s\t%s\n' 'a connection carries an attachment under a name its socket declares no slot for' '"credential", on the connection "redis"' 'the socket declaring the slots "server_ca"' ;;
+    release-external-redis-image)
+      printf '%s\n' '[CATALOG_ERROR E0033]'
+      printf '%s\n' 'Recipe/FeatureRecipe assertions'
+      printf '%s\t%s\t%s\n' 'Recipe "redis-external" instance "dify.cache"' 'assertion "no_image_runs"' 'infra.overrides.image is "redis:7"' ;;
   esac
 }
 
@@ -491,6 +503,27 @@ EOF
       read_file "$d" "$H/dify-zdplugins-statefulset.yaml"
       want "$text" $'- name: DB_DATABASE\n              value: dify_plugin' "the plugin runtime does not keep its catalogue in the database dify_plugin"
       ;;
+    release-external-redis)
+      [ ! -e "$d/$H/dify-zdcache-statefulset.yaml" ] || problem "runs a cache"
+      read_file "$d" "$H/dify-zdcache-service.yaml"
+      want "$text" $'  type: ExternalName\n  externalName: redis.example.com' "writes no ExternalName Service for redis.example.com"
+      local pw=$'- name: REDIS_PASSWORD\n              valueFrom:\n                secretKeyRef:\n                  name: dify-cache\n                  key: value'
+      # shellcheck disable=SC2016
+      local broker='- name: CELERY_BROKER_URL
+              value: redis://:$(REDIS_PASSWORD)@redis.example.com:6379/1'
+      local f
+      for f in dify-zdapi-statefulset dify-zdworker-deployment dify-zdscheduler-deployment; do
+        read_file "$d" "$H/$f.yaml"
+        want "$text" "$pw" "$f does not read REDIS_PASSWORD from dify-cache under value"
+        want "$text" "$broker" "$f does not reach the broker at redis.example.com with REDIS_PASSWORD"
+        # The variable is defined before the address that names it.
+        case "$text" in
+          *"$broker"*) [[ "${text%%"$broker"*}" == *"name: REDIS_PASSWORD"* ]] || problem "$f names REDIS_PASSWORD in the broker address before it defines it" ;;
+        esac
+      done
+      read_file "$d" "$H/dify-zdplugins-statefulset.yaml"
+      want "$text" "$pw" "the plugin runtime does not read REDIS_PASSWORD from dify-cache under value"
+      ;;
   esac
 }
 
@@ -542,6 +575,14 @@ if ! "$DOCS/scripts/check-quoted-blocks.sh" --page "$GUIDE" --root "$HERE" \
      ${TREES[@]+"${TREES[@]}"} --tree "output=$WORK/output" "${COMMANDS[@]}" > "$WORK/guide.log" 2>&1; then
   case "$guide_verdict" in OK*) guide_verdict="MISMATCH: a quoted block differs from what it quotes" ;; esac
 fi
+# The password goes into an address unescaped: the guide says so and names the
+# command that generates one that survives it.
+for want_text in "the password goes into an address unescaped" "Generate it with \`openssl rand -hex\`"; do
+  case "$guide_text" in
+    *"$want_text"*) ;;
+    *) case "$guide_verdict" in OK*) guide_verdict="MISMATCH: the guide does not say: $want_text" ;; esac ;;
+  esac
+done
 case "$guide_verdict" in OK*) ;; *) rc=1 ;; esac
 row "authoring/kubernetes/dify.md" "-" "quotes" "$guide_verdict"
 
