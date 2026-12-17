@@ -1,9 +1,10 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Cognitio s.r.l.
 #
-# The image Aegra's project template builds, for this folder: the dependencies
-# pyproject.toml names, installed with uv, then aegra.json and the graph,
-# started with `aegra serve`.
+# Follows the stages of the Dockerfile Aegra's project template writes, for
+# this folder: it copies no lock file and builds no src/ package, so uv
+# installs the dependencies pyproject.toml names, and the image copies
+# aegra.json and agent.py and starts with `aegra serve`.
 
 FROM python:3.12-slim-bookworm AS base
 

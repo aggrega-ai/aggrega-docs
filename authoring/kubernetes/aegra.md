@@ -124,10 +124,12 @@ dependencies = [
 ]
 ```
 
-The `Dockerfile` builds the image the way the Dockerfile `aegra init` writes
-for a new project does
+The `Dockerfile` follows the stages of the Dockerfile `aegra init` writes for
+a new project
 ([Aegra's project template](https://github.com/aegra/aegra/blob/v0.14.0/libs/aegra-cli/src/aegra_cli/templates/__init__.py)),
-for a folder holding the graph and `pyproject.toml` at its root:
+for a folder holding the graph and `pyproject.toml` at its root. It copies no
+lock file and builds no `src/` package: uv installs the dependencies
+`pyproject.toml` names, and the image copies `agent.py` beside `aegra.json`:
 
 <!-- quotes: graph/Dockerfile -->
 ```dockerfile
@@ -587,8 +589,8 @@ describes as "unattached, the cache runs without authentication".
 
 ## What each replica runs
 
-Each replica is one process serving the API and running the workers that take
-runs off the queue. Aegra's worker architecture guide describes it
+Each replica runs the API and its own worker loops, which take runs off the
+queue. Aegra's worker architecture guide describes them
 ([Worker architecture](https://github.com/aegra/aegra/blob/v0.14.0/docs/guides/worker-architecture.mdx)):
 
 > Each instance runs multiple worker loops (default 3), and each worker loop
