@@ -8,8 +8,8 @@ metadata:
   environment: production
   version: "1.0.0"
 spec:
-  aggregate: dify-on-kubernetes
-  manifest: dify-on-kubernetes
+  aggregate: dify-on-kubernetes-plugin-replicas
+  manifest: dify-on-kubernetes-plugin-replicas
   # Each credential is read from the Secret dify-credentials, under the data
   # key core/dify names for it.
   parameters:
@@ -22,20 +22,55 @@ spec:
     platform:
       annotations:
         aggrega.ai/namespace: dify
+      components:
+        # The object store's key pair: each key is read from a Secret of its
+        # own, under the data key value.
+        packages:
+          features:
+            access_key_id:
+              type: core/referenced-secret
+              infra:
+                origin: dify-store-key-id
+            secret_access_key:
+              type: core/referenced-secret
+              infra:
+                origin: dify-store-secret-key
       aggregates:
         dify:
           components:
-            # A browser opens the console at the API server's console_url and
-            # calls the API at the console's external_base_url: the two local
-            # ports a port forward to each Service serves.
             api:
               infra:
+                # The Dify version the installation runs: every component that
+                # runs a Dify image names it, and the plugin runtime names the
+                # version of its own release line.
+                engine_version: "1.21.0"
                 console_url: "http://127.0.0.1:3000"
             console:
               infra:
+                engine_version: "1.21.0"
                 external_base_url: "http://127.0.0.1:5001"
-            # Two plugin runtimes with no object store wired to their
-            # package_store connection, so the build halts naming it.
-            plugins:
+            worker:
               infra:
+                engine_version: "1.21.0"
+            scheduler:
+              infra:
+                engine_version: "1.21.0"
+            # Two plugin runtimes over the object store: the store is wired to
+            # the package_store connection, with the same key pair attached.
+            plugins:
+              uses:
+                package_store:
+                  store:
+                    target: packages
+                    features:
+                      access_key_id:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-key-id
+                      secret_access_key:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-secret-key
+              infra:
+                engine_version: "0.6.18-local"
                 replicas: 2

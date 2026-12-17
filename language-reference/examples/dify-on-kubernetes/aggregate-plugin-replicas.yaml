@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Aggregate
+metadata:
+  name: dify-on-kubernetes-plugin-replicas
+  version: "1.0.0"
+  description: >
+    The Dify installation of aggregate.yaml with an object store beside it:
+    the bucket the plugin runtimes keep installed plugins in, so that several
+    runtimes share them.
+spec:
+  parameters:
+    # The installation's five credentials, under the names core/dify gives
+    # them. Each is passed down to the module below, so the Release says where
+    # each one comes from and no value is written here.
+    secret_key:
+      type: string
+      required: true
+      minLength: 1
+      description: "Passed down to core/dify's secret_key: the application secret the API server signs sessions with and encrypts stored model-provider keys under."
+    db_password:
+      type: string
+      required: true
+      minLength: 1
+      description: "Passed down to core/dify's db_password: the password of the database user the installation connects as."
+    code_execution_key:
+      type: string
+      required: true
+      minLength: 1
+      description: "Passed down to core/dify's code_execution_key: the key the code sandbox requires on every execution request."
+    plugin_daemon_key:
+      type: string
+      required: true
+      minLength: 1
+      description: "Passed down to core/dify's plugin_daemon_key: the key the plugin runtime requires of every caller."
+    inner_api_key:
+      type: string
+      required: true
+      minLength: 1
+      description: "Passed down to core/dify's inner_api_key: the key the plugin runtime presents when it calls the API server back."
+  components:
+    packages:
+      type: core/storage/s3-object-store
+      values:
+        bucket: dify-plugins
+  aggregates:
+    dify:
+      type: core/dify
+      parameters:
+        secret_key: "{{ .parameters.secret_key }}"
+        db_password: "{{ .parameters.db_password }}"
+        code_execution_key: "{{ .parameters.code_execution_key }}"
+        plugin_daemon_key: "{{ .parameters.plugin_daemon_key }}"
+        inner_api_key: "{{ .parameters.inner_api_key }}"
