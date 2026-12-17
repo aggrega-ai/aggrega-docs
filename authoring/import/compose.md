@@ -108,7 +108,7 @@ import looks for it:
 # Values the import could not draft from the source, keyed by the drafted file and the key path inside
 # it. Write each one beside its key; an import of the same source, and a sync, read them from here and
 # ask nothing. A secret is never written here: its key asks where the secret comes from — a variable
-# name, ${NAME}, or the name of a Kubernetes Secret.
+# name, ${NAME}, or the form the key's own comment names.
 release.yaml:
   # The origin of the secret value, written by the operator in the Release. Read exactly as
   # values.origin is. Write it here or in values.origin, never in both. A secret: name where it comes
@@ -570,14 +570,21 @@ of a service that reads a secret the draft cannot deliver, it prints a
 secret, and leaves the variable in the comment above the service's entry in
 `release.yaml` for you to supply. The warning appears for `--target helm`; with `--target compose` the
 draft delivers the secret and it is not printed. With `--target arm` the draft attaches the secret by
-reference instead: its `origin` is left empty for the resource ID of the Azure Key Vault secret that
-holds the value, and the comment above the service's entry names `infra.overrides.identity_ids`, the
-managed identities allowed to read it.
+reference instead: its `origin` is left empty, and the comment above it, repeated in the answers file, asks
+for the resource ID of the Azure Key Vault secret that holds the value, so the answer on `arm` is that
+resource ID, where the answers file this page's example ships serves `--target helm` and `--target compose`
+with the name of a Kubernetes Secret. The comment above the service's entry names `infra.overrides.identity_ids`,
+the managed identities allowed to read it.
+
+The arm draft owes more than the secret. The build halts, one value at a time, until each is
+filled, and each halt names its value and its fix: the placement's `delegated_subnet_id` and
+`private_dns_zone_id`, the database server's name, `storage.size`, the secret's origin, the cache's
+`client_tls` and the vault's name.
 
 The draft names each component after its Compose service, and with `--target arm` that name
 can become the name of an Azure resource: the Recipes for a PostgreSQL or a MySQL database name the
-flexible server after the component and accept 3 to 63 lowercase letters, digits and hyphens. The
-notes example's `db` is two characters, so the build halts at it, naming the component and the rule.
+flexible server after the component and set limits on what that name may be, which the Recipe states.
+The notes example's `db` is two characters, so the build halts at it, naming the component and the rule.
 Rename the component in the Aggregate, its entry in the Release and the connection that targets
 it, to `notes-db` for instance, before you build. The Redis Recipe takes `cache` as it is.
 

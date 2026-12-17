@@ -121,10 +121,12 @@ you to supply: the API reads the password through `PGPASSWORD`, and the
 Kubernetes realization of `core/compute/server` takes a credential only as a
 value written into the Deployment. On `--target arm` there is no such warning: the
 draft attaches the secret to the API by reference, its `origin` left empty for the resource ID of the Azure Key
-Vault secret, and names `infra.overrides.identity_ids` in the comment above the API's entry. The arm
-draft also keeps the service name `db` for the database component, which the PostgreSQL
-Recipe for Azure refuses as a flexible server name: rename it before building, as
-[Import a Compose project](compose.md) describes.
+Vault secret, which is the answer the answers file takes on `arm`, and names `infra.overrides.identity_ids` in the
+comment above the API's entry. The arm draft owes more values, and its build halts at each until it is
+filled, naming the value and its fix: the placement's `delegated_subnet_id` and `private_dns_zone_id`, the
+database server's name, `storage.size`, the secret's origin, the cache's `client_tls` and the vault's name. The
+database component keeps the service name `db`, which the PostgreSQL Recipe for Azure refuses as a flexible
+server name: rename it before building, as [Import a Compose project](compose.md) describes.
 
 <!-- quotes: draft/import.txt -->
 ```text
