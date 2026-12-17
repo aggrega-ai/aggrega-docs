@@ -568,8 +568,11 @@ set in the `api` container. The import says so as it runs: for each variable
 of a service that reads a secret the draft cannot deliver, it prints a
 `credential-not-delivered` warning naming the service, the variable and the
 secret, and leaves the variable in the comment above the service's entry in
-`release.yaml` for you to supply. The warning appears for `--target helm` and for `--target arm`; with
-`--target compose` the draft delivers the secret and it is not printed.
+`release.yaml` for you to supply. The warning appears for `--target helm`; with `--target compose` the
+draft delivers the secret and it is not printed. With `--target arm` the draft attaches the secret by
+reference instead: its `origin` is left empty for the resource ID of the Azure Key Vault secret that
+holds the value, and the comment above the service's entry names `infra.overrides.identity_ids`, the
+managed identities allowed to read it.
 
 ## When the Compose file changes
 

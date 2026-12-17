@@ -119,8 +119,9 @@ exited 0.
 Among the import's warnings, one names the credential the helm draft leaves for
 you to supply: the API reads the password through `PGPASSWORD`, and the
 Kubernetes realization of `core/compute/server` takes a credential only as a
-value written into the Deployment. The same warning appears on `--target arm`,
-naming the two Azure realizations of `core/compute/server` and what each reads.
+value written into the Deployment. On `--target arm` there is no such warning: the
+draft attaches the secret to the API by reference, its `origin` left empty for the resource ID of the Azure Key
+Vault secret, and names `infra.overrides.identity_ids` in the comment above the API's entry.
 
 <!-- quotes: draft/import.txt -->
 ```text

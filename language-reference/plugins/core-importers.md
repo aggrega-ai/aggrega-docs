@@ -1600,10 +1600,12 @@ And, for every service, each variable of its environment not read so:
   from** — `DATABASE_PASSWORD: ${POSTGRES_PASSWORD}` — is, on an instance of `core/compute/server`, a
   secret of its own, attached under the variable's name in lower case and read from the same variable,
   where the target writes the secret as a value the server takes. `helm/server` refuses a
-  `core/referenced-secret`, so on `--target helm` such a variable stays in the comment; on `--target arm` it
-  stays there too, since `arm/server-app-service` reads no such secret and the draft leaves the choice
-  between it and `arm/server-container-apps` to you. The import names it, with its service, its secret
-  and why, in a `credential-not-delivered` warning.
+  `core/referenced-secret`, so on `--target helm` such a variable stays in the comment, and the import
+  names it, with its service, its secret and why, in a `credential-not-delivered` warning. On
+  `--target arm` the secret is attached by reference, its `origin` left empty for the resource ID of
+  the Azure Key Vault secret that holds it, and the comment above the service's entry names
+  `infra.overrides.identity_ids`, the managed identities allowed to read that secret, which the build
+  halts without.
 
 Every other variable is left in the comment above the service's entry, as the source writes it. The
 [Compose import walkthrough](../../authoring/import/compose.md) shows a project whose API reaches its
@@ -4035,7 +4037,7 @@ with its `code` as well.
 | `socket-selector-unreadable` | `warn` | The selector a socket of the platform declares does not read, so no part is wired to it; once for each socket. |
 | `credential-carried` | `warn` | A credential value is carried as written in the flow the draft carries, or in the Release the MCP, Compose, CrewAI, LangGraph, Google ADK or Agent Framework importer drafts, named by its node — or its server, service, agent or configuration — and its field, never by its value, with the `empty_credentials` value that writes it empty. |
 | `credential-emptied` | `warn` | A credential value is written empty in the flow the draft carries, or in the Release the MCP, Compose, CrewAI, LangGraph, Google ADK or Agent Framework importer drafts, where `empty_credentials` asks for it, named by its node — or its server, service, agent or configuration — and its field. |
-| `credential-not-delivered` | `warn` | The Compose importer, on `--target helm` or `--target arm`: a service variable reads a secret of the project that the draft cannot deliver, named by the service, the variable and the secret, with why; the variable stays in the comment above the service's entry in the Release for you to supply. On helm the Kubernetes realization of `core/compute/server` takes a credential only as a value written into the Deployment; on arm `arm/server-container-apps` reads a Key Vault secret attached to the component and `arm/server-app-service` reads none, and the draft's Manifest leaves the choice between them to you. |
+| `credential-not-delivered` | `warn` | The Compose importer, on `--target helm`: a service variable reads a secret of the project that the draft cannot deliver, named by the service, the variable and the secret, with why; the variable stays in the comment above the service's entry in the Release for you to supply. The Kubernetes realization of `core/compute/server` takes a credential only as a value written into the Deployment. |
 | `carriage-returns-rewritten` | `warn` | The flow's carriage returns are written as line feeds, with how many. |
 | `definition-respelled` | `warn` | Values of the flow are written in the spelling the platform's own tools read them in, the same values, with which and why: a Langflow flow's edge handles, written as Langflow's editor writes them. A value the draft writes so that the flow reaches a part, or one that can carry a credential, is never respelled — it stays the wiring's, or `empty_credentials`'s — and the warning counts each value not respelled. |
 | `definition-not-carried` | `warn` | The flow is not carried in `values.flow_definition`, or the Dify importer's application in `parameters.app_definition`, with why. |
