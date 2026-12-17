@@ -32,10 +32,14 @@
 #   - release-external-postgres.yaml runs no database: it writes an
 #     ExternalName Service for the existing server, and the API server reads
 #     the database password from dify-credentials.
+#   - release-plugin-replicas.yaml writes two plugin runtimes over an object
+#     store (aggregate-plugin-replicas.yaml composes it, manifest-plugin-
+#     replicas.yaml maps it): two replicas, the bucket, the endpoint and path
+#     style and the two keys read from Secrets of their own, with the working
+#     path on each pod's own volume; the store runs with the same two keys.
 #   - The Releases that halt exit non-zero and write no dist/, with the
 #     refusal written below for it, which names the one fault the Release
-#     carries (release-plugin-replicas.yaml: two plugin runtimes and no store;
-#     release-worker-callers.yaml: a caller allowlist on the worker;
+#     carries (release-worker-callers.yaml: a caller allowlist on the worker;
 #     release-plugin-route.yaml and release-plugin-ingress.yaml: a route and an
 #     Ingress on the plugin runtime; release-route-path.yaml: a path written
 #     as a value; release-cache-credential.yaml: a password on the connection
@@ -119,6 +123,11 @@ kubectl create secret generic dify-credentials -n dify \
   --from-literal=code-execution-key="$(openssl rand -hex 32)" \
   --from-literal=plugin-daemon-key="$(openssl rand -hex 32)" \
   --from-literal=inner-api-key="$(openssl rand -hex 32)"'
+# shellcheck disable=SC2016
+guide_command command-store-secret 'kubectl create secret generic dify-store-key-id -n dify \
+  --from-literal=value="$(openssl rand -hex 16)"
+kubectl create secret generic dify-store-secret-key -n dify \
+  --from-literal=value="$(openssl rand -hex 32)"'
 guide_command command-apply 'kubectl apply -n dify -R -f dist/boundaries/platform/helm/
 kubectl get deploy,sts -n dify -o name | xargs -n1 kubectl rollout status -n dify --timeout=15m'
 guide_command command-forward-api 'kubectl port-forward -n dify svc/dify-zdapi-default 5001:5001'
@@ -131,7 +140,7 @@ RELEASES="release release-marketplace release-network-policies release-gateway-a
 # What each Release does: complete, or halt with this refusal.
 expectation() {
   case "$1" in
-    release-plugin-replicas|release-worker-callers|release-plugin-route|release-plugin-ingress|release-route-path|release-cache-credential) printf 'halt' ;;
+    release-worker-callers|release-plugin-route|release-plugin-ingress|release-route-path|release-cache-credential) printf 'halt' ;;
     *) printf 'complete' ;;
   esac
 }
@@ -140,9 +149,6 @@ expectation() {
 # the parts one line of the output carries, in order, separated by a tab.
 refusal() {
   case "$1" in
-    release-plugin-replicas)
-      printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.plugins'
-      printf '%s\t%s\t%s\n' 'infra.replicas is 2 on "dify-zdplugins"' 'nothing wired to its package_store socket' 'wire an S3-API object store, such as core/storage/s3-object-store, to the package_store socket, or set infra.replicas to 1' ;;
     release-worker-callers)
       printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.worker'
       printf '%s\t%s\n' 'core/caller-allowlist attachment "callers" on "dify-zdworker"' '"dify-zdworker" declares no container port in its render' ;;
@@ -252,9 +258,13 @@ common() {
   want "$text" "image: langgenius/dify-web:$DIFY_VERSION" "the console does not run langgenius/dify-web:$DIFY_VERSION"
   read_file "$d" "$H/dify-zdplugins-statefulset.yaml"
   want "$text" "image: langgenius/dify-plugin-daemon:$PLUGIN_RUNTIME_VERSION" "the plugin runtime does not run langgenius/dify-plugin-daemon:$PLUGIN_RUNTIME_VERSION"
-  want "$text" $'  replicas: 1\n' "the plugin runtime does not run one replica"
+  if [ "$2" != release-plugin-replicas ]; then
+    want "$text" $'  replicas: 1\n' "the plugin runtime does not run one replica"
+  fi
   want "$text" $'  volumeClaimTemplates:\n    - apiVersion: v1\n      kind: PersistentVolumeClaim\n      metadata:\n        name: storage' "the plugin runtime keeps no volume of its own"
-  want "$text" $'- name: PLUGIN_STORAGE_TYPE\n              value: local' "the plugin runtime does not keep its plugins on its own volume"
+  if [ "$2" != release-plugin-replicas ]; then
+    want "$text" $'- name: PLUGIN_STORAGE_TYPE\n              value: local' "the plugin runtime does not keep its plugins on its own volume"
+  fi
   read_file "$d" "$H/dify-zdsandbox-deployment.yaml"
   want "$text" "image: langgenius/dify-sandbox:$SANDBOX_VERSION" "the sandbox does not run langgenius/dify-sandbox:$SANDBOX_VERSION"
   while IFS= read -r f; do
@@ -267,7 +277,7 @@ common() {
 # inspect <release> <dir>: checks the tree a completed build wrote.
 inspect() {
   local d="$2" text n
-  common "$d"
+  common "$d" "$1"
   case "$1" in
     release)
       n="$(find "$d" -type f | wc -l | tr -d ' ')"
@@ -399,6 +409,24 @@ EOF
       want "$text" $'- name: ENDPOINT_URL_TEMPLATE\n              value: https://api.dify.example.com/e/{hook_id}' "the API server's plugin endpoint address is not the API's hostname with /e/{hook_id}"
       read_file "$d" "$H/dify-zdconsole--ingress--dify.console-ingress-dify-dify-zdconsole-ingress.yaml"
       want "$text" $'    - host: dify.example.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: dify-zdconsole-default\n                port:\n                  name: http' "the console's Ingress does not send dify.example.com/ to dify-zdconsole-default"
+      ;;
+    release-plugin-replicas)
+      n="$(find "$d" -type f | wc -l | tr -d ' ')"
+      [ "$n" = 26 ] || problem "wrote $n files instead of 26"
+      read_file "$d" "$H/dify-zdplugins-statefulset.yaml"
+      want "$text" $'  replicas: 2\n' "the plugin runtime does not run two replicas"
+      want "$text" $'- name: PLUGIN_STORAGE_TYPE\n              value: aws_s3' "the plugin runtime does not keep its plugins in an S3-API object store"
+      want "$text" $'- name: PLUGIN_STORAGE_OSS_BUCKET\n              value: dify-plugins' "the plugin runtime does not name the bucket dify-plugins"
+      want "$text" $'- name: S3_ENDPOINT\n              value: http://packages-default:8333' "the plugin runtime does not reach the store at http://packages-default:8333"
+      want "$text" $'- name: S3_USE_PATH_STYLE\n              value: "true"' "the plugin runtime does not address the bucket by path"
+      want "$text" $'- name: AWS_ACCESS_KEY\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-key-id\n                  key: value' "the plugin runtime does not read AWS_ACCESS_KEY from dify-store-key-id under value"
+      want "$text" $'- name: AWS_SECRET_KEY\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-secret-key\n                  key: value' "the plugin runtime does not read AWS_SECRET_KEY from dify-store-secret-key under value"
+      want "$text" $'- name: PLUGIN_WORKING_PATH\n              value: /app/storage/cwd' "the plugin runtime does not keep its working path under /app/storage"
+      want "$text" $'          volumeMounts:\n            - name: storage\n              mountPath: /app/storage' "the plugin runtime does not mount its own volume at /app/storage"
+      want "$text" $'  volumeClaimTemplates:\n    - apiVersion: v1\n      kind: PersistentVolumeClaim\n      metadata:\n        name: storage' "the plugin runtime keeps no volume of its own for each pod"
+      read_file "$d" "$H/packages-statefulset.yaml"
+      want "$text" $'- name: AWS_ACCESS_KEY_ID\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-key-id\n                  key: value' "the object store does not read its access key from dify-store-key-id"
+      want "$text" $'- name: AWS_SECRET_ACCESS_KEY\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-secret-key\n                  key: value' "the object store does not read its secret key from dify-store-secret-key"
       ;;
     release-external-postgres)
       [ ! -e "$d/$H/dify-zddb-statefulset.yaml" ] || problem "runs a database"

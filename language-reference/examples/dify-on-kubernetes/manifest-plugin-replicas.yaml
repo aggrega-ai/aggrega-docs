@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Manifest
+metadata:
+  name: dify-on-kubernetes-plugin-replicas
+  version: "1.0.0"
+  description: >
+    Kubernetes, as manifest.yaml maps it, with a Helm Recipe for the object
+    store the plugin runtimes share.
+spec:
+  mappings:
+    components:
+      type:
+        core/datastore/postgres: helm/postgres
+        core/storage/s3-object-store: helm/s3-object-store
+        core/datastore/redis: helm/redis
+        core/datastore/weaviate: helm/weaviate
+        core/ai-agent/dify-ssrf-proxy: helm/dify-ssrf-proxy
+        core/ai-agent/dify-sandbox: helm/dify-sandbox
+        core/ai-agent/dify-plugin-daemon: helm/dify-plugin-daemon
+        core/ai-agent/dify: helm/dify
+        core/ai-agent/dify-worker: helm/dify-worker
+        core/ai-agent/dify-worker-beat: helm/dify-worker-beat
+        core/ai-agent/dify-web: helm/dify-web
+    features:
+      type:
+        core/referenced-secret: helm/k8s-existing-secret
+        core/caller-allowlist: helm/caller-allowlist
+        core/egress-allowlist: helm/egress-allowlist
+        core/http-route: helm/http-route
+        core/public-ingress: helm/public-ingress
