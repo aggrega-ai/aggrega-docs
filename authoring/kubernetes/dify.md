@@ -14,8 +14,8 @@ the Release and what its build writes; where it does not, the section says
 what is missing and what the build does instead.
 
 This guide is tested against Dify 1.21.0, its plugin runtime 0.6.18-local and
-its code sandbox 0.2.15, the image versions the example's Release runs, the
-sandbox's being the catalog's default; [Dify's licence at that version](https://github.com/langgenius/dify/blob/1.21.0/LICENSE)
+its code sandbox 0.2.15, the versions the example's Release names (the sandbox
+runs the catalog's default); [Dify's licence at that version](https://github.com/langgenius/dify/blob/1.21.0/LICENSE)
 is quoted under [Dify's licence](#difys-licence).
 
 Every file and every block of build output below comes from the
@@ -677,8 +677,8 @@ example's Release names the version on each component that runs a Dify image,
 To run another version, change these values to image tags that exist for
 `langgenius/dify-api`, `langgenius/dify-web` and `langgenius/dify-plugin-daemon`,
 then build and apply as in [Run it](#run-it). The build writes the new tags in
-the workloads of those components and in nothing else; the sandbox and the
-other components keep the catalog's defaults.
+the workloads of those components; the sandbox and the other components keep
+the catalog's defaults.
 
 ## What the installation leaves out
 
