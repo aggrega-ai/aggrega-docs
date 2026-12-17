@@ -363,12 +363,11 @@ schedule the check that the worker runs.
 The console's own browsing of the marketplace goes from your browser to the
 marketplace, not through the installation. With the network policies of
 [Network policies](#network-policies) applied, the egress policies of the API
-server, the worker and the proxy admit only the installation's components and
-the cluster's DNS, so none of those requests leaves the cluster. The catalog
-writes no rule admitting an address outside the cluster, and the example holds
-no Release that combines the two; a Release that restricts egress and turns the
-marketplace on opens `marketplace.dify.ai` for the API server, the worker and
-the proxy outside what the build writes.
+server and the worker admit only the installation's components and the
+cluster's DNS, so their requests to the marketplace do not leave the cluster.
+The example holds no Release that combines the two, and the combination is not
+proved on a local cluster; [Network policies](#network-policies) says what a
+Release that does both gives the API server and the worker.
 
 With the setting on, the console installs a plugin from the marketplace: the
 API server downloads the package and the plugin runtime installs it, where
@@ -447,55 +446,110 @@ caller allowlist. The API server, for one, reaches the database, the cache, the
 vector store, the sandbox, the plugin runtime and the proxy, and each of those
 admits it.
 
-**What the build does not write: egress to addresses outside the cluster.**
-`core/egress-allowlist` admits an address range only for the target of one of
-the component's own connections, and no component of the module has a
-connection to an address outside the cluster. So the proxy's policy admits its
-own pods and the cluster's DNS and nothing else:
+**Egress to the internet: the proxy and the plugin runtime.** The ranges that
+`core/egress-allowlist` admits for a component's own connections cover the
+installation. Two components also reach addresses outside the cluster, so the
+Release gives each of them one range that belongs to no connection, by an
+`admitted_destinations` entry that names no `target`: the whole internet
+except the private, loopback, link-local and multicast ranges, which the entry
+lists under `except`:
+
+<!-- quotes: release-network-policies.yaml -->
+```yaml
+            plugins:
+              infra:
+                engine_version: "0.6.18-local"
+              features:
+                callers:
+                  type: core/caller-allowlist
+                  infra:
+                    control_plane_present: true
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true
+                    # The internet, except the private, loopback, link-local
+                    # and multicast ranges.
+                    admitted_destinations:
+                      - cidr: 0.0.0.0/0
+                        except:
+                          - 10.0.0.0/8
+                          - 100.64.0.0/10
+                          - 127.0.0.0/8
+                          - 169.254.0.0/16
+                          - 172.16.0.0/12
+                          - 192.168.0.0/16
+                          - 224.0.0.0/4
+[… omitted: the proxy, which carries the same entry]
+```
+
+The build writes that range into the egress policy of each, after the
+component's own pods and the cluster's DNS. The proxy's:
 
 <!-- quotes: release-network-policies:boundaries/platform/helm/dify-zdproxy--egress--networkpolicy.yaml -->
 ```yaml
-spec:
-  podSelector:
-    matchLabels:
-      "app": "dify-zdproxy"
-  policyTypes:
-    - Egress
-  egress:
     - to:
         -
-          namespaceSelector:
-            matchLabels:
-              "kubernetes.io/metadata.name": "dify"
-          podSelector:
-            matchLabels:
-              "app": "dify-zdproxy"
-      ports:
-        - port: 3128
-          protocol: "TCP"
-    - to:
-        -
-          namespaceSelector:
-            matchLabels:
-              "kubernetes.io/metadata.name": "kube-system"
-          podSelector:
-            matchLabels:
-              "k8s-app": "kube-dns"
-      ports:
-        - port: 53
-          protocol: "UDP"
-        - port: 53
-          protocol: "TCP"
+          ipBlock:
+            cidr: "0.0.0.0/0"
+            except:
+              - "10.0.0.0/8"
+              - "100.64.0.0/10"
+              - "127.0.0.0/8"
+              - "169.254.0.0/16"
+              - "172.16.0.0/12"
+              - "192.168.0.0/16"
+              - "224.0.0.0/4"
 ```
 
-With these policies applied, a workflow's request to an address on the internet
-stops at the proxy, and the plugin runtime reaches neither Dify's plugin
-marketplace nor a model provider outside the installation. An egress
-allowlist on the proxy that names a destination such as `internet` halts the
-build, because the proxy has no connection to it: the refusal reads `entry 1 of
-infra.admitted_destinations names the target "internet", but "dify-zdproxy" has
-no connection to it`. The catalog writes no rule for that traffic;
-the policies the build writes cover the connections inside the installation.
+and the plugin runtime's, the same block in its own file:
+
+<!-- quotes: release-network-policies:boundaries/platform/helm/dify-zdplugins--egress--networkpolicy.yaml -->
+```yaml
+    - to:
+        -
+          ipBlock:
+            cidr: "0.0.0.0/0"
+            except:
+              - "10.0.0.0/8"
+              - "100.64.0.0/10"
+              - "127.0.0.0/8"
+              - "169.254.0.0/16"
+              - "172.16.0.0/12"
+              - "192.168.0.0/16"
+              - "224.0.0.0/4"
+```
+
+A range admits its addresses on any port and for every connection of the
+component, since a network policy cannot tie an address to one connection. What
+each component now reaches:
+
+- **The proxy** reaches any public IPv4 address, on any port. A request of a
+  workflow that goes through it, such as an HTTP request node, reaches a public
+  address, and the proxy still refuses a private, loopback, link-local or
+  multicast destination itself.
+- **The plugin runtime** reaches any public IPv4 address on any port, which is
+  what a plugin needs to install its Python packages and a model plugin needs
+  to call its provider.
+- **Every other component** reaches only its own pods, the cluster's DNS and
+  the components its connections name.
+
+What stays refused: the private ranges, including the cluster's own pod and
+Service addresses, the loopback and link-local ranges, and multicast, for the
+proxy and the plugin runtime; any address outside the cluster for every other
+component; and every IPv6 address, since no IPv6 range is admitted.
+
+**The marketplace is not covered by these ranges.** The Release above leaves
+the marketplace off. A Release that restricts egress this way and also turns
+the marketplace on has to give the API server and the worker a range too,
+because they call `marketplace.dify.ai` directly, not through the proxy
+([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L30-L63),
+[`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L142-L161)).
+A range on the API server or the worker lets every request of theirs that does
+not use the proxy reach the internet, which is what the proxy is there to
+prevent, so the Release here does not give it. This combination is not proved
+on a local cluster: the installation was proved under these policies with the
+marketplace off.
 
 ## Plugin runtime replicas
 
