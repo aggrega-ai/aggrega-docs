@@ -9,7 +9,7 @@
 #   - Every Release that completes writes the Dify images at the versions the
 #     guide says it is tested against, which its one sentence names and this
 #     script reads, and places every file it writes in the namespace dify,
-#     except the egress proxy's configuration, which names no namespace.
+#     the egress proxy's configuration included.
 #   - release.yaml writes the installation alone: no network policy, route or
 #     ingress, one replica of each workload, every credential read from the
 #     Secret dify-credentials under its five data keys, and the console and
@@ -244,9 +244,7 @@ common() {
   read_file "$d" "$H/dify-zdsandbox-deployment.yaml"
   want "$text" "image: langgenius/dify-sandbox:$SANDBOX_VERSION" "the sandbox does not run langgenius/dify-sandbox:$SANDBOX_VERSION"
   while IFS= read -r f; do
-    if [ "$f" = "$H/dify.proxy/config/dify-ssrf-proxy-config.yaml" ]; then
-      if grep -q '^  namespace:' "$d/$f"; then problem "the proxy's configuration names a namespace"; fi
-    elif ! grep -Eq '^  namespace: "?dify"?$' "$d/$f"; then
+    if ! grep -Eq '^  namespace: "?dify"?$' "$d/$f"; then
       problem "$f is not placed in the namespace dify"
     fi
   done < <(cd "$d" && find . -type f | sed 's|^\./||' | LC_ALL=C sort)

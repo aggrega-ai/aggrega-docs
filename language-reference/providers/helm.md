@@ -12,7 +12,7 @@ The helm provider accepts all three of the Recipe input kinds in different roles
 
 - **Sourced mode.** A Recipe with `source: <chart-path>` points at an on-disk Helm chart directory. The Helm Go SDK loads the chart, the base-rendering values dictionary is coalesced with the chart's defaults, and the chart's templates render to flat Kubernetes YAML.
 - **Workload (synthesized) mode.** A Recipe with `workload:` (inline or `$import:`-loaded) declares a Workload document. The provider synthesizes one or more Kubernetes resources per node — a controller object chosen by the Workload's `form` plus per-service Services and per-persistent-volume PVCs — directly from the Workload spec; see [Workload (synthesized) mode](#workload-synthesized-mode).
-- **Artifacts-only mode.** A Recipe with `artifacts:` and neither `source:` nor `workload:` emits the manifests its author wrote, with the build's provenance labels and annotations spliced into each resource's own metadata.
+- **Artifacts-only mode.** A Recipe with `artifacts:` and neither `source:` nor `workload:` emits the manifests its author wrote, with the build's provenance labels and annotations spliced into each resource's own metadata, and the boundary's declared namespace written into each namespaced resource that names none (see [Files a Recipe or Feature adds](#files-a-recipe-or-feature-adds)).
 
 The three combine: a Recipe may declare a chart, a Workload and `artifacts:` together, and each renders and emits on its own, side by side in the node's output — see [What each provider accepts, in full](../../architecture/16-recipe-input-composition.md#what-each-provider-accepts-in-full).
 
@@ -132,6 +132,12 @@ Two of Helm's conditions are properties of the basis rather than of the derivati
 The cluster holds the resources named after a component to one rule stricter than Helm's: a Service name has to begin with a letter, while a release name may begin with a digit. A chart routinely names its Services after the release name, and a synthesized workload's Services open with it too, so this provider also refuses a component name beginning with a digit, reporting it as a `Service name` the target cannot use. No length repairs a first character, so that refusal states none. So begin an `instance_id` with a lowercase letter, and keep it short enough that its encoded form still fits.
 
 **Changing the basis a release name is derived from renames the cluster resources a chart names after `.Release.Name`, and every resource this provider synthesizes for the component, and Kubernetes does not rename a resource in place.** The applying tool creates the resource under its new name and removes the one under the old name, which for stateful resources means the storage bound to the old name is released. Treat such a change as a replacement to be planned — drained, migrated, or scheduled — rather than as an update to be rolled out.
+
+## Files a Recipe or Feature adds
+
+The files a Recipe or a FeatureRecipe adds through `artifacts:` are placed in the namespace the same way a chart's resources are placed. Where a boundary declares `aggrega.ai/namespace`, every **namespaced** resource in those files that writes no `metadata.namespace`, or writes it empty or null, is emitted in the declared namespace; a resource that writes a namespace keeps it, and a **cluster-scoped** resource stays without one. The kind of each resource is classified as in [Sourced mode](#sourced-mode): the Kubernetes API's own scope for a kind the API serves itself, and for a custom kind the `scope` a `CustomResourceDefinition` among the same node's artifacts declares for it. A resource of a kind neither classifies is left as written, and the build reports it, once per kind, naming the kind and its API group. Where no boundary declares a namespace, nothing is placed and nothing is reported.
+
+A file in which a resource is placed is written again document by document; a file that needs no placement is emitted exactly as written. File names do not change: a file in `artifacts:` is named by the key its author wrote.
 
 ## Workload (synthesized) mode
 

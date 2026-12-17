@@ -232,10 +232,9 @@ and the notice reports that one leaf is declared in both. It changes no
 verdict.
 
 The build writes a workload and its Services for each of the ten components
-under `dist/boundaries/platform/helm/`, each in the namespace `dify` except one:
-the egress proxy's configuration, a ConfigMap in `dify.proxy/config/`, names no
-namespace. Applying with `-n dify` places it beside the proxy, and `-R` reaches
-it in its folder. Apply, then wait for each workload to report its pods ready:
+under `dist/boundaries/platform/helm/`, each in the namespace `dify`, the egress
+proxy's configuration too, a ConfigMap in `dify.proxy/config/`; `-R` reaches it
+in its folder. Apply, then wait for each workload to report its pods ready:
 
 <!-- quotes: command-apply -->
 ```bash
@@ -332,18 +331,14 @@ aggrega build --release release-network-policies.yaml --auto-pull
 
 <!-- quotes: output:release-network-policies.txt -->
 ```text
-  warning: node "dify.db" (provider "helm"): target "helm" does not support annotation aggrega.ai/namespace on artifacts-only input and ignored it for attachment "callers"
-[… omitted: the same warning for each of the other seventeen attachments]
 Pull complete: release-network-policies.lock (entities=33, source_artifacts=0, external_inputs=0)
   notice: LINT: Feature "core/referenced-secret" at core/referenced-secret:1.0.0 declares property "origin" in both values: and infra: pillars (path: origin)
 [… omitted: the total build time, which differs per run]
 Build completed: 41 files written to <workspace>/dist
 ```
 
-The build writes 18 network policies beside the installation. Each warning says
-that the boundary's namespace annotation is not applied to the attachment on its
-own; each policy is written into the namespace of the pods it selects, `dify`,
-as every policy file shows. Every connection the module wires is admitted at
+The build writes 18 network policies beside the installation, each written into
+the namespace of the pods it selects, `dify`, as every policy file shows. Every connection the module wires is admitted at
 both ends: each component's egress policy admits the components it connects to,
 and each of those admits it in its caller allowlist. The API server, for one,
 reaches the database, the cache, the vector store, the sandbox, the plugin
