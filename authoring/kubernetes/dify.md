@@ -13,9 +13,9 @@ an Ingress. Where the catalog writes what a question needs, the section shows
 the Release and what its build writes; where it does not, the section says
 what is missing and what the build does instead.
 
-This guide is tested against Dify 1.17.0, its plugin runtime 0.6.10-local and
-its code sandbox 0.2.15, the image versions the catalog's Dify Components run
-by default; [Dify's licence at that version](https://github.com/langgenius/dify/blob/1.17.0/LICENSE)
+This guide is tested against Dify 1.21.0, its plugin runtime 0.6.18-local and
+its code sandbox 0.2.15, the image versions the example's Release runs, the
+sandbox's being the catalog's default; [Dify's licence at that version](https://github.com/langgenius/dify/blob/1.21.0/LICENSE)
 is quoted under [Dify's licence](#difys-licence).
 
 Every file and every block of build output below comes from the
@@ -129,8 +129,8 @@ spec:
 
 `release.yaml` names the Secret every credential is read from,
 `dify-credentials`, places the installation in a boundary, `platform`, whose
-annotation puts it in the namespace `dify`, and sets the two addresses a
-browser on your machine uses:
+annotation puts it in the namespace `dify`, names the version each Dify
+component runs, and sets the two addresses a browser on your machine uses:
 
 <!-- quotes: release.yaml -->
 ```yaml
@@ -163,10 +163,24 @@ spec:
             # ports a port forward to each Service serves.
             api:
               infra:
+                # The Dify version the installation runs: every component that
+                # runs a Dify image names it, and the plugin runtime names the
+                # version of its own release line.
+                engine_version: "1.21.0"
                 console_url: "http://127.0.0.1:3000"
             console:
               infra:
+                engine_version: "1.21.0"
                 external_base_url: "http://127.0.0.1:5001"
+            worker:
+              infra:
+                engine_version: "1.21.0"
+            scheduler:
+              infra:
+                engine_version: "1.21.0"
+            plugins:
+              infra:
+                engine_version: "0.6.18-local"
 ```
 
 The API server answers credentialed requests from a browser only for pages
@@ -286,6 +300,7 @@ scheduler:
 ```yaml
             api:
               infra:
+                engine_version: "1.21.0"
                 console_url: "http://127.0.0.1:3000"
               features:
                 callers:
@@ -521,6 +536,7 @@ to those hostnames:
 ```yaml
             api:
               infra:
+                engine_version: "1.21.0"
                 console_url: "https://dify.example.com"
                 external_base_url: "https://api.dify.example.com"
               features:
@@ -534,6 +550,7 @@ to those hostnames:
                     service_port: 5001
             console:
               infra:
+                engine_version: "1.21.0"
                 external_base_url: "https://api.dify.example.com"
               features:
                 route:
@@ -634,6 +651,34 @@ server composes every external address but the console's from
 "Base URL for the web application, used for frontend references"
 ([Dify's configuration](https://github.com/langgenius/dify/blob/main/api/configs/feature/__init__.py)):
 the build writes the API's hostname there.
+
+## Moving to a newer Dify
+
+The catalog's Components carry a default version for each image they run, and
+a Release replaces it with `infra.engine_version` on the component. The
+example's Release names the version on each component that runs a Dify image,
+`api`, `worker`, `scheduler` and `console`, and on the plugin runtime,
+`plugins`, whose releases are numbered apart from Dify's:
+
+<!-- quotes: release.yaml -->
+```yaml
+            api:
+              infra:
+                # The Dify version the installation runs: every component that
+                # runs a Dify image names it, and the plugin runtime names the
+                # version of its own release line.
+                engine_version: "1.21.0"
+[… omitted: the console's address and version, and the worker's and the scheduler's version, the same Dify version]
+            plugins:
+              infra:
+                engine_version: "0.6.18-local"
+```
+
+To run another version, change these values to image tags that exist for
+`langgenius/dify-api`, `langgenius/dify-web` and `langgenius/dify-plugin-daemon`,
+then build and apply as in [Run it](#run-it). The build writes the new tags in
+the workloads of those components and in nothing else; the sandbox and the
+other components keep the catalog's defaults.
 
 ## What the installation leaves out
 

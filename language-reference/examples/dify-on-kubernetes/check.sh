@@ -7,9 +7,9 @@
 # holds the guide's quoted blocks to what the builds wrote and printed.
 #
 #   - Every Release that completes writes the Dify images at the versions the
-#     guide says it is tested against, which are named once below, and places
-#     every file it writes in the namespace dify, except the egress proxy's
-#     configuration, which names no namespace.
+#     guide says it is tested against, which its one sentence names and this
+#     script reads, and places every file it writes in the namespace dify,
+#     except the egress proxy's configuration, which names no namespace.
 #   - release.yaml writes the installation alone: no network policy, route or
 #     ingress, one replica of each workload, every credential read from the
 #     Secret dify-credentials under its five data keys, and the console and
@@ -37,7 +37,7 @@
 #     as a value; release-cache-credential.yaml: a password on the connection
 #     to the cache). Each refusal is written as the parts each of its lines
 #     carries, in order.
-#   - The guide names the tested versions below in one sentence, and every
+#   - The guide names the tested versions in one sentence, and every
 #     block it marks with a quotes marker matches what it names
 #     (scripts/check-quoted-blocks.sh): a file of this folder; a file a build
 #     wrote, under the name of its Release file without .yaml; what a build
@@ -63,11 +63,20 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DOCS="$(cd "$HERE/../../.." && pwd)"
 GUIDE="$DOCS/authoring/kubernetes/dify.md"
 
-# The upstream versions the guide says it is tested against: the image tags
-# every completed build must write.
-DIFY_VERSION=1.17.0
-PLUGIN_RUNTIME_VERSION=0.6.10-local
-SANDBOX_VERSION=0.2.15
+# The upstream versions the guide says it is tested against, read from its one
+# sentence naming them: the image tags every completed build must write.
+SENTENCE_RE='tested against Dify ([^ ,]+), its plugin runtime ([^ ,]+) and its code sandbox ([^ ,]+),'
+DIFY_VERSION=""
+PLUGIN_RUNTIME_VERSION=""
+SANDBOX_VERSION=""
+if [ -f "$GUIDE" ]; then
+  guide_text="$(tr '\n' ' ' < "$GUIDE" | tr -s ' ')"
+  if [[ "$guide_text" =~ $SENTENCE_RE ]]; then
+    DIFY_VERSION="${BASH_REMATCH[1]}"
+    PLUGIN_RUNTIME_VERSION="${BASH_REMATCH[2]}"
+    SANDBOX_VERSION="${BASH_REMATCH[3]}"
+  fi
+fi
 
 die() { printf 'check: %s\n' "$*" >&2; exit 2; }
 
@@ -173,6 +182,7 @@ carries() {
 ls "$HERE"/release*.lock > /dev/null 2>&1 && die "$HERE holds a release*.lock; remove it first: two refusals write one while they halt"
 [ -e "$HERE/dist" ] && die "$HERE/dist exists; remove it first — the builds write dist/ and this script reads each tree it gets"
 [ -f "$GUIDE" ] || die "no guide at $GUIDE"
+[ -n "$DIFY_VERSION" ] || die "no sentence of $GUIDE reads \"tested against Dify <version>, its plugin runtime <version> and its code sandbox <version>\""
 
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK" "$HERE/dist"; rm -f "$HERE"/release*.lock' EXIT
@@ -407,11 +417,7 @@ for rel in $RELEASES; do
 done
 
 # The guide: the tested versions in one sentence, and every quoted block.
-tested="tested against Dify $DIFY_VERSION, its plugin runtime $PLUGIN_RUNTIME_VERSION and its code sandbox $SANDBOX_VERSION"
 guide_verdict="OK: names the tested versions and quotes what it marks"
-if ! grep -qF -- "$tested" <<< "$(tr '\n' ' ' < "$GUIDE" | tr -s ' ')"; then
-  guide_verdict="MISMATCH: no sentence reads \"$tested\""
-fi
 if ! "$DOCS/scripts/check-quoted-blocks.sh" --page "$GUIDE" --root "$HERE" \
      ${TREES[@]+"${TREES[@]}"} --tree "output=$WORK/output" "${COMMANDS[@]}" > "$WORK/guide.log" 2>&1; then
   case "$guide_verdict" in OK*) guide_verdict="MISMATCH: a quoted block differs from what it quotes" ;; esac
