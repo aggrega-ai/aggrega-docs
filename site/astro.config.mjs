@@ -209,6 +209,7 @@ const sidebar = labelSidebar([
       "authoring/getting-started",
       "authoring/personas",
       "authoring/entities-by-role",
+      "authoring/developer-portals",
     ],
   }),
   {
