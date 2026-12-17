@@ -334,7 +334,7 @@ Dify 1.21.0). Set it on all three: the API server installs, upgrades and looks
 up plugins, and the scheduler puts the plugin upgrade check on the queue only
 while the setting is on, for the worker to run.
 
-The installation then reaches `marketplace.dify.ai` from four places, which a
+The installation then reaches `marketplace.dify.ai` from three places, which a
 Release that restricts egress has to admit:
 
 - **The API server** asks the marketplace directly for plugin manifests, search
@@ -343,8 +343,6 @@ Release that restricts egress has to admit:
 - **The worker** asks it directly, when it runs the plugin upgrade check, for
   the marketplace's plugin manifests
   ([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L142-L161)).
-- **The scheduler** needs the setting to schedule that check; it asks nothing
-  itself.
 - **The egress proxy** fetches the plugin package when the console installs one:
   the download is a request through the proxy
   ([`remote_fetcher.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/file/remote_fetcher.py#L58-L74)),
@@ -358,6 +356,9 @@ Release that restricts egress has to admit:
     # anything else is named by the Aggregate.
     acl allowed_domains dstdomain .marketplace.dify.ai
 ```
+
+The scheduler asks the marketplace nothing itself: it needs the setting only to
+schedule the check that the worker runs.
 
 The console's own browsing of the marketplace goes from your browser to the
 marketplace, not through the installation. With the network policies of
