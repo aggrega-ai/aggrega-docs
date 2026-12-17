@@ -574,6 +574,13 @@ reference instead: its `origin` is left empty for the resource ID of the Azure K
 holds the value, and the comment above the service's entry names `infra.overrides.identity_ids`, the
 managed identities allowed to read it.
 
+The draft names each component after its Compose service, and with `--target arm` that name
+can become the name of an Azure resource: the Recipes for a PostgreSQL or a MySQL database name the
+flexible server after the component and accept 3 to 63 lowercase letters, digits and hyphens. The
+notes example's `db` is two characters, so the build halts at it, naming the component and the rule.
+Rename the component in the Aggregate, its entry in the Release and the connection that targets
+it, to `notes-db` for instance, before you build. The Redis Recipe takes `cache` as it is.
+
 ## When the Compose file changes
 
 Keep `.aggrega-import.json` beside the drafts, and after the Compose file
