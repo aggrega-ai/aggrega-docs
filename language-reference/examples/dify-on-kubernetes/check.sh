@@ -270,6 +270,7 @@ inspect() {
       want "$text" $'- name: CONSOLE_API_URL\n              value: http://127.0.0.1:5001' "the browser does not call the API at http://127.0.0.1:5001"
       read_file "$d" "$H/dify-zdapi-statefulset.yaml"
       want "$text" $'- name: CONSOLE_CORS_ALLOW_ORIGINS\n              value: http://127.0.0.1:3000' "the API server does not admit the console at http://127.0.0.1:3000"
+      want "$text" $'- name: APP_WEB_URL\n              value: http://127.0.0.1:3000' "the API server's APP_WEB_URL is not the console's address"
       ;;
     release-network-policies)
       [ "$(count "$d" 'kind: NetworkPolicy')" = 18 ] || problem "wrote $(count "$d" 'kind: NetworkPolicy') network policies instead of 18"
@@ -347,7 +348,9 @@ EOF
       want "$text" $'  parentRefs:\n    - name: dify-gateway\n      namespace: gateway-system\n  hostnames:\n    - dify.example.com' "the console's route does not attach to dify-gateway for dify.example.com"
       want "$text" $'            type: PathPrefix\n            value: /\n      backendRefs:\n        - name: dify-zdconsole-default\n          port: 3000' "the console's route does not send / to dify-zdconsole-default:3000"
       read_file "$d" "$H/dify-zdapi-statefulset.yaml"
-      want "$text" $'- name: APP_WEB_URL\n              value: https://api.dify.example.com' "the API server's APP_WEB_URL is not the API's hostname"
+      want "$text" $'- name: APP_WEB_URL\n              value: https://dify.example.com' "the API server's APP_WEB_URL is not the console's hostname"
+      want "$text" $'- name: ENDPOINT_URL_TEMPLATE\n              value: https://api.dify.example.com/e/{hook_id}' "the API server's plugin endpoint address is not the API's hostname with /e/{hook_id}"
+      want "$text" $'- name: TRIGGER_URL\n              value: https://api.dify.example.com' "the API server's TRIGGER_URL is not the API's hostname"
       want "$text" $'- name: CONSOLE_CORS_ALLOW_ORIGINS\n              value: https://dify.example.com' "the API server does not admit the console at https://dify.example.com"
       ;;
     release-ingress)
@@ -355,6 +358,9 @@ EOF
       read_file "$d" "$H/dify-zdapi--ingress--dify.api-ingress-dify-dify-zdapi-ingress.yaml"
       want "$text" $'    - host: api.dify.example.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: dify-zdapi-default\n                port:\n                  name: http' "the API server's Ingress does not send api.dify.example.com/ to dify-zdapi-default"
       want "$text" $'    - secretName: dify-tls\n      hosts:\n        - api.dify.example.com' "the API server's Ingress does not serve its host with the certificate in dify-tls"
+      read_file "$d" "$H/dify-zdapi-statefulset.yaml"
+      want "$text" $'- name: APP_WEB_URL\n              value: https://dify.example.com' "the API server's APP_WEB_URL is not the console's hostname"
+      want "$text" $'- name: ENDPOINT_URL_TEMPLATE\n              value: https://api.dify.example.com/e/{hook_id}' "the API server's plugin endpoint address is not the API's hostname with /e/{hook_id}"
       read_file "$d" "$H/dify-zdconsole--ingress--dify.console-ingress-dify-dify-zdconsole-ingress.yaml"
       want "$text" $'    - host: dify.example.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: dify-zdconsole-default\n                port:\n                  name: http' "the console's Ingress does not send dify.example.com/ to dify-zdconsole-default"
       ;;

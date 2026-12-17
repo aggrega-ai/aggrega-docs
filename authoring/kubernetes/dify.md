@@ -631,6 +631,29 @@ spec:
                   name: http
 ```
 
+With these two hostnames, the API server writes the addresses it composes into
+its environment from the two: the links to the pages the front end serves, such
+as a published application's, on the console's hostname, and the API's
+other addresses on the API's hostname, among them the address the console shows
+for a plugin endpoint:
+
+<!-- quotes: release-gateway-api:boundaries/platform/helm/dify-zdapi-statefulset.yaml -->
+```yaml
+            - name: ENDPOINT_URL_TEMPLATE
+              value: https://api.dify.example.com/e/{hook_id}
+            - name: TRIGGER_URL
+              value: https://api.dify.example.com
+[… omitted: the console's address and the origins it is admitted from]
+            - name: APP_WEB_URL
+              value: https://dify.example.com
+```
+
+That plugin endpoint address does not answer with either Release: the route
+above sends every path on `api.dify.example.com`, `/e/` included, to the API
+server, and no route sends `/e/` to the plugin runtime, where Dify's own reverse
+proxy sends it. The address answers once a host routes `/e/` to the plugin
+runtime, which is the routing the next paragraph says the catalog does not offer.
+
 **What the catalog does not offer: one hostname, with paths routed to each
 component,** the layout Dify's own Compose installation serves through
 [its reverse proxy](https://github.com/langgenius/dify/blob/main/docker/nginx/conf.d/default.conf.template):
@@ -641,12 +664,7 @@ writes no `values`: one that writes a `path` there halts the build at the
 Release's schema, with `unexpected property: "values"`. Nor can either Feature
 be attached to the plugin runtime, a stateful server, since both apply to
 servers alone: each halts the build with a selector violation, naming
-`component.aggrega.ai/type=server` as what the plugin runtime does not satisfy. With two hostnames, the API
-server composes every external address but the console's from
-`external_base_url`, among them `APP_WEB_URL`, which Dify describes as the
-"Base URL for the web application, used for frontend references"
-([Dify's configuration](https://github.com/langgenius/dify/blob/main/api/configs/feature/__init__.py)):
-the build writes the API's hostname there.
+`component.aggrega.ai/type=server` as what the plugin runtime does not satisfy.
 
 ## Moving to a newer Dify
 
