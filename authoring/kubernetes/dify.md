@@ -8,10 +8,10 @@ through, PostgreSQL, a Redis-compatible cache and Weaviate. This guide goes from
 an empty folder to a running installation reached from your machine, then
 answers four questions a cluster raises: network policies around the sandbox
 and the rest, more than one plugin runtime, a PostgreSQL or Redis server you
-already run, and publishing the console and the API through the Gateway API or
-an Ingress. Where the catalog writes what a question needs, the section shows
-the Release and what its build writes; where it does not, the section says
-what is missing and what the build does instead.
+already run, and publishing the whole installation on one hostname through the
+Gateway API or an Ingress. Where the catalog writes what a question needs, the
+section shows the Release and what its build writes; where it does not, the
+section says what is missing and what the build does instead.
 
 This guide is tested against Dify 1.21.0, its plugin runtime 0.6.18-local and
 its code sandbox 0.2.15, the versions the example's Release names (the sandbox
@@ -804,28 +804,243 @@ authentication.
 
 ## Gateway API and Ingress
 
-The console and the API can each be published on a hostname of its own.
-`core/http-route` writes an HTTP route for a gateway the cluster's Gateway API
-implementation runs; the Release attaches it to the module's `api` and
-`console` components, names the gateway, and sets the addresses a browser uses
-to those hostnames:
+Dify's own installation serves everything on one hostname: its
+[reverse proxy](https://github.com/langgenius/dify/blob/1.21.0/docker/nginx/conf.d/default.conf.template)
+sends the console's API paths and the application API to the API server, the
+plugin endpoint path `/e/` to the plugin runtime, and every other path to the
+front end. The catalog has that proxy as a Component of its own,
+`core/ai-agent/dify-reverse-proxy`, which an Aggregate composes beside the
+module and wires to the three components the module exports for it, `api`,
+`console` and `plugins`. Each connection delivers the target's Service address
+through an inject block, and the proxy writes its routing table from those
+addresses. `aggregate-one-hostname.yaml` is `aggregate.yaml` with that
+component added:
+
+<!-- quotes: aggregate-one-hostname.yaml -->
+```yaml
+  components:
+    # Dify's reverse proxy, composed beside the module and wired to the three
+    # components the module exports for it. Each connection delivers the
+    # target's Service address through its inject block, which the proxy
+    # writes its routing table from.
+    proxy:
+      type: core/ai-agent/dify-reverse-proxy
+      uses:
+        api:
+          api:
+            target: dify.api
+            inject:
+              env:
+                - { in: API_HOST, from: host }
+                - { in: API_PORT, from: port }
+        console:
+          console:
+            target: dify.console
+            inject:
+              env:
+                - { in: CONSOLE_HOST, from: host }
+                - { in: CONSOLE_PORT, from: port }
+        plugin_daemon:
+          plugins:
+            target: dify.plugins
+            inject:
+              env:
+                - { in: PLUGIN_DAEMON_HOST, from: host }
+                - { in: PLUGIN_DAEMON_PORT, from: port }
+```
+
+`manifest-one-hostname.yaml` is `manifest.yaml` with one more mapping, a Helm
+Recipe for the proxy. `core/http-route` writes an HTTP route for a gateway the
+cluster's Gateway API implementation runs. The Release attaches it to the proxy
+alone, names the gateway, and sets both addresses the installation composes,
+the console's and the API's, to the one hostname:
+
+<!-- quotes: release-one-hostname.yaml -->
+```yaml
+      components:
+        # The one hostname goes to the reverse proxy, which sends each path
+        # to its component.
+        proxy:
+          features:
+            route:
+              type: core/http-route
+              infra:
+                control_plane_present: true
+                host: dify.example.com
+                gateway_name: dify-gateway
+                gateway_namespace: gateway-system
+                service_port: 8080
+      aggregates:
+        dify:
+          components:
+            # A browser opens the console at the API server's console_url and
+            # calls the API at the console's external_base_url: the same one hostname.
+            api:
+              infra:
+                engine_version: "1.21.0"
+                console_url: "https://dify.example.com"
+                external_base_url: "https://dify.example.com"
+            console:
+              infra:
+                engine_version: "1.21.0"
+                external_base_url: "https://dify.example.com"
+```
+
+<!-- quotes: command-build-release-one-hostname -->
+```bash
+aggrega build --release release-one-hostname.yaml --auto-pull
+```
+
+The route sends every path on the hostname to the proxy's Service:
+
+<!-- quotes: release-one-hostname:boundaries/platform/helm/proxy--route--proxy-httproute-dify-proxy-route.yaml -->
+```yaml
+spec:
+  parentRefs:
+    - name: dify-gateway
+      namespace: gateway-system
+  hostnames:
+    - dify.example.com
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /
+      backendRefs:
+        - name: proxy-default
+          port: 8080
+```
+
+The proxy's routing table is a ConfigMap. Each location forwards to the Service
+of the component its path belongs to, and every location sets the forwarding
+headers Dify's own proxy sets. `/console/api`, `/api`, `/v1`, `/openapi`,
+`/files`, `/mcp`, `/triggers`, `/callbacks/human-input/v2/im/` and the two
+`/.well-known/oauth-` paths go to the API server on port 5001; `/e/` goes to the
+plugin runtime on port 5002, and `/` to the front end on port 3000:
+
+<!-- quotes: release-one-hostname:boundaries/platform/helm/proxy/config/dify-reverse-proxy-config.yaml -->
+```yaml
+        location /console/api {
+            proxy_pass http://dify-zdapi-default:5001;
+[… omitted: the forwarding headers each location sets, and the locations from /api to /files]
+        location /e/ {
+            proxy_pass http://dify-zdplugins-default:5002;
+            proxy_set_header Dify-Hook-Url $scheme://$host$request_uri;
+[… omitted: the forwarding headers, as above]
+        location / {
+            proxy_pass http://dify-zdconsole-default:3000;
+```
+
+A request under `/e/` reaches the plugin runtime, which answers it; the proxy
+passes it the address the caller used in a `Dify-Hook-Url` header, built from
+the scheme, host and path of the request the proxy receives. Dify's own
+proxy also routes `/socket.io/` to a service that carries real-time workflow
+collaboration, which the module does not run, so this table has no such
+location: a request for that path reaches the front end.
+
+The API server then composes its addresses from the one hostname: the links to
+the pages the front end serves and the plugin endpoint address the console
+shows are on it:
+
+<!-- quotes: release-one-hostname:boundaries/platform/helm/dify-zdapi-statefulset.yaml -->
+```yaml
+            - name: ENDPOINT_URL_TEMPLATE
+              value: https://dify.example.com/e/{hook_id}
+            - name: TRIGGER_URL
+              value: https://dify.example.com
+[… omitted: the origins the console is admitted from]
+            - name: APP_WEB_URL
+              value: https://dify.example.com
+```
+
+On a cluster with an Ingress controller instead, `release-one-hostname-ingress.yaml`
+attaches `core/public-ingress` to the proxy, with the same hostname and
+addresses, and names the Secret holding the certificate, `dify-tls`, in the
+namespace `dify`:
+
+<!-- quotes: release-one-hostname-ingress.yaml -->
+```yaml
+        proxy:
+          features:
+            ingress:
+              type: core/public-ingress
+              infra:
+                control_plane_present: true
+                host: dify.example.com
+                service_port_name: http
+                tls_secret: dify-tls
+```
+
+<!-- quotes: command-build-release-one-hostname-ingress -->
+```bash
+aggrega build --release release-one-hostname-ingress.yaml --auto-pull
+```
+
+<!-- quotes: release-one-hostname-ingress:boundaries/platform/helm/proxy--ingress--proxy-ingress-dify-proxy-ingress.yaml -->
+```yaml
+spec:
+  tls:
+    - secretName: dify-tls
+      hosts:
+        - dify.example.com
+  rules:
+    - host: dify.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: proxy-default
+                port:
+                  name: http
+```
+
+A route carries no certificate: TLS for the hostname is configured on the
+gateway's listener, and a gateway in another namespace accepts the route from
+`dify` only where that listener admits routes from other namespaces.
+
+To try the layout on a cluster with no gateway, set `console_url` and both
+`external_base_url` values to `http://127.0.0.1:8080`, leave out the route, and
+reach the proxy through a port forward; the console, the API and the plugin
+endpoints all answer on that one address:
+
+<!-- quotes: command-forward-proxy -->
+```bash
+kubectl port-forward -n dify svc/proxy-default 8080:8080
+```
+
+### Two hostnames
+
+The console and the API can each have a hostname of their own instead. The
+same Aggregate serves them: the Release attaches the API hostname's route to
+the proxy, so that `/e/` answers there, and the console hostname's route to the
+front end; `core/http-route` goes on the proxy and on the `console` component,
+and the two addresses name the two hostnames:
 
 <!-- quotes: release-gateway-api.yaml -->
 ```yaml
+        proxy:
+          features:
+            route:
+              type: core/http-route
+              infra:
+                control_plane_present: true
+                host: api.dify.example.com
+                gateway_name: dify-gateway
+                gateway_namespace: gateway-system
+                service_port: 8080
+      aggregates:
+        dify:
+          components:
+            # A browser opens the console at the API server's console_url and
+            # calls the API at the console's external_base_url: one hostname each,
+            # the API's through the proxy.
             api:
               infra:
                 engine_version: "1.21.0"
                 console_url: "https://dify.example.com"
                 external_base_url: "https://api.dify.example.com"
-              features:
-                route:
-                  type: core/http-route
-                  infra:
-                    control_plane_present: true
-                    host: api.dify.example.com
-                    gateway_name: dify-gateway
-                    gateway_namespace: gateway-system
-                    service_port: 5001
             console:
               infra:
                 engine_version: "1.21.0"
@@ -846,9 +1061,10 @@ to those hostnames:
 aggrega build --release release-gateway-api.yaml --auto-pull
 ```
 
-Each route sends every path on its hostname to the component's Service:
+The API hostname's route sends every path to the proxy, and the console
+hostname's route every path to the front end:
 
-<!-- quotes: release-gateway-api:boundaries/platform/helm/dify-zdapi--route--dify.api-httproute-dify-dify-zdapi-route.yaml -->
+<!-- quotes: release-gateway-api:boundaries/platform/helm/proxy--route--proxy-httproute-dify-proxy-route.yaml -->
 ```yaml
 spec:
   parentRefs:
@@ -862,62 +1078,16 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-        - name: dify-zdapi-default
-          port: 5001
+        - name: proxy-default
+          port: 8080
 ```
 
 The console's route is the same for `dify.example.com`, to
-`dify-zdconsole-default` on port 3000. A route carries no certificate: TLS for
-the two hostnames is configured on the gateway's listener, and a gateway in
-another namespace accepts the routes from `dify` only where that listener
-admits routes from other namespaces.
-
-On a cluster with an Ingress controller instead, `release-ingress.yaml`
-attaches `core/public-ingress` to the same two components, with the same
-hostnames and addresses, and names the Secret holding the certificate for both,
-`dify-tls`, in the namespace `dify`:
-
-<!-- quotes: release-ingress.yaml -->
-```yaml
-                ingress:
-                  type: core/public-ingress
-                  infra:
-                    control_plane_present: true
-                    host: api.dify.example.com
-                    service_port_name: http
-                    tls_secret: dify-tls
-```
-
-<!-- quotes: command-build-release-ingress -->
-```bash
-aggrega build --release release-ingress.yaml --auto-pull
-```
-
-<!-- quotes: release-ingress:boundaries/platform/helm/dify-zdapi--ingress--dify.api-ingress-dify-dify-zdapi-ingress.yaml -->
-```yaml
-spec:
-  tls:
-    - secretName: dify-tls
-      hosts:
-        - api.dify.example.com
-  rules:
-    - host: api.dify.example.com
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: dify-zdapi-default
-                port:
-                  name: http
-```
-
-With these two hostnames, the API server writes the addresses it composes into
-its environment from the two: the links to the pages the front end serves, such
-as a published application's, on the console's hostname, and the API's
+`dify-zdconsole-default` on port 3000. The API server writes the addresses it
+composes from the two hostnames: the links to the pages the front end serves,
+such as a published application's, on the console's hostname, and the API's
 other addresses on the API's hostname, among them the address the console shows
-for a plugin endpoint:
+for a plugin endpoint, which the proxy answers:
 
 <!-- quotes: release-gateway-api:boundaries/platform/helm/dify-zdapi-statefulset.yaml -->
 ```yaml
@@ -930,23 +1100,26 @@ for a plugin endpoint:
               value: https://dify.example.com
 ```
 
-That plugin endpoint address does not answer with either Release: the route
-above sends every path on `api.dify.example.com`, `/e/` included, to the API
-server, and no route sends `/e/` to the plugin runtime, where Dify's own reverse
-proxy sends it. The address answers once a host routes `/e/` to the plugin
-runtime, which is the routing the next paragraph says the catalog does not offer.
+With an Ingress controller, `release-ingress.yaml` does the same with
+`core/public-ingress` on the proxy and on the `console` component:
 
-**What the catalog does not offer: one hostname, with paths routed to each
-component,** the layout Dify's own Compose installation serves through
-[its reverse proxy](https://github.com/langgenius/dify/blob/main/docker/nginx/conf.d/default.conf.template):
-the console's API paths and the application API to the API
-server, the plugin endpoint path `/e/` to the plugin runtime, and the rest to
-the front end. A route's path is a value of the attachment, and a Release
-writes no `values`: one that writes a `path` there halts the build at the
-Release's schema, with `unexpected property: "values"`. Nor can either Feature
-be attached to the plugin runtime, a stateful server, since both apply to
-servers alone: each halts the build with a selector violation, naming
-`component.aggrega.ai/type=server` as what the plugin runtime does not satisfy.
+<!-- quotes: release-ingress.yaml -->
+```yaml
+        proxy:
+          features:
+            ingress:
+              type: core/public-ingress
+              infra:
+                control_plane_present: true
+                host: api.dify.example.com
+                service_port_name: http
+                tls_secret: dify-tls
+```
+
+<!-- quotes: command-build-release-ingress -->
+```bash
+aggrega build --release release-ingress.yaml --auto-pull
+```
 
 ## Moving to a newer Dify
 
@@ -990,6 +1163,10 @@ says what it does not compose:
 and how its cache and vector store run:
 
 > The cache and the vector datastore run without authentication.
+
+Of what the first quote lists, the catalog offers the reverse proxy as a
+Component of its own: [Gateway API and Ingress](#gateway-api-and-ingress)
+composes it beside the module.
 
 ## Dify's licence
 

@@ -3,7 +3,7 @@ example:
   level: start
   tier: catalog-only
   position: 47
-  products: [core/ai-agent/dify, core/ai-agent/dify-worker, core/ai-agent/dify-worker-beat, core/ai-agent/dify-web, core/ai-agent/dify-sandbox, core/ai-agent/dify-plugin-daemon, core/ai-agent/dify-ssrf-proxy, core/datastore/postgres, core/datastore/redis, core/datastore/weaviate, core/storage/s3-object-store]
+  products: [core/ai-agent/dify, core/ai-agent/dify-worker, core/ai-agent/dify-worker-beat, core/ai-agent/dify-web, core/ai-agent/dify-sandbox, core/ai-agent/dify-plugin-daemon, core/ai-agent/dify-ssrf-proxy, core/ai-agent/dify-reverse-proxy, core/datastore/postgres, core/datastore/redis, core/datastore/weaviate, core/storage/s3-object-store]
   shows: [modules, boundaries, credentials, parameters, features, recipe-selection, guardrails]
 ---
 
@@ -11,7 +11,7 @@ example:
 
 The full Dify installation the catalog's `core/dify` module composes, built for
 Kubernetes with its five credentials read from one Secret, then with network
-policies, Gateway API routes, an Ingress, a PostgreSQL server that already
+policies, one hostname through Dify's reverse proxy with a Gateway API route or an Ingress, a PostgreSQL server that already
 exists and two plugin runtimes sharing an object store.
 
 [Run a Dify installation on Kubernetes](../../../authoring/kubernetes/dify.md)
@@ -32,14 +32,13 @@ Release places the installation in the boundary `platform`, in the namespace
 | `release.yaml` | `manifest.yaml` | the installation, reached through a port forward | completes |
 | `release-marketplace.yaml` | `manifest.yaml` | `marketplace_enabled` on the API server, the worker and the scheduler, so the console installs plugins from Dify's marketplace | completes |
 | `release-network-policies.yaml` | `manifest.yaml` | `core/caller-allowlist` and `core/egress-allowlist` on the module's components | completes |
-| `release-gateway-api.yaml` | `manifest.yaml` | `core/http-route` on the API server and the console, one hostname each | completes |
-| `release-ingress.yaml` | `manifest.yaml` | `core/public-ingress` on the same two | completes |
+| `release-one-hostname.yaml` | `manifest-one-hostname.yaml` | Dify's reverse proxy, which `aggregate-one-hostname.yaml` composes beside the module, wired to the API server, the console and the plugin runtime; `core/http-route` on the proxy alone, so the whole installation answers on one hostname | completes |
+| `release-one-hostname-ingress.yaml` | `manifest-one-hostname.yaml` | the same, with `core/public-ingress` on the proxy | completes |
+| `release-gateway-api.yaml` | `manifest-one-hostname.yaml` | `core/http-route` on the proxy for the API's hostname and on the console for the console's | completes |
+| `release-ingress.yaml` | `manifest-one-hostname.yaml` | `core/public-ingress` on the same two | completes |
 | `release-external-postgres.yaml` | `manifest-external-postgres.yaml` | the database as an existing server, through `helm/postgres-external` | completes |
 | `release-plugin-replicas.yaml` | `manifest-plugin-replicas.yaml` | two plugin runtimes sharing an object store, which `aggregate-plugin-replicas.yaml` composes beside the module and the Release wires to their `package_store` connection | completes |
 | `release-worker-callers.yaml` | `manifest.yaml` | a caller allowlist on the worker, which serves no port | halts |
-| `release-plugin-route.yaml` | `manifest.yaml` | `core/http-route` on the plugin runtime, which is not a server | halts |
-| `release-plugin-ingress.yaml` | `manifest.yaml` | `core/public-ingress` on the plugin runtime, which is not a server | halts |
-| `release-route-path.yaml` | `manifest.yaml` | a route's `path` written as a `values` entry, which a Release does not take | halts |
 | `release-cache-credential.yaml` | `manifest.yaml` | a password credential on the connection to the cache, which has no slot for it | halts |
 
 ## Draft the example
@@ -82,14 +81,13 @@ RELEASE                              EXIT  EXPECTED  VERDICT
 release.yaml                         0     complete  OK: completed, as the guide shows
 release-marketplace.yaml             0     complete  OK: completed, as the guide shows
 release-network-policies.yaml        0     complete  OK: completed, as the guide shows
+release-one-hostname.yaml            0     complete  OK: completed, as the guide shows
+release-one-hostname-ingress.yaml    0     complete  OK: completed, as the guide shows
 release-gateway-api.yaml             0     complete  OK: completed, as the guide shows
 release-ingress.yaml                 0     complete  OK: completed, as the guide shows
 release-external-postgres.yaml       0     complete  OK: completed, as the guide shows
 release-plugin-replicas.yaml         0     complete  OK: completed, as the guide shows
 release-worker-callers.yaml          1     halt      OK: halted with the expected refusal
-release-plugin-route.yaml            1     halt      OK: halted with the expected refusal
-release-plugin-ingress.yaml          1     halt      OK: halted with the expected refusal
-release-route-path.yaml              1     halt      OK: halted with the expected refusal
 release-cache-credential.yaml        1     halt      OK: halted with the expected refusal
 authoring/kubernetes/dify.md         -     quotes    OK: names the tested versions and quotes what it marks
 

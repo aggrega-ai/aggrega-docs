@@ -8,8 +8,8 @@ metadata:
   environment: production
   version: "1.0.0"
 spec:
-  aggregate: dify-on-kubernetes
-  manifest: dify-on-kubernetes
+  aggregate: dify-on-kubernetes-one-hostname
+  manifest: dify-on-kubernetes-one-hostname
   # Each credential is read from the Secret dify-credentials, under the data
   # key core/dify names for it.
   parameters:
@@ -22,26 +22,31 @@ spec:
     platform:
       annotations:
         aggrega.ai/namespace: dify
+      components:
+        # The API's hostname goes to the reverse proxy, so that /e/ reaches
+        # the plugin runtime there; the console's hostname goes to the front
+        # end.
+        proxy:
+          features:
+            route:
+              type: core/http-route
+              infra:
+                control_plane_present: true
+                host: api.dify.example.com
+                gateway_name: dify-gateway
+                gateway_namespace: gateway-system
+                service_port: 8080
       aggregates:
         dify:
           components:
             # A browser opens the console at the API server's console_url and
-            # calls the API at the console's external_base_url: one hostname
-            # each, which the gateway serves.
+            # calls the API at the console's external_base_url: one hostname each,
+            # the API's through the proxy.
             api:
               infra:
                 engine_version: "1.21.0"
                 console_url: "https://dify.example.com"
                 external_base_url: "https://api.dify.example.com"
-              features:
-                route:
-                  type: core/http-route
-                  infra:
-                    control_plane_present: true
-                    host: api.dify.example.com
-                    gateway_name: dify-gateway
-                    gateway_namespace: gateway-system
-                    service_port: 5001
             console:
               infra:
                 engine_version: "1.21.0"

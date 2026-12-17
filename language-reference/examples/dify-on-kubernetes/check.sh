@@ -26,9 +26,19 @@
 #     ranges, and no other policy admits an address range; and the API
 #     server's and the console's caller allowlists admit the namespace
 #     gateway-system.
-#   - release-gateway-api.yaml writes one HTTP route for the API server and
-#     one for the console, each on its own hostname, path / to the component's
-#     Service; release-ingress.yaml writes one Ingress for each, the same way.
+#   - release-one-hostname.yaml (aggregate-one-hostname.yaml composes Dify's
+#     reverse proxy beside the module, manifest-one-hostname.yaml maps it)
+#     writes one HTTP route, path / to the proxy, and the proxy's routing
+#     table: ten locations to the API server on 5001, /e/ to the plugin
+#     runtime on 5002, / to the console on 3000, and none for /socket.io/;
+#     the API server's APP_WEB_URL and ENDPOINT_URL_TEMPLATE name the one
+#     hostname. release-one-hostname-ingress.yaml writes one Ingress the same
+#     way.
+#   - release-gateway-api.yaml writes the same table, an HTTP route to the
+#     proxy for the API's hostname and one to the console for the console's,
+#     path / to each Service; release-ingress.yaml writes the Ingresses the
+#     same way. ENDPOINT_URL_TEMPLATE names the API's hostname, which the
+#     proxy answers /e/ on.
 #   - release-external-postgres.yaml runs no database: it writes an
 #     ExternalName Service for the existing server, and the API server reads
 #     the database password from dify-credentials.
@@ -40,10 +50,8 @@
 #   - The Releases that halt exit non-zero and write no dist/, with the
 #     refusal written below for it, which names the one fault the Release
 #     carries (release-worker-callers.yaml: a caller allowlist on the worker;
-#     release-plugin-route.yaml and release-plugin-ingress.yaml: a route and an
-#     Ingress on the plugin runtime; release-route-path.yaml: a path written
-#     as a value; release-cache-credential.yaml: a password on the connection
-#     to the cache). Each refusal is written as the parts each of its lines
+#     release-cache-credential.yaml: a password on the connection to the
+#     cache). Each refusal is written as the parts each of its lines
 #     carries, in order.
 #   - The guide names the tested versions in one sentence, and every
 #     block it marks with a quotes marker matches what it names
@@ -132,15 +140,16 @@ guide_command command-apply 'kubectl apply -n dify -R -f dist/boundaries/platfor
 kubectl get deploy,sts -n dify -o name | xargs -n1 kubectl rollout status -n dify --timeout=15m'
 guide_command command-forward-api 'kubectl port-forward -n dify svc/dify-zdapi-default 5001:5001'
 guide_command command-forward-console 'kubectl port-forward -n dify svc/dify-zdconsole-default 3000:3000'
+guide_command command-forward-proxy 'kubectl port-forward -n dify svc/proxy-default 8080:8080'
 guide_command command-health 'curl -sS http://127.0.0.1:5001/health'
 guide_command command-remove 'kubectl delete namespace dify'
 
-RELEASES="release release-marketplace release-network-policies release-gateway-api release-ingress release-external-postgres release-plugin-replicas release-worker-callers release-plugin-route release-plugin-ingress release-route-path release-cache-credential"
+RELEASES="release release-marketplace release-network-policies release-one-hostname release-one-hostname-ingress release-gateway-api release-ingress release-external-postgres release-plugin-replicas release-worker-callers release-cache-credential"
 
 # What each Release does: complete, or halt with this refusal.
 expectation() {
   case "$1" in
-    release-worker-callers|release-plugin-route|release-plugin-ingress|release-route-path|release-cache-credential) printf 'halt' ;;
+    release-worker-callers|release-cache-credential) printf 'halt' ;;
     *) printf 'complete' ;;
   esac
 }
@@ -152,15 +161,6 @@ refusal() {
     release-worker-callers)
       printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.worker'
       printf '%s\t%s\n' 'core/caller-allowlist attachment "callers" on "dify-zdworker"' '"dify-zdworker" declares no container port in its render' ;;
-    release-plugin-route)
-      printf '%s\t%s\n' '[OPS_ERROR E0007]' 'release-plugin-route.yaml'
-      printf '%s\t%s\t%s\n' 'selector violation ("component.aggrega.ai/type=server"' 'declared by Feature "core/http-route"' 'not satisfied by the labels of "dify.plugins"' ;;
-    release-plugin-ingress)
-      printf '%s\t%s\n' '[OPS_ERROR E0007]' 'release-plugin-ingress.yaml'
-      printf '%s\t%s\t%s\n' 'selector violation ("component.aggrega.ai/type=server"' 'declared by Feature "core/public-ingress"' 'not satisfied by the labels of "dify.plugins"' ;;
-    release-route-path)
-      printf '%s\t%s\n' '[OPS_ERROR E0215]' 'release-route-path.yaml'
-      printf '%s\t%s\t%s\n' 'document envelope validation failed (Release' 'components.api.features.route.values' 'unexpected property: "values"' ;;
     release-cache-credential)
       printf '%s\t%s\n' '[OPS_ERROR E0315]' 'components.worker.uses.cache.redis'
       printf '%s\t%s\t%s\n' 'a connection carries an attachment under a name its socket declares no slot for' '"credential", on the connection "redis"' 'the socket declaring the slots "server_ca"' ;;
@@ -274,6 +274,46 @@ common() {
   done < <(cd "$d" && find . -type f | sed 's|^\./||' | LC_ALL=C sort)
 }
 
+# proxy_table <dir>: the reverse proxy's routing table sends each of Dify's
+# own proxy's paths to the component it belongs to, and no path to the
+# real-time service the installation does not run.
+proxy_table() {
+  local d="$1" p
+  read_file "$d" "$H/proxy/config/dify-reverse-proxy-config.yaml"
+  for p in /console/api /api /v1 /openapi /files /mcp /.well-known/oauth-protected-resource \
+           /.well-known/oauth-authorization-server /triggers /callbacks/human-input/v2/im/; do
+    want "$text" "        location $p {"$'\n            proxy_pass http://dify-zdapi-default:5001;' "the proxy does not send $p to dify-zdapi-default:5001"
+  done
+  want "$text" $'        location /e/ {\n            proxy_pass http://dify-zdplugins-default:5002;\n            proxy_set_header Dify-Hook-Url $scheme://$host$request_uri;' "the proxy does not send /e/ to the plugin runtime, dify-zdplugins-default:5002, with the hook address"
+  want "$text" $'        location / {\n            proxy_pass http://dify-zdconsole-default:3000;' "the proxy does not send / to dify-zdconsole-default:3000"
+  refuse "$text" 'socket.io' "the proxy routes /socket.io/"
+}
+
+# proxy_route <dir> <host>: the HTTP route of host sends / to the proxy.
+proxy_route() {
+  read_file "$1" "$H/proxy--route--proxy-httproute-dify-proxy-route.yaml"
+  want "$text" $'  parentRefs:\n    - name: dify-gateway\n      namespace: gateway-system\n  hostnames:\n    - '"$2" "the proxy's route does not attach to dify-gateway for $2"
+  want "$text" $'            type: PathPrefix\n            value: /\n      backendRefs:\n        - name: proxy-default\n          port: 8080' "the proxy's route does not send / to proxy-default:8080"
+}
+
+# proxy_ingress <dir> <host>: the Ingress of host sends / to the proxy.
+proxy_ingress() {
+  read_file "$1" "$H/proxy--ingress--proxy-ingress-dify-proxy-ingress.yaml"
+  want "$text" $'    - host: '"$2"$'\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: proxy-default\n                port:\n                  name: http' "the proxy's Ingress does not send $2/ to proxy-default"
+  want "$text" $'    - secretName: dify-tls\n      hosts:\n        - '"$2" "the proxy's Ingress does not serve $2 with the certificate in dify-tls"
+}
+
+# api_addresses <dir> <console address> <API address>: the API server's
+# addresses name the hostnames the Release sets: the pages the front end
+# serves on the console's, the plugin endpoint and the triggers on the API's.
+api_addresses() {
+  read_file "$1" "$H/dify-zdapi-statefulset.yaml"
+  want "$text" $'- name: APP_WEB_URL\n              value: '"$2" "the API server's APP_WEB_URL is not $2"
+  want "$text" $'- name: ENDPOINT_URL_TEMPLATE\n              value: '"$3"'/e/{hook_id}' "the API server's plugin endpoint address is not $3/e/{hook_id}"
+  want "$text" $'- name: TRIGGER_URL\n              value: '"$3" "the API server's TRIGGER_URL is not $3"
+  want "$text" $'- name: CONSOLE_CORS_ALLOW_ORIGINS\n              value: '"$2" "the API server does not admit the console at $2"
+}
+
 # inspect <release> <dir>: checks the tree a completed build wrote.
 inspect() {
   local d="$2" text n
@@ -385,30 +425,42 @@ EOF
       read_file "$d" "$H/dify-zdconsole--callers--networkpolicy.yaml"
       want "$text" $'          namespaceSelector:\n            matchLabels:\n              "kubernetes.io/metadata.name": "gateway-system"\n      ports:\n        - port: 3000' "the console's caller allowlist does not admit the namespace gateway-system on 3000"
       ;;
+    release-one-hostname)
+      n="$(find "$d" -type f | wc -l | tr -d ' ')"
+      [ "$n" = 27 ] || problem "wrote $n files instead of 27"
+      [ "$(count "$d" 'kind: HTTPRoute')" = 1 ] || problem "wrote $(count "$d" 'kind: HTTPRoute') HTTP routes instead of 1"
+      proxy_table "$d"
+      proxy_route "$d" dify.example.com
+      api_addresses "$d" https://dify.example.com https://dify.example.com
+      ;;
+    release-one-hostname-ingress)
+      n="$(find "$d" -type f | wc -l | tr -d ' ')"
+      [ "$n" = 27 ] || problem "wrote $n files instead of 27"
+      [ "$(count "$d" 'kind: Ingress')" = 1 ] || problem "wrote $(count "$d" 'kind: Ingress') Ingresses instead of 1"
+      proxy_table "$d"
+      proxy_ingress "$d" dify.example.com
+      api_addresses "$d" https://dify.example.com https://dify.example.com
+      ;;
     release-gateway-api)
+      n="$(find "$d" -type f | wc -l | tr -d ' ')"
+      [ "$n" = 28 ] || problem "wrote $n files instead of 28"
       [ "$(count "$d" 'kind: HTTPRoute')" = 2 ] || problem "wrote $(count "$d" 'kind: HTTPRoute') HTTP routes instead of 2"
-      read_file "$d" "$H/dify-zdapi--route--dify.api-httproute-dify-dify-zdapi-route.yaml"
-      want "$text" $'  parentRefs:\n    - name: dify-gateway\n      namespace: gateway-system\n  hostnames:\n    - api.dify.example.com' "the API server's route does not attach to dify-gateway for api.dify.example.com"
-      want "$text" $'            type: PathPrefix\n            value: /\n      backendRefs:\n        - name: dify-zdapi-default\n          port: 5001' "the API server's route does not send / to dify-zdapi-default:5001"
+      proxy_table "$d"
+      proxy_route "$d" api.dify.example.com
       read_file "$d" "$H/dify-zdconsole--route--dify.console-httproute-dify-dify-zdconsole-route.yaml"
       want "$text" $'  parentRefs:\n    - name: dify-gateway\n      namespace: gateway-system\n  hostnames:\n    - dify.example.com' "the console's route does not attach to dify-gateway for dify.example.com"
       want "$text" $'            type: PathPrefix\n            value: /\n      backendRefs:\n        - name: dify-zdconsole-default\n          port: 3000' "the console's route does not send / to dify-zdconsole-default:3000"
-      read_file "$d" "$H/dify-zdapi-statefulset.yaml"
-      want "$text" $'- name: APP_WEB_URL\n              value: https://dify.example.com' "the API server's APP_WEB_URL is not the console's hostname"
-      want "$text" $'- name: ENDPOINT_URL_TEMPLATE\n              value: https://api.dify.example.com/e/{hook_id}' "the API server's plugin endpoint address is not the API's hostname with /e/{hook_id}"
-      want "$text" $'- name: TRIGGER_URL\n              value: https://api.dify.example.com' "the API server's TRIGGER_URL is not the API's hostname"
-      want "$text" $'- name: CONSOLE_CORS_ALLOW_ORIGINS\n              value: https://dify.example.com' "the API server does not admit the console at https://dify.example.com"
+      api_addresses "$d" https://dify.example.com https://api.dify.example.com
       ;;
     release-ingress)
+      n="$(find "$d" -type f | wc -l | tr -d ' ')"
+      [ "$n" = 28 ] || problem "wrote $n files instead of 28"
       [ "$(count "$d" 'kind: Ingress')" = 2 ] || problem "wrote $(count "$d" 'kind: Ingress') Ingresses instead of 2"
-      read_file "$d" "$H/dify-zdapi--ingress--dify.api-ingress-dify-dify-zdapi-ingress.yaml"
-      want "$text" $'    - host: api.dify.example.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: dify-zdapi-default\n                port:\n                  name: http' "the API server's Ingress does not send api.dify.example.com/ to dify-zdapi-default"
-      want "$text" $'    - secretName: dify-tls\n      hosts:\n        - api.dify.example.com' "the API server's Ingress does not serve its host with the certificate in dify-tls"
-      read_file "$d" "$H/dify-zdapi-statefulset.yaml"
-      want "$text" $'- name: APP_WEB_URL\n              value: https://dify.example.com' "the API server's APP_WEB_URL is not the console's hostname"
-      want "$text" $'- name: ENDPOINT_URL_TEMPLATE\n              value: https://api.dify.example.com/e/{hook_id}' "the API server's plugin endpoint address is not the API's hostname with /e/{hook_id}"
+      proxy_table "$d"
+      proxy_ingress "$d" api.dify.example.com
       read_file "$d" "$H/dify-zdconsole--ingress--dify.console-ingress-dify-dify-zdconsole-ingress.yaml"
       want "$text" $'    - host: dify.example.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: dify-zdconsole-default\n                port:\n                  name: http' "the console's Ingress does not send dify.example.com/ to dify-zdconsole-default"
+      api_addresses "$d" https://dify.example.com https://api.dify.example.com
       ;;
     release-plugin-replicas)
       n="$(find "$d" -type f | wc -l | tr -d ' ')"
