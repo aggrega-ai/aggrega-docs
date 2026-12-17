@@ -73,6 +73,7 @@ Tier `catalog-only`: assembled from catalog entities, with nothing authored but 
 - [datastore-backup](datastore-backup/README.md) (`start`) — A PostgreSQL database backed up on Kubernetes through Velero and through CloudNativePG, and on AWS through Amazon RDS's own automated backups, on Terraform and on CloudFormation, and through AWS Backup, from one `core/backup` attachment the operator writes in each Release, with the refusal on a target that has no backup product.
 - [livekit-agent-worker](livekit-agent-worker/README.md) (`start`) — This example compiles a self-hosted realtime voice and video stack to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
 - [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
+- [aegra-on-kubernetes](aegra-on-kubernetes/README.md) (`start`) — A graph application served by Aegra, built for Kubernetes with the PostgreSQL server Aegra keeps its data in and the Redis server its runs are queued on, the database password read from a Secret; then with two replicas, with a PostgreSQL server that already exists, and two Releases that halt: an Ingress in front of a server whose configuration authenticates no request, and a password on the connection to the cache.
 
 ### Authoring
 
@@ -133,6 +134,10 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 - [import-compose-compared](import-compose-compared/README.md) (`start`) — A Compose file running an API, the PostgreSQL database it keeps its notes in and a Redis cache, imported with `aggrega import --target helm` and built into Kubernetes files.
 
 ## By product
+
+### `core/ai-agent/aegra`
+
+- [aegra-on-kubernetes](aegra-on-kubernetes/README.md) (`start`) — A graph application served by Aegra, built for Kubernetes with the PostgreSQL server Aegra keeps its data in and the Redis server its runs are queued on, the database password read from a Secret; then with two replicas, with a PostgreSQL server that already exists, and two Releases that halt: an Ingress in front of a server whose configuration authenticates no request, and a password on the connection to the cache.
 
 ### `core/ai-agent/agent-framework`
 
@@ -321,6 +326,7 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 
 ### `core/datastore/postgres`
 
+- [aegra-on-kubernetes](aegra-on-kubernetes/README.md) (`start`) — A graph application served by Aegra, built for Kubernetes with the PostgreSQL server Aegra keeps its data in and the Redis server its runs are queued on, the database password read from a Secret; then with two replicas, with a PostgreSQL server that already exists, and two Releases that halt: an Ingress in front of a server whose configuration authenticates no request, and a password on the connection to the cache.
 - [agent-on-cloud-containers](agent-on-cloud-containers/README.md) (`advanced`) — A LangGraph agent, authored once as developer intent and built to a Terraform configuration for Google Cloud: the agent runs as a Cloud Run worker pool, it reaches OpenAI through the hosted API's reference, and it checkpoints its runs into a Cloud SQL for PostgreSQL instance.
 - [arm-postgres-container-apps](arm-postgres-container-apps/README.md) (`advanced`) — A managed PostgreSQL database and the server that reads it, authored once as developer intent and assembled into **one Azure Resource Manager template**.
 - [aws-rds-and-ecs-service](aws-rds-and-ecs-service/README.md) (`advanced`) — One Aggregate holds a PostgreSQL database and the server that reads it.
@@ -345,6 +351,7 @@ Tier `importers`: a project written in another format, drafted into Aggrega file
 
 ### `core/datastore/redis`
 
+- [aegra-on-kubernetes](aegra-on-kubernetes/README.md) (`start`) — A graph application served by Aegra, built for Kubernetes with the PostgreSQL server Aegra keeps its data in and the Redis server its runs are queued on, the database password read from a Secret; then with two replicas, with a PostgreSQL server that already exists, and two Releases that halt: an Ingress in front of a server whose configuration authenticates no request, and a password on the connection to the cache.
 - [ai-gateway-semantic-cache](ai-gateway-semantic-cache/README.md) (`start`) — A support assistant is asked the same questions all day in slightly different words.
 - [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
 - [envoy-ai-gateway-token-budget](envoy-ai-gateway-token-budget/README.md) (`start`) — A team puts OpenAI's `gpt-4o-mini` behind an in-cluster gateway, wants a ceiling on the tokens the gateway spends on it each calendar month, and points its agent at the gateway rather than at OpenAI.
@@ -587,6 +594,7 @@ one Aggregate built for two or more targets, or realized two or more ways.
 
 the Manifest choosing which Recipe realizes a component, or which FeatureRecipe realizes an attachment: per type, per instance or per target.
 
+- [aegra-on-kubernetes](aegra-on-kubernetes/README.md) (`start`) — A graph application served by Aegra, built for Kubernetes with the PostgreSQL server Aegra keeps its data in and the Redis server its runs are queued on, the database password read from a Secret; then with two replicas, with a PostgreSQL server that already exists, and two Releases that halt: an Ingress in front of a server whose configuration authenticates no request, and a password on the connection to the cache.
 - [credential-shape-per-target](credential-shape-per-target/README.md) (`authoring`) — How a credential reaches a running container is a property of **where you deploy**, not of the application.
 - [datastore-backup](datastore-backup/README.md) (`start`) — A PostgreSQL database backed up on Kubernetes through Velero and through CloudNativePG, and on AWS through Amazon RDS's own automated backups, on Terraform and on CloudFormation, and through AWS Backup, from one `core/backup` attachment the operator writes in each Release, with the refusal on a target that has no backup product.
 - [dify-on-kubernetes](dify-on-kubernetes/README.md) (`start`) — The full Dify installation the catalog's `core/dify` module composes, built for Kubernetes with its five credentials read from one Secret, then with network policies, Gateway API routes, an Ingress and a PostgreSQL server that already exists, and one Release that halts asking for two plugin runtimes.
@@ -616,6 +624,7 @@ a catalog Aggregate imported as a module.
 components wired through `uses` sockets, with values piped across each edge.
 
 - [adhoc-uses-socket](adhoc-uses-socket/README.md) (`start`) — This example teaches one line, and both halves of it.
+- [aegra-on-kubernetes](aegra-on-kubernetes/README.md) (`start`) — A graph application served by Aegra, built for Kubernetes with the PostgreSQL server Aegra keeps its data in and the Redis server its runs are queued on, the database password read from a Secret; then with two replicas, with a PostgreSQL server that already exists, and two Releases that halt: an Ingress in front of a server whose configuration authenticates no request, and a password on the connection to the cache.
 - [agent-on-cloud-containers](agent-on-cloud-containers/README.md) (`advanced`) — A LangGraph agent, authored once as developer intent and built to a Terraform configuration for Google Cloud: the agent runs as a Cloud Run worker pool, it reaches OpenAI through the hosted API's reference, and it checkpoints its runs into a Cloud SQL for PostgreSQL instance.
 - [ai-agent-and-model-router](ai-agent-and-model-router/README.md) (`start`) — An agent application that reaches two upstream provider models through one in-cluster router, compiled to Kubernetes manifests.
 - [ai-gateway-log-masking](ai-gateway-log-masking/README.md) (`start`) — A support assistant has to work with customers' names and email addresses, so the model it calls must see them.
@@ -659,6 +668,7 @@ components wired through `uses` sockets, with values piped across each edge.
 credential attachments and how each target delivers them.
 
 - [advanced-platform](advanced-platform/README.md) (`advanced`) — A multi-boundary Kubernetes platform that combines several mechanisms in one build from a single Developer-authored `Aggregate`: boundary-scope FeatureRecipes, parameter hoisting, the credential subsystem, and cross-boundary references resolving through Service DNS.
+- [aegra-on-kubernetes](aegra-on-kubernetes/README.md) (`start`) — A graph application served by Aegra, built for Kubernetes with the PostgreSQL server Aegra keeps its data in and the Redis server its runs are queued on, the database password read from a Secret; then with two replicas, with a PostgreSQL server that already exists, and two Releases that halt: an Ingress in front of a server whose configuration authenticates no request, and a password on the connection to the cache.
 - [agent-on-cloud-containers](agent-on-cloud-containers/README.md) (`advanced`) — A LangGraph agent, authored once as developer intent and built to a Terraform configuration for Google Cloud: the agent runs as a Cloud Run worker pool, it reaches OpenAI through the hosted API's reference, and it checkpoints its runs into a Cloud SQL for PostgreSQL instance.
 - [ai-agent-and-model-router](ai-agent-and-model-router/README.md) (`start`) — An agent application that reaches two upstream provider models through one in-cluster router, compiled to Kubernetes manifests.
 - [apisix-stack](apisix-stack/README.md) (`start`) — This example compiles a small, real stack — a **dynamic API gateway** — to synthesized Kubernetes manifests from one Developer-authored `Aggregate`.
@@ -724,6 +734,7 @@ values hoisted to parameters that a Release fulfils.
 Features attached for something other than a credential, such as routing, monitoring, a budget, a cache or masking.
 
 - [advanced-platform](advanced-platform/README.md) (`advanced`) — A multi-boundary Kubernetes platform that combines several mechanisms in one build from a single Developer-authored `Aggregate`: boundary-scope FeatureRecipes, parameter hoisting, the credential subsystem, and cross-boundary references resolving through Service DNS.
+- [aegra-on-kubernetes](aegra-on-kubernetes/README.md) (`start`) — A graph application served by Aegra, built for Kubernetes with the PostgreSQL server Aegra keeps its data in and the Redis server its runs are queued on, the database password read from a Secret; then with two replicas, with a PostgreSQL server that already exists, and two Releases that halt: an Ingress in front of a server whose configuration authenticates no request, and a password on the connection to the cache.
 - [ai-agent-and-model-router](ai-agent-and-model-router/README.md) (`start`) — An agent application that reaches two upstream provider models through one in-cluster router, compiled to Kubernetes manifests.
 - [ai-gateway-prompt-injection-shield](ai-gateway-prompt-injection-shield/README.md) (`start`) — A support assistant's users can type anything, and some of what they type tries to make the model ignore the instructions it was given.
 - [ai-gateway-semantic-cache](ai-gateway-semantic-cache/README.md) (`start`) — A support assistant is asked the same questions all day in slightly different words.
@@ -771,6 +782,7 @@ governance policy that accepts or refuses a build, during the build or over its 
 a Release that is meant to halt, and the message it halts with.
 
 - [adhoc-uses-socket](adhoc-uses-socket/README.md) (`start`) — This example teaches one line, and both halves of it.
+- [aegra-on-kubernetes](aegra-on-kubernetes/README.md) (`start`) — A graph application served by Aegra, built for Kubernetes with the PostgreSQL server Aegra keeps its data in and the Redis server its runs are queued on, the database password read from a Secret; then with two replicas, with a PostgreSQL server that already exists, and two Releases that halt: an Ingress in front of a server whose configuration authenticates no request, and a password on the connection to the cache.
 - [ai-gateway-own-webhook-certificate](ai-gateway-own-webhook-certificate/README.md) (`advanced`) — This is an advanced example.
 - [arm-postgres-container-apps](arm-postgres-container-apps/README.md) (`advanced`) — A managed PostgreSQL database and the server that reads it, authored once as developer intent and assembled into **one Azure Resource Manager template**.
 - [chart-from-git-repository](chart-from-git-repository/README.md) (`authoring`) — A Helm chart does not have to come from a chart registry.

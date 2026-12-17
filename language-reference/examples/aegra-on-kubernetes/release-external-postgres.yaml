@@ -1,0 +1,30 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Release
+metadata:
+  name: aegra-on-kubernetes-external-postgres
+  environment: production
+  version: "1.0.0"
+spec:
+  aggregate: aegra-on-kubernetes
+  manifest: aegra-on-kubernetes-external-postgres
+  # The database password is read from the Secret aegra-credentials, under the
+  # data key db-password.
+  parameters:
+    db_password: aegra-credentials
+  boundaries:
+    platform:
+      components:
+        # The address the existing PostgreSQL server answers on.
+        db:
+          infra:
+            overrides:
+              host: postgres.example.com
+        cache: {}
+        agent:
+          infra:
+            # The image built from graph/, in a registry the cluster pulls
+            # from: name yours here.
+            image: ghcr.io/example/agent:1.0.0

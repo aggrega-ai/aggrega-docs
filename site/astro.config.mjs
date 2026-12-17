@@ -180,6 +180,7 @@ const sidebar = labelSidebar([
     items: [
       "authoring/kubernetes",
       "authoring/kubernetes/dify",
+      "authoring/kubernetes/aegra",
     ],
   }),
   // Working with Aggrega in Visual Studio Code: what the extension needs,

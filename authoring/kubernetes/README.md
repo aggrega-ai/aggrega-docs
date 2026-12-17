@@ -18,6 +18,9 @@ tested against.
 - [Run a Dify installation on Kubernetes](dify.md) — the full Dify installation
   the `core/dify` module composes, with network policies, Gateway API routes,
   an Ingress and an existing PostgreSQL server.
+- [Run a graph application on Kubernetes with Aegra](aegra.md) — a graph
+  built into an image on Aegra, with PostgreSQL, Redis, two replicas and an
+  existing PostgreSQL server.
 
 To bring a project written in another format into Aggrega first, see
 [Import](../import/README.md).

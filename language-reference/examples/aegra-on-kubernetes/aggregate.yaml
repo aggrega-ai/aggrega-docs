@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Aggregate
+metadata:
+  name: aegra-on-kubernetes
+  version: "1.0.0"
+  description: >
+    A graph application served by Aegra, with the PostgreSQL server Aegra keeps
+    its assistants, threads and runs in, and the Redis server its runs are
+    queued on.
+spec:
+  parameters:
+    # The database password, which PostgreSQL starts with and Aegra signs in
+    # with. It is passed to both, so the Release says where it comes from and
+    # no value is written here.
+    db_password:
+      type: string
+      required: true
+      minLength: 1
+      description: "The database password PostgreSQL starts with and Aegra signs in with, held under the data key db-password. With helm/k8s-existing-secret, the Feature realization this example's Manifests bind, the Release names the Secret holding it."
+  components:
+    db:
+      type: core/datastore/postgres
+      features:
+        password:
+          type: core/referenced-secret
+          values:
+            origin: "{{ .parameters.db_password }}"
+            key: db-password
+    cache:
+      type: core/datastore/redis
+    # The image the Release names runs the graph on Aegra.
+    agent:
+      type: core/ai-agent/aegra
+      uses:
+        database:
+          db:
+            target: db
+            # The same password, presented by Aegra.
+            features:
+              credential:
+                type: core/referenced-secret
+                values:
+                  origin: "{{ .parameters.db_password }}"
+                  key: db-password
+        cache:
+          cache:
+            target: cache
