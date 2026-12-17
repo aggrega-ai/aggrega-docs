@@ -18,12 +18,13 @@ name: Upstream releases
 # title changes once the guide's tested version does. A tested version at or
 # past the latest release opens nothing.
 #
-# It never gates anything. It reports through an issue, and a branch protection
-# reads no status from a scheduled run, so a release the guides have not caught
-# up with blocks no merge. It fails only when it cannot compare: a tested
+# It never gates anything. It reports through an issue. It runs on its schedule
+# or by hand, never on a pull request, so no pull request's checks carry it, and
+# a release the guides have not caught up with blocks no merge. It fails only when it cannot compare: a tested
 # version or a release it cannot read, or one that is not a dotted number
 # sequence. The run uses no secret beyond the GITHUB_TOKEN the job is given,
-# which reads two public repositories and writes issues here.
+# which reads two public repositories and writes issues here. DRY_RUN is for
+# running the step's script locally; the workflow never sets it.
 on:
   schedule:
     - cron: '41 5 * * 1'
@@ -107,7 +108,7 @@ jobs:
           title="$PRODUCT $latest is out; the guide is tested on $tested"
           existing="$(gh issue list --state all --limit 1000 --json title --jq '.[].title')" \
             || fail "cannot list the issues of $GH_REPO"
-          if printf '%s\n' "$existing" | grep -Fxq -- "$title"; then
+          if grep -Fxq -- "$title" <<<"$existing"; then
             echo "$PRODUCT: an issue titled \"$title\" exists; nothing to open"
             exit 0
           fi
