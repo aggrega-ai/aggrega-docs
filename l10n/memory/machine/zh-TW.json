@@ -486,6 +486,13 @@
     "status": "machine",
     "text": "**快取屬於為它填入種子的工作區。** 在一個工作區下驗證的檔案，是為該工作區快取的，所以在另一個工作區下詢問同一路徑時，會回報為尚未驗證，而不是從第一個工作區的項目回答。這使得對第二個工作區的提問，不會答錯，也不會讓第一個工作區失去它的暖狀態——而 `aggrega/invalidate` 同樣只清除它所指名的工作區。"
   },
+  "00b8a750e0d2ba36": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "00b8a750e0d2ba36",
+    "status": "machine",
+    "text": "`core/public-ingress` 透過叢集的 Ingress 控制器，以主機名稱發布伺服器。`release-ingress.yaml` 將它附加到 Aegra："
+  },
   "00bc8588dc6b1285": {
     "at": "2026-11-18T18:17:18.645Z",
     "job": "session-0047-20261118181718",
@@ -1212,6 +1219,17 @@
     "srcHash": "01b5754665da45f4",
     "status": "machine",
     "text": "實體上的一個插槽，以及可以連接到其中的內容。"
+  },
+  "01b80818a3dcd27d": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "748cd404027ab307",
+      "reviewed": false
+    },
+    "srcHash": "01b80818a3dcd27d",
+    "status": "machine",
+    "text": "**僅有成品模式。** 帶有 `artifacts:`、且既沒有 `source:` 也沒有 `workload:` 的 Recipe，會發出其作者所寫的資訊清單，並把建置的出處標籤與註記接入每個資源自己的中繼資料，且對每個未指名命名空間的命名空間範圍資源，寫入邊界所宣告的命名空間（參見 [Recipe 或 Feature 新增的檔案](#files-a-recipe-or-feature-adds)）。"
   },
   "01b9a9351444f29e": {
     "at": "2026-11-19T04:17:55.611Z",
@@ -2280,6 +2298,13 @@
     "status": "machine",
     "text": "Release 檢視是風險最高的檢視。它執行完整的管線，並渲染每個邊界的每個 Component 節點、它的 uses 邊，以及附加到該節點的每個 Feature——寫在連線上的那一個放在該連線的邊之下——每個都附上它所填入的**附加槽位**、它是否處理**宣告為敏感的**內容、**實現它的 FeatureRecipe**，加上一個揭示附加項目來源的**出處括號**："
   },
+  "032720f27b1056d9": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "srcHash": "032720f27b1056d9",
+    "status": "machine",
+    "text": "每個檔案會先接收建置的出處標籤與註記，與每個成品相同。不含可放置資源的檔案——指令碼、YAML 序列、非 YAML 的文字——會依離開該步驟時的樣子發出，不放置任何東西，也不回報任何東西。有資源被放置的檔案，接著會逐份文件重新寫出，因此其格式可能與作者所寫的不同，且只含註解的文件不會保留；沒有放置任何東西的檔案，則依離開出處步驟時的樣子發出。檔案名稱不會改變：`artifacts:` 中的檔案以其作者所寫的鍵命名。"
+  },
   "032ab55f047d5e99": {
     "at": "2026-11-19T02:53:52.874Z",
     "job": "session-0060-20261119025352",
@@ -3331,6 +3356,13 @@
     "srcHash": "04b35df52019da02",
     "status": "machine",
     "text": "`aggregate.yaml` — 開發者意圖：一個型別為 `core/datastore/mariadb` 的 `payments-db` 資料庫，以及一個型別為 `example/compute/db-reader`、宣告它使用該資料庫的 `reporting-app`。這裡沒有任何與 AWS 有關的內容。資料庫的 `features:` 區塊帶有 `storage-headroom`，附加 `example/storage-alarm`。"
+  },
+  "04b99e026e7b15f3": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "04b99e026e7b15f3",
+    "status": "machine",
+    "text": "「以 LLM 建置具狀態、多參與者的應用程式」"
   },
   "04bc091227747770": {
     "at": "2026-11-18T18:26:44.273Z",
@@ -4766,6 +4798,17 @@
     "status": "machine",
     "text": "共用 — 一個 Secret，由每個連線參照"
   },
+  "06b093dda88a62f4": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "2f918e5b309064a8",
+      "reviewed": false
+    },
+    "srcHash": "06b093dda88a62f4",
+    "status": "machine",
+    "text": "從另一個終端機，上面的請求會在相同的位址觸及 API，毫無更動，而替身會以相同的方式回應，`\"host\": \"127.0.0.1:8080\"`。連線傳遞的是 Services 的名稱：`kubectl exec -n <namespace> deploy/api -- printenv DATABASE_HOST DATABASE_USER DATABASE_NAME CACHE_HOST` 會印出 `db-default`、`notes`、`notes` 與 `cache-default`。API 在 Kubernetes 上尚未收到它的資料庫密碼：Secret `notes-db-password` 只送達資料庫，所以 `api` 容器中沒有設定 `DATABASE_PASSWORD`。匯入在執行時就會指出這一點：對於某個服務中讀取草稿無法傳遞之機密的每個變數，它會印出 `credential-not-delivered` 警告，指名該服務、該變數與該機密，並把該變數留在 `release.yaml` 中該服務項目上方的註解裡，由你來提供。此警告會在 `--target helm` 時出現；使用 `--target compose` 時，草稿會傳遞該機密，因此不會印出。使用 `--target arm` 時，草稿改以參照方式附加該機密：其 `origin` 留空，而其上方的註解（在答案檔中也重複出現）會要求提供保存該值的 Azure Key Vault 機密的資源 ID，因此在 `arm` 上的答案就是該資源 ID，而本頁範例隨附的答案檔則是以 Kubernetes Secret 的名稱來服務 `--target helm` 與 `--target compose`。該服務項目上方的註解會指名 `infra.overrides.identity_ids`，也就是允許讀取它的受管理身分。"
+  },
   "06b21be20101c478": {
     "at": "2026-11-18T12:59:22.923Z",
     "job": "session-0013-20261118125922",
@@ -4806,6 +4849,13 @@
     "srcHash": "06baab9e042a8643",
     "status": "machine",
     "text": "Matching guidance（比對指引）"
+  },
+  "06c02cb2ede2b567": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "06c02cb2ede2b567",
+    "status": "machine",
+    "text": "叢集需要一個預設的儲存類別：資料庫會要求一個磁碟區，且未指定任何類別。建立命名空間，以及以資料鍵 `db-password` 存放資料庫密碼的 Secret，並使用隨機值："
   },
   "06c3139ebfb44e60": {
     "at": "2026-11-19T04:37:57.244Z",
@@ -5125,6 +5175,13 @@
     "srcHash": "0713b4b96d1858b1",
     "status": "machine",
     "text": "`manifest.yaml`——將元件型別與兩個 Feature 型別繫結到各自的 Terraform Recipes。由兩個 Releases 共用。"
+  },
+  "071ac6f29cd8b74a": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "071ac6f29cd8b74a",
+    "status": "machine",
+    "text": "Aegra、PostgreSQL 與 Redis，透過連接埠轉送連線"
   },
   "071ce1b67f0d5893": {
     "at": "2026-11-19T09:14:54.815Z",
@@ -5657,6 +5714,13 @@
     "srcHash": "07eb46fcd4946c1f",
     "status": "machine",
     "text": "渲染出的 `dist/compose/docker-compose.yaml` 帶有證據："
+  },
+  "07ebe79e70eff27a": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "07ebe79e70eff27a",
+    "status": "machine",
+    "text": "Dify 以外掛程式的形式安裝其模型提供者，例如 OpenAI 或 Ollama 的提供者，並在 `marketplace.dify.ai` 的市集中提供它們。目錄在 API 伺服器、worker 與排程器上將 `MARKETPLACE_ENABLED` 寫為 `\"false\"`，因此上述安裝不會從其中任何一個連到該主機，外掛程式只能從上傳的套件或 GitHub 安裝。設定 `infra.marketplace_enabled` 可將其開啟；範例中的 `release-marketplace.yaml` 就是在這三者上將該設定設為 `true` 的 `release.yaml`："
   },
   "07ed5db1d7476d6f": {
     "at": "2026-11-18T07:13:03.194Z",
@@ -8694,6 +8758,13 @@
     "status": "machine",
     "text": "template: `<template>`:`<line>`:`<column>`: executing `\"<template>\"` at `<index <map> <key>>`: error calling index: template indexes a map with a key the map does not hold (key `\"<key>\"`). read a key that may be absent through a function that tests for it first, such as optional, get or hasKey（範本：執行時呼叫 index 發生錯誤：範本以對應表未包含的鍵索引該對應表（鍵）。請透過會先測試的函式讀取可能不存在的鍵，例如 optional、get 或 hasKey）"
   },
+  "0c25da54e8756dd1": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "srcHash": "0c25da54e8756dd1",
+    "status": "machine",
+    "text": "Compose 匯入器，在 `--target helm` 下：某個服務變數讀取專案中草稿無法傳遞的機密，會以服務、變數與機密指名，並附上原因；該變數會留在 Release 中該服務項目上方的註解裡，供你自行提供。`core/compute/server` 的 Kubernetes 實現只接受以值的形式寫入 Deployment 的認證。"
+  },
   "0c29fef0bcafc566": {
     "at": "2026-11-19T11:16:27.564Z",
     "job": "session-0097-20261119111627",
@@ -10149,6 +10220,13 @@
     "srcHash": "0e5dbe733e252ab8",
     "status": "machine",
     "text": "Component、Feature、Recipe 或 FeatureRecipe 可以帶有 `assertions:`，也就是目的是拒絕輸入、而不是產生文字的具名範本。斷言會呼叫 `fail`，而呼叫它就是讓建置停止的原因；引數是其作者為遇到它的人所寫的訊息。"
+  },
+  "0e5edc63d4a917a0": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "0e5edc63d4a917a0",
+    "status": "machine",
+    "text": "伺服器的多個複本會共用該佇列。`release-replicas.yaml` 要求\n兩個複本："
   },
   "0e5efc24b366dc8a": {
     "at": "2026-11-18T15:43:56.416Z",
@@ -14715,6 +14793,13 @@
     "status": "machine",
     "text": "Helm、Compose 與 AWS 的備份、共用設定與機密集實現，會指名拒絕 `vault_id`、`configuration_store_id`、機密集的 `origin` 以及沒有值的項目。"
   },
+  "14788b03df29c2d5": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "14788b03df29c2d5",
+    "status": "machine",
+    "text": "範例的 `aegra.json` 未指定驗證處理常式，因此建置不會寫出任何內容。Aegra 的驗證是你自己的程式碼，於\n`aegra.json` 中指定；其文件\n（[Authentication](https://github.com/aegra/aegra/blob/v0.14.0/docs/guides/authentication.mdx)）\n寫道："
+  },
   "147afbaff865a7c9": {
     "at": "2026-11-18T19:19:11.216Z",
     "job": "session-0056-20261118191911",
@@ -14976,6 +15061,13 @@
     "srcHash": "14f30f7742ab3f52",
     "status": "machine",
     "text": "invalid parameter reference: check the {{ .parameters.* }} expression names a declared parameter and parses as a Go template (Aggregate, the template reads `<reference>`, and an Aggregate's text defines no root but .parameters; template execution error: `<underlying reason>`)（無效的參數參照：請檢查參數運算式是否指向已宣告的參數，且可解析為 Go 範本；範本讀取了一個參照，而這段文字除了參數之外沒有定義任何根；範本執行錯誤）"
+  },
+  "14fc7cf43a1f5ca4": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "14fc7cf43a1f5ca4",
+    "status": "machine",
+    "text": "Aggrega 檔案"
   },
   "1502d5043e808895": {
     "at": "2026-11-18T15:49:09.302Z",
@@ -15736,6 +15828,13 @@
     "status": "machine",
     "text": "Kubernetes 命名空間（helm）；Docker 網路名稱（compose）"
   },
+  "16037e0c07707a18": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "16037e0c07707a18",
+    "status": "machine",
+    "text": "前四個以 `license_expression` 提供授權條款，後兩個則以\n`license` 提供。"
+  },
   "1604b1844c030115": {
     "at": "2026-11-18T16:18:33.706Z",
     "job": "session-0026-20261118161833",
@@ -16177,6 +16276,13 @@
     "status": "machine",
     "text": "**它檢查什麼，不檢查什麼。** 取得的位元組會依成品自己的資訊清單為它們記錄的摘要檢查，這確立了它們就是該資訊清單所指名的位元組。那是針對登錄庫所提供內容的檢查，而不是針對任何事先記錄之內容的檢查：不驗證附加在成品上的簽章，也不回報任何針對它記錄的撤回。不寫入任何東西——沒有快取項目也沒有鎖定檔——所以讀取一個座標，不會改變之後的建置所解析的任何事。"
   },
+  "16ae4990f8218b22": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "16ae4990f8218b22",
+    "status": "machine",
+    "text": "刪除該 namespace 即會移除伺服器、資料庫、資料庫所宣告的磁碟區\n以及 Secret："
+  },
   "16b425dec114a8df": {
     "at": "2026-11-18T18:26:43.841Z",
     "job": "session-0048-20261118182643",
@@ -16218,6 +16324,13 @@
     "srcHash": "16bdf153c00615db",
     "status": "machine",
     "text": "建置會將一般的 Kubernetes 資訊清單寫在工作區根目錄 `source` 的 `dist/helm/` 之下，從 `helm` 看來是 `../dist/helm/`。在你套用到的命名空間中建立 Secret `google-api-key`，在資料鍵 `value` 之下保存金鑰，並套用該資料夾，如 [How an import runs](README.md#how-an-import-runs) 的執行步驟所說明。代理程式的 Service 是 `support-agent-default`：將本機連接埠轉送到它，並讓該命令持續執行："
+  },
+  "16c545fbd28f11ce": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "16c545fbd28f11ce",
+    "status": "machine",
+    "text": "而它的 Release 會指名該 Manifest，並在 `db` 元件上指定伺服器回應的位址："
   },
   "16d0962b3fdacf36": {
     "at": "2026-11-19T03:33:10.421Z",
@@ -22091,6 +22204,13 @@
     "status": "machine",
     "text": "**依你的格式的術語，把每個項目與它所渲染的內容比對。**"
   },
+  "1f4716b3a1852ec4": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "1f4716b3a1852ec4",
+    "status": "machine",
+    "text": "從該資料夾建置映像檔，並推送到你的叢集可拉取的登錄庫，以你自己的名稱取代 `ghcr.io/example/agent:1.0.0`，此處與每個 Release 中皆然："
+  },
   "1f4905fb2a58eb38": {
     "at": "2026-11-19T11:16:27.564Z",
     "job": "session-0097-20261119111627",
@@ -22180,6 +22300,13 @@
     "srcHash": "1f619fbf4c3deab2",
     "status": "machine",
     "text": "4. 工作區設定（`.aggrega-config.yaml`）"
+  },
+  "1f65418e6d0aae6e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "1f65418e6d0aae6e",
+    "status": "machine",
+    "text": "若是你自己的應用程式，請將其圖放入資料夾，在 `aegra.json` 中為每個圖命名，將它們匯入的套件（例如模型提供者的套件）加入 `pyproject.toml`，並將圖複製到映像檔中 `agent.py` 旁。"
   },
   "1f66654ed98cd105": {
     "at": "2026-11-18T16:43:37.827Z",
@@ -23125,6 +23252,13 @@
     "srcHash": "20baad6ef9335f44",
     "status": "machine",
     "text": "以單一規則表述的放置準則：**如果檢查應該中止建置，它屬於治理判定角色；如果檢查應該警告作者或審查者而不阻擋管線，它屬於 linter 插槽**。"
+  },
+  "20be060553aa1675": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "20be060553aa1675",
+    "status": "machine",
+    "text": "對於正式環境的工作負載，請加入一個受管理的 Redis 執行個體。這會啟用\n> 工作者作業佇列、跨執行個體的 SSE 串流，以及當機復原。"
   },
   "20c04745ec60ce36": {
     "at": "2026-11-18T12:33:55.728Z",
@@ -24617,6 +24751,13 @@
     "status": "machine",
     "text": "**這個檔名值得解讀，因為這裡沒有任何人輸入過它。** 此目標只讀取直接位於目錄中的檔案，因此附加項目的檔案會落在元件自己的檔案旁邊，並在檔名中而非目錄片段中帶有它們的兩個座標：Feature 所附加到的元件，然後是它被附加時所用的名稱。這裡第二個座標不是任何人寫下的名稱——它由註記鑄造，就是註記鍵本身 `feature.aggrega.ai/monitoring`。點與斜線無法照原樣放進檔名，所以各自變成 `-z` 加一個字母：點是 `-zd`，斜線是 `-zs`。對於 `payments` 邊界中的 `api` 元件，建置會寫出"
   },
+  "230a32c13ef29495": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "230a32c13ef29495",
+    "status": "machine",
+    "text": "**API 伺服器**會直接向市集查詢外掛程式資訊清單、搜尋結果與安裝次數\n  （[`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L30-L63)）。"
+  },
   "230c0d2eb8f8ac9d": {
     "at": "2026-11-18T18:07:34.163Z",
     "job": "session-0045-20261118180734",
@@ -25829,6 +25970,13 @@
     "status": "machine",
     "text": "還有兩次中止值得了解，兩者都是結構描述在發揮作用："
   },
+  "24aeb5b918ba1176": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "24aeb5b918ba1176",
+    "status": "machine",
+    "text": "無論使用哪個 Release，該外掛程式端點位址都不會回應：上述路由\n會將 `api.dify.example.com` 上的所有路徑（包括 `/e/`）傳送到 API\n伺服器，而沒有任何路由將 `/e/` 傳送到外掛程式執行環境，也就是 Dify 自己的反向\n代理傳送它的目的地。一旦有主機將 `/e/` 路由到外掛程式\n執行環境，該位址就會回應，而這正是下一段所說目錄未提供的路由方式。"
+  },
   "24b2d5427a9919ea": {
     "at": "2026-11-19T09:43:54.120Z",
     "job": "session-0092-20261119094354",
@@ -26164,6 +26312,13 @@
     "srcHash": "252eb1043fecb19d",
     "status": "machine",
     "text": "**三種形狀保持靜默，而且是刻意的。** 僅有成品的渲染與僅有工作負載的渲染，完全不會把值對應表交給其目標，所以無論 `values` 葉節點如何撰寫，那裡都沒有渲染鍵可以標記。附加到邊界的 Feature 也不會產生任何東西，無論其 FeatureRecipe 對應什麼：邊界不帶 `values:` 區塊，所以這樣的附加項目是對空的 `values` 支柱渲染，其 Feature 的 `values` 葉節點沒有任何一個能在那裡攜帶資料，而移除對應也不會標記任何東西。每一種都是該形狀的永久屬性，而不是作者能夠改變的事情，所以針對它發出警告會在每次建置時觸發，卻沒有任何可做的事；上限改為在[宣告葉節點為敏感](../vocabulary/compact-form-authoring.md#declaring-a-leaf-sensitive--sensitive)中說明。來自 `source:` 且沒有 `valuesMapping:` 的渲染也是靜默的，因為在那裡標記會抵達。"
+  },
+  "253233b6776cf6cf": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "253233b6776cf6cf",
+    "status": "machine",
+    "text": "開啟該設定後，主控台會從市集安裝外掛程式：API 伺服器下載套件，再由外掛程式執行環境安裝；未開啟該設定時，相同的請求會被拒絕。在本機叢集上，此 Release 透過主控台的市集安裝功能安裝了 `langgenius/ollama` 外掛程式：安裝工作以成功結束，該外掛程式也列為已安裝。"
   },
   "253614fd8d80ce89": {
     "at": "2026-11-19T04:25:53.489Z",
@@ -26602,6 +26757,13 @@
     "srcHash": "25c88661d08895bc",
     "status": "machine",
     "text": "本逐步說明會將從 Langflow 匯出的 flow——Basic Prompting，Langflow 1.6.0 隨附的入門專案——匯入為 Aggregate、Release 與 Manifest，它們會建置帶著該 flow 的 Langflow，依原樣用於 Docker Compose，接著建置並執行結果。下方的每個檔案與每段輸出都來自真實執行；該 flow 與逐步說明的每個階段都在 [import-langflow](../../language-reference/examples/import-langflow/README.md) 範例中，其中的檢查指令碼會再次執行匯入，將其寫出的內容、印出的內容，以及本頁引用的區塊與該處保存的檔案比對，並驗證與建置匯入所寫出的內容。"
+  },
+  "25ca932976a14952": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "25ca932976a14952",
+    "status": "machine",
+    "text": "Aegra 將其 assistant、thread 與 run，以及各圖的檢查點，保存在資料庫中。在 `release.yaml` 中，資料庫以 StatefulSet 的形式在叢集內執行，使用來自 `aegra-credentials` 的密碼啟動，並採用 PostgreSQL Component 的預設使用者 `appuser` 與預設資料庫 `appdb`。"
   },
   "25cbc883ad98cd5c": {
     "at": "2026-11-19T08:42:24.489Z",
@@ -29476,6 +29638,13 @@
     "status": "machine",
     "text": "這個名稱引人做出關鍵字並不成立的假設，因此要直白地說明其上限："
   },
+  "29fd0062a4b11084": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "29fd0062a4b11084",
+    "status": "machine",
+    "text": "排程器本身不會向市集查詢任何內容：它需要該設定，只是為了排定由 worker 執行的檢查。"
+  },
   "29fd915baf301cbd": {
     "at": "2026-11-18T15:53:57.460Z",
     "job": "session-0021-20261118155357",
@@ -29991,6 +30160,13 @@
     "status": "machine",
     "text": "a Manifest name mapping's key names no component instance or attachment in this build, so the entry binds nothing: Manifest `\"<manifest>\"`, key `\"<component>\"` under mappings.features.name: no attachment in this build is named `\"<component>\"`; a features.name key names an attachment by its own name — the key it is written under in a component's features, or `<alias>.<slot>` for one written on a connection — never the component it is attached to; attachments of type `\"<feature-type>\"` in this build: `\"<attachments>\"`; `\"<component>\"` is a component, and a features.name key names the attachment rather than the component it is attached to — did you mean `\"<attachment>\"`?（名稱對應的鍵在這次建置中沒有指名任何元件實例或附加項目，所以該項目沒有繫結任何東西：該鍵不是這次建置中任何附加項目的名稱；它是元件的名稱，而這類鍵指名的是附加項目，而不是附加項目所屬的元件——你是不是指某個附加項目？）"
   },
+  "2ab7e0241abeb180": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "2ab7e0241abeb180",
+    "status": "machine",
+    "text": "撰寫一個會拒絕所有不受信任請求的處理常式，在\n`aegra.json` 的 `auth` 下指定它，重新建置並 push 映像檔，然後依拒絕訊息所述，在\nRelease 中 `agent` 元件的 `infra` 下、`image` 旁設定 `routes_authenticated: true`。在此之前，請透過[執行](#run-it)中的連接埠轉送存取 API。"
+  },
   "2abcbe676be11cb6": {
     "at": "2026-11-23T04:30:39.745Z",
     "job": "session-0002-20261123043039",
@@ -30418,6 +30594,17 @@
     "srcHash": "2b55650614dbbb28",
     "status": "machine",
     "text": "Aggrega Wasm FeatureRecipe-Pipeline 步驟插槽結構描述"
+  },
+  "2b56b96fbd9ece90": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "576165c07402647f",
+      "reviewed": false
+    },
+    "srcHash": "2b56b96fbd9ece90",
+    "status": "machine",
+    "text": "**目錄未提供的項目：單一主機名稱，並依路徑路由到各個\n元件，**也就是 Dify 自己的 Compose 安裝透過\n[其反向代理](https://github.com/langgenius/dify/blob/main/docker/nginx/conf.d/default.conf.template)提供的佈局：\n主控台的 API 路徑與應用程式 API 送往 API\n伺服器，外掛程式端點路徑 `/e/` 送往外掛程式執行環境，其餘送往\n前端。路由的路徑是附加項目的值，而 Release\n不寫入 `values`：在其中寫入 `path` 的 Release 會在\nRelease 的結構描述處中止建置，並出現 `unexpected property: \"values\"`。兩個 Feature\n也都無法附加到外掛程式執行環境這個具狀態的伺服器，因為兩者只適用於\n伺服器：各自都會以選取器違規中止建置，並指出\n外掛程式執行環境不滿足 `component.aggrega.ai/type=server`。"
   },
   "2b56bf7ae5335f36": {
     "at": "2026-12-09T06:07:50.824Z",
@@ -30884,12 +31071,26 @@
     "status": "machine",
     "text": "當 Recipe 的來源正被取得時，沒有更具體原因的傳輸失敗也會回報它，因此它是該路徑上一般性的「無法連線到遠端」回答，而不是關於哪一層失敗的宣稱。"
   },
+  "2c068e0679f8032f": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "2c068e0679f8032f",
+    "status": "machine",
+    "text": "Aegra 便以 `appuser` 身分、使用從 `aegra-credentials` 讀取的密碼，連到該位址上的伺服器："
+  },
   "2c072425b4503c36": {
     "at": "2026-11-18T12:59:22.923Z",
     "job": "session-0013-20261118125922",
     "srcHash": "2c072425b4503c36",
     "status": "machine",
     "text": "Provider 專屬的轉譯，將其轉為渲染後的基礎架構"
+  },
+  "2c096122a82fc6df": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "2c096122a82fc6df",
+    "status": "machine",
+    "text": "每個執行個體都是無狀態的——在負載平衡器後方加入更多執行個體即可\n> 增加容量。所有執行個體共用同一組 Redis 和 PostgreSQL\n> 後端。"
   },
   "2c0ac73092ae61e1": {
     "at": "2026-11-18T12:54:50.695Z",
@@ -36363,6 +36564,13 @@
     "status": "machine",
     "text": "主控台的路由與此相同，主機名稱為 `dify.example.com`，目標為\n連接埠 3000 上的 `dify-zdconsole-default`。路由不攜帶憑證：兩個主機名稱的 TLS\n是在閘道的監聽器上設定的；位於\n其他命名空間的閘道，只有在該監聽器允許來自其他命名空間的路由時，才會接受來自 `dify` 的路由。"
   },
+  "33dcd580a0b1aed0": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "33dcd580a0b1aed0",
+    "status": "machine",
+    "text": "`core/ai-agent/aegra`"
+  },
   "33e15cd4762de115": {
     "at": "2026-11-19T04:30:28.102Z",
     "job": "session-0073-20261119043028",
@@ -36446,6 +36654,13 @@
     "srcHash": "340f463033e0fd5d",
     "status": "machine",
     "text": "代碼"
+  },
+  "34135254426af85b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "34135254426af85b",
+    "status": "machine",
+    "text": "在匯入的警告中，有一則指名了 helm 草稿留給你提供的認證：API 透過 `PGPASSWORD` 讀取密碼，而 `core/compute/server` 的 Kubernetes 實現只接受以值的形式寫入 Deployment 的認證。使用 `--target arm` 時沒有這則警告：\n草稿以參照方式將機密附加到 API，其 `origin` 留空，待填入 Azure Key\nVault 機密的資源 ID，這正是回答檔在 `arm` 上接受的回答，並在 API 項目上方的註解中指名 `infra.overrides.identity_ids`。arm 草稿還欠缺更多值，其建置會在每個值填入之前於該處中止，\n並指名該值及其修正方式：放置位置的 `delegated_subnet_id` 與 `private_dns_zone_id`、\n資料庫伺服器的名稱、`storage.size`、機密的來源、快取的 `client_tls` 以及保存庫的名稱。\n資料庫元件保留服務名稱 `db`，而 Azure 的 PostgreSQL Recipe 不接受此名稱作為彈性\n伺服器名稱：請在建置前將其重新命名，如[匯入 Compose 專案](compose.md)所述。"
   },
   "3414db2b0e88333d": {
     "at": "2026-11-18T18:17:18.156Z",
@@ -37751,6 +37966,13 @@
     "status": "machine",
     "text": "**不是超出 Go 範本機制的參數化重複使用。** 需要參數化變化的作者，在程式庫項目內使用 Go 範本的 `{{ define }}` + `{{ template }}` 機制，或取用的 Recipe 所提供的支柱情境。程式庫實體本身不帶任何參數化輔助機制。"
   },
+  "3619306c11309712": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "3619306c11309712",
+    "status": "machine",
+    "text": "[`langgraph-runtime-inmem` 0.39.1](https://pypi.org/pypi/langgraph-runtime-inmem/0.39.1/json)"
+  },
   "361973e8cbaea85a": {
     "at": "2026-11-18T07:13:03.194Z",
     "job": "session-0002-20261118071303",
@@ -38305,6 +38527,13 @@
     "status": "machine",
     "text": "編譯器在編譯時期解析這一點（對應到靜態字串或內部 DNS 名稱），並把這兩個物件傳給 Recipe："
   },
+  "36cac8674fe9864d": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "36cac8674fe9864d",
+    "status": "machine",
+    "text": "[使用 Aegra 在 Kubernetes 上執行圖應用程式](aegra.md)——一個在 Aegra 上\n  建置成映像檔的圖，搭配 PostgreSQL、Redis、兩個複本，以及\n  一台既有的 PostgreSQL 伺服器。"
+  },
   "36cdb3014d2f4be9": {
     "at": "2026-11-18T18:07:34.163Z",
     "job": "session-0045-20261118180734",
@@ -38827,6 +39056,13 @@
     "srcHash": "37a62134403eaebb",
     "status": "machine",
     "text": "三個元件，其中一個以兩種不同方式連接："
+  },
+  "37b092286ee1488b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "37b092286ee1488b",
+    "status": "machine",
+    "text": "這個 Aggregate 宣告三個元件：`agent`，執行 Release 所指定映像檔的 Aegra；\n`db`，PostgreSQL；以及 `cache`，Redis。Aegra 透過它的兩條連線連到\n資料庫與快取，並出示與 PostgreSQL 啟動時相同的\n資料庫密碼，該密碼從 Secret\n`aegra-credentials` 的資料鍵 `db-password` 讀取。每個 Release 都把\n這三個元件放在邊界 `platform` 中。"
   },
   "37b730cf6706599b": {
     "at": "2026-11-18T17:53:16.128Z",
@@ -39606,6 +39842,13 @@
     "status": "machine",
     "text": "Release 提供了一個值，其型別或形狀與 Aggregate 為該參數宣告的內容不符。參數契約驗證器會在任何範本內插執行之前，攔截型別不符、列舉違規、範圍違規、模式違規、不是其所宣告 `format` 之有效實例的字串、`validate:` 述詞失敗，以及缺少的必要參數。`format` 可採用的名稱及各自檢查的內容，列於 [具名格式](../vocabulary/compact-form-authoring.md#named-formats)。"
   },
+  "38e6fbe57b67ff00": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "38e6fbe57b67ff00",
+    "status": "machine",
+    "text": "從 `graph/` 建置的映像檔會以測試過的版本安裝 `aegra-cli` 與 `aegra-api`，\n並一併安裝 `aegra-api` 所需的 `langgraph`、`langgraph-sdk` 與\n`langgraph-checkpoint-postgres`；它不會安裝\n`langgraph-api`，也不會安裝 `langgraph-runtime-inmem`。你自己的\n圖加入 `pyproject.toml` 的套件，各自帶有其授權條款。"
+  },
   "38f6e4d4006cf54d": {
     "at": "2026-11-19T07:35:31.572Z",
     "job": "session-0079-20261119073531",
@@ -39640,6 +39883,13 @@
     "srcHash": "38fe92f787dfd047",
     "status": "machine",
     "text": "這是撰寫 Aggrega WebAssembly（Wasm）外掛程式並將其發布為目錄實體的標準指南。它從頭到尾教授外掛程式作者的契約：外掛程式是什麼、外掛程式如何向主機描述自己、如何撰寫其匯出項目與能力宣告、主機所套用的執行階段限制與主機函式、把外掛程式帶入目錄的 `Plugin` 實體、Recipe 或 FeatureRecipe 如何參照外掛程式，以及把外掛程式從磁碟上的 `.wasm` 檔案帶到建置所使用的、已驗證且以摘要固定的成品的發布→pull→建置生命週期。"
+  },
+  "3901096854c21581": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "3901096854c21581",
+    "status": "machine",
+    "text": "映像檔內含 Aegra，其版本為 `graph/pyproject.toml` 所固定的發行版本："
   },
   "390113fad101af08": {
     "at": "2026-11-19T11:26:52.798Z",
@@ -44083,6 +44333,13 @@
     "status": "machine",
     "text": "graphNode 所指名節點的元件所繪出的一條連線，除了該節點之外也要為它回答：回答隨後還會攜帶 slots，即該連線的插槽所宣告的每個槽位，以及可填入它的 Features，或在沒有槽位可填時攜帶 noSlotReason。它只與 graphNode 和 release 一起送出，因為連線只存在於已編譯的圖上；與 node 或 labels 一起送出時會被拒絕。其旁的 candidates 維持其意義，即可附加到節點本身的 Features。它的文件被接受，但不改變此回答：槽位是插槽的、候選者是 Features 的，無論附加項目寫在哪份文件中都相同。"
   },
+  "3f0b216ee8576da6": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "3f0b216ee8576da6",
+    "status": "machine",
+    "text": "建置既未設定 `WORKER_COUNT`，也未設定 `N_JOBS_PER_WORKER`，因此每個\n複本都採用 Aegra 的預設值；要增加容量，就增加複本，如\n`release-replicas.yaml` 所示。"
+  },
   "3f112d27b9d6b84c": {
     "at": "2026-11-18T17:53:16.128Z",
     "job": "session-0041-20261118175316",
@@ -45074,6 +45331,13 @@
     "status": "machine",
     "text": "驗證"
   },
+  "4063204a1b78d8eb": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4063204a1b78d8eb",
+    "status": "machine",
+    "text": "Aegra 對 `/info` 的回應包含其名稱，以及在 `version` 下所執行的版本："
+  },
   "40635d0934fa54fc": {
     "at": "2026-12-09T04:56:18.716400+00:00",
     "job": "msgbatch_01EahUDDLt8tgJYNAkY2Kp3B",
@@ -45175,6 +45439,13 @@
     "srcHash": "4085b5676ce8b171",
     "status": "machine",
     "text": "A capability is served by more than one provider plugin（一個能力由多個提供者外掛程式提供）"
+  },
+  "4087b25f0dff82e7": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4087b25f0dff82e7",
+    "status": "machine",
+    "text": "若要執行其他版本，請將這些值改為\n`langgenius/dify-api`、`langgenius/dify-web` 與 `langgenius/dify-plugin-daemon` 實際存在的映像檔標籤，\n然後依照[執行它](#run-it)中的方式建置並套用。建置會將新標籤寫入\n這些元件的工作負載；sandbox 與其他元件則保留\n目錄的預設值。"
   },
   "408a382454a45729": {
     "at": "2026-11-18T07:13:03.194Z",
@@ -45929,6 +46200,13 @@
     "srcHash": "41d6127cbcc226a7",
     "status": "machine",
     "text": "**解析、拓撲建構、圖定案、靜態分析與渲染——可用。**"
+  },
+  "41d6d3142a38d272": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "41d6d3142a38d272",
+    "status": "machine",
+    "text": "指南也說明，沒有 Redis 時，執行會以處理程序內的 asyncio 工作進行，這適合\n單一執行個體。"
   },
   "41d9c0e5879cdce3": {
     "at": "2026-11-18T18:53:29.748Z",
@@ -46791,6 +47069,13 @@
     "srcHash": "42eafe47d6f7c7da",
     "status": "machine",
     "text": "**比較哪些撰寫的鍵。** 每個節點三組："
+  },
+  "42ede74fda9a1415": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "42ede74fda9a1415",
+    "status": "machine",
+    "text": "改用較新版本的 Dify"
   },
   "42f2e6a2cd86745a": {
     "at": "2026-11-18T18:17:18.156Z",
@@ -49183,6 +49468,13 @@
     "status": "machine",
     "text": "要呼叫的匯出 Wasm 函式。"
   },
+  "4633cbcf370d4983": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4633cbcf370d4983",
+    "status": "machine",
+    "text": "**出口代理伺服器**會在主控台安裝外掛程式時擷取外掛程式套件：下載是一個經由代理伺服器發出的請求\n  （[`remote_fetcher.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/file/remote_fetcher.py#L58-L74)），\n  而代理伺服器的設定已經指定了該主機，無論它解析為哪個位址："
+  },
   "463605bc98b22009": {
     "at": "2026-11-19T04:17:55.611Z",
     "job": "session-0071-20261119041755",
@@ -49433,6 +49725,13 @@
     "srcHash": "467078adfc0a677b",
     "status": "machine",
     "text": "渲染後的 FeatureRecipe `pipeline` 步驟，只修補提供者渲染到**結構化樹**中的輸出。對 terraform 來說，這表示："
+  },
+  "46734f370d596002": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "srcHash": "46734f370d596002",
+    "status": "machine",
+    "text": "Plugin 市集"
   },
   "467743ea7ddc9d12": {
     "at": "2026-12-09T06:07:50.824Z",
@@ -51175,6 +51474,13 @@
     "status": "machine",
     "text": "與 `aggrega build` 整合"
   },
+  "48eeb859ca04b698": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "48eeb859ca04b698",
+    "status": "machine",
+    "text": "你的圖是以 LangGraph 撰寫的，映像檔則在 Aegra 上執行它。\n[Aegra 的授權條款](https://github.com/aegra/aegra/blob/v0.14.0/LICENSE)為\nApache License, Version 2.0。發布 LangGraph\n程式庫的各套件，其 PyPI 中繼資料列出下列授權條款："
+  },
   "48f2b29faf7d9e5a": {
     "at": "2026-11-19T03:23:28.993Z",
     "job": "session-0065-20261119032328",
@@ -51740,6 +52046,13 @@
     "srcHash": "49c02b1b0b73d77c",
     "status": "machine",
     "text": "Manifest 也接受 `features.annotations` 區塊——一個平行的撰寫介面，讓 Release 或 Aggregate 子系統能依註記鍵附加 Features，而不是依每個元件的宣告。繫結的形狀、決定哪個撰寫介面使用哪些路由路徑的側邊與支柱分割、明確附加項目優先的紀律，以及結構描述預設值的規則，都在下方更後面的專節[註記驅動的 Feature 繫結](#annotation-driven-feature-bindings)中。"
+  },
+  "49c321e6e9226055": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "49c321e6e9226055",
+    "status": "machine",
+    "text": "建置會寫出與 `release.yaml` 相同的 23 個檔案，而這三個工作負載不再帶有 `MARKETPLACE_ENABLED`，因此各自以 Dify 本身的預設值執行，也就是啟用\n（[`api/configs/feature/__init__.py`](https://github.com/langgenius/dify/blob/1.21.0/api/configs/feature/__init__.py#L363-L366)，\nDify 1.21.0）。請在這三者上都設定它：API 伺服器會安裝、升級及查詢外掛程式，而排程器只有在該設定開啟時，才會將外掛程式升級檢查放入佇列，交由 worker 執行。"
   },
   "49c8036a6f4d756d": {
     "at": "2026-11-18T15:38:54.285Z",
@@ -53490,6 +53803,13 @@
     "status": "machine",
     "text": "常駐程式剖析快取的逐出上限。兩個上限同時適用——LRU 逐出迴圈在每次快取插入後執行，並移除最久未使用的項目，直到項目數與位元組總數都在界限內。任一為零即表示 `unbounded on that axis`，適用於快取只存在於單次呼叫的 CI 情境。與 `artifact_cache_dir` 不同，後者是磁碟上的內容快取。"
   },
+  "4c64be29ca0aecc6": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4c64be29ca0aecc6",
+    "status": "machine",
+    "text": "[`langgraph-checkpoint-postgres` 3.3.0](https://pypi.org/pypi/langgraph-checkpoint-postgres/3.3.0/json)"
+  },
   "4c64c431849b836d": {
     "at": "2026-11-19T07:12:05.895Z",
     "job": "session-0076-20261119071205",
@@ -53530,6 +53850,13 @@
     "srcHash": "4c6ae864d6ab9acf",
     "status": "machine",
     "text": "它回報的是**每一次**取代，而不只是改變了某些東西的那些。合併會覆寫被壓過的值，因此沒有任何可比較的東西留下，也沒有任何東西能說明兩者是否一致——取代發生過的記錄就是全部的證據。它是在整個附加項目串接與展開被摺疊在一起之後才被讀取，這是該記錄存在的最早時間點。"
+  },
+  "4c6e74a45523c843": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4c6e74a45523c843",
+    "status": "machine",
+    "text": "同一份指南針對多個 pod 建議這種做法：「將\n`RUN_MIGRATIONS_ON_STARTUP=false` 設定好，並在每個 release 從 Helm pre-upgrade Job 或 init container\n執行一次 `aegra db upgrade`。」"
   },
   "4c6f0812d9e07fad": {
     "at": "2026-11-18T13:54:14.793Z",
@@ -53786,6 +54113,13 @@
     "srcHash": "4cbb12ba0581bdf4",
     "status": "machine",
     "text": "Aggrega 目錄（MappingLibrary）結構描述"
+  },
+  "4cbda7ec5e8cd1a3": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4cbda7ec5e8cd1a3",
+    "status": "machine",
+    "text": "在只有一個複本時，Aegra 會在啟動時套用其資料庫遷移。套用至該命名空間，然後等待每個工作負載回報其 pod 已就緒："
   },
   "4cc20e2ae507fc67": {
     "at": "2026-11-19T03:23:28.993Z",
@@ -54102,6 +54436,13 @@
     "srcHash": "4d6bda4228866fc8",
     "status": "machine",
     "text": "檔案中其他每個鍵與註解都保持原樣。"
+  },
+  "4d6c5872e0c29dbc": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4d6c5872e0c29dbc",
+    "status": "machine",
+    "text": "`aggregate.yaml` 宣告三個元件：`agent`，即執行該 Release 所指定映像檔的 Aegra；`db`，即 PostgreSQL；以及 `cache`，即 Redis。Aegra 透過其 `database` 連線存取資料庫，並透過其 `cache` 連線存取快取。資料庫密碼是一個參數，同時附加到資料庫（啟動時使用它）與 Aegra 連往資料庫的連線（連線時出示它），因此由該 Release 指定密碼的來源："
   },
   "4d6c763354ce99c8": {
     "at": "2026-11-19T12:25:33.980Z",
@@ -56411,6 +56752,17 @@
     "srcHash": "50b118175b99f7cf",
     "status": "machine",
     "text": "匯出權杖之後，之後每一次無金鑰的 `aggrega sign`（或 `aggrega push --sign`）都會重複使用它，不再需要任何瀏覽器互動："
+  },
+  "50b5e1a9b6f6e6d8": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "cb19ab242192c9ee",
+      "reviewed": false
+    },
+    "srcHash": "50b5e1a9b6f6e6d8",
+    "status": "machine",
+    "text": "本指南以 Dify 1.21.0、其外掛程式執行環境 0.6.18-local 及其程式碼沙箱 0.2.15 測試，這些是範例的 Release 所指定的版本（沙箱執行目錄的預設版本）；[該版本的 Dify 授權](https://github.com/langgenius/dify/blob/1.21.0/LICENSE)引用於 [Dify 的授權](#difys-licence)之下。"
   },
   "50b74f0ae54bd704": {
     "at": "2026-11-18T18:07:34.163Z",
@@ -60023,6 +60375,13 @@
     "status": "machine",
     "text": "兩個 CloudFormation 堆疊"
   },
+  "557cabba2fef3d5a": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "557cabba2fef3d5a",
+    "status": "machine",
+    "text": "使用這兩個主機名稱時，API 伺服器會從這兩者組出位址並寫入\n其環境：前端所提供頁面的連結（例如已發布應用程式的頁面）位於主控台的主機名稱上，\nAPI 的其他位址則位於 API 的主機名稱上，其中包括主控台\n為外掛程式端點顯示的位址："
+  },
   "557e3a90e56425b7": {
     "at": "2026-11-26T04:54:28.259Z",
     "job": "session-0024-20261126045428",
@@ -60302,6 +60661,13 @@
     "srcHash": "55db0df8154a1a06",
     "status": "machine",
     "text": "Release 可以用 `extends:` 指名另一個 Release 作為它的基底，並只更改不同之處。子項繼承基底的邊界、它的位置與它的參數，而在 `extends:` 旁宣告 `aggregate:` 會被 Release 結構描述拒絕，因為子項必須建置與其基底相同的 Aggregate。它可以指名自己的 Manifest，或省略 `manifest:` 而繼承基底的。"
+  },
+  "55e1eef3ead5c88f": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "55e1eef3ead5c88f",
+    "status": "machine",
+    "text": "在伺服器上，建立使用者 `appuser` 及其擁有的資料庫 `appdb`，或在 Aggregate 中 `db` 元件的 `values` 下設定 `user` 與 `database` 以指定其他名稱，並將該使用者的密碼放入 `aegra-credentials` 的 `db-password` 之下。Aegra 會在啟動時於該資料庫中建立其資料表。"
   },
   "55e2a1bf9bb778c3": {
     "at": "2026-11-18T18:07:34.163Z",
@@ -62630,6 +62996,13 @@
     "status": "machine",
     "text": "**只有場上一個產品具備的能力，是該產品自己的撥盤，而不是 Feature。** 它屬於該產品自身介面上撰寫的值，由決定它的作者設定在該作者的支柱中，並與設定同一產品的其他一切並排閱讀。反而把它發布成 Feature，等於提供了沒有其他產品能兌現的可移植性：附加項目依構造就指名單一產品，所以將它附加到下一個所用產品的作者，會遇到中止並指名該型別的建置，而這個 Feature 就教出了一個它從未具備的能力。"
   },
+  "593aa21cf80e1496": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "593aa21cf80e1496",
+    "status": "machine",
+    "text": "目錄的 Components 為其執行的每個映像檔帶有預設版本，\nRelease 則以元件上的 `infra.engine_version` 取代它。此\n範例的 Release 在每個執行 Dify 映像檔的元件上指名版本，即\n`api`、`worker`、`scheduler` 與 `console`，也在外掛程式執行環境\n`plugins` 上指名版本，其發行版本的編號與 Dify 的分開："
+  },
   "593b1204803a24b8": {
     "at": "2026-11-18T18:45:13.017Z",
     "job": "session-0053-20261118184513",
@@ -63086,6 +63459,13 @@
     "status": "machine",
     "text": "**預設情況下它是協調，而不是重新解析**。鎖定檔已記錄的固定項目會被遵守，並以該版本擷取；若登錄庫不再提供那些位元組，則會被拒絕，而不是悄悄重新固定。沒有固定項目的參照——新加入的，或被手動從鎖定檔移除的——會重新解析並加入。不再屬於已解析相依項目的參照會被修剪。因此，相依項目集合未變時，檔案會**位元組完全相同，連記錄的時間戳記也一樣**，所以未改變任何固定項目的呼叫，不會讓之後審查工作區的任何人看到差異。"
   },
+  "59de121db1b8145e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "59de121db1b8145e",
+    "status": "machine",
+    "text": "套件"
+  },
   "59e0fd33e397c308": {
     "at": "2026-11-19T08:37:17.957Z",
     "job": "session-0084-20261119083717",
@@ -63509,6 +63889,13 @@
     "status": "machine",
     "text": "環境或檔案名稱 → { from, as, key?, path?, connection? } 的有序對應表。每個項目參照 Component 的 featuresSchema 中宣告的槽位——或者，當項目指名連線時，參照該連線的插槽所宣告的槽位——並傳遞填入該槽位的附加項目所發布的內容。'as' 欄位選擇傳遞機制，該機制必須列在槽位的 inject: 陣列允許清單中。黑箱槽位（inject: []）不得出現在此處。"
   },
+  "5a999e9dc5f4cbc7": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "5a999e9dc5f4cbc7",
+    "status": "machine",
+    "text": "改用較新版本的 Aegra"
+  },
   "5a9fba0ec537c274": {
     "at": "2026-11-19T04:45:51.548Z",
     "job": "session-0075-20261119044551",
@@ -63709,6 +64096,13 @@
     "srcHash": "5ae57f9203ea6346",
     "status": "machine",
     "text": "受管理資料庫 Recipe 無條件設定引擎本身的受管理密碼指令，也不讀取任何注入的認證，因此在這個目標上，它會針對撰寫出來的附加項目本身中止建置並指出槽位，而不是接受無處可去的機密資料。原則先一步在它實際所在之處拒絕它：在工作區納入版本控制的檔案裡。那是治理上的關切，與任何 Recipe 會渲染出什麼是兩回事。"
+  },
+  "5ae9274bca29bf61": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "5ae9274bca29bf61",
+    "status": "machine",
+    "text": "關於增加容量，則說："
   },
   "5aee0f1c463fd786": {
     "at": "2026-11-19T07:28:26.849Z",
@@ -64891,6 +65285,13 @@
     "srcHash": "5cac317c799c3ca5",
     "status": "machine",
     "text": "簽署所涵蓋的一個已發布成品。"
+  },
+  "5cb258f006e432a5": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "5cb258f006e432a5",
+    "status": "machine",
+    "text": "在所有目標上，Dify 已發布應用程式的連結會依循主控台的位址，外掛程式端點與觸發程序的位址則依循公開基底 URL。"
   },
   "5cb5e90bb39f8631": {
     "at": "2026-11-19T12:25:33.980Z",
@@ -66571,6 +66972,17 @@
     "srcHash": "5f28d3b3b780ca42",
     "status": "machine",
     "text": "`-l`/`--selector` 依實體的目錄標籤篩選。類別是標籤，而不是專用旗標：`-l component.aggrega.ai/category=datastore`。"
+  },
+  "5f2ca97675d69f47": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "e8cc4204d09caf13",
+      "reviewed": false
+    },
+    "srcHash": "5f2ca97675d69f47",
+    "status": "machine",
+    "text": "建置會在 `dist/boundaries/platform/helm/` 下為十個元件各寫出一個工作負載及其 Services，每個都位於命名空間 `dify` 中，出口代理的設定也是如此，即 `dify.proxy/config/` 中的 ConfigMap；`-R` 則能觸及它所在的資料夾。套用後，等待每個工作負載回報其 pods 已就緒："
   },
   "5f2ee27c40c56896": {
     "at": "2026-11-19T11:31:44.361Z",
@@ -69168,6 +69580,13 @@
     "srcHash": "62bf5c8f2bec3454",
     "status": "machine",
     "text": "**無金鑰簽章已經帶有日期。**其透明度記錄項目記錄了記錄何時納入該簽章，而記錄的簽署承諾證明了該時間。`aggrega push` 不會再多寫任何東西。"
+  },
+  "62bf9cd10cea3c8e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "62bf9cd10cea3c8e",
+    "status": "machine",
+    "text": "core/egress-allowlist 會為整個元件允許位址範圍，並可設定例外，例如為正向代理允許網際網路。"
   },
   "62bff606a758240d": {
     "at": "2026-11-19T12:04:42.579Z",
@@ -72154,6 +72573,13 @@
     "status": "machine",
     "text": "`plugins.cli` 清單會自行跨檔案組合，沒有配套設定：全域檔案中宣告的命令擴充會在每個專案中註冊其命令，專案中宣告的則只在該專案中註冊，兩者會一併註冊。每個項目固定一個外掛程式：它解析的 `uri`，以及 `aggrega plugin add cli` 驗證過的位元組的 `digest`，寫成 `sha256:` 後接 64 個小寫十六進位數字。任何其他寫法的摘要都不可能等於所解析位元組的雜湊摘要，因此在載入檔案時會被拒絕，並指出檔案與項目。"
   },
+  "67198af8d16aeb4c": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "67198af8d16aeb4c",
+    "status": "machine",
+    "text": "若要執行其他發行版本，請將兩處固定版本都改為該版本，以新標籤建置並 push 映像檔，在 Release 的 `image` 中指定該標籤，然後依照[執行](#run-it)中的步驟建置並套用。Recipe 交給 Aegra 的變數、連接埠與探測，是經過測試的發行版本所讀取的；請閱讀較新發行版本的版本資訊，確認其中是否有所變更。"
+  },
   "671e3af53d7e941e": {
     "at": "2026-11-18T07:13:03.194Z",
     "job": "session-0002-20261118071303",
@@ -72577,6 +73003,17 @@
     "status": "machine",
     "text": "注入對應"
   },
+  "67b1f2adcdba4573": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "adfab8bc08de2f93",
+      "reviewed": false
+    },
+    "srcHash": "67b1f2adcdba4573",
+    "status": "machine",
+    "text": "有些值是任何來源都無法保存的：由你自己的程式碼建置的應用程式映像檔、擁有者帳號的電子郵件、來源沒有指名的模型、機密資源的名稱。[`aggrega import`](cli/aggrega-import.md) 會把每個這樣的值草擬為空字串，並在其上以註解說明它是什麼，然後向你取得一次——從答案檔，或從終端機上的提問。答案保存在答案檔 `import-answers.yaml` 中，因此之後對同一來源的每次匯入都從那裡讀取，不再詢問任何事。"
+  },
   "67b3797fe32cccb1": {
     "at": "2026-11-18T17:53:15.721Z",
     "job": "session-0040-20261118175315",
@@ -72772,6 +73209,13 @@
     "srcHash": "67ea29d6e7a030ce",
     "status": "machine",
     "text": "`.context.uses` 是編譯器對目前節點每一條外送拓撲邊的強化檢視。每個對應表項目以本機插槽別名為鍵（例如，當 Aggregate 撰寫 `uses: { databases: { primary: { target: ... } } }` 時，`databases.primary` 會變成 `.context.uses.primary`），並帶有目標已解析狀態的 JOIN 投影，以及呼叫端的傳遞契約："
+  },
+  "67efd0ba7b80c084": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "67efd0ba7b80c084",
+    "status": "machine",
+    "text": "將一個本機連接埠轉送至 Aegra 的 Service `agent-default`，並讓該命令在獨立的終端機中持續執行："
   },
   "67f4fe67e254481d": {
     "at": "2026-11-18T15:49:09.302Z",
@@ -73358,6 +73802,13 @@
     "srcHash": "68dfc5c01486a90b",
     "status": "machine",
     "text": "Component 型別對 Recipe URI 的對應。Recipe URI 最多帶兩個區段——可選的前導能力，然後是配方名稱——外加可選的版本；帶第三個區段的參照不會符合任何配方。版本形式：精確（'postgres-bitnami:1.2.0'）、範圍（'postgres-bitnami:^1.2.0'）或未指定版本（'postgres-bitnami'）；解析器在首次解析時把解析出的版本固定在鎖定檔中。參照另可加上能力限定（'terraform/mariadb-rds:1.0.0'，第一個 '/' 之前的區段指名配方的 spec.capability）——當不只一個配方以相同名稱發布時為必要；含糊的裸參照會明示地中止解析，而不是悄悄挑選其中一個。"
+  },
+  "68e95e9ceb1ae8d6": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "68e95e9ceb1ae8d6",
+    "status": "machine",
+    "text": "PyPI 的概要"
   },
   "68eac17c0a283e5f": {
     "at": "2026-11-19T11:26:52.798Z",
@@ -75117,6 +75568,13 @@
     "status": "machine",
     "text": "只有在請求指名了連線、且其上沒有任何槽位可以填入時才出現：為何沒有任何東西可以附加在那裡。插槽宣告了槽位之處不存在。這個集合是封閉的。允許的值：`\"feature-created-connection\"` — 連線是由 Feature 畫出的，而附加項目只寫在由元件或 Release 畫出的連線上。`\"ad-hoc-socket\"` — 該插槽不是 Component 所宣告的，因此它沒有宣告供連線填入的槽位。`\"no-slot-declared\"` — Component 宣告了該插槽，卻沒有在其上宣告任何槽位。"
   },
+  "6b4b7bc0fce2671a": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "6b4b7bc0fce2671a",
+    "status": "machine",
+    "text": "[在 Kubernetes 上以 Aegra 執行圖應用程式](../../../authoring/kubernetes/aegra.md)\n逐步說明這個範例：它把 `graph/` 中的範例圖建置成映像檔，\n用這些檔案在叢集上執行它，並針對其他每個\nRelease 說明目錄會寫出什麼、不會寫出什麼。"
+  },
   "6b4db63a302075a6": {
     "at": "2026-11-18T12:54:50.695Z",
     "job": "session-0012-20261118125450",
@@ -75520,6 +75978,17 @@
     "srcHash": "6bdecf18173442a3",
     "status": "machine",
     "text": "比較是對攤平成葉節點的酬載進行，而非對支柱的頂層鍵進行，因此巢狀對應表裡的葉節點與任何其他葉節點一樣被比較。"
+  },
+  "6be27347ecf17c57": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "a352e85cee7daed2",
+      "reviewed": false
+    },
+    "srcHash": "6be27347ecf17c57",
+    "status": "machine",
+    "text": "建置會把 Recipe 或 Feature 新增的每個檔案放進其邊界所宣告的命名空間，除非該檔案自己寫了命名空間。原則的範本會把模型伺服器的 StatefulSet 所發出到的命名空間寫入其中 — 如下方的 `namespace: \"models\"`。"
   },
   "6be328e55fe8451d": {
     "at": "2026-11-19T11:21:58.910Z",
@@ -76739,6 +77208,13 @@
     "status": "machine",
     "text": "資訊清單的建立時間是固定的，因此資訊清單摘要只取決於所發布的內容，絕不取決於何時。版本的發布日期改為在它旁邊傳送，而它從何而來取決於簽章："
   },
+  "6d96607de3f3824a": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "6d96607de3f3824a",
+    "status": "machine",
+    "text": "**多個外掛程式執行環境需要物件儲存區。**只有在 S3 API 物件儲存區連接到 Component 的 `package_store` 連線時，該 Component 的 `replicas` 設定才會執行多個複本：各複本共用透過該儲存區的儲存貯體所安裝的外掛程式，並各自在自己的磁碟區上準備這些外掛程式的 Python 環境。此範例未連接任何儲存區，因此要求兩個複本的 Release 會中止建置，並指名需要連接的連線："
+  },
   "6d980f3f9349024e": {
     "at": "2026-11-19T04:17:55.611Z",
     "job": "session-0071-20261119041755",
@@ -76871,6 +77347,13 @@
     "srcHash": "6dcb9c166c7166aa",
     "status": "machine",
     "text": "伺服器如何被連到：`stdio` 透過處理程序的標準輸入與輸出使用該通訊協定，這是以子處理程序啟動該命令的用戶端連到它的方式；`http` 在 `listen` 所指名的位址上透過 HTTP 提供服務，而在 `tls` 指名憑證與金鑰時透過 HTTPS 提供。`aggrega mcp --transport stdio\\|http` 為單次呼叫覆寫此鍵。預設 `stdio`，因此從未指名傳輸的工作區，無論此區塊還帶有什麼，都透過標準輸入與輸出提供服務——只有選擇 `http` 之處才會啟動監聽器，無論是在這裡或在命令列上。任何其他值會在載入設定時被拒絕。在呼叫端透過網路連到之伺服器的設定中設定 `http`，並在用戶端自行啟動伺服器之處保持未設定：選擇 `stdio` 時，`listen` 中的位址不會被使用，伺服器會在其標準錯誤串流上以一行說明這點。允許的值：`\"stdio\"`、`\"http\"` 預設：`\"stdio\"`"
+  },
+  "6dcbd32633b2e508": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "6dcbd32633b2e508",
+    "status": "machine",
+    "text": "[`langgraph` 1.3.4](https://pypi.org/pypi/langgraph/1.3.4/json)"
   },
   "6dcbdc7bb5fd011c": {
     "at": "2026-11-19T03:33:10.421Z",
@@ -77133,6 +77616,13 @@
     "srcHash": "6e1a74f6439bf614",
     "status": "machine",
     "text": "**閉包項目上的 `kind` 只在已知時才出現。** 參照是從文件中的某個位置收集的，有些位置會說明它指向哪種種類，有些則不會。該欄位在參照位置有記錄時回報，沒有記錄時省略，而不是從名稱的形狀猜測。它以作者寫在文件開頭的那個字回報，這與每個回報閉包的介面對同一項目使用的字相同。"
+  },
+  "6e21ababb73ffa3f": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "6e21ababb73ffa3f",
+    "status": "machine",
+    "text": "`aegra.json` 是 Aegra 的設定檔，列出伺服器提供的每個圖，以及用戶端請求該圖時使用的 id，也就是 `agent`："
   },
   "6e227c88abff5c1a": {
     "at": "2026-11-19T07:12:05.895Z",
@@ -78622,6 +79112,13 @@
     "status": "machine",
     "text": "**無法讀取的輸出會使建置停止。** 當範本的輸出既不符合任一種形狀——常見原因是值破壞了其內的引號純量——它的任何鍵都無法被傳遞，因此建置會中止並指名附加項目與 FeatureRecipe，而不是把元件渲染得好像什麼都沒傳遞一樣；見 [fatal-halts.md](../errors/fatal-halts.md)「An attached Feature's injectMapping output cannot be read（已附加 Feature 的 injectMapping 輸出無法讀取）」。當其給出的原因取決於宣告為敏感的值時，該原因會被遮蔽。空的輸出，或解析為不傳遞任何東西的字典的輸出，不傳遞任何東西，也不是失敗。"
   },
+  "701ede5199299e15": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "701ede5199299e15",
+    "status": "machine",
+    "text": "「以 Postgres 實作 LangGraph 檢查點儲存器的程式庫。」"
+  },
   "702119a91df0269b": {
     "at": "2026-11-19T08:52:30.848Z",
     "job": "session-0087-20261119085230",
@@ -79492,6 +79989,13 @@
     "srcHash": "71924acd36a338a2",
     "status": "machine",
     "text": "而 Deployment 讀取它的名稱兩次，位於 `dist/helm/helm/app-deployment.yaml`："
+  },
+  "7192e2232110ac8e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "7192e2232110ac8e",
+    "status": "machine",
+    "text": "兩個外掛程式執行環境，其 `package_store` 連線未連接任何物件儲存區"
   },
   "7194871866612922": {
     "at": "2026-11-19T09:51:55.702Z",
@@ -81542,6 +82046,13 @@
     "srcHash": "745f43a8a57e013c",
     "status": "machine",
     "text": "這些位置在任何東西被寫入或移除之前都會先檢查。路徑中存在的最深部分，連同沿途跟隨過的每個符號連結，必須就是它必須留在其中的目錄，或位於其之下。沿途任何位置通往該目錄之外的連結——連結到別處目錄的 `dist`、連結到另一個專案中檔案的鎖定檔、連結到與其他工作共用的目錄的 `.aggrega/cache`、gen-catalog 輸出目錄之下連結到別處的目錄——都會讓寫入或移除落在外面，因此作業會中止，而該路徑會維持原樣。這對建置最為重要：清除並重寫屬於連結的輸出目錄，否則會刪除並重寫機器上別處的目錄。"
+  },
+  "745fbc476af1ecd1": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "745fbc476af1ecd1",
+    "status": "machine",
+    "text": "`Dockerfile` 沿用 `aegra init` 為新專案撰寫的 Dockerfile 各階段\n（[Aegra 的專案範本](https://github.com/aegra/aegra/blob/v0.14.0/libs/aegra-cli/src/aegra_cli/templates/__init__.py)），\n適用於根目錄含有圖與 `pyproject.toml` 的資料夾。它不複製鎖定檔，也不建置 `src/` 套件：uv 會安裝 `pyproject.toml` 列出的相依性，映像檔則將 `agent.py` 複製到 `aegra.json` 旁："
   },
   "746947de9e20a5f3": {
     "at": "2026-11-19T11:21:58.910Z",
@@ -85976,6 +86487,13 @@
     "status": "machine",
     "text": "此範本是資源群組範本。建置不會寫出參數檔，也不會對 Azure 執行任何動作：這些命令由你自己執行。先預覽範本將變更什麼，再部署："
   },
+  "7a888da0ba5ce144": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "7a888da0ba5ce144",
+    "status": "machine",
+    "text": "將圖建置成映像檔"
+  },
   "7a88d89777108047": {
     "at": "2026-11-18T17:59:53.471Z",
     "job": "session-0042-20261118175953",
@@ -86560,6 +87078,13 @@
     "srcHash": "7b561e0c87b13494",
     "status": "machine",
     "text": "兩個註記繫結"
+  },
+  "7b568c9636016e06": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "7b568c9636016e06",
+    "status": "machine",
+    "text": "core/ai-agent/aegra 會為你的 LangGraph 應用程式執行圖伺服器，搭配 PostgreSQL 與選用的 Redis，可部署於 Kubernetes 與 Docker Compose。"
   },
   "7b589b9fbdaa63ad": {
     "at": "2026-11-19T11:47:01.109Z",
@@ -92832,6 +93357,13 @@
     "status": "machine",
     "text": "選取形狀：file 封裝位於 path 的單一檔案；dir 封裝位於 path 的目錄的直屬檔案；tree 封裝以 path 為根的整個子樹，遞迴進行，依主機的確定性走訪順序。允許的值：`\"file\"`、`\"dir\"`、`\"tree\"`"
   },
+  "84ca593e79475f41": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "84ca593e79475f41",
+    "status": "machine",
+    "text": "其最後一行的結尾如下："
+  },
   "84d20132077970c4": {
     "at": "2026-11-19T07:22:53.221Z",
     "job": "session-0077-20261119072253",
@@ -95902,6 +96434,13 @@
     "status": "machine",
     "text": "**Workload 合成（Kubernetes）。** 合成式 helm Recipe 宣告一個 Workload——一個 Deployment 加上一個 ClusterIP Service，執行官方 `valkey/valkey` 映像檔——由 helm 提供者轉譯成 Kubernetes 資訊清單，不需要外部 chart。渲染出的資源集合恰好就是 Workload 所宣告的。由於 Compose 與合成式 helm Recipe 都使用名稱 `valkey`，Manifests 以提供者為範圍來參照它們，即 `compose/valkey` 與 `helm/valkey`。"
   },
+  "8962a258557c297b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "8962a258557c297b",
+    "status": "machine",
+    "text": "有多個複本時，每個 pod 會在其伺服器啟動前套用遷移：由一個 init container 以相同的\n映像檔和相同的資料庫設定執行 `aegra db upgrade`，而伺服器啟動時會關閉其本身的\n啟動時遷移："
+  },
   "89648fe529b03194": {
     "at": "2026-11-19T08:52:30.848Z",
     "job": "session-0087-20261119085230",
@@ -96781,6 +97320,13 @@
     "srcHash": "8aa5d50481ecd44c",
     "status": "machine",
     "text": "當沒有遭拒絕的檔案宣告該身分，或不只一個宣告時，報告就如同沒有拒絕記錄的情況：失敗領頭，每個拒絕都列在其下供你權衡。把錯誤的檔案指為原因，比不指名任何檔案更糟，因為你會依據它採取行動。"
+  },
+  "8aa738a19460d89e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "8aa738a19460d89e",
+    "status": "machine",
+    "text": "在 API 伺服器、worker 與排程器上加上 `marketplace_enabled`，讓主控台從 Dify 的市集安裝外掛程式"
   },
   "8aac1185341e22c9": {
     "at": "2026-12-09T06:07:50.824Z",
@@ -98303,6 +98849,17 @@
     "srcHash": "8c8552a41e3c0c37",
     "status": "machine",
     "text": "**Aggregate** 屬於開發者：應用程式有哪些元件，以及每個元件連接到什麼；"
+  },
+  "8c87882c02fecab1": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "6ca6cd314fe816c7",
+      "reviewed": false
+    },
+    "srcHash": "8c87882c02fecab1",
+    "status": "machine",
+    "text": "**是一個變數參照、指名另一個服務的機密所讀取之變數的值**，例如 `DATABASE_PASSWORD: ${POSTGRES_PASSWORD}`，在 `core/compute/server` 的實例上，是它自己的機密，以變數名稱的小寫附加，並從同一個變數讀取，只要目標把機密寫成伺服器接受的值。`helm/server` 會拒絕 `core/referenced-secret`，因此在 `--target helm` 上這類變數會留在註解中，而匯入會在 `credential-not-delivered` 警告中指名它，連同其服務、其機密與原因。在 `--target arm` 上，機密以參照方式附加，其 `origin` 留空，以填入持有該機密的 Azure Key Vault 機密的資源 ID，而服務項目上方的註解會指名 `infra.overrides.identity_ids`，也就是允許讀取該機密的受管理身分，缺少它建置就會中止。"
   },
   "8c879f47ebfcafec": {
     "at": "2026-12-09T04:56:18.716400+00:00",
@@ -99899,6 +100456,13 @@
     "status": "machine",
     "text": "一致性檢查是唯一讀取 `extends` 鏈的對應介面。Recipe 的*選擇*仍然以對應鍵精確比對：擴充已對應基底的元件型別仍然需要它自己的項目，不會因繼承而得到項目。"
   },
+  "8ebc255eadc2f0da": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "8ebc255eadc2f0da",
+    "status": "machine",
+    "text": "以下每個檔案與每段建置輸出都來自 [aegra-on-kubernetes](../../language-reference/examples/aegra-on-kubernetes/README.md) 範例，其檢查指令碼會建置本指南展示的每個 Release，並將引用的區塊與建置寫出的內容比較。若要從你既有應用程式的設定草擬 Aggrega 檔案，請參閱[匯入 LangGraph 應用程式](../import/langgraph.md)，該方式會在你自己的映像檔中，以目錄的 `core/ai-agent/langgraph` Component 在 Docker Compose 或 Kubernetes 上執行圖。"
+  },
   "8ebe1c11275da4e9": {
     "at": "2026-11-19T08:52:30.848Z",
     "job": "session-0087-20261119085230",
@@ -100391,6 +100955,13 @@
     "status": "machine",
     "text": "安全性"
   },
+  "8f74f6d9307982d2": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "8f74f6d9307982d2",
+    "status": "machine",
+    "text": "Aegra 本身並未發布可直接執行的映像檔：映像檔就是你以 Aegra 為基礎建置的圖。範例圖只有一個節點，它會以最後一則訊息所含的字數作為回答。它不呼叫任何模型，因此不需要金鑰即可執行："
+  },
   "8f7cfab2ed14409c": {
     "at": "2026-12-09T06:07:50.824Z",
     "job": "c32330db5628",
@@ -100766,6 +101337,13 @@
     "srcHash": "8ffc6735eaef4437",
     "status": "machine",
     "text": "這個安裝未包含的部分"
+  },
+  "8fff0f179d423bf7": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "8fff0f179d423bf7",
+    "status": "machine",
+    "text": "arm/redis-azure-managed 1.1.0 可建置未提供快取任何 infra.overrides 的 Release，而不會因範本型別錯誤而失敗。"
   },
   "900162d393a090a0": {
     "at": "2026-11-19T03:40:49.770Z",
@@ -102098,6 +102676,13 @@
     "status": "machine",
     "text": "最具體的項目勝出："
   },
+  "91f0094cdcd568d5": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "91f0094cdcd568d5",
+    "status": "machine",
+    "text": "`manifest.yaml` 將每個元件對應到其 Helm Recipe，並將 `core/referenced-secret`（用來附加密碼的 Feature）對應到從命名空間中既有 Secret 讀取密碼的實作。它也對應了 Ingress 一節所附加的 Feature："
+  },
   "91fabad07bca7b9e": {
     "at": "2026-11-19T11:55:10.134Z",
     "job": "session-0103-20261119115510",
@@ -102706,6 +103291,13 @@
     "srcHash": "92e0fd1d4ef7eee7",
     "status": "machine",
     "text": "**Compose** — 一種基礎架構格式，Compose 應用程式的每個服務草擬為其映像檔所比對到的目錄 Component（透過匯入器所攜帶、在建置時由標準目錄的 Compose Recipes 與 Components 產生的對照表），或草擬為執行其映像檔的一般伺服器，並附上一個 `Release`，攜帶每個一般伺服器的映像檔與連接埠，並在註解中攜帶每個服務所宣告的連接埠、磁碟區與環境。"
+  },
+  "92e44b2d36d88e38": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "92e44b2d36d88e38",
+    "status": "machine",
+    "text": "\"agent\" publishes its routes through its core/public-ingress attachment\n> ingress, and Aegra's routes answer any caller unless its aegra.json names an\n> authentication handler: set infra.routes_authenticated to true on it in the\n> Release, once Aegra authenticates every request its routes take, or remove\n> the attachment\n> （「agent」透過其 core/public-ingress 附加項目 ingress 發布路由，而除非其 aegra.json 指定驗證處理常式，否則 Aegra 的路由會回應任何呼叫端：待 Aegra 驗證其路由接收的每個請求後，在 Release 中將其 infra.routes_authenticated 設為 true，或移除該附加項目）"
   },
   "92e4a8ce5b2e0b3d": {
     "at": "2026-11-19T02:53:52.874Z",
@@ -104295,6 +104887,13 @@
     "status": "machine",
     "text": "以短形式指名模型、或兩個變數都沒有的服務，會連線到它而不帶註解。"
   },
+  "956358b4737a27b5": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "956358b4737a27b5",
+    "status": "machine",
+    "text": "因此，這裡的每個 Release 執行 Aggregate 所宣告的 Redis 伺服器時，\n都不在其密碼槽位上附加任何東西，`core/datastore/redis`\n將此描述為「未附加時，快取在無驗證的情況下執行」。"
+  },
   "9563a2e85a3053b6": {
     "at": "2026-11-19T04:30:28.102Z",
     "job": "session-0073-20261119043028",
@@ -105044,6 +105643,13 @@
     "status": "machine",
     "text": "同一個匯入也能讀取 Azure 或 Google Cloud 的設定。Google 提供者的 `project` 會傳遞到 Recipe 接受它的位置："
   },
+  "96681883cb2318e0": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "96681883cb2318e0",
+    "status": "machine",
+    "text": "Aggrega 會建置 Kubernetes 資訊清單，在你自己的叢集上以 [Aegra](https://github.com/aegra/aegra) 執行你的 LangGraph 應用程式。Aegra 是開放原始碼伺服器，透過 LangGraph SDK 呼叫的 API 提供映像檔所攜帶的圖：assistants、threads 與 runs。與它並列執行的，還有 Aegra 存放資料的 PostgreSQL 伺服器，以及其 runs 排入佇列的 Redis 伺服器。本指南從一個存放圖的資料夾開始，直到叢集上的伺服器回應一次 run，接著回答叢集會引發的問題：使用你已在執行的 PostgreSQL 伺服器、Redis 與多個複本、每個複本執行的內容，以及透過 Ingress 公開 API。目錄已寫出某個問題所需內容時，該節會列出 Release 及其建置寫出的內容；未寫出時，該節會說明缺少什麼，以及建置改做什麼。"
+  },
   "96694c4e53690fb1": {
     "at": "2026-11-19T01:10:37.674Z",
     "job": "session-0059-20261119011037",
@@ -105217,6 +105823,17 @@
     "srcHash": "96b4e038094c125b",
     "status": "machine",
     "text": "`install.sh` 與 `install.ps1` 在終端機中執行時會顯示二進位檔的下載進度；擷取或重新導向輸出的執行則照舊印出先前的內容。"
+  },
+  "96b8ac7808403d99": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "9bbc336ef5119fe1",
+      "reviewed": false
+    },
+    "srcHash": "96b8ac7808403d99",
+    "status": "machine",
+    "text": "機密的值——其結構描述標示為敏感的值——要回答的是機密的來源，而不是機密本身。它的問題會要求這樣回答，並指出已草擬的目標接受它的形式：在 `--target helm` 上是 Kubernetes Secret 的名稱，在 `--target arm` 上是 Azure Key Vault 機密的資源 ID。回答是下列其中之一："
   },
   "96bde10631985e2e": {
     "at": "2026-11-18T18:07:33.777Z",
@@ -105909,6 +106526,13 @@
     "srcHash": "97c00e0be3e5a3c5",
     "status": "machine",
     "text": "An ArtifactLibrary bundle file names no file of its own under the key it was imported at（ArtifactLibrary 套組的檔案，在其被匯入的鍵之下沒有指名屬於自己的檔案）"
+  },
+  "97c0f2f56197d2ef": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "97c0f2f56197d2ef",
+    "status": "machine",
+    "text": "你的 `authenticate` 處理常式是唯一的關卡。"
   },
   "97c4150793838e49": {
     "at": "2026-11-18T17:28:02.525Z",
@@ -106775,6 +107399,13 @@
     "status": "machine",
     "text": "中止是在註記照所寫的樣子、展開成 Feature 附加項目之前引發的，旁邊的條件也是如此，因此診斷指名文件與值被寫入的位置。它針對你寫的每個註記詢問一次：寫在邊界或子系統上的值會在那裡被拒絕一次，無論其中的元件是否採用它。建置中每個這樣的值都會被回報，而不只是第一個。建置會把 Release 側註記回報在 `OPS_ERROR` 標記之下，Aggregate 側註記回報在 `DEVELOPER_ERROR` 標記之下，接在寫入它的文件之後。條件是 `a scalar annotation value does not route to exactly one path of its binding`，也就是 [`aggrega explain`](../cli/aggrega-explain.md) 為其代碼所印出的內容。"
   },
+  "9904aa3db64a6b5c": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "9904aa3db64a6b5c",
+    "status": "machine",
+    "text": "安裝接著會從三個地方連到 `marketplace.dify.ai`，限制出口流量的 Release 必須允許這些連線："
+  },
   "9905e110167c39ef": {
     "at": "2026-11-19T09:01:32.422Z",
     "job": "session-0088-20261119090132",
@@ -106919,6 +107550,13 @@
     "srcHash": "992d19facf9ed31d",
     "status": "machine",
     "text": "**透過 HTTP 時，回答會變成事件串流，且只在確實有東西回報之後才如此**。它以 `text/event-stream` 提供，標記為不得快取，並帶有 `X-Accel-Buffering: no`，供原本會把每個事件扣住直到工作結束、把串流變成緩慢單一回答的中介使用。每次回報是一個事件，呼叫自己的回答是串流關閉前的最後一個事件。工作安靜時，串流會每隔一段時間帶一行註解，對介於其間的任何東西而言這是一條存活連線上的位元組，對你的用戶端則完全沒有任何東西。**要求了進度、卻觸及不回報任何進度之工作的呼叫，仍以單一 JSON 物件回答**，因為開啟串流的是第一次回報，而不是權杖。"
+  },
+  "992e365509a4120b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "992e365509a4120b",
+    "status": "machine",
+    "text": "草稿會以每個元件對應的 Compose 服務為其命名，而使用 `--target arm` 時，該名稱可能成為 Azure 資源的名稱：PostgreSQL 或 MySQL 資料庫的 Recipes 會以元件為彈性伺服器命名，並對該名稱可以是什麼設下限制，這些限制由 Recipe 說明。notes 範例的 `db` 只有兩個字元，因此建置會在此中止，並指名該元件與該規則。請在建置之前，於 Aggregate、它在 Release 中的項目，以及以它為目標的連線中重新命名該元件，例如改為 `notes-db`。Redis Recipe 則可直接接受 `cache`。"
   },
   "99318a1308f8f10e": {
     "at": "2026-11-19T04:25:53.489Z",
@@ -108516,6 +109154,13 @@
     "srcHash": "9b694d5fc799ae96",
     "status": "machine",
     "text": "**`[connection: <alias> through socket <socket>]`**——對於其連線在 `Uses:` 區塊中沒有顯示任何一行的附加項目，是同樣的事實，它因此列在 `Features:` 之下，並在這裡指名它的連線。無論哪種情況，每個附加項目都只指名連線一次，絕不會兩次。"
+  },
+  "9b69cd8125e7b77f": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "srcHash": "9b69cd8125e7b77f",
+    "status": "machine",
+    "text": "Recipe 或 FeatureRecipe 透過 `artifacts:` 新增的檔案，會以與 chart 資源相同的方式放置到命名空間中。當邊界宣告了 `aggrega.ai/namespace` 時，這些檔案中每個未寫出 `metadata.namespace`、或將它寫為空值或 null 的**具命名空間**資源，都會在所宣告的命名空間中發出；寫出命名空間的資源會保留它，而**叢集範圍**的資源則維持沒有命名空間。每個資源的 kind 的分類方式與 [來源式模式](#sourced-mode) 相同：對於 Kubernetes API 自身提供的 kind，採用 API 自己的範圍；對於自訂 kind，採用同一節點成品中的 `CustomResourceDefinition` 為它宣告的 `scope`。兩者都無法分類之 kind 的資源會依原樣保留，而建置會回報它，每個 kind 回報一次，並指名該 kind 及其 API 群組。若沒有任何邊界宣告命名空間，則不會放置任何東西，也不會回報任何東西。"
   },
   "9b70f7d28dc8ebdb": {
     "at": "2026-11-18T17:22:53.980Z",
@@ -112250,6 +112895,13 @@
     "status": "machine",
     "text": "`avm/res/cognitive-services/account` 0.19.2：該帳戶與一個嵌入模型部署"
   },
+  "a0e393f24c04b545": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "a0e393f24c04b545",
+    "status": "machine",
+    "text": "arm/server-app-service 1.2.0 會將 core/referenced-secret 附加項目以 Key Vault 參照應用程式設定的形式傳遞，並在 infra.overrides.identity_ids 未指定時中止。"
+  },
   "a0e98169e69b9b6a": {
     "at": "2026-11-18T12:54:50.695Z",
     "job": "session-0012-20261118125450",
@@ -115101,6 +115753,13 @@
     "status": "machine",
     "text": "**它最後才寫入。** 連同 `auto_pull` 時，呼叫會依序解析、渲染，然後寫入。在較早的任何一點被拒絕的呼叫，不論是其 Release、其工作區、某個目錄、解析或渲染，都不會寫入任何成品。"
   },
+  "a4ea2e861c359550": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "a4ea2e861c359550",
+    "status": "machine",
+    "text": "資料庫也可以是你已在執行的伺服器。第二個 Manifest `manifest-external-postgres.yaml` 將 `core/datastore/postgres` 對應到 `helm/postgres-external`，後者不執行任何資料庫："
+  },
   "a4ebeefff837ffcc": {
     "at": "2026-11-19T11:16:27.564Z",
     "job": "session-0097-20261119111627",
@@ -116245,6 +116904,13 @@
     "srcHash": "a65d0d8ed6e5c711",
     "status": "machine",
     "text": "編輯器所吸收的條件。依賴游標位置的編輯器功能——跳到定義、暫留提示、完成——會先在文件已剖析的結構之內找出游標的位置。當該位置指向文件沒有的某一行時，此條件就是該步驟所回報的內容，這會在編輯進行中暫時發生，也就是編輯器所送出的位置，是對照文件已經改變的文字所量測的。"
+  },
+  "a65d502824014307": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "srcHash": "a65d502824014307",
+    "status": "machine",
+    "text": "由斜線或冒號連接、至少有四個區段的資源識別碼"
   },
   "a65e33539bcf8ee3": {
     "at": "2026-11-19T03:40:49.770Z",
@@ -119571,6 +120237,13 @@
     "srcHash": "ab34e6bbf4bf7159",
     "status": "machine",
     "text": "`--identity-token` 旗標 > `AGGREGA_IDENTITY_TOKEN` > 環境中的 GitHub Actions OIDC > `SIGSTORE_ID_TOKEN`。"
+  },
+  "ab3544232dcd4fdf": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "ab3544232dcd4fdf",
+    "status": "machine",
+    "text": "兩個 Aegra 複本，在啟動前套用資料庫遷移"
   },
   "ab3710912117df76": {
     "at": "2026-11-18T12:54:50.695Z",
@@ -128162,6 +128835,13 @@
     "status": "machine",
     "text": "仍應隨環境而異的值會被提升：Aggregate 宣告一個參數，把它寫入該值，而每個 Release 滿足該參數（請見[建置的檔案](01-getting-started.md)）。"
   },
+  "b6a241d3064a9044": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "b6a241d3064a9044",
+    "status": "machine",
+    "text": "在 Aegra 上加上 `core/public-ingress`，而其範例設定不驗證任何請求"
+  },
   "b6a6662d48a2acba": {
     "at": "2026-11-19T02:53:52.874Z",
     "job": "session-0060-20261119025352",
@@ -128210,6 +128890,13 @@
     "srcHash": "b6bb3764fffc99e2",
     "status": "machine",
     "text": "WorkloadLibrary 項目可以是 **欄位根的 `$import:` 重新導向**：其本文的第一個 token 是 `$import: <Library>#/workloads/<entry>`，它以被參照項目的內容取代整個項目——以身分重複使用，而非就地範本化。重新導向在取用時解析，而不是在 WorkloadLibrary 載入時，且遞迴地解析，因此被匯入的項目本身也可以是欄位根的 `$import:`。繞回自己的鏈會以指名該循環的診斷中止。`$import:` 僅限整個項目；它不是片段中途的範本函式。若要在單一項目 *之內* 組合範本文字，請使用 Go 範本的 `define` / `template`。"
+  },
+  "b6c09b08d4c2b1df": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "b6c09b08d4c2b1df",
+    "status": "machine",
+    "text": "Redis 與多個複本"
   },
   "b6c5756f5776ce75": {
     "at": "2026-11-18T11:27:19.320Z",
@@ -129128,6 +129815,13 @@
     "srcHash": "b83dbb2ec6482bab",
     "status": "machine",
     "text": "發出的訊息。一個條件涵蓋兩個區塊，因此它的句子無法說明撰寫的是兩者中的哪一個；其後的建議會引述你輸入的鍵及你輸入它的區塊來指出該區塊："
+  },
+  "b84a4529491d05b4": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "b84a4529491d05b4",
+    "status": "machine",
+    "text": "Dify 的外掛程式執行環境在 Kubernetes 上會執行多個複本，並透過 S3-API 物件儲存區共用已安裝的外掛程式。"
   },
   "b84b418ded28fe49": {
     "at": "2026-11-28T19:26:12.656Z",
@@ -130654,6 +131348,13 @@
     "srcHash": "ba3433b84a157142",
     "status": "machine",
     "text": "[Provider 架構](providers/architecture.md)——外掛程式插槽架構、提供者渲染 Plugin 在編譯管線中的角色，以及各提供者分派。"
+  },
+  "ba358bcf0f94f7a8": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "ba358bcf0f94f7a8",
+    "status": "machine",
+    "text": "回應包含該圖的訊息，其中最後一則是它的回覆：`Words in your message: 7.`"
   },
   "ba36794d1f3c85d8": {
     "at": "2026-11-19T09:10:01.152Z",
@@ -132248,6 +132949,13 @@
     "status": "machine",
     "text": "強制 allow_undeclared_recipe_provides=true"
   },
+  "bc550ff239970bda": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "bc550ff239970bda",
+    "status": "machine",
+    "text": "使用 Aegra 在 Kubernetes 上執行圖形應用程式"
+  },
   "bc58ca7bee9d0da0": {
     "at": "2026-11-19T07:35:31.572Z",
     "job": "session-0079-20261119073531",
@@ -133326,6 +134034,13 @@
     "status": "machine",
     "text": "在檢視 IR 圖時執行成品渲染階段，使 aggrega build 在渲染時提出的提示也出現為編輯器問題。它不增加任何建置會中止的檢查。不會寫入磁碟：沒有渲染出的成品、沒有輸出目錄、沒有鎖定檔。預設關閉，與同樣不提出這類提示的 aggrega inspect 一致。設定時，覆寫 serve.build_on_inspect 設定鍵。"
   },
+  "bdc8ac428854f2f5": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "bdc8ac428854f2f5",
+    "status": "machine",
+    "text": "`2026.12.17 - 2026-12-17`"
+  },
   "bdcbbb0c7b5cb95a": {
     "at": "2026-11-18T15:58:06.819Z",
     "job": "session-0022-20261118155806",
@@ -133803,6 +134518,13 @@
     "srcHash": "be953d3bda0eaf7f",
     "status": "machine",
     "text": "組裝成堆疊的片段配方"
+  },
+  "be95754185c0c763": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "be95754185c0c763",
+    "status": "machine",
+    "text": "「LangGraph API 伺服器的記憶體內執行環境；安裝 langgraph-api[inmem]。」"
   },
   "be980ec2f19f1f49": {
     "at": "2026-11-18T18:07:33.777Z",
@@ -134606,6 +135328,13 @@
     "status": "machine",
     "text": "治理"
   },
+  "bfab87d6129b822e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "bfab87d6129b822e",
+    "status": "machine",
+    "text": "[`langgraph-api` 0.20.4](https://pypi.org/pypi/langgraph-api/0.20.4/json)"
+  },
   "bfac33a3e38209bb": {
     "at": "2026-11-19T07:28:26.849Z",
     "job": "session-0078-20261119072826",
@@ -135030,6 +135759,13 @@
     "status": "machine",
     "text": "請見 [Claude Desktop](#claude-desktop)"
   },
+  "c00a31e2f924e92f": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c00a31e2f924e92f",
+    "status": "machine",
+    "text": "Aegra 透過可設定的驗證處理常式支援彈性的驗證方式。\n> 你撰寫一個驗證認證並回傳使用者資料的 Python 函式，\n> 其餘交由 Aegra 處理。"
+  },
   "c00dcc312b30f392": {
     "at": "2026-11-19T11:16:27.564Z",
     "job": "session-0097-20261119111627",
@@ -135043,6 +135779,13 @@
     "srcHash": "c00ef9fb577a92b9",
     "status": "machine",
     "text": "Two subsystems declare a component under one name（兩個子系統以同一個名稱宣告元件）"
+  },
+  "c00fc4b3662701d8": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c00fc4b3662701d8",
+    "status": "machine",
+    "text": "授權條款"
   },
   "c01132a42709d361": {
     "at": "2026-11-18T15:43:56.416Z",
@@ -136432,6 +137175,13 @@
     "status": "machine",
     "text": "**單一連貫的 Operator。** chart 將控制器、webhook 與憑證控制器渲染為一個 Operator；隨附的提供者子 chart 是關閉的，所以不會引入外部的資料存放區、快取或訊息代理。相同輸入的多次執行，渲染輸出的位元組完全相同。"
   },
+  "c1dfc21a7f3a95ad": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c1dfc21a7f3a95ad",
+    "status": "machine",
+    "text": "建置會中止："
+  },
   "c1e2dafbcf9e9638": {
     "at": "2026-11-19T11:21:58.910Z",
     "job": "session-0098-20261119112158",
@@ -136927,6 +137677,13 @@
     "srcHash": "c2a7464b7b1a19b4",
     "status": "machine",
     "text": "帶有 RFC 6901 JSON Pointer 的 **`.locals` 匯出鍵**使用 **snake_case `*_path`** 後綴。這些鍵屬於 Recipe 的內部匯出介面——由 Recipe 自己後續的範本讀取，也由 Wasm 外掛程式管線透過參照 `.locals` 的 `pipeline[].with` 酬載讀取——因此遵循 snake_case 慣例。範例："
+  },
+  "c2ae2e9ba2376824": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c2ae2e9ba2376824",
+    "status": "machine",
+    "text": "terraform/server-app-service 1.2.0 會將 core/referenced-secret 附加項目以 Key Vault 參照應用程式設定的形式傳遞，而不是將其忽略。"
   },
   "c2b3d717960eb09f": {
     "at": "2026-11-19T07:12:05.895Z",
@@ -137429,6 +138186,13 @@
     "srcHash": "c367f3890f2d9b69",
     "status": "machine",
     "text": "`terraform/postgres-flexible-server` 1.1.0 遇到 `infra.overrides` 中它不讀取的鍵時會中止；從 1.0.0 升級前請移除這些鍵。"
+  },
+  "c36b56aa9df8c717": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c36b56aa9df8c717",
+    "status": "machine",
+    "text": "「與 LangGraph API 互動的 SDK」"
   },
   "c36c9414222f94c1": {
     "at": "2026-11-19T08:37:17.957Z",
@@ -138207,6 +138971,17 @@
     "status": "machine",
     "text": "檢查讀取的是回答的形式，所以碰巧長得像名稱的機密，無法與名稱區分。機密本身仍留在名稱所指向的位置：變數中，或 Secret 中。"
   },
+  "c48f29ff808db84d": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "95780d1d06cf6afe",
+      "reviewed": false
+    },
+    "srcHash": "c48f29ff808db84d",
+    "status": "machine",
+    "text": "`release.yaml` 指定每項認證讀取來源的 Secret `dify-credentials`，將安裝放入邊界 `platform`（其註記將它置於命名空間 `dify`），指定每個 Dify 元件所執行的版本，並設定你本機瀏覽器所使用的兩個位址："
+  },
   "c4908d1b1bca39d4": {
     "at": "2026-11-19T04:30:28.102Z",
     "job": "session-0073-20261119043028",
@@ -138780,6 +139555,17 @@
     "status": "machine",
     "text": "**它指名介面，而不是重述它們。** 每個工具已在 `tools/list` 中帶有自己的說明與引數結構描述，而每個種類的契約已存在於其結構描述與參考頁面中，因此指引指向這些就停下來，每項陳述只有一個歸屬處。它指名的工具就是伺服器所提供的工具，而且它指向讀取介面所解析的每個資源家族，因此它派助理去找的任何東西都不是死胡同。"
   },
+  "c57565f7e434516c": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "2fe42c11eda92d26",
+      "reviewed": false
+    },
+    "srcHash": "c57565f7e434516c",
+    "status": "machine",
+    "text": "**為什麼 vendored 成品套用較少的鍵。** 節點範圍的註記在提供者有渲染槽位的地方才會被套用。提供者自己合成資源時，它擁有結果的每個欄位，所以登錄庫前綴、pull 機密與服務帳戶都有地方可去。vendored 成品——Helm chart、compose 檔案、Terraform 模組——則帶有自己的設定介面，而編譯器不讀取該介面，因此無從知道登錄庫前綴或服務帳戶會對應到成品自己的哪個鍵。周圍的渲染呼叫所控制的放置仍會套用，這就是 `aggrega.ai/namespace` 會套用到從來源渲染的 chart，以及 Recipe 或 Feature 以 `artifacts:` 加入之檔案的原因。需要決定值該屬於別人成品內何處的放置則不會，作者透過該成品自己的值來提供它。這就是來源式的列稀疏、而合成式的列完整的原因，也是日後新增任何鍵時可預期的形狀。"
+  },
   "c57c7a9d87729653": {
     "at": "2026-11-18T17:22:53.567Z",
     "job": "session-0036-20261118172253",
@@ -139167,6 +139953,13 @@
     "srcHash": "c6200603f8f4a975",
     "status": "machine",
     "text": "跨支柱橋接"
+  },
+  "c6215fb53e9a690f": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c6215fb53e9a690f",
+    "status": "machine",
+    "text": "接著執行該圖。`assistant_id` 以 `aegra.json` 中的 id 指定該圖；未指定執行緒的執行會在其專屬的執行緒上進行，Aegra 會在執行結束後刪除該執行緒："
   },
   "c627a4b4564096fe": {
     "at": "2026-11-18T07:13:03.194Z",
@@ -141725,6 +142518,13 @@
     "srcHash": "c98f54e5559a9568",
     "status": "machine",
     "text": "嚴重程度"
+  },
+  "c9907ff92c370b35": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c9907ff92c370b35",
+    "status": "machine",
+    "text": "Kubernetes 上的 Dify API 伺服器在存活檢查開始計算前，會獲得首次啟動所需的時間。"
   },
   "c998856323fd5b64": {
     "at": "2026-11-26T04:46:40.192Z",
@@ -144573,6 +145373,13 @@
     "status": "machine",
     "text": "這是 Kubernetes/Helm 範例；證明是 `dist/` 中**渲染**出的資訊清單。ServiceMonitor 的 `port` 參照 Service 的具名連接埠，因此選擇器與端點依構造相符——不需要叢集來驗證連接。即時的 Prometheus Operator 會在部署時取用渲染出的 ServiceMonitor；編譯器的工作（註記 → 各元件的 ServiceMonitor，附帶串接解析後的設定檔）已完成，並且可於事前檢視。"
   },
+  "cd79320a469e3e66": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "cd79320a469e3e66",
+    "status": "machine",
+    "text": "該值在命令內產生並直接送往叢集，因此不會寫入任何檔案。"
+  },
   "cd7a7a6d38c5f24d": {
     "at": "2026-11-19T03:10:05.727Z",
     "job": "session-0063-20261119031005",
@@ -145867,6 +146674,13 @@
     "status": "machine",
     "text": "`hub.aggrega.ai/aggregate/core/db-module:1.0.0` — 可重複使用的 Aggregate 模組"
   },
+  "cf08cb43ba3b8bf3": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "cf08cb43ba3b8bf3",
+    "status": "machine",
+    "text": "本指南以 Aegra 0.14.0 測試，這是範例的 `graph/pyproject.toml` 為映像檔固定的版本；[該版本的 Aegra 授權](https://github.com/aegra/aegra/blob/v0.14.0/LICENSE)為 Apache License 2.0 版，[授權](#licences)一節列出其周邊套件的授權。"
+  },
   "cf0a6dd29238c870": {
     "at": "2026-11-19T08:04:12.886Z",
     "job": "session-0081-20261119080412",
@@ -145954,6 +146768,13 @@
     "srcHash": "cf1a4e4c36dd724d",
     "status": "machine",
     "text": "**動作：** 編譯器原生讀取已驗證元件中明確宣告的 `uses` 區塊，確定性地在圖中的節點之間畫出拓撲邊，並讓 `values` 區塊保持完全不透明。接著它評估**變更閘門**，將圖的一份投影——每個節點的標籤與其實例宣告的 `values`，編譯器交出這些值但不讀取——連同 Release 的名稱與環境，傳給附加在 `label-transform` 角色的治理外掛程式。外掛程式評估情境並回傳 JSONPatch，動態地自動標記圖（例如依 Release 的環境注入標籤 `compliance.aggrega.ai/data-class: restricted`，或依資料庫宣告的擴充功能注入 `datastore.aggrega.ai/engine: vector`）；修補只會作用於標籤。"
+  },
+  "cf1d021f654f072c": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "cf1d021f654f072c",
+    "status": "machine",
+    "text": "資料夾 `graph/` 存放範例圖以及將它建置成映像檔的檔案：\n`agent.py`，一個只有一個節點、不呼叫任何模型的圖；`aegra.json`，\n向 Aegra 指名它；`pyproject.toml`，固定映像檔執行的 Aegra\n發行版本；以及 `Dockerfile`。"
   },
   "cf1d3cc2c8fe305e": {
     "at": "2026-11-19T10:51:44.952Z",
@@ -146864,6 +147685,13 @@
     "srcHash": "d06aff32e18bdd5d",
     "status": "machine",
     "text": "**`$import:` 成品採用雙分隔符號。** Recipe 可以透過 `artifacts: { name: { $import: ... } }` 注入額外的範本檔案。*這些* 檔案——而且只有這些——會在落地前由編譯器以 `[[ ]]` 分隔符號預先渲染，同時它們的 `{{ }}` 保留給 Helm。`netpol.yaml` 成品——以 `netpol.yaml` 為鍵，並從 `./extras/mariadb-netpol.yaml` 匯入，因為鍵指名發出的檔案，而匯入選擇其內容——展示了這種混合：`[[ .context.instance_id ]]`（在建置時填入）與 `{{ .Release.Namespace }}`（留待安裝）。"
+  },
+  "d06bb98cf8f5dbdf": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "d06bb98cf8f5dbdf",
+    "status": "machine",
+    "text": "關於處理常式則寫道："
   },
   "d06c2450a001d2ff": {
     "at": "2026-11-19T09:51:55.702Z",
@@ -148617,6 +149445,13 @@
     "srcHash": "d2be15d00ba9b393",
     "status": "machine",
     "text": "**第 1 階層——最小可行介面**"
+  },
+  "d2c29ed0eacbec8b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "d2c29ed0eacbec8b",
+    "status": "machine",
+    "text": "由 Aegra 提供服務的圖應用程式，為 Kubernetes 建置，搭配 Aegra 存放資料的 PostgreSQL\n伺服器，以及排入其執行工作的 Redis 伺服器，\n資料庫密碼從 Secret 讀取；接著是兩個複本的版本、使用\n既有 PostgreSQL 伺服器的版本，以及兩個會中止的 Releases：一個是在設定不驗證任何請求的伺服器前方加上\nIngress，另一個是在連往快取的連線上加上\n密碼。"
   },
   "d2c2a645c8d669f5": {
     "at": "2026-11-28T23:22:40.069Z",
@@ -150654,6 +151489,17 @@
     "status": "machine",
     "text": "通往該值的鍵，如 owed 所指名的。"
   },
+  "d5e1e0415d5e70d2": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "b89013d8c020b028",
+      "reviewed": false
+    },
+    "srcHash": "d5e1e0415d5e70d2",
+    "status": "machine",
+    "text": "建置會在安裝內容旁寫出 18 個網路原則，每個原則都會寫入其所選取 pod 的命名空間 `dify`，每個原則檔案都可看出這點。模組所連接的每條連線在兩端都會被允許：每個元件的出口原則允許它所連線的元件，而這些元件也各自在其呼叫端允許清單中允許它。以 API 伺服器為例，它會連到資料庫、快取、向量儲存區、沙箱、外掛程式執行環境與代理伺服器，而這些元件都允許它。"
+  },
   "d5e4bfa4da07250c": {
     "at": "2026-11-18T13:17:56.240Z",
     "job": "session-0014-20261118131756",
@@ -150868,6 +151714,13 @@
     "srcHash": "d63d084e0354ba98",
     "status": "machine",
     "text": "文件編輯被拒絕"
+  },
+  "d64380ab267e1e45": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "d64380ab267e1e45",
+    "status": "machine",
+    "text": "每個執行個體會執行多個 worker 迴圈（預設 3 個），而每個 worker 迴圈\n> 透過 asyncio 號誌，最多同時處理 `N_JOBS_PER_WORKER` 個執行（預設 10 個）。"
   },
   "d6467fcf785aece4": {
     "at": "2026-11-19T08:42:24.489Z",
@@ -151236,6 +152089,13 @@
     "srcHash": "d6c5a4b5a46cfefa",
     "status": "machine",
     "text": "這些宣告是為這個範例撰寫的。crew 的程式不在其中：匯入從不讀取它，而 Release 會指名它執行所在的映像檔。"
+  },
+  "d6cd7ab0a05f924b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "d6cd7ab0a05f924b",
+    "status": "machine",
+    "text": "未提供"
   },
   "d6ce8dc48d2a2c46": {
     "at": "2026-11-19T01:03:08.499Z",
@@ -152216,6 +153076,13 @@
     "srcHash": "d82828f17db0cee2",
     "status": "machine",
     "text": "服務帳戶在兩個機密上都具有 Secret Manager Secret Accessor 角色，而套用設定的身分可以代表它執行。建置不會授予任何角色。"
+  },
+  "d830ddbfb6801075": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "d830ddbfb6801075",
+    "status": "machine",
+    "text": "Ingress"
   },
   "d8342bf67989690e": {
     "at": "2026-11-19T03:03:07.852Z",
@@ -154953,6 +155820,13 @@
     "status": "machine",
     "text": "它們的身分改放在第二個提交的檔案中：`plugins-trust.yaml`，位於鎖定檔旁。每個這類外掛程式一個項目，記錄外掛程式的身分座標、為它選定的版本，以及解析出之成品的內容摘要，另外還有 pull 為該成品驗證的簽章（若有驗證），以及當發布者在發布之後棄用該成品時，pull 找到並驗證的標記。[外掛程式信任記錄結構描述](../schema/other/plugins-trust.md) 逐欄位說明該檔案。"
   },
+  "dbbda9eacfd469ba": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "dbbda9eacfd469ba",
+    "status": "machine",
+    "text": "主控台本身對市集的瀏覽是從你的瀏覽器連到市集，不會經過安裝。套用[網路原則](#network-policies)中的網路原則後，API 伺服器、worker 與代理伺服器的出口原則只允許安裝的元件與叢集的 DNS，因此這些請求都不會離開叢集。目錄不會寫出允許叢集外部位址的規則，範例中也沒有結合兩者的 Release；限制出口流量又開啟市集的 Release，需要在建置所寫出的內容之外，為 API 伺服器、worker 與代理伺服器開放 `marketplace.dify.ai`。"
+  },
   "dbbdfb13a359bafb": {
     "at": "2026-11-19T11:16:27.564Z",
     "job": "session-0097-20261119111627",
@@ -155943,6 +156817,13 @@
     "status": "machine",
     "text": "解析（插值）"
   },
+  "dcdf5ab2e93e5eef": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "dcdf5ab2e93e5eef",
+    "status": "machine",
+    "text": "`pyproject.toml` 列出映像檔要安裝的內容：固定在已測試發行版本的 Aegra，以及 LangGraph："
+  },
   "dce4623a96cff90d": {
     "at": "2026-11-19T03:10:05.727Z",
     "job": "session-0063-20261119031005",
@@ -156025,6 +156906,13 @@
     "srcHash": "dcf6aff8fec374be",
     "status": "machine",
     "text": "[wasm-hostfunc-error](plugins/wasm-hostfunc-error.md)"
+  },
+  "dcfa53501df23dc8": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "dcfa53501df23dc8",
+    "status": "machine",
+    "text": "**此目錄未提供的項目：要求密碼的 Redis 伺服器。**\nAegra 連到快取的連線沒有可放認證的槽位。附加認證的 Release\n會使建置中止，並指出該插槽未宣告任何槽位："
   },
   "dcfc0bc2e215c215": {
     "at": "2026-11-18T12:54:50.695Z",
@@ -157482,6 +158370,13 @@
     "status": "machine",
     "text": "草擬承載工作流程的平台時，也會從它讀取：它最上層的 `id`；節點選擇的每個認證；n8n 標示為密碼的每個參數；MCP 用戶端節點呼叫的位址；節點隨工作流程所組成的請求一起傳送的標頭與查詢參數，如[流程所持有的認證值](#credential-values-the-flow-holds)所列；以及模型節點用來指名其模型的參數。[它們草擬什麼](#what-they-draft)說明了每一項的處理方式。"
   },
+  "df030702bcbb1cc3": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "df030702bcbb1cc3",
+    "status": "machine",
+    "text": "[aegra-on-kubernetes](aegra-on-kubernetes/README.md)（`start`）——一個由 Aegra 提供服務的圖應用程式，建置到 Kubernetes，並附上 Aegra 存放其資料的 PostgreSQL 伺服器，以及其執行排入佇列的 Redis 伺服器，資料庫密碼從一個 Secret 讀取；接著加上兩個複本、一個已存在的 PostgreSQL 伺服器，以及兩個會中止的 Releases：一個位於設定不驗證任何請求之伺服器前方的 Ingress，以及連到快取之連線上的密碼。"
+  },
   "df030cd25a5a610c": {
     "at": "2026-11-18T17:28:02.111Z",
     "job": "session-0038-20261118172802",
@@ -157606,6 +158501,13 @@
     "status": "machine",
     "text": "撰寫處來源——指向 Release / Aggregate / Manifest YAML 的點分隔路徑（例如 `aggregate.spec.components.api.type`），記錄此 URI 為何在 Release 的相依閉包中。預設：`[]`"
   },
+  "df2b0773c5dc605d": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "df2b0773c5dc605d",
+    "status": "machine",
+    "text": "這裡的每個 Release 都會連接快取，因此 Aegra 會把它的執行排入 Redis 佇列：\n`REDIS_BROKER_ENABLED` 為 `true`，而 `REDIS_URL` 指向快取的 Service。\nAegra 的部署指南對 Redis 的說明如下："
+  },
   "df2d410db90ec0f1": {
     "at": "2026-11-19T08:37:17.957Z",
     "job": "session-0084-20261119083717",
@@ -157696,6 +158598,17 @@
     "srcHash": "df3b1f840825a8af",
     "status": "machine",
     "text": "流程的值會以平台自己的工具讀取它們時使用的拼寫寫出，值相同，並附上哪些值與原因：Langflow 流程的邊控點，如 Langflow 的編輯器所寫。草稿為了讓流程連到某個部分所寫的值，或可能帶有認證的值，絕不會改寫拼寫——它維持連接所寫的樣子，或維持 `empty_credentials` 所寫的樣子——警告會計算未改寫拼寫的每個值。"
+  },
+  "df3b783cc540dbf4": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "ed5d43b35f6d89e8",
+      "reviewed": false
+    },
+    "srcHash": "df3b783cc540dbf4",
+    "status": "machine",
+    "text": "`db` StatefulSet 從 Secret `notes-db-password`（回答檔給的名稱）的鍵 `value` 讀取 `POSTGRES_PASSWORD`；不寫出任何 Secret；`api` Deployment 只設定 `PGHOST` 和 `REDIS_HOST`，不設定其他變數，`release.yaml` 則在註解中列出其餘變數，包括 `PGPASSWORD`；匯入會警告 `PGPASSWORD` 未被傳遞"
   },
   "df3d6367ecb71ebe": {
     "at": "2026-11-19T07:12:05.895Z",
@@ -159308,6 +160221,13 @@
     "status": "machine",
     "text": "此建置所解析的某個參照帶有其發布者所記錄的棄用標記，而該標記的嚴重程度達到或高於工作區設定為中止門檻的嚴重程度。標記是事後附加到已發布成品上的，因此昨天還能乾淨建置的成品，今天可能就帶有標記，而你自己的檔案沒有任何改變。"
   },
+  "e1252b4817afc912": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "e1252b4817afc912",
+    "status": "machine",
+    "text": "「與 LangGraph API 互動的 CLI」"
+  },
   "e127b96faaf65040": {
     "at": "2026-12-16T07:09:47.894Z",
     "job": "9d08d31d91f6",
@@ -159899,6 +160819,17 @@
     "status": "machine",
     "text": "將 Valkey 型別對應到合成式 helm Recipe（`helm/valkey`），並將認證對應到 `k8s-secret-from-parameter`。"
   },
+  "e201f10275c19450": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "2ea8b7fbe231f881",
+      "reviewed": false
+    },
+    "srcHash": "e201f10275c19450",
+    "status": "machine",
+    "text": "匯入會檢查回答是否具有上述其中之一的形式，並拒絕其他任何內容："
+  },
   "e204927da0d24c6a": {
     "at": "2026-11-19T11:26:52.798Z",
     "job": "session-0099-20261119112652",
@@ -160333,6 +161264,13 @@
     "srcHash": "e28800e96628fe01",
     "status": "machine",
     "text": "它讀取 `root`、`target_namespace`、`reuse_mode`、`reuse_threshold`、`emit_hints`、`render_mode`、`mapping_overrides` 和 `empty_credentials`，如[設定](#settings)所述，不讀取其他設定；`mapping_overrides` 先以 `terraform` 為鍵，再以資源型別或模組的登錄庫位址為鍵。`reuse_mode: hints-only` 不參照任何 Component：每個有列對應的資源改為草擬為它自己的 Component，強比對則記錄為提示。在 `render_mode: llm` 下，決策記錄單獨寫為 `import-decisions.json`，不寫任何草稿。`layout` 和 `attach_egress_allowlist` 適用於匯入器所草擬的平台，而這個匯入器不草擬平台，因此兩者都不讀取。"
+  },
+  "e28812ad5e560dd1": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "e28812ad5e560dd1",
+    "status": "machine",
+    "text": "arm 草稿需要補上的不只是機密。建置會一次針對一個值中止，直到每個值都已填入，而每次中止都會指名其值與修正方式：放置位置的 `delegated_subnet_id` 與 `private_dns_zone_id`、資料庫伺服器的名稱、`storage.size`、機密的來源、快取的 `client_tls`，以及保存庫的名稱。"
   },
   "e28a6e305ccb252b": {
     "at": "2026-11-18T18:07:34.163Z",
@@ -161387,6 +162325,17 @@
     "status": "machine",
     "text": "CEL 引擎對未宣告的設定物件處理方式不同，並在它自己的下一節中說明。"
   },
+  "e4171c22f0332c4d": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "8bf476df679c348f",
+      "reviewed": false
+    },
+    "srcHash": "e4171c22f0332c4d",
+    "status": "machine",
+    "text": "`helm`（來源式、合成式、僅有成品）；`compose`（來源式、合成式）"
+  },
   "e418946d6f5706ab": {
     "at": "2026-11-19T04:37:57.244Z",
     "job": "session-0074-20261119043757",
@@ -161988,6 +162937,13 @@
     "srcHash": "e4e93e7e4686bc48",
     "status": "machine",
     "text": "匯入會讀取 `langgraph.json`，而從不讀取應用程式的程式碼，所以範例只保存設定。它旁邊的 `.aggrega-config.yaml` 讓該資料夾成為工作區："
+  },
+  "e4eb686d98bfa5f7": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "e4eb686d98bfa5f7",
+    "status": "machine",
+    "text": "在文件存放庫的簽出中（其中含有 `aggrega draft --example` 寫出的副本\n所沒有的共用建置輔助程式），\n`./check.sh` 會建置每個 Release、檢查每個結果、檢查\n`graph/pyproject.toml` 是否固定了指南所指定的 Aegra 版本，並將\n指南引用的區塊與建置所寫出的內容比對。它為每個\nRelease 印出一行，為固定的版本與指南各印出一行，且只有在\n每一項都如指南所述結束時才以 0 結束："
   },
   "e4ef0a34b8ef522c": {
     "at": "2026-11-19T11:21:58.910Z",
@@ -162720,6 +163676,13 @@
     "srcHash": "e612f5dafce5bcee",
     "status": "machine",
     "text": "目標說明它在哪裡提供指標"
+  },
+  "e61681263f825db6": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "e61681263f825db6",
+    "status": "machine",
+    "text": "[`langgraph-cli` 0.5.2](https://pypi.org/pypi/langgraph-cli/0.5.2/json)"
   },
   "e61d6a34bb03acdc": {
     "at": "2026-11-18T16:53:15.809Z",
@@ -164886,6 +165849,17 @@
     "srcHash": "e999b1a6b0f904c3",
     "status": "machine",
     "text": "文字。"
+  },
+  "e99b0af9c968943e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "1da4b0bf9a2fc948",
+      "reviewed": false
+    },
+    "srcHash": "e99b0af9c968943e",
+    "status": "machine",
+    "text": "本逐步說明會匯入 LangGraph 應用程式的設定——一個回答客戶訂單問題的圖——並為 Docker Compose 建置該應用程式。匯入會草擬建置所讀取的每個檔案：圖、其檢查點器保存狀態所用的 PostgreSQL 資料庫、它所呼叫的模型、以變數參照表示的密碼與金鑰，以及各自的實現。它只詢問一次沒有任何設定保存的兩個值：圖的程式碼所呼叫的模型，以及應用程式執行所用的映像檔。下方的每個檔案與每段輸出都來自真實執行；該設定與逐步說明的每個階段都在 [import-langgraph](../../language-reference/examples/import-langgraph/README.md) 範例中，其中的檢查指令碼會再次執行匯入，將其寫出的內容、印出的內容，以及本頁引用的區塊與該處保存的檔案比對，並驗證與建置匯入所寫出的內容。若要在你自己的 Kubernetes 叢集上，搭配 PostgreSQL 與 Redis，以 Aegra 提供你的圖，請參閱[使用 Aegra 在 Kubernetes 上執行圖應用程式](../kubernetes/aegra.md)。"
   },
   "e99dba3295d0b951": {
     "at": "2026-11-19T09:14:54.815Z",
@@ -169222,6 +170196,13 @@
     "status": "machine",
     "text": "再於第二個終端機中，將另一個連接埠轉送到主控台的 Service："
   },
+  "ef7588549f191674": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "srcHash": "ef7588549f191674",
+    "status": "machine",
+    "text": "Recipe 或 Feature 新增的檔案"
+  },
   "ef759570a41a551c": {
     "at": "2026-11-18T19:25:40.298Z",
     "job": "session-0057-20261118192540",
@@ -169976,6 +170957,13 @@
     "srcHash": "f07013302c0ccb10",
     "status": "machine",
     "text": "執行個體以 Release 所指名的金鑰加密"
+  },
+  "f07403ef7a656b87": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "f07403ef7a656b87",
+    "status": "machine",
+    "text": "`release.yaml` 指定讀取密碼的 Secret `aegra-credentials`，將三個元件放在邊界 `platform` 中，並指定映像檔："
   },
   "f078a310659a0700": {
     "at": "2026-11-19T11:55:10.134Z",
@@ -172453,6 +173441,13 @@
     "status": "machine",
     "text": "enum"
   },
+  "f3ec8e880a46c8a6": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "f3ec8e880a46c8a6",
+    "status": "machine",
+    "text": "授權條款"
+  },
   "f3f2e61880d1598e": {
     "at": "2026-12-13T22:13:57.700Z",
     "job": "27a677264744",
@@ -173375,6 +174370,13 @@
     "srcHash": "f5387f9bb6ed7031",
     "status": "machine",
     "text": "種類"
+  },
+  "f539cf493e2cabc2": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "f539cf493e2cabc2",
+    "status": "machine",
+    "text": "只使用 Aggrega 工具，且不要自行建立任何資料夾。如果 Workspace 資料夾中還沒有 `aegra-on-kubernetes` 資料夾，請呼叫 `draft` 工具一次，將 `example` 設為 `aegra-on-kubernetes`，且不指定 `dir`：它會把範例寫入新的 `aegra-on-kubernetes` 資料夾。接著呼叫 `build` 工具，將 `workspace_root` 設為 `aegra-on-kubernetes`、`release` 設為 `release.yaml`、`auto_pull` 設為 true、`write` 設為 true。告訴我建置寫出了哪些檔案；它們位於 `aegra-on-kubernetes/dist/` 之下。"
   },
   "f53a63e79de51b35": {
     "at": "2026-11-18T15:53:57.460Z",
@@ -175850,6 +176852,13 @@
     "status": "machine",
     "text": "三個提供者——每個 Release 都宣告它"
   },
+  "f8847e4e47900d09": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "f8847e4e47900d09",
+    "status": "machine",
+    "text": "在 Kubernetes 上以 Aegra 執行圖應用程式：PostgreSQL、Redis、複本與既有資料庫"
+  },
   "f8879fa58a2bd4e4": {
     "at": "2026-12-13T20:02:51.939Z",
     "job": "181ebe7041a3",
@@ -175909,6 +176918,13 @@
     "srcHash": "f8959f16aad13400",
     "status": "machine",
     "text": "在**較舊的括號式標頭語法**中，規則所收集的值放在規則標頭的括號內，本體直接接在其後。以該語法撰寫的模組不宣告任何東西，因為它是靠無法剖析為目前語法而被辨認出來的："
+  },
+  "f895f6396db1683b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "f895f6396db1683b",
+    "status": "machine",
+    "text": "每個複本執行的內容"
   },
   "f8970197aa336688": {
     "at": "2026-11-18T17:28:02.111Z",
@@ -177774,6 +178790,13 @@
     "status": "machine",
     "text": "**Terraform：** 模組會逐檔案 vendored，而撰寫的本文則完全依原樣輸出，原生 HCL（`main.tf`）與 Terraform JSON（`.tf.json`）皆然——`terraform` CLI 兩者都能讀取。邊界的根設定 `aggrega.modules.tf` 會將每個元件的目錄當作 `module` 區塊呼叫，而來源模組的 `valuesMapping:` 輸出會成為該區塊的引數。請見 [terraform 提供者](../providers/terraform.md)。"
   },
+  "fb196c9669c9ee12": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "fb196c9669c9ee12",
+    "status": "machine",
+    "text": "這個資料夾包含 `graph/` 中的範例圖、下列檔案，以及本指南各節建置的 Releases。你也可以自行撰寫這些檔案，放在一個含有 `.aggrega-config.yaml` 的資料夾中，該檔案讓這個資料夾成為從 hub 登錄庫讀取目錄的工作區："
+  },
   "fb19857356d673ec": {
     "at": "2026-11-19T08:20:57.425Z",
     "job": "session-0083-20261119082057",
@@ -177794,6 +178817,13 @@
     "srcHash": "fb252d587dd84a7b",
     "status": "machine",
     "text": "這個範例只教一件事：`extends` 另一個 Component 的 Component 會繼承該基底的整個資料契約，所以為基底撰寫的每個 Recipe 都已經實作了擴充它的 Component。因此，發布標準程式庫元件的特化變體只需要一個目錄實體與一行 Manifest，不需要它自己的 Recipe，也不需要變更基底。"
+  },
+  "fb254e8b79c2a994": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "fb254e8b79c2a994",
+    "status": "machine",
+    "text": "每個複本都會執行 API 和自己的 worker 迴圈，由這些迴圈從佇列中取出執行。Aegra 的 worker 架構指南這樣描述它們\n（[Worker 架構](https://github.com/aegra/aegra/blob/v0.14.0/docs/guides/worker-architecture.mdx)）："
   },
   "fb284eeb0d0ee783": {
     "at": "2026-11-18T13:17:56.240Z",
@@ -177969,6 +178999,13 @@
     "srcHash": "fb5d4822ff471989",
     "status": "machine",
     "text": "2. 建置它，並以手動方式呼叫每個角色"
+  },
+  "fb5ed3650c8972fd": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "fb5ed3650c8972fd",
+    "status": "machine",
+    "text": "**worker** 在執行外掛程式升級檢查時，會直接向市集查詢其外掛程式資訊清單\n  （[`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L142-L161)）。"
   },
   "fb5fdf15ee792c90": {
     "at": "2026-11-19T09:01:32.422Z",
@@ -178384,6 +179421,13 @@
     "srcHash": "fbe412f800251b4d",
     "status": "machine",
     "text": "**只有在選擇器需要時才新增維度，而且它宣告的每個值都要有承載它的元件。** 這裡的每個詞，都是目錄作者必須學習、Feature 作者可能會遇到的，所以維度要靠區分 `usesSchema` 或 `appliesTo` 實際詢問的事物，才站得住腳。沒有任何元件承載的值比不存在的值更糟：指名它的選擇器能解析、什麼都比對不到，也不回報任何事——所以目錄無法示範的值，在有元件承載它之前，會被排除在詞彙之外。若某個鍵的值是某個組織對其自身如何使用其元件的陳述，而不是產品的屬性，則屬例外，`compliance.aggrega.ai/data-class` 就是這種情形：元件的資料屬於哪個類別，取決於組織如何使用該元件，所以沒有任何標準程式庫的 Component 承載它的任何值，也沒有任何標準程式庫的插槽或 Feature 依它們選取。宣告這個鍵及其值，是為了讓組織自己的 Components 與它附加的原則共用同一種拼法；指名某個值的選擇器或原則，只在其 Components 承載該值的目錄中才會比對到。[policy-data-class-route](../examples/policy-data-class-route/README.md) 展示了一個這樣的 Component，以及讀取它的原則。"
+  },
+  "fbe9553253aa2e9e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "fbe9553253aa2e9e",
+    "status": "machine",
+    "text": "建置會在 `dist/boundaries/platform/helm/` 下為三個元件各寫出一個工作負載及其 Services。Aegra 的 Deployment 以 `aegra serve` 執行該映像檔，這是 Aegra 文件為 pod 指定的命令（其 [Deployment](https://github.com/aegra/aegra/blob/v0.14.0/docs/guides/deployment.mdx) 指南中寫道：「在你的 pod spec 中使用 `aegra serve` 作為容器命令」），並傳給它資料庫的位址、使用者與資料庫、來自 `aegra-credentials` 的密碼，以及快取的位址，同時探測 Aegra 提供的兩個健康檢查路由："
   },
   "fbf0fbc6550d0afb": {
     "at": "2026-11-19T07:12:05.895Z",
@@ -178948,6 +179992,13 @@
     "srcHash": "fcb072e7d2e09ca3",
     "status": "machine",
     "text": "插槽的名稱。"
+  },
+  "fcb11bab0666ee5d": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "fcb11bab0666ee5d",
+    "status": "machine",
+    "text": "LangChain 關於在你自己的基礎架構上執行其 Agent Server 的文件\n[Deploy standalone Agent Servers](https://docs.langchain.com/langsmith/deploy-standalone-server)，\n在所需變數中列出「`LANGGRAPH_CLOUD_LICENSE_KEY`：LangSmith\n授權金鑰。這將用於在伺服器啟動時驗證一次（ONCE）。」，並在其需求中列出「從你的\n網路連出至 `https://beacon.langchain.com`。若未在隔離網路模式下執行，\n授權驗證與使用量回報都需要此連線。」其\n[Self-hosted LangSmith](https://docs.langchain.com/langsmith/self-hosted) 頁面\n寫道：「自行託管的 LangSmith 是 Enterprise 方案的附加項目，專為\nLangChain 規模最大、最重視安全性的客戶設計。」其\n[data plane](https://docs.langchain.com/langsmith/data-plane) 頁面寫道：\n「Agent Server 會自動設定為執行授權金鑰驗證。」"
   },
   "fcb2fc50eddb386a": {
     "at": "2026-11-19T04:17:55.611Z",
@@ -180320,6 +181371,13 @@
     "srcHash": "fea8623803c72819",
     "status": "machine",
     "text": "移除外掛程式在該外掛程式的那一列。它會先請你確認，並說明它寫入哪個設定檔，因為這取決於外掛程式的型別——`cli` 外掛程式是從這台機器上每個工作區共用的全域設定中移除，其他每種型別則從此專案自己的設定中移除——而且它只對設定文字運作，因此這台機器上的其他東西都不會被移除。移除只在編譯器已回答的已設定外掛程式上提供：編譯器內建的外掛程式完全不是設定項目，而沒有任何東西能解析或描述的附加項目送達時不帶型別，而移除除了參照之外還需要型別——因此在那些列上它被保留不提供，而不是作為只能回報缺少引數的控制項來提供。新增 `cli` 外掛程式不由面板提供，因為安裝它時會在終端機確認其宣告的能力，而按鈕背後沒有終端機——請從終端機執行它，然後按下重新整理。同步外掛程式實體由機器擁有的記錄同樣不提供：它需要實體檔案與 `.wasm` 成品這兩個路徑，而一列兩者都沒有指名。"
+  },
+  "feb133d7c3547706": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "feb133d7c3547706",
+    "status": "machine",
+    "text": "[`langgraph-sdk` 0.4.17](https://pypi.org/pypi/langgraph-sdk/0.4.17/json)"
   },
   "feb2e5b4ab4bcbdb": {
     "at": "2026-12-13T22:13:57.700Z",

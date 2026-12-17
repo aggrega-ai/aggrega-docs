@@ -569,6 +569,13 @@
     "status": "machine",
     "text": "**Le cache appartient à l’espace de travail qui l’a amorcé.** Un fichier validé dans un espace de travail est mis en cache pour cet espace de travail, donc le même chemin interrogé dans un autre est signalé comme non encore validé plutôt que de recevoir une réponse tirée de l’entrée du premier. C’est ce qui empêche une question portant sur un second espace de travail soit de répondre à tort, soit de coûter au premier son état déjà chaud — et `aggrega/invalidate` ne vide de même que l’espace de travail qu’il nomme."
   },
+  "00b8a750e0d2ba36": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "00b8a750e0d2ba36",
+    "status": "machine",
+    "text": "`core/public-ingress` publie un serveur sur un nom d’hôte via le contrôleur Ingress du cluster. `release-ingress.yaml` l’attache à Aegra :"
+  },
   "00bc8588dc6b1285": {
     "at": "2026-11-02T23:50:30.937Z",
     "job": "session-0021-20261102235030",
@@ -1334,6 +1341,17 @@
     "srcHash": "01b5754665da45f4",
     "status": "machine",
     "text": "Un socket sur une entité, et ce qui peut y être relié."
+  },
+  "01b80818a3dcd27d": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "748cd404027ab307",
+      "reviewed": false
+    },
+    "srcHash": "01b80818a3dcd27d",
+    "status": "machine",
+    "text": "**Mode artefacts uniquement.** Une Recipe avec `artifacts:` et sans `source:` ni `workload:` émet les manifestes que son auteur a écrits, avec les labels et annotations de provenance du build insérés dans les propres métadonnées de chaque ressource, et le namespace déclaré de la frontière écrit dans chaque ressource à portée de namespace qui n’en nomme aucun (voir [Fichiers qu’ajoute une Recipe ou une Feature](#files-a-recipe-or-feature-adds))."
   },
   "01b9a9351444f29e": {
     "at": "2026-11-03T13:44:11.193Z",
@@ -2520,6 +2538,13 @@
     "status": "machine",
     "text": "La vue de la Release est l’inspection aux enjeux les plus élevés. Elle exécute le pipeline complet et rend, par frontière, chaque nœud Component, ses arêtes uses et chaque Feature rattachée à ce nœud — celle écrite sur une connexion sous l’arête de cette connexion —, chacune avec le **slot de rattachement qu’elle remplit**, si elle manipule du matériel **déclaré sensible** et la **FeatureRecipe qui la réalise**, plus un **crochet de provenance** révélant d’où provient le rattachement :"
   },
+  "032720f27b1056d9": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "srcHash": "032720f27b1056d9",
+    "status": "machine",
+    "text": "Chaque fichier reçoit d’abord les labels et annotations de provenance du build, comme tout artefact. Un fichier qui ne contient aucune ressource à placer — un script, une séquence YAML, du texte qui n’est pas du YAML — est émis tel qu’il est sorti de cette étape, sans rien placer ni rien signaler. Un fichier dans lequel une ressource est placée est ensuite réécrit document par document, de sorte que sa mise en forme peut différer de celle de l’auteur et qu’un document ne contenant qu’un commentaire n’est pas conservé ; un fichier dans lequel rien n’est placé est émis tel qu’il est sorti de l’étape de provenance. Les noms de fichiers ne changent pas : un fichier de `artifacts:` est nommé par la clé que son auteur a écrite."
+  },
   "032ab55f047d5e99": {
     "at": "2026-11-05T17:13:45.687Z",
     "job": "session-0006-20261105171345",
@@ -3648,6 +3673,13 @@
     "srcHash": "04b35df52019da02",
     "status": "machine",
     "text": "`aggregate.yaml` — l’intention du développeur : une base de données `payments-db` de type `core/datastore/mariadb` et une `reporting-app` de type `example/compute/db-reader` qui déclare utiliser la base de données. Rien de ce qui concerne AWS ne se trouve ici. Le bloc `features:` de la base de données porte `storage-headroom`, qui rattache `example/storage-alarm`."
+  },
+  "04b99e026e7b15f3": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "04b99e026e7b15f3",
+    "status": "machine",
+    "text": "« Création d’applications avec état et multi-acteurs à l’aide de LLM »"
   },
   "04bc091227747770": {
     "at": "2026-11-10T00:35:43.000Z",
@@ -5221,6 +5253,17 @@
     "status": "machine",
     "text": "Partagée — un seul Secret, référencé depuis chaque connexion"
   },
+  "06b093dda88a62f4": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "2f918e5b309064a8",
+      "reviewed": false
+    },
+    "srcHash": "06b093dda88a62f4",
+    "status": "machine",
+    "text": "Depuis un autre terminal, la requête ci-dessus atteint l’API à la même adresse, inchangée, et l’image de remplacement répond de la même façon, `\"host\": \"127.0.0.1:8080\"`. Les connexions fournissent les noms des Services : `kubectl exec -n <namespace> deploy/api -- printenv DATABASE_HOST DATABASE_USER DATABASE_NAME CACHE_HOST` affiche `db-default`, `notes`, `notes` et `cache-default`. Sur Kubernetes, l’API ne reçoit pas encore le mot de passe de sa base de données : le Secret `notes-db-password` n’atteint que la base de données, donc `DATABASE_PASSWORD` n’est pas défini dans le conteneur `api`. L’importation le signale pendant son exécution : pour chaque variable d’un service qui lit un secret que l’ébauche ne peut pas fournir, elle affiche un avertissement `credential-not-delivered` qui nomme le service, la variable et le secret, et laisse la variable dans le commentaire au-dessus de l’entrée du service dans `release.yaml`, pour que vous la fournissiez. L’avertissement apparaît avec `--target helm` ; avec `--target compose`, l’ébauche fournit le secret et l’avertissement n’est pas affiché. Avec `--target arm`, l’ébauche rattache plutôt le secret par référence : son `origin` reste vide, et le commentaire au-dessus, repris dans le fichier de réponses, demande l’ID de ressource du secret Azure Key Vault qui contient la valeur ; la réponse sur `arm` est donc cet ID de ressource, alors que le fichier de réponses fourni avec l’exemple de cette page sert `--target helm` et `--target compose` avec le nom d’un Secret Kubernetes. Le commentaire au-dessus de l’entrée du service nomme `infra.overrides.identity_ids`, les identités managées autorisées à le lire."
+  },
   "06b21be20101c478": {
     "at": "2026-11-14T10:23:13.055Z",
     "job": "session-0008-20261114102313",
@@ -5259,6 +5302,13 @@
     "srcHash": "06baab9e042a8643",
     "status": "machine",
     "text": "Conseils pour la correspondance"
+  },
+  "06c02cb2ede2b567": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "06c02cb2ede2b567",
+    "status": "machine",
+    "text": "Le cluster a besoin d’une classe de stockage par défaut : la base de données réclame un volume\nsans nommer de classe. Créez le namespace, ainsi que le Secret qui contient le mot de passe\nde la base de données sous la clé de données `db-password`, avec une valeur aléatoire :"
   },
   "06c11817486ad7c3": {
     "at": "2026-10-22T09:26:43.915Z",
@@ -5597,6 +5647,13 @@
     "srcHash": "0718703a9fc4ab67",
     "status": "machine",
     "text": "Ce guide pas à pas importe les déclarations d’agents et de tâches d’un projet CrewAI — une crew de deux agents qui répond à la question d’un client sur les offres de support —, examine ce que l’importation ébauche et construit la crew pour Kubernetes. Chaque fichier et chaque bloc de sortie ci-dessous proviennent d’une exécution réelle ; les déclarations et chaque étape du guide se trouvent dans l’exemple [import-crewai](../../language-reference/examples/import-crewai/README.md), où un script de vérification relance l’importation et compare ce qu’elle écrit, ce qu’elle affiche et les blocs que cite cette page avec les fichiers qui y sont conservés."
+  },
+  "071ac6f29cd8b74a": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "071ac6f29cd8b74a",
+    "status": "machine",
+    "text": "Aegra, PostgreSQL et Redis, atteints via une redirection de port"
   },
   "071ce1b67f0d5893": {
     "at": "2026-11-04T00:28:10.767Z",
@@ -6224,6 +6281,13 @@
     "srcHash": "07eb46fcd4946c1f",
     "status": "machine",
     "text": "Le `dist/compose/docker-compose.yaml` rendu en apporte la preuve :"
+  },
+  "07ebe79e70eff27a": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "07ebe79e70eff27a",
+    "status": "machine",
+    "text": "Dify installe ses fournisseurs de modèles, comme celui d’OpenAI ou celui d’Ollama, sous forme de plugins,\net les propose dans une marketplace à l’adresse `marketplace.dify.ai`. Le catalogue écrit\n`MARKETPLACE_ENABLED` à `\"false\"` sur le serveur d’API, le worker et le\nplanificateur, de sorte que l’installation ci-dessus n’atteint cet hôte depuis aucun d’eux, et\nqu’un plugin ne s’installe qu’à partir d’un paquet téléversé ou depuis GitHub. Le paramètre\n`infra.marketplace_enabled` l’active ; le fichier `release-marketplace.yaml` de\nl’exemple est `release.yaml` avec ce paramètre défini à `true` sur les trois :"
   },
   "07ed5db1d7476d6f": {
     "at": "2026-10-17T20:35:57.134Z",
@@ -9548,6 +9612,13 @@
     "status": "machine",
     "text": "template: `<template>`:`<line>`:`<column>`: executing `\"<template>\"` at `<index <map> <key>>`: error calling index: template indexes a map with a key the map does not hold (key `\"<key>\"`). read a key that may be absent through a function that tests for it first, such as optional, get or hasKey (template : exécution du template indiqué, à la ligne et à la colonne indiquées, dans l’expression index indiquée : erreur lors de l’appel de index : le template indexe une map avec une clé que la map ne contient pas (avec la clé indiquée). lisez une clé qui peut être absente via une fonction qui en vérifie d’abord la présence, comme optional, get ou hasKey)"
   },
+  "0c25da54e8756dd1": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "srcHash": "0c25da54e8756dd1",
+    "status": "machine",
+    "text": "L’importateur Compose, avec `--target helm` : une variable d’un service lit un secret du projet que le brouillon ne peut pas fournir, nommée par le service, la variable et le secret, avec la raison ; la variable reste dans le commentaire au-dessus de l’entrée du service dans la Release, pour que vous la fournissiez. La réalisation Kubernetes de `core/compute/server` n’accepte des identifiants que sous la forme d’une valeur écrite dans le Deployment."
+  },
   "0c29fef0bcafc566": {
     "at": "2026-11-04T06:30:18.186Z",
     "job": "session-0210-20261104063018",
@@ -11072,6 +11143,13 @@
     "srcHash": "0e5dbe733e252ab8",
     "status": "machine",
     "text": "Un Component, une Feature, une Recipe ou une FeatureRecipe peut porter des `assertions:` — des templates nommés dont le but est de refuser une entrée plutôt que de produire du texte. Une assertion appelle `fail`, et c’est cet appel qui arrête la build ; l’argument est le message que son auteur a écrit pour quiconque la rencontre."
+  },
+  "0e5edc63d4a917a0": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "0e5edc63d4a917a0",
+    "status": "machine",
+    "text": "Plusieurs réplicas du serveur partagent cette file. `release-replicas.yaml` en demande\ndeux :"
   },
   "0e5efc24b366dc8a": {
     "at": "2026-10-22T11:13:35.211Z",
@@ -15810,6 +15888,13 @@
     "status": "machine",
     "text": "Les réalisations Helm, Compose et AWS de sauvegarde, de paramètres partagés et d’ensembles de secrets refusent nommément `vault_id`, `configuration_store_id`, l’`origin` d’un ensemble de secrets et les entrées sans valeur."
   },
+  "14788b03df29c2d5": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "14788b03df29c2d5",
+    "status": "machine",
+    "text": "Le `aegra.json` de l’exemple ne nomme aucun gestionnaire d’authentification, le build n’écrit donc rien. L’authentification d’Aegra est votre propre code, nommé dans\n`aegra.json` ; sa documentation\n([Authentification](https://github.com/aegra/aegra/blob/v0.14.0/docs/guides/authentication.mdx))\nindique :"
+  },
   "147afbaff865a7c9": {
     "at": "2026-10-30T20:55:02.570Z",
     "job": "session-0019-20261030205502",
@@ -16126,6 +16211,17 @@
     "srcHash": "14f30f7742ab3f52",
     "status": "machine",
     "text": "invalid parameter reference: check the {{ .parameters.* }} expression names a declared parameter and parses as a Go template (Aggregate, the template reads `<reference>`, and an Aggregate's text defines no root but .parameters; template execution error: `<underlying reason>`) (référence de paramètre non valide : vérifiez que l’expression {{ .parameters.* }} désigne un paramètre déclaré et s’analyse comme un template Go (Aggregate, le template lit une référence, et le texte d’un Aggregate ne définit aucune racine autre que .parameters ; erreur d’exécution du template))"
+  },
+  "14fc7cf43a1f5ca4": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "51731983f9497737",
+      "reviewed": false
+    },
+    "srcHash": "14fc7cf43a1f5ca4",
+    "status": "machine",
+    "text": "Les fichiers Aggrega"
   },
   "1502d5043e808895": {
     "at": "2026-10-22T11:56:03.972Z",
@@ -16973,6 +17069,13 @@
     "status": "machine",
     "text": "Espace de noms Kubernetes (helm) ; nom du réseau Docker (compose)"
   },
+  "16037e0c07707a18": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "16037e0c07707a18",
+    "status": "machine",
+    "text": "Les quatre premiers indiquent la licence dans `license_expression`, les deux\nderniers dans `license`."
+  },
   "1604b1844c030115": {
     "at": "2026-10-22T15:28:11.412Z",
     "job": "session-0044-20261022152811",
@@ -17447,6 +17550,13 @@
     "status": "machine",
     "text": "Arrêtez la redirection de port, puis supprimez ce que vous avez appliqué, les Secrets et le fichier de session :"
   },
+  "16ae4990f8218b22": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "16ae4990f8218b22",
+    "status": "machine",
+    "text": "La suppression du namespace supprime le serveur, la base de données, le volume\nréclamé par la base de données et le Secret :"
+  },
   "16af5cb927c1487f": {
     "at": "2026-10-22T06:31:57.052Z",
     "job": "session-0020-20261022063157",
@@ -17510,6 +17620,13 @@
     "srcHash": "16bdf153c00615db",
     "status": "machine",
     "text": "Le build écrit de simples manifestes Kubernetes sous `dist/helm/` à la racine de l’espace de travail, `source`, qui depuis `helm` est `../dist/helm/`. Créez le Secret `google-api-key` dans le namespace auquel vous appliquez, contenant la clé sous la clé de données `value`, et appliquez le dossier comme l’explique l’étape d’exécution de [Comment se déroule un import](README.md#how-an-import-runs). Le Service de l’agent est `support-agent-default` : redirigez-y un port local, et laissez la commande s’exécuter :"
+  },
+  "16c545fbd28f11ce": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "16c545fbd28f11ce",
+    "status": "machine",
+    "text": "et sa Release nomme ce Manifest ainsi que l’adresse sur laquelle le serveur répond, sur\nle component `db` :"
   },
   "16d0962b3fdacf36": {
     "at": "2026-11-03T11:32:05.600Z",
@@ -23917,6 +24034,17 @@
     "status": "machine",
     "text": "**Il fait correspondre chaque entrée à ce qu’il a rendu**, dans les termes de votre format."
   },
+  "1f4716b3a1852ec4": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "c09565657afcd9dc",
+      "reviewed": false
+    },
+    "srcHash": "1f4716b3a1852ec4",
+    "status": "machine",
+    "text": "Construisez l’image depuis le dossier et poussez-la vers un registre depuis lequel votre cluster tire ses images,\nsous un nom qui vous est propre à la place de `ghcr.io/example/agent:1.0.0`, ici\net dans chaque Release :"
+  },
   "1f4905fb2a58eb38": {
     "at": "2026-11-04T06:30:15.892Z",
     "job": "session-0209-20261104063015",
@@ -24004,6 +24132,13 @@
     "srcHash": "1f619fbf4c3deab2",
     "status": "machine",
     "text": "4. La configuration de l’espace de travail (`.aggrega-config.yaml`)"
+  },
+  "1f65418e6d0aae6e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "1f65418e6d0aae6e",
+    "status": "machine",
+    "text": "Pour votre propre application, placez ses graphes dans le dossier, nommez chacun dans\n`aegra.json`, ajoutez à `pyproject.toml` les paquets qu’ils importent, comme celui d’un\nfournisseur de modèles, et copiez-les dans l’image à côté de `agent.py`."
   },
   "1f66654ed98cd105": {
     "at": "2026-10-22T12:43:13.152Z",
@@ -25053,6 +25188,13 @@
     "srcHash": "20baad6ef9335f44",
     "status": "machine",
     "text": "Le critère de placement formulé comme une règle unique : **si la vérification doit arrêter le build, elle relève d’un rôle de verdict de la gouvernance ; si la vérification doit avertir un auteur ou un relecteur sans bloquer le pipeline, elle relève du socket de linter**."
+  },
+  "20be060553aa1675": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "20be060553aa1675",
+    "status": "machine",
+    "text": "Pour les charges de travail de production, ajoutez une instance Redis managée. Cela active la\n> file de tâches des workers, le streaming SSE entre instances et la reprise après plantage."
   },
   "20c04745ec60ce36": {
     "at": "2026-11-08T10:34:12.015Z",
@@ -26780,6 +26922,13 @@
     "status": "machine",
     "text": "La spécification du Workload ne comporte aucun champ `additionalResources`, aucun `extras`, aucune déclaration inline de ConfigMap/Secret/CRD. Le Workload modélise uniquement la forme de la charge de travail : conteneurs, volumes, services, réplicas, ordonnancement, contexte de sécurité, compte de service — tout ce qui décrit la façon dont s’exécute l’unité de déploiement unique."
   },
+  "230a32c13ef29495": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "230a32c13ef29495",
+    "status": "machine",
+    "text": "**Le serveur d’API** demande directement à la marketplace les manifestes de plugins, les résultats\n  de recherche et les nombres d’installations\n  ([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L30-L63))."
+  },
   "230c0d2eb8f8ac9d": {
     "at": "2026-11-02T22:45:48.640Z",
     "job": "session-0015-20261102224548",
@@ -28093,6 +28242,13 @@
     "status": "machine",
     "text": "**Pour installer sans fenêtre**, depuis un script ou un outil qui installe des logiciels sur de nombreuses machines, lancez le programme d’installation avec `/S`, écrit en majuscule ; il installe alors sans fenêtre ni question, et signale un échec par son code de sortie, qui n’est pas `0`. Le programme de désinstallation accepte la même option :"
   },
+  "24aeb5b918ba1176": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "24aeb5b918ba1176",
+    "status": "machine",
+    "text": "Cette adresse de point de terminaison de plugin ne répond avec aucune des deux Release : la route\nci-dessus envoie tous les chemins de `api.dify.example.com`, `/e/` compris, vers le serveur\nd’API, et aucune route n’envoie `/e/` vers le runtime de plugins, là où le proxy inverse de Dify\nl’envoie. L’adresse répond dès qu’un hôte route `/e/` vers le runtime\nde plugins, routage que, comme l’indique le paragraphe suivant, le catalogue ne propose pas."
+  },
   "24b2d5427a9919ea": {
     "at": "2026-11-04T01:29:35.126Z",
     "job": "session-0186-20261104012935",
@@ -28490,6 +28646,13 @@
     "srcHash": "252eb1043fecb19d",
     "status": "machine",
     "text": "**Trois formes restent silencieuses, et délibérément.** Un rendu d’artefacts seuls et un rendu de charge de travail seule ne remettent à leur cible aucune map de valeurs, de sorte qu’une feuille `values` n’y a aucune clé rendue à marquer, quelle que soit sa rédaction. Une Feature rattachée à une frontière ne déclenche pas non plus d’avertissement, quoi que mappe sa FeatureRecipe : une frontière ne porte aucun bloc `values:`, de sorte qu’un tel rattachement est rendu contre un pilier `values` vide, qu’aucune des feuilles `values` de sa Feature ne peut y porter une donnée, et que supprimer le mappage ne marquerait rien. Chacune est une propriété permanente de la forme plutôt que quelque chose qu’un auteur peut changer, de sorte qu’un avertissement à son sujet se déclencherait à chaque build et n’indiquerait rien à faire ; le plafond est plutôt enseigné à [Déclarer une feuille sensible](../vocabulary/compact-form-authoring.md#declaring-a-leaf-sensitive--sensitive). Un rendu à partir d’une `source:` sans `valuesMapping:` est silencieux lui aussi, car le marquage y arrive."
+  },
+  "253233b6776cf6cf": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "253233b6776cf6cf",
+    "status": "machine",
+    "text": "Avec le paramètre activé, la console installe un plugin depuis la marketplace : le\nserveur d’API télécharge le paquet et le runtime de plugins l’installe, alors que\nsans le paramètre la même requête est refusée. Sur un cluster local, cette\nRelease a installé le plugin `langgenius/ollama` via l’installation depuis la marketplace\nde la console : la tâche d’installation s’est terminée avec succès et le plugin apparaissait comme\ninstallé."
   },
   "253614fd8d80ce89": {
     "at": "2026-11-03T14:26:21.542Z",
@@ -28970,6 +29133,13 @@
     "srcHash": "25c88661d08895bc",
     "status": "machine",
     "text": "Ce guide pas à pas importe un flux exporté depuis Langflow — Basic Prompting, le projet de démarrage fourni avec Langflow 1.6.0 — dans un Aggregate, une Release et un Manifest qui, tels qu’ils sont écrits, construisent Langflow portant le flux pour Docker Compose, puis les construit et exécute le résultat. Chaque fichier et chaque bloc de sortie ci-dessous proviennent d’une exécution réelle ; le flux et chaque étape du guide se trouvent dans l’exemple [import-langflow](../../language-reference/examples/import-langflow/README.md), où un script de vérification relance l’import, compare ce qu’il écrit, ce qu’il affiche et les blocs que cite cette page avec les fichiers qui y sont conservés, puis valide et construit ce que l’import a écrit."
+  },
+  "25ca932976a14952": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "25ca932976a14952",
+    "status": "machine",
+    "text": "Aegra conserve ses assistants, ses threads et ses exécutions, ainsi que les checkpoints des graphes, dans\nla base de données. Dans `release.yaml`, la base de données s’exécute dans le cluster, sous forme de\nStatefulSet, démarrée avec le mot de passe de `aegra-credentials`, avec l’utilisateur par défaut du\nComponent PostgreSQL, `appuser`, et sa base de données par défaut, `appdb`."
   },
   "25cbc883ad98cd5c": {
     "at": "2026-11-03T21:35:42.901Z",
@@ -32070,6 +32240,13 @@
     "status": "machine",
     "text": "Le nom invite à des suppositions que le mot-clé ne justifie pas, alors énonçons clairement son plafond :"
   },
+  "29fd0062a4b11084": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "29fd0062a4b11084",
+    "status": "machine",
+    "text": "Le planificateur ne demande lui-même rien à la marketplace : il n’a besoin du paramètre que pour\nplanifier la vérification qu’exécute le worker."
+  },
   "29fd915baf301cbd": {
     "at": "2026-10-22T12:20:05.813Z",
     "job": "session-0035-20261022122005",
@@ -32652,6 +32829,13 @@
     "status": "machine",
     "text": "a Manifest name mapping's key names no component instance or attachment in this build, so the entry binds nothing: Manifest `\"<manifest>\"`, key `\"<component>\"` under mappings.features.name: no attachment in this build is named `\"<component>\"`; a features.name key names an attachment by its own name — the key it is written under in a component's features, or `<alias>.<slot>` for one written on a connection — never the component it is attached to; attachments of type `\"<feature-type>\"` in this build: `\"<attachments>\"`; `\"<component>\"` is a component, and a features.name key names the attachment rather than the component it is attached to — did you mean `\"<attachment>\"`? (la clé d’un mappage par nom du Manifest ne nomme aucune instance de composant ni aucun rattachement dans ce build, donc l’entrée ne lie rien : Manifest, clé sous mappings.features.name : aucun rattachement de ce build ne porte ce nom ; une clé features.name nomme un rattachement par son propre nom — la clé sous laquelle il est écrit dans les features d’un composant, ou l’alias et l’emplacement pour un rattachement écrit sur une connexion — jamais le composant auquel il est rattaché ; rattachements du type indiqué dans ce build : listés ; ce nom est un composant, et une clé features.name nomme le rattachement plutôt que le composant auquel il est rattaché — vouliez-vous dire le rattachement suggéré ?)"
   },
+  "2ab7e0241abeb180": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "2ab7e0241abeb180",
+    "status": "machine",
+    "text": "Écrivez un gestionnaire qui rejette toute requête à laquelle il ne fait pas confiance, nommez-le dans\n`aegra.json` sous `auth`, reconstruisez et poussez de nouveau l’image, puis définissez\n`routes_authenticated: true` sous `infra` du composant `agent` dans la\nRelease, à côté de `image`, comme l’indique le refus. D’ici là, accédez à l’API\nvia la redirection de port décrite dans [Exécution](#run-it)."
+  },
   "2abcbe676be11cb6": {
     "at": "2026-11-23T04:26:38.114Z",
     "job": "session-0001-20261123042638",
@@ -33090,6 +33274,17 @@
     "srcHash": "2b55650614dbbb28",
     "status": "machine",
     "text": "Schéma du socket Wasm d’étape de pipeline de FeatureRecipe d’Aggrega"
+  },
+  "2b56b96fbd9ece90": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "576165c07402647f",
+      "reviewed": false
+    },
+    "srcHash": "2b56b96fbd9ece90",
+    "status": "machine",
+    "text": "**Ce que le catalogue ne propose pas : un seul nom d’hôte, avec des chemins routés vers chaque\ncomponent,** la disposition que l’installation Compose de Dify elle-même sert au moyen de\n[son proxy inverse](https://github.com/langgenius/dify/blob/main/docker/nginx/conf.d/default.conf.template) :\nles chemins d’API de la console et l’API applicative vers le serveur\nd’API, le chemin de point de terminaison des plugins `/e/` vers le runtime de plugins, et le reste vers\nle front-end. Le chemin d’une route est une valeur de l’attachement, et une Release\nn’écrit aucune `values` : une Release qui y écrit un `path` interrompt le build au niveau du\nschéma de la Release, avec `unexpected property: \"values\"`. Aucune des deux Feature ne peut\nnon plus être attachée au runtime de plugins, un serveur avec état, puisque toutes deux s’appliquent\nuniquement aux serveurs : chacune interrompt le build par une violation de sélecteur, en nommant\n`component.aggrega.ai/type=server` comme ce que le runtime de plugins ne satisfait pas."
   },
   "2b56bf7ae5335f36": {
     "at": "2026-12-09T06:07:50.824Z",
@@ -33616,12 +33811,26 @@
     "status": "machine",
     "text": "C’est aussi ce que signale un échec de transport sans cause plus précise pendant l’acquisition de la source d’une Recipe ; c’est donc, sur ce chemin, la réponse générale « l’autre extrémité n’a pas pu être jointe » plutôt qu’une affirmation sur le niveau qui a échoué."
   },
+  "2c068e0679f8032f": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "2c068e0679f8032f",
+    "status": "machine",
+    "text": "et Aegra joint le serveur à cette adresse, en tant que `appuser`, avec le mot de passe\nlu dans `aegra-credentials` :"
+  },
   "2c072425b4503c36": {
     "at": "2026-10-22T10:25:30.703Z",
     "job": "session-0030-20261022102530",
     "srcHash": "2c072425b4503c36",
     "status": "machine",
     "text": "Traduction propre au Provider vers une infrastructure rendue"
+  },
+  "2c096122a82fc6df": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "2c096122a82fc6df",
+    "status": "machine",
+    "text": "Every instance is stateless — add more instances behind a load balancer to\n> increase capacity. All instances share the same Redis and PostgreSQL\n> backends. (Chaque instance est sans état — ajoutez des instances derrière un répartiteur de charge pour\n> augmenter la capacité. Toutes les instances partagent les mêmes backends Redis et PostgreSQL.)"
   },
   "2c0ac73092ae61e1": {
     "at": "2026-11-05T16:17:32.939Z",
@@ -39595,6 +39804,13 @@
     "status": "machine",
     "text": "La route de la console est identique pour `dify.example.com`, vers\n`dify-zdconsole-default` sur le port 3000. Une route ne porte aucun certificat : le TLS des\ndeux noms d’hôte se configure sur le listener de la passerelle, et une passerelle située dans\nun autre namespace n’accepte les routes de `dify` que si ce listener\nadmet les routes provenant d’autres namespaces."
   },
+  "33dcd580a0b1aed0": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "33dcd580a0b1aed0",
+    "status": "machine",
+    "text": "`core/ai-agent/aegra`"
+  },
   "33e15cd4762de115": {
     "at": "2026-11-03T15:04:41.802Z",
     "job": "session-0121-20261103150441",
@@ -39692,6 +39908,13 @@
     "srcHash": "340f463033e0fd5d",
     "status": "machine",
     "text": "Code"
+  },
+  "34135254426af85b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "34135254426af85b",
+    "status": "machine",
+    "text": "Parmi les avertissements de l’import, l’un nomme l’identifiant que le brouillon helm vous laisse\nfournir : l’API lit le mot de passe via `PGPASSWORD`, et la\nréalisation Kubernetes de `core/compute/server` n’accepte un identifiant que sous forme de\nvaleur écrite dans le Deployment. Avec `--target arm`, cet avertissement n’apparaît pas : le\nbrouillon rattache le secret à l’API par référence, son `origin` laissé vide pour l’ID de ressource du secret Azure Key\nVault, qui est la réponse qu’accepte le fichier de réponses sur `arm`, et nomme `infra.overrides.identity_ids` dans le\ncommentaire au-dessus de l’entrée de l’API. Le brouillon arm attend davantage de valeurs, et son build s’arrête sur chacune tant qu’elle n’est pas\nrenseignée, en nommant la valeur et sa correction : les `delegated_subnet_id` et `private_dns_zone_id` du placement, le\nnom du serveur de base de données, `storage.size`, l’origine du secret, le `client_tls` du cache et le nom du coffre. Le\ncomposant de base de données conserve le nom de service `db`, que la Recipe PostgreSQL pour Azure refuse comme nom de serveur\nflexible : renommez-le avant le build, comme le décrit [Importer un projet Compose](compose.md)."
   },
   "3414db2b0e88333d": {
     "at": "2026-11-02T22:45:48.640Z",
@@ -41122,6 +41345,13 @@
     "status": "machine",
     "text": "**Pas une réutilisation paramétrique au-delà des mécanismes des templates Go.** Les auteurs qui ont besoin de variation paramétrique utilisent les mécanismes `{{ define }}` + `{{ template }}` des templates Go dans les entrées de bibliothèque, ou le contexte de piliers que fournit la Recipe consommatrice. L’entité de bibliothèque elle-même ne livre aucun mécanisme d’assistants paramétriques."
   },
+  "3619306c11309712": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "3619306c11309712",
+    "status": "machine",
+    "text": "[`langgraph-runtime-inmem` 0.39.1](https://pypi.org/pypi/langgraph-runtime-inmem/0.39.1/json)"
+  },
   "361955d4b8974e33": {
     "at": "2026-10-22T08:20:04.359Z",
     "job": "session-0025-20261022082004",
@@ -41701,6 +41931,13 @@
     "srcHash": "36c9ed8073b1be5d",
     "status": "machine",
     "text": "Le compilateur résout cela à la compilation (en l’associant à des chaînes statiques ou à des noms DNS internes) et transmet les deux objets à la Recipe :"
+  },
+  "36cac8674fe9864d": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "36cac8674fe9864d",
+    "status": "machine",
+    "text": "[Exécuter une application de graphe sur Kubernetes avec Aegra](aegra.md) : un graphe\n  intégré dans une image sur Aegra, avec PostgreSQL, Redis, deux réplicas et un\n  serveur PostgreSQL existant."
   },
   "36cdb3014d2f4be9": {
     "at": "2026-11-02T20:12:02.178Z",
@@ -42282,6 +42519,13 @@
     "srcHash": "37a62134403eaebb",
     "status": "machine",
     "text": "Trois composants, dont l’un est câblé de deux manières différentes :"
+  },
+  "37b092286ee1488b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "37b092286ee1488b",
+    "status": "machine",
+    "text": "L’Aggregate déclare trois composants : `agent`, Aegra exécutant l’image que nomme la Release ; `db`, PostgreSQL ; et `cache`, Redis. Aegra atteint la base de données et le cache par ses deux connexions, et présente le même mot de passe de base de données que celui avec lequel PostgreSQL démarre, lu depuis le Secret `aegra-credentials` sous la clé de données `db-password`. Chaque Release place les trois composants dans la frontière `platform`."
   },
   "37b730cf6706599b": {
     "at": "2026-10-30T21:02:37.548Z",
@@ -43137,6 +43381,13 @@
     "status": "machine",
     "text": "La Release a fourni une valeur dont le type ou la forme ne correspond pas à ce que l’Aggregate a déclaré pour ce paramètre. Le validateur des contrats de paramètres détecte les types non concordants, les violations d’enum, les violations de plage, les violations de motif, les chaînes qui ne sont pas des instances valides de leur `format` déclaré, les échecs de prédicats `validate:` et les paramètres obligatoires manquants, avant toute interpolation de template. Les noms que peut prendre un `format`, et ce que chacun vérifie, sont listés sous [Formats nommés](../vocabulary/compact-form-authoring.md#named-formats)."
   },
+  "38e6fbe57b67ff00": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "38e6fbe57b67ff00",
+    "status": "machine",
+    "text": "L’image construite à partir de `graph/` installe `aegra-cli` et `aegra-api` à\nla version testée, et avec eux `langgraph`, `langgraph-sdk` et\n`langgraph-checkpoint-postgres`, que requiert `aegra-api` ; elle n’installe ni\n`langgraph-api` ni `langgraph-runtime-inmem`. Un paquet que vos propres graphes\najoutent à `pyproject.toml` a sa propre licence."
+  },
   "38f29e5cf50e9281": {
     "at": "2026-10-22T09:26:43.915Z",
     "job": "session-0028-20261022092643",
@@ -43178,6 +43429,13 @@
     "srcHash": "38fe92f787dfd047",
     "status": "machine",
     "text": "Ceci est le guide canonique pour créer un plugin WebAssembly (Wasm) Aggrega et le publier comme entité du catalogue. Il enseigne le contrat de l’auteur de plugin de bout en bout : ce qu’est un plugin, comment un plugin se décrit à l’hôte, comment créer ses exports et ses déclarations de capacités, les limites d’exécution et les fonctions hôtes que l’hôte applique, l’entité `Plugin` qui fait entrer un plugin dans le catalogue, comment une Recipe ou une FeatureRecipe référence un plugin, et le cycle de vie publish→pull→build qui fait passer un plugin d’un fichier `.wasm` sur disque à un artefact vérifié, épinglé par digest, qu’un build consomme."
+  },
+  "3901096854c21581": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "3901096854c21581",
+    "status": "machine",
+    "text": "L’image embarque Aegra, dans la version qu’épingle `graph/pyproject.toml` :"
   },
   "390113fad101af08": {
     "at": "2026-11-04T07:59:45.803Z",
@@ -48012,6 +48270,13 @@
     "status": "machine",
     "text": "Une connexion que trace le composant du nœud que nomme graphNode, pour laquelle répondre en plus de ce nœud : la réponse porte alors aussi slots, chaque slot que déclare le socket de la connexion avec les Features qui peuvent le remplir, ou noSlotReason lorsqu’aucun slot ne peut être rempli. Elle n’est envoyée qu’avec graphNode et release, car une connexion n’existe que sur un graphe compilé ; envoyée avec node ou labels, elle est refusée. Les candidats à côté d’elle gardent leur sens, les Features qui peuvent se rattacher au nœud lui-même. Son document est accepté et ne change pas cette réponse : les slots sont ceux du socket et les candidats ceux des Features, les mêmes quel que soit le document dans lequel un rattachement est écrit."
   },
+  "3f0b216ee8576da6": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "3f0b216ee8576da6",
+    "status": "machine",
+    "text": "Le build ne définit ni `WORKER_COUNT` ni `N_JOBS_PER_WORKER`, de sorte que chaque\nréplica utilise les valeurs par défaut d’Aegra, et plus de capacité signifie plus de réplicas, comme dans\n`release-replicas.yaml`."
+  },
   "3f10d5d6c35dd9f3": {
     "at": "2026-10-17T20:35:57.134Z",
     "job": "b771c412104e",
@@ -49084,6 +49349,13 @@
     "status": "machine",
     "text": "Valider"
   },
+  "4063204a1b78d8eb": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4063204a1b78d8eb",
+    "status": "machine",
+    "text": "Aegra répond à `/info` avec son nom et la version qu’il exécute, sous `version` :"
+  },
   "40635d0934fa54fc": {
     "at": "2026-12-09T04:02:11.843476+00:00",
     "job": "msgbatch_013myMXguq8R1NSSX3gMEsLB",
@@ -49185,6 +49457,13 @@
     "srcHash": "4085b5676ce8b171",
     "status": "machine",
     "text": "A capability is served by more than one provider plugin (Une capacité est servie par plus d’un plugin fournisseur)"
+  },
+  "4087b25f0dff82e7": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4087b25f0dff82e7",
+    "status": "machine",
+    "text": "Pour exécuter une autre version, remplacez ces valeurs par des tags d’image qui existent pour\n`langgenius/dify-api`, `langgenius/dify-web` et `langgenius/dify-plugin-daemon`,\npuis compilez et appliquez comme dans [Exécution](#run-it). La compilation écrit les nouveaux tags dans\nles workloads de ces components ; le sandbox et les autres components conservent\nles valeurs par défaut du catalogue."
   },
   "408a382454a45729": {
     "at": "2026-10-22T01:47:50.336Z",
@@ -49985,6 +50264,13 @@
     "srcHash": "41d6127cbcc226a7",
     "status": "machine",
     "text": "**Résolution, construction de la topologie, finalisation du graphe, analyse statique et rendu — disponibles.**"
+  },
+  "41d6d3142a38d272": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "41d6d3142a38d272",
+    "status": "machine",
+    "text": "et que, sans lui, les exécutions tournent comme des tâches asyncio dans le processus, ce qui convient à une\ninstance unique."
   },
   "41d9c0e5879cdce3": {
     "at": "2026-11-03T05:17:12.447Z",
@@ -50876,6 +51162,13 @@
     "srcHash": "42eafe47d6f7c7da",
     "status": "machine",
     "text": "**Quelles clés rédigées sont comparées.** Trois groupes, par nœud :"
+  },
+  "42ede74fda9a1415": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "42ede74fda9a1415",
+    "status": "machine",
+    "text": "Passer à une version plus récente de Dify"
   },
   "42f2e6a2cd86745a": {
     "at": "2026-11-02T23:06:17.995Z",
@@ -53542,6 +53835,13 @@
     "status": "machine",
     "text": "La fonction Wasm exportée à invoquer."
   },
+  "4633cbcf370d4983": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4633cbcf370d4983",
+    "status": "machine",
+    "text": "**Le proxy de sortie** récupère le paquet du plugin lorsque la console en installe un :\n  le téléchargement est une requête qui passe par le proxy\n  ([`remote_fetcher.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/file/remote_fetcher.py#L58-L74)),\n  et la configuration du proxy nomme déjà l’hôte, quelle que soit l’adresse vers laquelle il\n  se résout :"
+  },
   "463605bc98b22009": {
     "at": "2026-11-03T13:44:12.861Z",
     "job": "session-0113-20261103134412",
@@ -53824,6 +54124,13 @@
     "srcHash": "467078adfc0a677b",
     "status": "machine",
     "text": "Une étape `pipeline` post-rendu d’une FeatureRecipe ne patche que la sortie que le fournisseur rend sous forme d’**arbre structuré**. Pour terraform, cela signifie :"
+  },
+  "46734f370d596002": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "46734f370d596002",
+    "status": "machine",
+    "text": "Marketplace de Plugin"
   },
   "467743ea7ddc9d12": {
     "at": "2026-12-09T06:07:50.824Z",
@@ -55726,6 +56033,13 @@
     "status": "machine",
     "text": "Intégration avec `aggrega build`"
   },
+  "48eeb859ca04b698": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "48eeb859ca04b698",
+    "status": "machine",
+    "text": "Votre graphe est écrit avec LangGraph, et l’image l’exécute sur Aegra.\n[La licence d’Aegra](https://github.com/aegra/aegra/blob/v0.14.0/LICENSE) est\nl’Apache License, Version 2.0. Les métadonnées PyPI des paquets dans lesquels\nla bibliothèque LangGraph est publiée indiquent ces licences :"
+  },
   "48f2b29faf7d9e5a": {
     "at": "2026-11-03T10:34:01.071Z",
     "job": "session-0091-20261103103401",
@@ -56386,6 +56700,13 @@
     "srcHash": "49c15bd9c7c1d474",
     "status": "machine",
     "text": "**Composer une valeur livrée.** Un composant peut écrire la valeur d’un voisin de trois façons, et le même texte fonctionne où que le voisin atterrisse :"
+  },
+  "49c321e6e9226055": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "49c321e6e9226055",
+    "status": "machine",
+    "text": "La compilation écrit les 23 mêmes fichiers que `release.yaml`, et les trois charges de travail\nne portent plus `MARKETPLACE_ENABLED`, si bien que chacune s’exécute avec la valeur par défaut de Dify,\nqui est activée\n([`api/configs/feature/__init__.py`](https://github.com/langgenius/dify/blob/1.21.0/api/configs/feature/__init__.py#L363-L366),\nDify 1.21.0). Définissez-le sur les trois : le serveur d’API installe, met à niveau et\nrecherche les plugins, et le planificateur ne place la vérification des mises à niveau de plugins dans la file\nque tant que le paramètre est activé, pour que le worker l’exécute."
   },
   "49c8036a6f4d756d": {
     "at": "2026-10-22T11:13:35.211Z",
@@ -58210,6 +58531,13 @@
     "status": "machine",
     "text": "Plafonds d’éviction du cache d’analyse du daemon. Les deux plafonds s’appliquent simultanément — la boucle d’éviction LRU s’exécute après chaque insertion dans le cache et supprime les entrées les moins récemment utilisées jusqu’à ce que le nombre d’entrées et le total d’octets soient tous deux dans les limites. Zéro sur l’un ou l’autre signifie `unbounded on that axis`, utile pour les scénarios de CI où le cache ne vit que le temps d’une invocation. Distinct de `artifact_cache_dir`, qui est le cache de contenu sur disque."
   },
+  "4c64be29ca0aecc6": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4c64be29ca0aecc6",
+    "status": "machine",
+    "text": "[`langgraph-checkpoint-postgres` 3.3.0](https://pypi.org/pypi/langgraph-checkpoint-postgres/3.3.0/json)"
+  },
   "4c64c431849b836d": {
     "at": "2026-11-03T16:27:44.181Z",
     "job": "session-0129-20261103162744",
@@ -58251,6 +58579,13 @@
     "srcHash": "4c6d49ba57b1e57a",
     "status": "machine",
     "text": "`scaffold`, lorsqu’il écrit un exemple, nomme `dir` tel que vous l’avez envoyé, relativement à la racine, et chaque chemin de `files` relativement à ce répertoire ; la rédaction d’un brouillon et le listage ne nomment aucun emplacement."
+  },
+  "4c6e74a45523c843": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4c6e74a45523c843",
+    "status": "machine",
+    "text": "Le même guide le recommande pour plusieurs pods : « Set\n`RUN_MIGRATIONS_ON_STARTUP=false` and run `aegra db upgrade` once per release\nfrom a Helm pre-upgrade Job or init container. » (définissez cette variable et exécutez la mise à niveau une fois par release depuis un Job Helm pre-upgrade ou un conteneur d’initialisation)."
   },
   "4c6f0812d9e07fad": {
     "at": "2026-11-14T10:23:27.516Z",
@@ -58505,6 +58840,13 @@
     "srcHash": "4cbb12ba0581bdf4",
     "status": "machine",
     "text": "Schéma du catalogue d’Aggrega (MappingLibrary)"
+  },
+  "4cbda7ec5e8cd1a3": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4cbda7ec5e8cd1a3",
+    "status": "machine",
+    "text": "Avec un seul réplica, Aegra applique ses migrations de base de données au démarrage. Appliquez\ndans le namespace, puis attendez que chaque workload signale ses pods prêts :"
   },
   "4cbf709f984ff8a9": {
     "at": "2026-11-03T19:28:13.588Z",
@@ -58903,6 +59245,13 @@
     "srcHash": "4d6bda4228866fc8",
     "status": "machine",
     "text": "toutes les autres clés et tous les commentaires du fichier restent tels quels."
+  },
+  "4d6c5872e0c29dbc": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "4d6c5872e0c29dbc",
+    "status": "machine",
+    "text": "`aggregate.yaml` déclare trois composants : `agent`, Aegra exécutant l’image\nque la Release désigne ; `db`, PostgreSQL ; et `cache`, Redis. Aegra atteint la\nbase de données par sa connexion `database` et le cache par sa connexion `cache`.\nLe mot de passe de la base de données est un paramètre, rattaché à la fois à la\nbase de données, qui démarre avec lui, et à la connexion d’Aegra vers celle-ci, qui\nle présente, de sorte que la Release indique d’où il provient :"
   },
   "4d6c763354ce99c8": {
     "at": "2026-11-04T13:23:51.879Z",
@@ -61423,6 +61772,17 @@
     "srcHash": "50b118175b99f7cf",
     "status": "machine",
     "text": "Une fois le jeton exporté, chaque `aggrega sign` keyless ultérieur (ou `aggrega push --sign`) le réutilise sans autre interaction avec le navigateur :"
+  },
+  "50b5e1a9b6f6e6d8": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "cb19ab242192c9ee",
+      "reviewed": false
+    },
+    "srcHash": "50b5e1a9b6f6e6d8",
+    "status": "machine",
+    "text": "Ce guide est testé avec Dify 1.21.0, son environnement d’exécution de plugins 0.6.18-local et son bac à sable de code 0.2.15, les versions que nomme la Release de l’exemple (le bac à sable exécute la valeur par défaut du catalogue) ; [la licence de Dify dans cette version](https://github.com/langgenius/dify/blob/1.21.0/LICENSE) est citée sous [Licence de Dify](#difys-licence)."
   },
   "50b74f0ae54bd704": {
     "at": "2026-10-30T20:05:00.989Z",
@@ -65232,6 +65592,13 @@
     "status": "machine",
     "text": "Deux stacks CloudFormation"
   },
+  "557cabba2fef3d5a": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "557cabba2fef3d5a",
+    "status": "machine",
+    "text": "Avec ces deux noms d’hôte, le serveur d’API écrit dans son environnement les adresses qu’il compose à partir des deux : les liens vers les pages que sert le front-end, comme celle d’une application publiée, sur le nom d’hôte de la console, et les autres adresses de l’API sur le nom d’hôte de l’API, parmi lesquelles l’adresse que la console affiche\npour un point de terminaison de plugin :"
+  },
   "557e3a90e56425b7": {
     "at": "2026-11-26T02:22:48.756Z",
     "job": "session-0004-20261126022248",
@@ -65509,6 +65876,13 @@
     "srcHash": "55db0df8154a1a06",
     "status": "machine",
     "text": "Une Release peut nommer une autre Release comme base avec `extends:` et ne changer que ce qui diffère. L’enfant hérite des frontières, du placement et des paramètres de la base, et déclarer `aggregate:` à côté de `extends:` est refusé par le schéma de la Release, car l’enfant doit construire le même Aggregate que sa base. Il peut nommer son propre Manifest, ou omettre `manifest:` et hériter de celui de la base."
+  },
+  "55e1eef3ead5c88f": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "55e1eef3ead5c88f",
+    "status": "machine",
+    "text": "Sur le serveur, créez l’utilisateur `appuser` et la base de données `appdb` dont il est propriétaire, ou\ndéfinissez `user` et `database` sous les `values` du component `db` dans\nl’Aggregate pour en nommer d’autres, et placez le mot de passe de l’utilisateur dans `aegra-credentials`\nsous `db-password`. Aegra crée ses tables dans cette base de données au démarrage."
   },
   "55e2a1bf9bb778c3": {
     "at": "2026-11-02T22:45:48.640Z",
@@ -67998,6 +68372,13 @@
     "status": "machine",
     "text": "**Une capacité que seul un produit sur le terrain possède est le réglage propre de ce produit plutôt qu’une Feature.** Elle a sa place comme valeur écrite sur la surface propre de ce produit, que l’auteur qui en décide définit dans son propre pilier et lit à côté de tout ce qui configure le même produit. La publier plutôt comme Feature offre une portabilité qu’aucun autre produit ne peut fournir : le rattachement nomme un seul produit par construction, de sorte qu’un auteur qui la rattache au prochain produit vers lequel il se tourne rencontre un build qui s’arrête en nommant le type, et la Feature a enseigné une capacité qu’elle n’a jamais eue."
   },
+  "593aa21cf80e1496": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "593aa21cf80e1496",
+    "status": "machine",
+    "text": "Les Components du catalogue portent une version par défaut pour chaque image qu’ils exécutent, et\nune Release la remplace par `infra.engine_version` sur le component. La\nRelease de l’exemple nomme la version sur chaque component qui exécute une image Dify,\n`api`, `worker`, `scheduler` et `console`, ainsi que sur le runtime de plugins,\n`plugins`, dont les versions sont numérotées indépendamment de celles de Dify :"
+  },
   "593b1204803a24b8": {
     "at": "2026-11-03T04:43:44.427Z",
     "job": "session-0051-20261103044344",
@@ -68481,6 +68862,13 @@
     "status": "machine",
     "text": "**Par défaut, il réconcilie au lieu de résoudre à nouveau.** Un épinglage que le lockfile enregistre déjà est respecté et téléchargé à cette version, et refusé au lieu d’être épinglé à nouveau en silence si le registre ne sert plus ces octets. Une référence sans épinglage — ajoutée récemment, ou retirée du lockfile à la main — est résolue à neuf et ajoutée. Une référence qui ne figure plus parmi les dépendances résolues est élaguée. Un ensemble de dépendances inchangé laisse donc le fichier **identique octet pour octet, horodatage enregistré compris**, de sorte qu’un appel qui n’a changé aucun épinglage ne produit aucune différence pour quiconque examine ensuite l’espace de travail."
   },
+  "59de121db1b8145e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "59de121db1b8145e",
+    "status": "machine",
+    "text": "Paquet"
+  },
   "59e07f8905d6f404": {
     "at": "2026-11-03T12:27:39.720Z",
     "job": "session-0104-20261103122739",
@@ -68945,6 +69333,13 @@
     "status": "machine",
     "text": "Map ordonnée nom d’env ou de fichier → { from, as, key?, path?, connection? }. Chaque entrée référence un emplacement déclaré dans le featuresSchema du Component — ou, lorsque l’entrée nomme une connexion, un emplacement que déclare le socket de cette connexion — et livre ce qu’a publié le rattachement qui remplit cet emplacement. Le champ 'as' sélectionne le mécanisme de livraison, qui doit figurer dans la liste d’autorisation du tableau inject: de l’emplacement. Les emplacements boîte noire (inject: []) NE PEUVENT PAS apparaître ici."
   },
+  "5a999e9dc5f4cbc7": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "5a999e9dc5f4cbc7",
+    "status": "machine",
+    "text": "Passer à une version plus récente d’Aegra"
+  },
   "5a9e55b6c4cfbea2": {
     "at": "2026-11-03T15:26:15.166Z",
     "job": "session-0123-20261103152615",
@@ -69181,6 +69576,13 @@
     "srcHash": "5ae57f9203ea6346",
     "status": "machine",
     "text": "La Recipe de la base de données managée définit sans condition la directive de mot de passe managé propre au moteur et ne lit aucun identifiant injecté, si bien que sur cette cible elle arrête le build sur le rattachement écrit par l’auteur lui-même, en nommant l’emplacement, plutôt que d’accepter un contenu qui n’a nulle part où aboutir. La politique le refuse d’abord, là où il se trouve réellement : dans un fichier que l’espace de travail conserve sous gestion de versions. C’est cela, la préoccupation de gouvernance, et c’est une question distincte de ce qu’une Recipe quelconque aurait rendu."
+  },
+  "5ae9274bca29bf61": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "5ae9274bca29bf61",
+    "status": "machine",
+    "text": "et, à propos de l’ajout de capacité :"
   },
   "5aee0f1c463fd786": {
     "at": "2026-11-03T18:11:00.667Z",
@@ -70428,6 +70830,13 @@
     "srcHash": "5cac317c799c3ca5",
     "status": "machine",
     "text": "Un artefact publié qu’une signature a couvert."
+  },
+  "5cb258f006e432a5": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "5cb258f006e432a5",
+    "status": "machine",
+    "text": "Les liens des applications publiées de Dify suivent l’adresse de la console, et les adresses des points de terminaison et des déclencheurs de plugins suivent l’URL de base publique, sur toutes les cibles."
   },
   "5cb5e90bb39f8631": {
     "at": "2026-11-04T13:01:09.618Z",
@@ -72250,6 +72659,17 @@
     "srcHash": "5f28d3b3b780ca42",
     "status": "machine",
     "text": "`-l`/`--selector` filtre sur les labels de catalogue de l’entité. La catégorie est un label, pas un flag dédié : `-l component.aggrega.ai/category=datastore`."
+  },
+  "5f2ca97675d69f47": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "e8cc4204d09caf13",
+      "reviewed": false
+    },
+    "srcHash": "5f2ca97675d69f47",
+    "status": "machine",
+    "text": "Le build écrit un workload et ses Services pour chacun des dix composants\nsous `dist/boundaries/platform/helm/`, chacun dans le namespace `dify`, ainsi que la configuration du proxy de sortie, un ConfigMap dans `dify.proxy/config/` ; `-R` l’atteint\ndans son dossier. Appliquez, puis attendez que chaque workload signale ses pods prêts :"
   },
   "5f2ee27c40c56896": {
     "at": "2026-11-04T08:39:26.304Z",
@@ -75102,6 +75522,13 @@
     "srcHash": "62bf5c8f2bec3454",
     "status": "machine",
     "text": "**Une signature keyless la porte déjà.** Son entrée dans le journal de transparence enregistre le moment où le journal a intégré la signature, et la promesse signée du journal atteste ce moment. `aggrega push` n’écrit rien de plus."
+  },
+  "62bf9cd10cea3c8e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "62bf9cd10cea3c8e",
+    "status": "machine",
+    "text": "core/egress-allowlist admet des plages d’adresses pour l’ensemble du component, avec des exceptions, comme Internet pour un proxy de transfert."
   },
   "62bff606a758240d": {
     "at": "2026-11-04T11:35:36.862Z",
@@ -78363,6 +78790,13 @@
     "status": "machine",
     "text": "La liste `plugins.cli` se compose d’elle-même entre les fichiers et n’a pas de compagnon : une extension de commande déclarée dans le fichier global enregistre sa commande dans chaque projet, une extension déclarée dans un projet ne l’enregistre que là, et les deux s’enregistrent ensemble. Chaque entrée épingle un plugin : l’`uri` qu’elle résout et le `digest` des octets que `aggrega plugin add cli` a vérifiés, écrit `sha256:` suivi de 64 chiffres hexadécimaux en minuscules. Un digest dans toute autre graphie ne pourrait jamais être égal au digest que donne le hachage des octets résolus, il est donc refusé au chargement du fichier, en nommant le fichier et l’entrée."
   },
+  "67198af8d16aeb4c": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "67198af8d16aeb4c",
+    "status": "machine",
+    "text": "Pour exécuter une autre version, remplacez les deux épinglages par celle-ci, construisez et publiez l’image\nsous un nouveau tag, indiquez ce tag dans le champ `image` de la Release, puis construisez et appliquez\ncomme dans [Exécution](#run-it). La Recipe transmet à Aegra les variables, le port et les sondes\nque lit la version testée ; consultez les notes d’une version plus récente pour voir ceux qu’elle modifie."
+  },
   "671e3af53d7e941e": {
     "at": "2026-10-22T01:47:50.336Z",
     "job": "session-0006-20261022014750",
@@ -78827,6 +79261,17 @@
     "status": "machine",
     "text": "Mapping d’inject"
   },
+  "67b1f2adcdba4573": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "adfab8bc08de2f93",
+      "reviewed": false
+    },
+    "srcHash": "67b1f2adcdba4573",
+    "status": "machine",
+    "text": "Certaines valeurs ne peuvent figurer dans aucune source : l’image d’une application construite à partir de votre propre code, l’adresse e-mail d’un compte propriétaire, un modèle que la source ne nomme pas, le nom d’une ressource secrète. [`aggrega import`](cli/aggrega-import.md) ébauche chacune de ces valeurs sous forme de chaîne vide, sous un commentaire indiquant ce qu’elle est, et vous la demande une seule fois — depuis le fichier de réponses, ou par une question dans un terminal. Les réponses sont conservées dans le fichier de réponses, `import-answers.yaml`, si bien que chaque import ultérieur de la même source les y lit et ne demande rien."
+  },
   "67b3797fe32cccb1": {
     "at": "2026-10-30T20:55:02.570Z",
     "job": "session-0019-20261030205502",
@@ -79027,6 +79472,13 @@
     "srcHash": "67ee617dd27249d3",
     "status": "machine",
     "text": "**La ligne `warn`** nomme le champ `api_key` du nœud Language Model, que Langflow marque comme mot de passe. Ici, il contient le nom de la variable dans laquelle la clé est lue, `OPENAI_API_KEY`, et non une clé ; un flux exporté avec une clé saisie dans ce champ porterait la clé dans le brouillon, et c’est par cette ligne que vous l’apprendriez."
+  },
+  "67efd0ba7b80c084": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "67efd0ba7b80c084",
+    "status": "machine",
+    "text": "Redirigez un port local vers le Service d’Aegra, `agent-default`, et laissez la\ncommande tourner dans un terminal dédié :"
   },
   "67f4fe67e254481d": {
     "at": "2026-10-30T06:38:31.272Z",
@@ -79691,6 +80143,13 @@
     "srcHash": "68dfc5c01486a90b",
     "status": "machine",
     "text": "Mappage du type de Component vers l’URI de Recipe. Un URI de Recipe porte au plus deux segments — une capacité initiale facultative, puis le nom de la recette — plus une version facultative ; une référence comportant un troisième segment ne correspond à aucune recette. Formes de version : exacte ('postgres-bitnami:1.2.0'), plage ('postgres-bitnami:^1.2.0') ou sans version ('postgres-bitnami') ; le résolveur épingle la version résolue dans le fichier de verrouillage lors de la première résolution. Une référence peut en outre être qualifiée par la capacité ('terraform/mariadb-rds:1.0.0', le segment avant le premier '/' nommant le spec.capability de la recette) — obligatoire lorsque plus d’une recette est publiée sous le même nom ; une référence nue ambiguë arrête la résolution de façon bien visible plutôt que d’en choisir une en silence."
+  },
+  "68e95e9ceb1ae8d6": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "68e95e9ceb1ae8d6",
+    "status": "machine",
+    "text": "Résumé PyPI"
   },
   "68eac17c0a283e5f": {
     "at": "2026-11-04T07:36:16.499Z",
@@ -81594,6 +82053,13 @@
     "status": "machine",
     "text": "Présent uniquement lorsque la requête a nommé une connexion et qu’aucun slot ne peut y être rempli : pourquoi rien ne peut s’y rattacher. Absent partout où le socket déclare un slot. L’ensemble est fermé. Valeurs autorisées : `\"feature-created-connection\"` — Une Feature a tracé la connexion, et un rattachement n’est écrit que sur une connexion que trace un composant ou la Release. `\"ad-hoc-socket\"` — Le socket est un socket que le Component ne déclare pas, de sorte qu’il ne déclare aucun slot qu’une connexion puisse remplir. `\"no-slot-declared\"` — Le Component déclare le socket et ne déclare aucun slot sur celui-ci."
   },
+  "6b4b7bc0fce2671a": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "6b4b7bc0fce2671a",
+    "status": "machine",
+    "text": "[Exécuter une application de graphe sur Kubernetes avec Aegra](../../../authoring/kubernetes/aegra.md) détaille cet exemple : il construit le graphe d’exemple de `graph/` en une image, l’exécute sur un cluster à partir de ces fichiers et indique, pour chacune des autres Releases, ce que le catalogue écrit et ce qu’il n’écrit pas."
+  },
   "6b4db63a302075a6": {
     "at": "2026-11-14T10:22:47.964Z",
     "job": "session-0003-20261114102247",
@@ -81997,6 +82463,17 @@
     "srcHash": "6bdecf18173442a3",
     "status": "machine",
     "text": "La comparaison porte sur la charge utile aplatie en ses feuilles, non sur les clés de premier niveau du pilier, si bien qu’une feuille imbriquée dans une table associative imbriquée est comparée comme n’importe quelle autre."
+  },
+  "6be27347ecf17c57": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "a352e85cee7daed2",
+      "reviewed": false
+    },
+    "srcHash": "6be27347ecf17c57",
+    "status": "machine",
+    "text": "Le build place chaque fichier qu’ajoute une Recipe ou une Feature dans le namespace que déclare sa frontière, sauf si le fichier en écrit un. Le modèle de la politique y écrit le namespace dans lequel est émis le StatefulSet du serveur de modèles — `namespace: \"models\"` ci-dessous."
   },
   "6be328e55fe8451d": {
     "at": "2026-11-04T07:09:44.037Z",
@@ -83326,6 +83803,13 @@
     "status": "machine",
     "text": "L’heure de création du manifeste est figée, de sorte que le digest d’un manifeste ne dépend que de ce qui est publié et jamais du moment. La date de publication d’une version voyage plutôt à côté d’elle, et sa provenance dépend de la signature :"
   },
+  "6d96607de3f3824a": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "6d96607de3f3824a",
+    "status": "machine",
+    "text": "**Plusieurs runtimes de plugins nécessitent un stockage objet.** Le paramètre\n`replicas` du Component n’en exécute plusieurs qu’avec un stockage objet à API S3 relié à sa connexion\n`package_store` : les réplicas partagent les plugins installés via\nle bucket du stockage, et chacun prépare leurs environnements Python sur son propre\nvolume. Cet exemple ne relie aucun stockage : une Release qui en demande deux arrête donc la\ncompilation, en nommant la connexion à relier :"
+  },
   "6d980f3f9349024e": {
     "at": "2026-11-03T13:44:11.193Z",
     "job": "session-0112-20261103134411",
@@ -83491,6 +83975,13 @@
     "srcHash": "6dcb9c166c7166aa",
     "status": "machine",
     "text": "Comment le serveur est atteint : `stdio` parle le protocole via l’entrée et la sortie standard du processus, et c’est ainsi que l’atteint un client qui lance la commande comme sous-processus ; `http` le sert en HTTP à l’adresse que nomme `listen`, et en HTTPS là où `tls` nomme un certificat et une clé. `aggrega mcp --transport stdio\\|http` remplace cette clé pour une seule invocation. Vaut `stdio` par défaut, de sorte qu’un espace de travail qui ne nomme jamais de transport est servi via l’entrée et la sortie standard, quoi que contienne par ailleurs ce bloc — un écouteur ne démarre que là où `http` est choisi, ici ou en ligne de commande. Toute autre valeur est refusée au chargement de la configuration. Définissez `http` dans la configuration d’un serveur que les appelants atteignent via le réseau, et laissez cette clé non définie là où un client lance lui-même le serveur : lorsque `stdio` est choisi, une adresse dans `listen` n’est pas utilisée, et le serveur le signale en une ligne sur son flux d’erreur. Valeurs autorisées : `\"stdio\"`, `\"http\"` Par défaut : `\"stdio\"`"
+  },
+  "6dcbd32633b2e508": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "6dcbd32633b2e508",
+    "status": "machine",
+    "text": "[`langgraph` 1.3.4](https://pypi.org/pypi/langgraph/1.3.4/json)"
   },
   "6dcbdc7bb5fd011c": {
     "at": "2026-11-12T07:54:52.875Z",
@@ -83765,6 +84256,13 @@
     "srcHash": "6e1a74f6439bf614",
     "status": "machine",
     "text": "**`kind` n’est présent dans une entrée de fermeture que là où il est connu.** Une référence est collectée à partir d’une position dans un document, et certaines positions indiquent vers quel type d’entité elles pointent tandis que d’autres non. Le champ est rapporté là où le site de référence en a enregistré un et omis là où ce n’est pas le cas, plutôt que deviné à partir de la forme du nom. Il est rapporté sous la forme du mot qu’un auteur écrit en tête d’un document, qui est le même mot que chaque interface rapportant une fermeture utilise pour la même entrée."
+  },
+  "6e21ababb73ffa3f": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "6e21ababb73ffa3f",
+    "status": "machine",
+    "text": "`aegra.json`, le fichier de configuration d’Aegra, nomme chaque graphe que le serveur sert,\nsous l’identifiant par lequel un client le demande, `agent` :"
   },
   "6e227c88abff5c1a": {
     "at": "2026-11-03T16:27:44.181Z",
@@ -85417,6 +85915,13 @@
     "status": "machine",
     "text": "**Une sortie illisible arrête le build.** Lorsque la sortie du template ne se lit sous aucune des deux formes — la cause habituelle est un scalaire entre guillemets cassé par la valeur qu’il contient —, aucune de ses clés ne pourrait être livrée, de sorte que le build s’arrête en nommant le rattachement et la FeatureRecipe au lieu de rendre le composant comme si rien n’avait été livré ; voir [fatal-halts.md](../errors/fatal-halts.md) « An attached Feature's injectMapping output cannot be read (La sortie injectMapping d’une Feature rattachée ne peut pas être lue) ». La raison indiquée est masquée lorsqu’elle dépend d’une valeur déclarée sensible. Une sortie vide, ou qui s’analyse comme un dictionnaire ne livrant rien, ne livre rien et n’est pas un échec."
   },
+  "701ede5199299e15": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "701ede5199299e15",
+    "status": "machine",
+    "text": "« Bibliothèque fournissant une implémentation Postgres du checkpoint saver de LangGraph. »"
+  },
   "702119a91df0269b": {
     "at": "2026-11-03T22:29:52.482Z",
     "job": "session-0167-20261103222952",
@@ -86378,6 +86883,13 @@
     "srcHash": "71924acd36a338a2",
     "status": "machine",
     "text": "et le Deployment lit son nom deux fois, dans `dist/helm/helm/app-deployment.yaml` :"
+  },
+  "7192e2232110ac8e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "7192e2232110ac8e",
+    "status": "machine",
+    "text": "deux runtimes de plugin sans aucun stockage d’objets relié à leur connexion `package_store`"
   },
   "7194871866612922": {
     "at": "2026-11-04T02:50:28.781Z",
@@ -88555,6 +89067,13 @@
     "srcHash": "745f43a8a57e013c",
     "status": "machine",
     "text": "Chacun de ces endroits est vérifié avant que quoi que ce soit n’y soit écrit ou supprimé. La partie la plus profonde du chemin qui existe, chaque lien symbolique en chemin étant suivi, doit être le répertoire dans lequel il doit rester ou se trouver en dessous. Un lien n’importe où en chemin qui mène hors de ce répertoire — un `dist` lié à un répertoire situé ailleurs, un fichier de verrouillage lié à un fichier d’un autre projet, un `.aggrega/cache` lié à un répertoire partagé avec d’autres travaux, un répertoire sous un répertoire de sortie de gen-catalog lié ailleurs — ferait aboutir l’écriture ou la suppression à l’extérieur, donc l’opération s’arrête à la place, et ce chemin est laissé exactement tel qu’il était. Cela compte surtout pour un build : vider et réécrire un répertoire de sortie qui est un lien supprimerait et réécrirait sinon un répertoire situé ailleurs sur la machine."
+  },
+  "745fbc476af1ecd1": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "745fbc476af1ecd1",
+    "status": "machine",
+    "text": "Le `Dockerfile` suit les étapes du Dockerfile que `aegra init` écrit pour\nun nouveau projet\n([modèle de projet d’Aegra](https://github.com/aegra/aegra/blob/v0.14.0/libs/aegra-cli/src/aegra_cli/templates/__init__.py)),\npour un dossier contenant le graphe et `pyproject.toml` à sa racine. Il ne copie aucun\nfichier de verrouillage et ne construit aucun paquet `src/` : uv installe les dépendances\nque `pyproject.toml` nomme, et l’image copie `agent.py` à côté de `aegra.json` :"
   },
   "746947de9e20a5f3": {
     "at": "2026-11-04T07:09:44.037Z",
@@ -93368,6 +93887,13 @@
     "status": "machine",
     "text": "Le template est un template de groupe de ressources. Le build n’écrit aucun fichier de paramètres et n’exécute rien contre Azure : les commandes sont les vôtres. Prévisualisez ce que le template changerait, puis déployez-le :"
   },
+  "7a888da0ba5ce144": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "7a888da0ba5ce144",
+    "status": "machine",
+    "text": "Construire le graphe dans une image"
+  },
   "7a88d89777108047": {
     "at": "2026-11-14T23:39:26.339Z",
     "job": "session-0009-20261114233926",
@@ -94015,6 +94541,13 @@
     "srcHash": "7b561e0c87b13494",
     "status": "machine",
     "text": "Les deux liaisons d’annotations"
+  },
+  "7b568c9636016e06": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "7b568c9636016e06",
+    "status": "machine",
+    "text": "core/ai-agent/aegra exécute un serveur de graphes pour votre application LangGraph, avec PostgreSQL et un Redis facultatif, sur Kubernetes et Docker Compose."
   },
   "7b589b9fbdaa63ad": {
     "at": "2026-11-04T10:10:45.227Z",
@@ -100907,6 +101440,13 @@
     "status": "machine",
     "text": "La forme de la sélection : file empaquette le fichier unique situé à path ; dir empaquette les fichiers immédiats du répertoire situé à path ; tree empaquette récursivement tout le sous-arbre enraciné à path, dans l’ordre de parcours déterministe de l’hôte. Valeurs autorisées : `\"file\"`, `\"dir\"`, `\"tree\"`"
   },
+  "84ca593e79475f41": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "84ca593e79475f41",
+    "status": "machine",
+    "text": "et la fin de sa dernière ligne indique :"
+  },
   "84cc6286e64da6c3": {
     "at": "2026-11-03T16:27:42.239Z",
     "job": "session-0128-20261103162742",
@@ -104260,6 +104800,13 @@
     "status": "machine",
     "text": "**Synthèse de Workload (Kubernetes).** La Recipe helm synthétisée déclare un Workload — un Deployment plus un Service ClusterIP exécutant l’image officielle `valkey/valkey` — que le fournisseur helm traduit en manifestes Kubernetes sans aucun chart externe. L’ensemble de ressources rendu est exactement ce que déclare le Workload. Comme le nom `valkey` est porté à la fois par une Recipe Compose et par une helm synthétisée, les Manifests les référencent avec une portée de fournisseur sous les noms `compose/valkey` et `helm/valkey`."
   },
+  "8962a258557c297b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "8962a258557c297b",
+    "status": "machine",
+    "text": "Avec plusieurs réplicas, chaque pod applique les migrations avant le démarrage de son\nserveur, dans un conteneur d’initialisation qui exécute `aegra db upgrade` à partir de la même\nimage avec les mêmes paramètres de base de données, et le serveur démarre avec ses propres\nmigrations de démarrage désactivées :"
+  },
   "89648fe529b03194": {
     "at": "2026-11-03T22:29:52.482Z",
     "job": "session-0167-20261103222952",
@@ -105221,6 +105768,13 @@
     "srcHash": "8aa5d50481ecd44c",
     "status": "machine",
     "text": "Lorsqu’aucun fichier refusé ne déclare cette identité, ou que plusieurs la déclarent, le rapport est ce qu’il serait sans registre des refus : l’échec vient en premier, et chaque refus est listé en dessous pour que vous l’évaluiez. Désigner le mauvais fichier comme cause serait pire que de n’en désigner aucun, parce que vous agiriez en conséquence."
+  },
+  "8aa738a19460d89e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "8aa738a19460d89e",
+    "status": "machine",
+    "text": "`marketplace_enabled` sur le serveur d’API, le worker et le planificateur, pour que la console installe des plugins depuis la marketplace de Dify"
   },
   "8aabb494fcac45a5": {
     "at": "2026-11-03T19:28:13.588Z",
@@ -106813,6 +107367,17 @@
     "srcHash": "8c8552a41e3c0c37",
     "status": "machine",
     "text": "un **Aggregate** appartient au développeur : quels composants l’application possède, et à quoi chacun se connecte ;"
+  },
+  "8c87882c02fecab1": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "6ca6cd314fe816c7",
+      "reviewed": false
+    },
+    "srcHash": "8c87882c02fecab1",
+    "status": "machine",
+    "text": "**Une valeur qui est une seule référence de variable nommant une variable dans laquelle est lu le secret d’un autre service** — `DATABASE_PASSWORD: ${POSTGRES_PASSWORD}` — est, sur une instance de `core/compute/server`, un secret propre, attaché sous le nom de la variable en minuscules et lu depuis la même variable, lorsque la cible écrit le secret comme une valeur que le serveur prend. `helm/server` refuse un `core/referenced-secret`, si bien qu’avec `--target helm` une telle variable reste dans le commentaire, et l’importation la nomme, avec son service, son secret et la raison, dans un avertissement `credential-not-delivered`. Avec `--target arm`, le secret est attaché par référence, son `origin` laissé vide pour l’ID de ressource du secret Azure Key Vault qui le contient, et le commentaire au-dessus de l’entrée du service nomme `infra.overrides.identity_ids`, les identités managées autorisées à lire ce secret, sans lesquelles le build s’arrête."
   },
   "8c879f47ebfcafec": {
     "at": "2026-12-09T04:02:11.843476+00:00",
@@ -108503,6 +109068,17 @@
     "status": "machine",
     "text": "La vérification de cohérence est la seule surface de mappage qui lit la chaîne `extends`. La *sélection* de la Recipe reste exacte sur la clé de mappage : un type de composant qui étend une base mappée a tout de même besoin de sa propre entrée ici, et n’en reçoit aucune par héritage."
   },
+  "8ebc255eadc2f0da": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "bf9198114ff13028",
+      "reviewed": false
+    },
+    "srcHash": "8ebc255eadc2f0da",
+    "status": "machine",
+    "text": "Chaque fichier et chaque bloc de sortie de construction ci-dessous proviennent de l’exemple\n[aegra-on-kubernetes](../../language-reference/examples/aegra-on-kubernetes/README.md),\ndont le script de vérification construit chaque Release que montre ce guide et compare\nles blocs cités avec ce qu’écrivent les constructions. Pour rédiger en brouillon des fichiers Aggrega à partir de la\nconfiguration d’une application que vous avez déjà, consultez\n[Importer une application LangGraph](../import/langgraph.md), qui exécute le graphe\ndans une image qui vous est propre en tant que Component `core/ai-agent/langgraph` du catalogue,\nsur Docker Compose ou Kubernetes."
+  },
   "8ebe1c11275da4e9": {
     "at": "2026-11-03T22:29:52.482Z",
     "job": "session-0167-20261103222952",
@@ -109051,6 +109627,13 @@
     "status": "machine",
     "text": "Sécurité"
   },
+  "8f74f6d9307982d2": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "8f74f6d9307982d2",
+    "status": "machine",
+    "text": "Aegra ne publie aucune image propre à exécuter telle quelle : l’image est votre\ngraphe, construit sur Aegra. Le graphe d’exemple a un seul nœud, qui répond au dernier\nmessage par le nombre de mots qu’il contient. Il n’appelle aucun modèle, il s’exécute donc sans\nclé :"
+  },
   "8f7cfab2ed14409c": {
     "at": "2026-12-09T06:07:50.824Z",
     "job": "c32330db5628",
@@ -109487,6 +110070,13 @@
     "srcHash": "8ffc6735eaef4437",
     "status": "machine",
     "text": "Ce que l’installation laisse de côté"
+  },
+  "8fff0f179d423bf7": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "8fff0f179d423bf7",
+    "status": "machine",
+    "text": "arm/redis-azure-managed 1.1.0 compile une Release qui ne donne aucun infra.overrides au cache, au lieu d’échouer avec une erreur de type de modèle."
   },
   "900162d393a090a0": {
     "at": "2026-11-03T12:45:16.288Z",
@@ -110972,6 +111562,13 @@
     "status": "machine",
     "text": "L’entrée la plus spécifique l’emporte :"
   },
+  "91f0094cdcd568d5": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "91f0094cdcd568d5",
+    "status": "machine",
+    "text": "`manifest.yaml` associe chaque composant à sa Recipe Helm, et\n`core/referenced-secret`, la Feature par laquelle le mot de passe est rattaché, à la\nréalisation qui le lit depuis un Secret déjà présent dans le namespace. Il associe\naussi la Feature que rattache la section Ingress :"
+  },
   "91fabad07bca7b9e": {
     "at": "2026-11-04T10:56:34.629Z",
     "job": "session-0234-20261104105634",
@@ -111640,6 +112237,13 @@
     "srcHash": "92e0fd1d4ef7eee7",
     "status": "machine",
     "text": "**Compose** — un format d’infrastructure, chaque service d’une application Compose étant ébauché comme le Component du catalogue auquel correspond son image — au moyen d’une table que porte l’importateur, générée à partir des Recipes et des Components Compose du catalogue standard lors de sa construction — ou comme un serveur générique exécutant son image, avec une `Release` qui porte l’image et le port de chaque serveur générique et, dans des commentaires, les ports, les volumes et l’environnement que déclare chaque service."
+  },
+  "92e44b2d36d88e38": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "92e44b2d36d88e38",
+    "status": "machine",
+    "text": "\"agent\" publishes its routes through its core/public-ingress attachment\n> ingress, and Aegra's routes answer any caller unless its aegra.json names an\n> authentication handler: set infra.routes_authenticated to true on it in the\n> Release, once Aegra authenticates every request its routes take, or remove\n> the attachment\n> (« agent » publie ses routes via son attachement core/public-ingress\n> ingress, et les routes d’Aegra répondent à tout appelant, sauf si son aegra.json nomme un\n> gestionnaire d’authentification : définissez infra.routes_authenticated à true sur celui-ci dans la\n> Release, une fois qu’Aegra authentifie chaque requête que reçoivent ses routes, ou supprimez\n> l’attachement)"
   },
   "92e4a8ce5b2e0b3d": {
     "at": "2026-11-03T06:57:40.949Z",
@@ -113379,6 +113983,13 @@
     "status": "machine",
     "text": "Un service nommant le modèle sous la forme courte, ou sans aucune des deux variables, lui est relié sans commentaire."
   },
+  "956358b4737a27b5": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "956358b4737a27b5",
+    "status": "machine",
+    "text": "Ainsi, chaque Release présentée ici exécute le serveur Redis que déclare l’Aggregate sans\nrien rattacher à son propre emplacement de mot de passe, ce que `core/datastore/redis`\ndécrit comme « unattached, the cache runs without authentication » (non rattaché, le cache s’exécute sans authentification)."
+  },
   "9563a2e85a3053b6": {
     "at": "2026-11-03T14:46:26.927Z",
     "job": "session-0118-20261103144626",
@@ -114177,6 +114788,13 @@
     "status": "machine",
     "text": "Le même import lit une configuration pour Azure ou Google Cloud. Le `project` d’un provider Google est repris là où une Recipe l’accepte :"
   },
+  "96681883cb2318e0": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "96681883cb2318e0",
+    "status": "machine",
+    "text": "Aggrega construit des manifestes Kubernetes qui exécutent votre application LangGraph sur\nvotre propre cluster avec [Aegra](https://github.com/aegra/aegra), un serveur open source\nqui sert les graphes que contient une image via l’API qu’appelle le SDK LangGraph :\nassistants, threads et runs. À ses côtés s’exécutent le serveur PostgreSQL dans lequel Aegra\nconserve ses données et le serveur Redis sur lequel ses runs sont mis en file d’attente. Ce guide part\nd’un dossier contenant un graphe pour arriver à un serveur sur votre cluster qui répond à un run,\npuis répond aux questions que pose un cluster : un serveur PostgreSQL que vous exploitez déjà,\nRedis et plusieurs réplicas, ce qu’exécute chaque réplica, et la publication\nde l’API via un Ingress. Là où le catalogue écrit ce dont une question a besoin,\nla section montre la Release et ce qu’écrit sa construction ; là où il ne le fait pas,\nla section indique ce qui manque et ce que fait la construction à la place."
+  },
   "96694c4e53690fb1": {
     "at": "2026-11-10T00:52:32.955Z",
     "job": "session-0008-20261110005232",
@@ -114383,6 +115001,17 @@
     "srcHash": "96b4e038094c125b",
     "status": "machine",
     "text": "`install.sh` et `install.ps1` affichent la progression du téléchargement du binaire lorsqu’ils sont exécutés dans un terminal ; les exécutions capturées ou redirigées affichent ce qu’elles affichaient auparavant."
+  },
+  "96b8ac7808403d99": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "9bbc336ef5119fe1",
+      "reviewed": false
+    },
+    "srcHash": "96b8ac7808403d99",
+    "status": "machine",
+    "text": "La valeur d’un secret — une valeur que son schéma marque comme sensible — reçoit pour réponse la provenance du secret, jamais le secret lui-même. Sa question demande cela, et indique la forme sous laquelle la cible ébauchée la reçoit : avec `--target helm`, le nom d’un Secret Kubernetes, avec `--target arm`, l’identifiant de ressource d’un secret Azure Key Vault. La réponse est l’une des suivantes :"
   },
   "96bde10631985e2e": {
     "at": "2026-10-23T02:15:21.677Z",
@@ -115069,6 +115698,13 @@
     "srcHash": "97c00e0be3e5a3c5",
     "status": "machine",
     "text": "An ArtifactLibrary bundle file names no file of its own under the key it was imported at (Un fichier de bundle d’une ArtifactLibrary ne nomme aucun fichier qui lui soit propre sous la clé à laquelle il a été importé)"
+  },
+  "97c0f2f56197d2ef": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "97c0f2f56197d2ef",
+    "status": "machine",
+    "text": "Votre gestionnaire `authenticate` est le seul point de contrôle."
   },
   "97c4150793838e49": {
     "at": "2026-10-30T20:20:36.751Z",
@@ -116059,6 +116695,13 @@
     "status": "machine",
     "text": "L’arrêt est levé sur l’annotation telle qu’elle est écrite, avant qu’elle ne soit développée en un rattachement de Feature, comme pour les conditions voisines, de sorte que le diagnostic nomme le document et l’endroit où la valeur a été écrite. La vérification a lieu une fois par annotation que vous avez écrite : une valeur écrite sur une frontière ou un sous-système y est refusée, une seule fois, qu’un composant qu’elle contient la reprenne ou non. Chaque valeur de ce type dans le build est signalée, pas seulement la première. Le build signale une annotation côté Release sous une étiquette `OPS_ERROR` et une annotation côté Aggregate sous une étiquette `DEVELOPER_ERROR`, d’après le document qui l’a écrite. La condition est `a scalar annotation value does not route to exactly one path of its binding`, ce que [`aggrega explain`](../cli/aggrega-explain.md) affiche pour son code."
   },
+  "9904aa3db64a6b5c": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "9904aa3db64a6b5c",
+    "status": "machine",
+    "text": "L’installation atteint alors `marketplace.dify.ai` depuis trois endroits, qu’une\nRelease qui restreint la sortie doit admettre :"
+  },
   "9905e110167c39ef": {
     "at": "2026-11-17T14:28:10.966Z",
     "job": "session-0016-20261117142810",
@@ -116206,6 +116849,13 @@
     "srcHash": "992d19facf9ed31d",
     "status": "machine",
     "text": "**Sur HTTP, la réponse devient un flux d’événements, et seulement une fois que quelque chose a effectivement été signalé.** Elle est servie en `text/event-stream`, marquée comme ne devant pas être mise en cache, et porte `X-Accel-Buffering: no` pour un intermédiaire qui, sinon, retiendrait chaque événement jusqu’à la fin du travail et transformerait le flux en une seule réponse lente. Chaque signalement est un événement, et la réponse propre de l’appel est le dernier événement avant la fermeture du flux. Tant que le travail est silencieux, le flux porte à intervalles une ligne de commentaire, qui atteint tout ce qui se trouve entre les deux sous forme d’octets sur une connexion active et n’atteint votre client sous aucune forme. **Un appel qui a demandé l’avancement et qui a atteint un travail qui n’en signale aucun reçoit tout de même pour réponse un seul objet JSON**, parce que ce qui ouvre le flux est le premier signalement et non le jeton."
+  },
+  "992e365509a4120b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "992e365509a4120b",
+    "status": "machine",
+    "text": "L’ébauche nomme chaque composant d’après son service Compose, et avec `--target arm` ce nom peut devenir celui d’une ressource Azure : les Recipes d’une base de données PostgreSQL ou MySQL nomment le serveur flexible d’après le composant et imposent des limites à ce nom, que la Recipe indique. Le `db` de l’exemple notes fait deux caractères, donc le build s’arrête sur lui, en nommant le composant et la règle. Renommez le composant dans l’Aggregate, son entrée dans la Release et la connexion qui le cible, en `notes-db` par exemple, avant de lancer le build. La Recipe Redis accepte `cache` tel quel."
   },
   "99318a1308f8f10e": {
     "at": "2026-11-03T14:05:25.158Z",
@@ -117940,6 +118590,13 @@
     "srcHash": "9b694d5fc799ae96",
     "status": "machine",
     "text": "**`[connection: <alias> through socket <socket>]`** — le même fait pour un rattachement dont la connexion n’a aucune ligne dans le bloc `Uses:`, qui est alors listé sous `Features:` et nomme ici sa connexion. Dans les deux cas, une connexion est nommée une fois par rattachement, jamais deux."
+  },
+  "9b69cd8125e7b77f": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "srcHash": "9b69cd8125e7b77f",
+    "status": "machine",
+    "text": "Les fichiers qu’une Recipe ou une FeatureRecipe ajoute via `artifacts:` sont placés dans l’espace de noms de la même manière que les ressources d’un chart. Lorsqu’une frontière déclare `aggrega.ai/namespace`, chaque ressource **à portée d’espace de noms** de ces fichiers qui n’écrit aucun `metadata.namespace`, ou l’écrit vide ou nul, est émise dans l’espace de noms déclaré ; une ressource qui écrit un espace de noms le conserve, et une ressource **à portée de cluster** reste sans espace de noms. Le type de chaque ressource est classé comme en [Mode avec source](#sourced-mode) : la portée propre à l’API Kubernetes pour un type que l’API sert elle-même et, pour un type personnalisé, la `scope` qu’une `CustomResourceDefinition` parmi les artefacts du même nœud déclare pour lui. Une ressource d’un type qu’aucun des deux ne classe est laissée telle qu’écrite, et le build la signale, une fois par type, en nommant le type et son groupe d’API. Lorsqu’aucune frontière ne déclare d’espace de noms, rien n’est placé et rien n’est signalé."
   },
   "9b70f7d28dc8ebdb": {
     "at": "2026-10-30T09:04:49.650Z",
@@ -121954,6 +122611,13 @@
     "status": "machine",
     "text": "Pour établir un schéma prévisible et éliminer la friction cognitive, la plateforme utilise exactement cinq mots-clés universellement compris et une structure YAML strictement fondée sur des maps (dictionnaires), à la place d’une terminologie disparate et de tableaux profondément imbriqués."
   },
+  "a0e393f24c04b545": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "a0e393f24c04b545",
+    "status": "machine",
+    "text": "arm/server-app-service 1.2.0 livre un rattachement core/referenced-secret sous forme de paramètre d’application référençant Key Vault, et s’arrête tant que infra.overrides.identity_ids n’est pas défini."
+  },
   "a0e81ca0bfd961a1": {
     "at": "2026-10-22T02:10:02.194Z",
     "job": "session-0007-20261022021002",
@@ -125111,6 +125775,13 @@
     "status": "machine",
     "text": "**Il écrit en dernier.** Avec `auto_pull` également, l’appel résout, effectue le rendu puis écrit, dans cet ordre. Un appel refusé à un point antérieur quelconque — sa Release, son espace de travail, un répertoire de catalogue, la résolution, le rendu — n’écrit aucun artefact."
   },
+  "a4ea2e861c359550": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "a4ea2e861c359550",
+    "status": "machine",
+    "text": "Il peut aussi s’agir d’un serveur que vous exploitez déjà. Un second Manifest,\n`manifest-external-postgres.yaml`, associe `core/datastore/postgres` à\n`helm/postgres-external`, qui n’exécute aucune base de données :"
+  },
   "a4ebeefff837ffcc": {
     "at": "2026-11-04T06:11:41.842Z",
     "job": "session-0208-20261104061141",
@@ -126375,6 +127046,13 @@
     "srcHash": "a65d0d8ed6e5c711",
     "status": "machine",
     "text": "Une condition que l’éditeur absorbe. Les fonctionnalités de l’éditeur qui dépendent de l’emplacement de votre curseur — aller à la définition, survol, complétion — localisent d’abord le curseur dans la structure analysée du document. Cette condition est ce que cette étape signale lorsque la position désigne une ligne que le document n’a pas, ce qui se produit de façon transitoire pendant qu’une modification est en cours et que la position envoyée par l’éditeur a été mesurée sur un texte que le document a déjà dépassé."
+  },
+  "a65d502824014307": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "srcHash": "a65d502824014307",
+    "status": "machine",
+    "text": "un identifiant de ressource d’au moins quatre segments reliés par des barres obliques ou des deux-points"
   },
   "a65e33539bcf8ee3": {
     "at": "2026-11-08T12:15:02.347Z",
@@ -130033,6 +130711,13 @@
     "srcHash": "ab34e6bbf4bf7159",
     "status": "machine",
     "text": "Flag `--identity-token` > `AGGREGA_IDENTITY_TOKEN` > OIDC ambiant de GitHub Actions > `SIGSTORE_ID_TOKEN`."
+  },
+  "ab3544232dcd4fdf": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "ab3544232dcd4fdf",
+    "status": "machine",
+    "text": "deux réplicas d’Aegra, qui appliquent les migrations de la base de données avant de démarrer"
   },
   "ab3710912117df76": {
     "at": "2026-10-22T09:46:26.370Z",
@@ -139343,6 +140028,13 @@
     "status": "machine",
     "text": "Une valeur qui doit malgré tout varier selon l’environnement est remontée : l’Aggregate déclare un paramètre, l’écrit dans la valeur, et chaque Release renseigne le paramètre (voir [Les fichiers d’un build](01-getting-started.md))."
   },
+  "b6a241d3064a9044": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "b6a241d3064a9044",
+    "status": "machine",
+    "text": "`core/public-ingress` sur Aegra, dont la configuration d’exemple n’authentifie aucune requête"
+  },
   "b6a6662d48a2acba": {
     "at": "2026-11-03T06:41:13.291Z",
     "job": "session-0066-20261103064113",
@@ -139398,6 +140090,13 @@
     "srcHash": "b6be7c24a6d07403",
     "status": "machine",
     "text": "**[mcp-address-from-secret](mcp-address-from-secret/)** — un agent qui atteint un serveur Model Context Protocol exploité par un tiers, lequel lit sa clé dans sa propre adresse plutôt que dans un en-tête de requête, compilé pour Kubernetes et pour Docker Compose. L’outil détient l’adresse sans la partie qui porte la clé, et la connexion de l’agent à l’outil détient l’adresse entière comme secret : un `secretKeyRef` vers un Secret que le namespace détient déjà sur Kubernetes, une référence de variable Compose sur Docker Compose, de sorte qu’aucun fichier rendu ne porte la clé. L’agent est déclaré dans le catalogue propre du workspace, avec l’emplacement sur le socket de son outil et une Recipe par cible qui le lit. Le README montre les limites : deux secrets que la Release seule rattache à un agent entrent en collision sur Docker Compose, et l’hôte est écrit deux fois sans que rien ne vérifie que les deux concordent. Nécessite le catalogue de la bibliothèque standard extrait à côté."
+  },
+  "b6c09b08d4c2b1df": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "b6c09b08d4c2b1df",
+    "status": "machine",
+    "text": "Redis et plusieurs réplicas"
   },
   "b6c5756f5776ce75": {
     "at": "2026-10-30T04:51:07.986Z",
@@ -140423,6 +141122,13 @@
     "srcHash": "b840cf709b85d2b2",
     "status": "machine",
     "text": "**[datastore-backup](datastore-backup/)** — une base de données PostgreSQL sauvegardée sur chaque cible à partir d’un seul rattachement `core/backup` que l’opérateur écrit dans la Release, sans rien écrire à cet effet dans l’Aggregate. Chaque Manifest lie le produit qui le réalise : Velero et le plugin Barman Cloud de CloudNativePG sur Kubernetes, qui écrivent dans un bucket auquel le rattachement se connecte ; les sauvegardes automatisées propres à Amazon RDS sur Terraform et CloudFormation ; et AWS Backup, choisi sur la même cible par une seule ligne du Manifest. Le README montre la sauvegarde de chaque cible telle que rendue, les contrôleurs de sauvegarde activés par Release au moyen d’un paramètre, et l’arrêt sur Docker Compose, qui n’a aucun produit de sauvegarde."
+  },
+  "b84a4529491d05b4": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "b84a4529491d05b4",
+    "status": "machine",
+    "text": "Le runtime de plugins de Dify exécute plusieurs réplicas sur Kubernetes, qui partagent les plugins installés via un magasin d’objets à API S3."
   },
   "b84b418ded28fe49": {
     "at": "2026-11-28T19:26:12.656Z",
@@ -142042,6 +142748,13 @@
     "srcHash": "ba35144e712c23a3",
     "status": "machine",
     "text": "Exemple complet avec MariaDB"
+  },
+  "ba358bcf0f94f7a8": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "ba358bcf0f94f7a8",
+    "status": "machine",
+    "text": "La réponse contient les messages du graphe, dont le dernier est sa réponse :\n`Words in your message: 7.`"
   },
   "ba36794d1f3c85d8": {
     "at": "2026-11-03T23:48:32.946Z",
@@ -143751,6 +144464,13 @@
     "status": "machine",
     "text": "Force allow_undeclared_recipe_provides=true"
   },
+  "bc550ff239970bda": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "bc550ff239970bda",
+    "status": "machine",
+    "text": "Exécuter une application de graphe sur Kubernetes avec Aegra"
+  },
   "bc58ca7bee9d0da0": {
     "at": "2026-11-03T18:11:00.667Z",
     "job": "session-0139-20261103181100",
@@ -144899,6 +145619,13 @@
     "status": "machine",
     "text": "Exécute l’étape de rendu des artefacts lors de l’inspection d’un graphe IR, afin que les avertissements que aggrega build soulève pendant le rendu apparaissent aussi comme problèmes dans l’éditeur. N’ajoute aucun des contrôles sur lesquels un build s’arrête. Rien n’est écrit sur le disque : aucun artefact rendu, aucun répertoire de sortie, aucun lockfile. Désactivé par défaut, comme aggrega inspect, qui ne soulève pas non plus ce genre d’avertissement. Lorsqu’il est défini, remplace la clé de configuration serve.build_on_inspect."
   },
+  "bdc8ac428854f2f5": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "bdc8ac428854f2f5",
+    "status": "machine",
+    "text": "`2026.12.17 - 2026-12-17`"
+  },
   "bdcbbb0c7b5cb95a": {
     "at": "2026-11-05T16:59:03.620Z",
     "job": "session-0005-20261105165903",
@@ -145406,6 +146133,13 @@
     "srcHash": "be953d3bda0eaf7f",
     "status": "machine",
     "text": "Recipes de fragments assemblées en une stack"
+  },
+  "be95754185c0c763": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "be95754185c0c763",
+    "status": "machine",
+    "text": "« Runtime en mémoire pour le serveur d’API LangGraph ; installe langgraph-api[inmem]. »"
   },
   "be980ec2f19f1f49": {
     "at": "2026-10-23T02:15:21.677Z",
@@ -146240,6 +146974,13 @@
     "status": "machine",
     "text": "Le bloc du socket fournisseur pour un plugin `pluginType: provider` : les capacités qu’il sert, la façon dont il traduit le type Workload aggrega.ai/v1alpha1, les annotations natives de la plateforme qu’il lit, et son contrat de comportement de rendu. Présent uniquement sur les plugins de rendu de fournisseur ; absent sur tout autre type de plugin."
   },
+  "bfab87d6129b822e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "bfab87d6129b822e",
+    "status": "machine",
+    "text": "[`langgraph-api` 0.20.4](https://pypi.org/pypi/langgraph-api/0.20.4/json)"
+  },
   "bfac33a3e38209bb": {
     "at": "2026-11-03T18:10:58.903Z",
     "job": "session-0138-20261103181058",
@@ -146692,6 +147433,13 @@
     "status": "machine",
     "text": "voir [Claude Desktop](#claude-desktop)"
   },
+  "c00a31e2f924e92f": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c00a31e2f924e92f",
+    "status": "machine",
+    "text": "Aegra prend en charge une authentification flexible au moyen de gestionnaires d’authentification configurables.\n> Vous écrivez une fonction Python qui vérifie les identifiants et renvoie les données utilisateur\n> — Aegra se charge du reste."
+  },
   "c00dcc312b30f392": {
     "at": "2026-11-04T06:30:15.892Z",
     "job": "session-0209-20261104063015",
@@ -146705,6 +147453,13 @@
     "srcHash": "c00ef9fb577a92b9",
     "status": "machine",
     "text": "Two subsystems declare a component under one name (Deux sous-systèmes déclarent un composant sous un même nom)"
+  },
+  "c00fc4b3662701d8": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c00fc4b3662701d8",
+    "status": "machine",
+    "text": "Licences"
   },
   "c01132a42709d361": {
     "at": "2026-10-22T11:34:20.013Z",
@@ -148240,6 +148995,17 @@
     "status": "machine",
     "text": "À partir de `03-inject-hydration.yaml`, un emplacement qui montre le contexte du nœud contient le bloc `.context.inject` dès que le pipe qu’il capture livre au moins une clé, par quelque mécanisme que ce soit : `env`, `file`, `arg`, ou un mécanisme d’un autre nom dans lequel écrit un mapping `inject` ou l’`injectMapping` d’une FeatureRecipe. Un nœud dont la seule livraison passe par un tel mécanisme personnalisé montre lui aussi le bloc, avec ce mécanisme sous son propre nom et ses clés dans `all`, et une valeur déclarée sensible se lit comme `<redacted>` aux deux endroits. Un emplacement capturé alors que le pipe ne livre rien n’a pas de bloc `.context.inject`."
   },
+  "c1dfc21a7f3a95ad": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "514ec190c8a5aae8",
+      "reviewed": false
+    },
+    "srcHash": "c1dfc21a7f3a95ad",
+    "status": "machine",
+    "text": "Le build s’arrête :"
+  },
   "c1e034c2213ae6a8": {
     "at": "2026-11-05T16:44:55.584Z",
     "job": "session-0004-20261105164455",
@@ -148798,6 +149564,13 @@
     "status": "machine",
     "text": "**Les clés d’export `.locals`** qui portent des JSON Pointers RFC 6901 utilisent le suffixe **snake_case `*_path`**. Ces clés font partie de la surface d’export interne de la Recipe — lues par les templates suivants de la Recipe elle-même, et par un pipeline de plugins Wasm via le payload `pipeline[].with` qui référence `.locals` — elles suivent donc la convention snake_case. Exemples :"
   },
+  "c2ae2e9ba2376824": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c2ae2e9ba2376824",
+    "status": "machine",
+    "text": "terraform/server-app-service 1.2.0 livre un rattachement core/referenced-secret sous forme de paramètre d’application référençant Key Vault, au lieu de l’ignorer."
+  },
   "c2b3d717960eb09f": {
     "at": "2026-11-03T16:48:59.633Z",
     "job": "session-0130-20261103164859",
@@ -149350,6 +150123,13 @@
     "srcHash": "c367f3890f2d9b69",
     "status": "machine",
     "text": "`terraform/postgres-flexible-server` 1.1.0 s’arrête sur une clé de `infra.overrides` qu’il ne lit pas ; supprimez ces clés avant de mettre à niveau depuis la version 1.0.0."
+  },
+  "c36b56aa9df8c717": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c36b56aa9df8c717",
+    "status": "machine",
+    "text": "« SDK pour interagir avec l’API LangGraph »"
   },
   "c36c9414222f94c1": {
     "at": "2026-11-03T20:25:36.476Z",
@@ -150222,6 +151002,17 @@
     "status": "machine",
     "text": "La vérification lit la forme de la réponse, de sorte qu’un secret qui ressemble par hasard à un nom n’est pas distingué d’un nom. Le secret lui-même reste là où pointe le nom : dans la variable ou dans le Secret."
   },
+  "c48f29ff808db84d": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "95780d1d06cf6afe",
+      "reviewed": false
+    },
+    "srcHash": "c48f29ff808db84d",
+    "status": "machine",
+    "text": "`release.yaml` nomme le Secret depuis lequel chaque identifiant est lu, `dify-credentials`, place l’installation dans une frontière, `platform`, dont l’annotation la met dans le namespace `dify`, nomme la version qu’exécute chaque composant de Dify, et définit les deux adresses qu’utilise un navigateur sur votre machine :"
+  },
   "c4908d1b1bca39d4": {
     "at": "2026-11-03T14:46:26.927Z",
     "job": "session-0118-20261103144626",
@@ -150799,6 +151590,17 @@
     "status": "machine",
     "text": "**Elles nomment les surfaces au lieu de les reformuler.** Chaque tool porte déjà sa propre description et son schéma d’arguments dans `tools/list`, et le contrat de chaque type se trouve déjà dans son schéma et sa page de référence, de sorte que les consignes renvoient à ceux-ci et s’arrêtent là — un seul emplacement par énoncé. Un tool qu’elles nomment est un tool que le serveur sert, et elles renvoient à chaque famille de ressources que la surface de lecture résout, de sorte que rien vers quoi elles envoient un assistant n’est une impasse."
   },
+  "c57565f7e434516c": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "2fe42c11eda92d26",
+      "reviewed": false
+    },
+    "srcHash": "c57565f7e434516c",
+    "status": "machine",
+    "text": "**Pourquoi un artefact copié localement applique moins de clés.** Une annotation à portée de nœud est appliquée là où le fournisseur dispose d’un emplacement de rendu pour elle. Lorsque le fournisseur synthétise lui-même les ressources, il possède chaque champ du résultat, de sorte qu’un préfixe de registre, un secret de pull et un compte de service ont tous un endroit où atterrir. Un artefact copié localement — un chart Helm, un fichier compose, un module Terraform — porte à la place sa propre interface de configuration, et le compilateur ne lit pas cette interface, il ne peut donc pas savoir à laquelle des clés propres de l’artefact correspondrait un préfixe de registre ou un compte de service. Le placement que contrôle l’appel de rendu environnant s’applique toujours, c’est pourquoi `aggrega.ai/namespace` est appliquée à un chart rendu depuis la source, ainsi qu’aux fichiers qu’une Recipe ou une Feature ajoute en tant que `artifacts:`. Le placement qui reviendrait à décider où, à l’intérieur de l’artefact de quelqu’un d’autre, une valeur a sa place ne s’applique pas, et un auteur le fournit par les valeurs propres de cet artefact. C’est pourquoi les lignes avec source sont clairsemées là où les lignes synthétisées sont pleines, et c’est la forme à attendre de toute clé ajoutée plus tard."
+  },
   "c57c7a9d87729653": {
     "at": "2026-10-30T09:03:14.647Z",
     "job": "session-0075-20261030090314",
@@ -151244,6 +152046,13 @@
     "srcHash": "c6200603f8f4a975",
     "status": "machine",
     "text": "Pont entre piliers"
+  },
+  "c6215fb53e9a690f": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c6215fb53e9a690f",
+    "status": "machine",
+    "text": "Exécutez ensuite le graphe. `assistant_id` désigne le graphe par son identifiant dans `aegra.json`,\net une exécution qui ne nomme aucun thread s’exécute sur un thread qui lui est propre, qu’Aegra\nsupprime une fois l’exécution terminée :"
   },
   "c627a4b4564096fe": {
     "at": "2026-10-22T01:47:50.336Z",
@@ -154003,6 +154812,13 @@
     "srcHash": "c98f6adfec4fa844",
     "status": "machine",
     "text": "`.aggrega-import.json` est l’enregistrement de ce que l’importation a écrit, que lit un `aggrega import --sync` ultérieur."
+  },
+  "c9907ff92c370b35": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "c9907ff92c370b35",
+    "status": "machine",
+    "text": "Le serveur d’API de Dify sur Kubernetes dispose du temps nécessaire à son premier démarrage avant que son contrôle de vivacité ne soit pris en compte."
   },
   "c9915e6774f41fb2": {
     "at": "2026-11-05T16:44:55.584Z",
@@ -156940,6 +157756,13 @@
     "status": "machine",
     "text": "Ceci est un exemple Kubernetes/Helm ; la preuve, ce sont les manifestes **rendus** dans `dist/`. Le `port` du ServiceMonitor référence le port nommé du Service, si bien que le sélecteur et l’endpoint correspondent par construction — aucun cluster n’est nécessaire pour vérifier le câblage. Un Prometheus Operator en fonctionnement consommerait les ServiceMonitors rendus au moment du déploiement ; le travail du compilateur (annotation → ServiceMonitor par composant avec le profil résolu en cascade) est complet et inspectable à l’avance."
   },
+  "cd79320a469e3e66": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "cd79320a469e3e66",
+    "status": "machine",
+    "text": "La valeur est générée dans la commande et part directement vers le cluster ;\nelle n’est donc écrite dans aucun fichier."
+  },
   "cd7a7a6d38c5f24d": {
     "at": "2026-11-03T09:08:47.733Z",
     "job": "session-0082-20261103090847",
@@ -158340,6 +159163,13 @@
     "status": "machine",
     "text": "`hub.aggrega.ai/aggregate/core/db-module:1.0.0` — Module Aggregate réutilisable"
   },
+  "cf08cb43ba3b8bf3": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "cf08cb43ba3b8bf3",
+    "status": "machine",
+    "text": "Ce guide est testé avec Aegra 0.14.0, la version que fixe le fichier\n`graph/pyproject.toml` de l’exemple pour l’image ;\n[la licence d’Aegra dans cette version](https://github.com/aegra/aegra/blob/v0.14.0/LICENSE)\nest l’Apache License, Version 2.0, et [Licences](#licences) liste celles\ndes paquets qui l’entourent."
+  },
   "cf0a6dd29238c870": {
     "at": "2026-11-03T15:47:42.282Z",
     "job": "session-0125-20261103154742",
@@ -158435,6 +159265,13 @@
     "srcHash": "cf1a4e4c36dd724d",
     "status": "machine",
     "text": "**Action :** le compilateur lit nativement les blocs `uses` explicitement déclarés des composants validés pour tracer de manière déterministe les arêtes topologiques entre les nœuds du graphe, en laissant le bloc `values` entièrement opaque. Il évalue ensuite la **barrière de mutation**, en transmettant une projection du graphe — les labels de chaque nœud et les `values` que déclare son instance, que le compilateur transmet sans les lire — avec le nom et l’environnement de la Release, à un plugin de gouvernance attaché au rôle `label-transform`. Le plugin évalue le contexte et renvoie des JSONPatches pour étiqueter automatiquement et dynamiquement le graphe (par exemple, en injectant le label `compliance.aggrega.ai/data-class: restricted` en fonction de l’environnement de la Release, ou `datastore.aggrega.ai/engine: vector` en fonction des extensions déclarées d’une base de données) ; les patches n’atteignent que les labels."
+  },
+  "cf1d021f654f072c": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "cf1d021f654f072c",
+    "status": "machine",
+    "text": "Le dossier `graph/` contient le graphe d’exemple et ce qui le construit en une image : `agent.py`, un graphe à un seul nœud qui n’appelle aucun modèle ; `aegra.json`, qui le nomme pour Aegra ; `pyproject.toml`, qui fixe la version d’Aegra qu’exécute l’image ; et le `Dockerfile`."
   },
   "cf1d3cc2c8fe305e": {
     "at": "2026-11-04T03:09:22.872Z",
@@ -159436,6 +160273,13 @@
     "srcHash": "d06aff32e18bdd5d",
     "status": "machine",
     "text": "**Les artefacts `$import:` utilisent deux délimiteurs.** Une Recipe peut injecter des fichiers de template supplémentaires via `artifacts: { name: { $import: ... } }`. *Ces* fichiers — et seulement eux — sont pré-rendus par le compilateur avec les délimiteurs `[[ ]]` avant d’être déposés, tandis que leur `{{ }}` est préservé pour Helm. L’artefact `netpol.yaml` — de clé `netpol.yaml` et importé depuis `./extras/mariadb-netpol.yaml`, puisque la clé nomme le fichier émis et que l’import en sélectionne le contenu — montre le mélange : `[[ .context.instance_id ]]` (rempli au build) et `{{ .Release.Namespace }}` (laissé pour l’installation)."
+  },
+  "d06bb98cf8f5dbdf": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "d06bb98cf8f5dbdf",
+    "status": "machine",
+    "text": "et, à propos du gestionnaire :"
   },
   "d06c2450a001d2ff": {
     "at": "2026-11-04T02:11:10.394Z",
@@ -161373,6 +162217,13 @@
     "srcHash": "d2be15d00ba9b393",
     "status": "machine",
     "text": "**Niveau 1 — la surface minimale viable**"
+  },
+  "d2c29ed0eacbec8b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "d2c29ed0eacbec8b",
+    "status": "machine",
+    "text": "Une application de graphe servie par Aegra, construite pour Kubernetes avec le serveur PostgreSQL dans lequel Aegra conserve ses données et le serveur Redis sur lequel ses exécutions sont mises en file d’attente, le mot de passe de la base de données étant lu depuis un Secret ; puis avec deux réplicas, avec un serveur PostgreSQL qui existe déjà, et deux Releases qui s’arrêtent : un Ingress devant un serveur dont la configuration n’authentifie aucune requête, et un mot de passe sur la connexion au cache."
   },
   "d2c2a645c8d669f5": {
     "at": "2026-11-28T23:22:40.069Z",
@@ -163604,6 +164455,17 @@
     "status": "machine",
     "text": "Les clés menant à la valeur, telles que owed les nomme."
   },
+  "d5e1e0415d5e70d2": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "b89013d8c020b028",
+      "reviewed": false
+    },
+    "srcHash": "d5e1e0415d5e70d2",
+    "status": "machine",
+    "text": "La compilation écrit 18 politiques réseau à côté de l’installation, chacune écrite dans\nle namespace des pods qu’elle sélectionne, `dify`, comme le montre chaque fichier de politique. Chaque\nconnexion que le module établit est admise aux deux extrémités : la politique de sortie de chaque composant\nadmet les composants auxquels il se connecte, et chacun de ceux-ci l’admet dans sa\nliste d’autorisation d’appelants. Le serveur d’API, par exemple, atteint la base de données, le cache, la\nbase vectorielle, le bac à sable, le runtime de plugins et le proxy, et chacun d’eux\nl’admet."
+  },
   "d5e4bfa4da07250c": {
     "at": "2026-11-15T00:00:16.232Z",
     "job": "session-0015-20261115000016",
@@ -163822,6 +164684,13 @@
     "srcHash": "d63d084e0354ba98",
     "status": "machine",
     "text": "Une modification de document refusée"
+  },
+  "d64380ab267e1e45": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "d64380ab267e1e45",
+    "status": "machine",
+    "text": "Each instance runs multiple worker loops (default 3), and each worker loop\n> handles up to `N_JOBS_PER_WORKER` concurrent runs (default 10) via an\n> asyncio semaphore. (Chaque instance exécute plusieurs boucles de worker (3 par défaut), et chaque boucle\n> traite jusqu’à N_JOBS_PER_WORKER exécutions simultanées (10 par défaut) au moyen d’un sémaphore asyncio.)"
   },
   "d64589e5af84bf4b": {
     "at": "2026-11-05T16:17:32.939Z",
@@ -164230,6 +165099,13 @@
     "srcHash": "d6c5a4b5a46cfefa",
     "status": "machine",
     "text": "Les déclarations sont écrites pour cet exemple. Le programme de la crew n’en fait pas partie : l’import n’en lit jamais aucun, et la Release nomme l’image dans laquelle il s’exécute."
+  },
+  "d6cd7ab0a05f924b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "d6cd7ab0a05f924b",
+    "status": "machine",
+    "text": "aucune indiquée"
   },
   "d6ce8dc48d2a2c46": {
     "at": "2026-11-18T23:01:54.229Z",
@@ -165296,6 +166172,13 @@
     "srcHash": "d82828f17db0cee2",
     "status": "machine",
     "text": "Le compte de service détient le rôle Accesseur de secrets Secret Manager sur les deux secrets, et l’identité qui applique la configuration peut agir en son nom. Le build n’accorde aucun rôle."
+  },
+  "d830ddbfb6801075": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "d830ddbfb6801075",
+    "status": "machine",
+    "text": "Ingress"
   },
   "d8342bf67989690e": {
     "at": "2026-11-03T08:18:31.909Z",
@@ -168174,6 +169057,13 @@
     "status": "machine",
     "text": "Leurs identités vont plutôt dans un second fichier commité : `plugins-trust.yaml`, à côté du lockfile. Il porte une entrée par plugin de ce type, enregistrant la coordonnée d’identité du plugin, la version sélectionnée pour lui et le digest de contenu de l’artefact résolu — plus la signature que le pull a vérifiée pour cet artefact, lorsqu’il en a vérifié une, et, lorsque l’éditeur a déprécié cet artefact depuis sa publication, le marqueur que le pull a trouvé et vérifié. Le [schéma de l’enregistrement de confiance des plugins](../schema/other/plugins-trust.md) décrit le fichier champ par champ."
   },
+  "dbbda9eacfd469ba": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "dbbda9eacfd469ba",
+    "status": "machine",
+    "text": "La navigation de la console dans la marketplace va de votre navigateur à la\nmarketplace, sans passer par l’installation. Avec les politiques réseau de\n[Politiques réseau](#network-policies) appliquées, les politiques de sortie du serveur\nd’API, du worker et du proxy n’admettent que les composants de l’installation et\nle DNS du cluster, de sorte qu’aucune de ces requêtes ne quitte le cluster. Le catalogue\nn’écrit aucune règle admettant une adresse extérieure au cluster, et l’exemple ne contient\naucune Release combinant les deux ; une Release qui restreint la sortie et active la\nmarketplace ouvre `marketplace.dify.ai` pour le serveur d’API, le worker et\nle proxy en dehors de ce qu’écrit la compilation."
+  },
   "dbbdfb13a359bafb": {
     "at": "2026-11-04T06:11:41.842Z",
     "job": "session-0208-20261104061141",
@@ -169168,6 +170058,13 @@
     "status": "machine",
     "text": "Résolution (interpolation)"
   },
+  "dcdf5ab2e93e5eef": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "dcdf5ab2e93e5eef",
+    "status": "machine",
+    "text": "`pyproject.toml` nomme ce que l’image installe : Aegra, épinglé à la version\ntestée, et LangGraph :"
+  },
   "dce4623a96cff90d": {
     "at": "2026-11-03T09:08:47.733Z",
     "job": "session-0082-20261103090847",
@@ -169262,6 +170159,13 @@
     "srcHash": "dcf6aff8fec374be",
     "status": "machine",
     "text": "[wasm-hostfunc-error](plugins/wasm-hostfunc-error.md)"
+  },
+  "dcfa53501df23dc8": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "dcfa53501df23dc8",
+    "status": "machine",
+    "text": "**Ce que le catalogue ne propose pas : un serveur Redis qui demande un mot de passe.**\nLa connexion d’Aegra au cache n’a pas d’emplacement pour un identifiant. Une Release qui\nen rattache un interrompt le build, en indiquant que le socket ne déclare aucun emplacement :"
   },
   "dcfc0bc2e215c215": {
     "at": "2026-11-06T19:47:52.290Z",
@@ -170851,6 +171755,13 @@
     "status": "machine",
     "text": "**L’exécution Wasm :** le plugin de rendu Wasm évalue la charge utile Kubernetes `Job` de base. Il la transforme logiquement en une configuration `CronJob` avec `suspend: true`, générant une tâche Day-2 dormante pour le cluster."
   },
+  "df030702bcbb1cc3": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "df030702bcbb1cc3",
+    "status": "machine",
+    "text": "[aegra-on-kubernetes](aegra-on-kubernetes/README.md) (`start`) — Une application de graphe servie par Aegra, construite pour Kubernetes avec le serveur PostgreSQL dans lequel Aegra conserve ses données et le serveur Redis sur lequel ses exécutions sont mises en file d’attente, le mot de passe de la base de données étant lu depuis un Secret ; puis avec deux réplicas, avec un serveur PostgreSQL qui existe déjà, et deux Releases qui s’arrêtent : un Ingress devant un serveur dont la configuration n’authentifie aucune requête, et un mot de passe sur la connexion au cache."
+  },
   "df030cd25a5a610c": {
     "at": "2026-10-30T19:26:00.927Z",
     "job": "session-0010-20261030192600",
@@ -170971,6 +171882,13 @@
     "status": "machine",
     "text": "Origines sur les sites d’écriture — chemins pointés dans le YAML de Release / Aggregate / Manifest (par ex. `aggregate.spec.components.api.type`) qui enregistrent pourquoi cet URI se trouve dans la fermeture des dépendances de la Release. Par défaut : `[]`"
   },
+  "df2b0773c5dc605d": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "df2b0773c5dc605d",
+    "status": "machine",
+    "text": "Chaque Release présentée ici câble le cache, si bien qu’Aegra place ses exécutions en file d’attente sur Redis :\n`REDIS_BROKER_ENABLED` vaut `true` et `REDIS_URL` désigne le Service du cache.\nLe guide de déploiement d’Aegra dit de Redis :"
+  },
   "df2d410db90ec0f1": {
     "at": "2026-11-03T20:57:14.427Z",
     "job": "session-0157-20261103205714",
@@ -171079,6 +171997,17 @@
     "srcHash": "df3b1f840825a8af",
     "status": "machine",
     "text": "Les valeurs du flux sont écrites dans la graphie dans laquelle les outils propres de la plateforme les lisent, avec les mêmes valeurs, en indiquant lesquelles et pourquoi : les poignées d’arêtes d’un flux Langflow, écrites comme l’éditeur de Langflow les écrit. Une valeur que le brouillon écrit pour que le flux atteigne une partie, ou une valeur pouvant porter des identifiants, n’est jamais réécrite dans une autre graphie — elle reste celle du câblage, ou celle d’`empty_credentials` — et l’avertissement compte chaque valeur non réécrite."
+  },
+  "df3b783cc540dbf4": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "ed5d43b35f6d89e8",
+      "reviewed": false
+    },
+    "srcHash": "df3b783cc540dbf4",
+    "status": "machine",
+    "text": "le StatefulSet `db` lit `POSTGRES_PASSWORD` dans la clé `value` du Secret `notes-db-password`, le nom donné par le fichier de réponses ; aucun Secret n’est écrit ; le Deployment `api` définit `PGHOST` et `REDIS_HOST` et aucune autre variable, et `release.yaml` liste les autres, dont `PGPASSWORD`, dans un commentaire ; l’import avertit que `PGPASSWORD` n’est pas fournie"
   },
   "df3d6367ecb71ebe": {
     "at": "2026-11-03T16:49:01.800Z",
@@ -172837,6 +173766,13 @@
     "status": "machine",
     "text": "Une référence que ce build résout porte un marqueur de dépréciation enregistré par son éditeur, et la gravité de ce marqueur est égale ou supérieure à la gravité que l'espace de travail a configurée comme seuil d'arrêt. Un marqueur est attaché à un artefact publié a posteriori, de sorte qu'un artefact qui se construisait proprement hier peut en porter un aujourd'hui sans que rien n'ait changé dans vos propres fichiers."
   },
+  "e1252b4817afc912": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "e1252b4817afc912",
+    "status": "machine",
+    "text": "« CLI pour interagir avec l’API LangGraph »"
+  },
   "e127b96faaf65040": {
     "at": "2026-12-16T07:09:47.894Z",
     "job": "9d08d31d91f6",
@@ -173486,6 +174422,17 @@
     "status": "machine",
     "text": "Associe le type Valkey à la Recipe helm synthétisée (`helm/valkey`) et l’information d’identification à `k8s-secret-from-parameter`."
   },
+  "e201f10275c19450": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "2ea8b7fbe231f881",
+      "reviewed": false
+    },
+    "srcHash": "e201f10275c19450",
+    "status": "machine",
+    "text": "L’import vérifie que la réponse a la forme de l’une de celles-ci, et refuse tout le reste :"
+  },
   "e203af57b8e71c7a": {
     "at": "2026-10-22T10:50:19.225Z",
     "job": "session-0031-20261022105019",
@@ -173963,6 +174910,13 @@
     "srcHash": "e28800e96628fe01",
     "status": "machine",
     "text": "Il lit `root`, `target_namespace`, `reuse_mode`, `reuse_threshold`, `emit_hints`, `render_mode`, `mapping_overrides` et `empty_credentials`, comme le décrit [Paramètres](#settings), et aucun autre paramètre ; `mapping_overrides` est indexé par `terraform`, puis par le type de ressource ou l’adresse de registre du module. `reuse_mode: hints-only` ne référence aucun Component : chaque ressource qu’une ligne met en correspondance est produite en brouillon comme un Component à part entière, la correspondance forte étant consignée comme indice. Sous `render_mode: llm`, le registre des décisions est écrit seul sous `import-decisions.json`, et aucun brouillon ne l’est. `layout` et `attach_egress_allowlist` s’appliquent à une plateforme qu’un importateur produit en brouillon, et celui-ci n’en produit aucune, de sorte qu’aucun des deux n’est lu."
+  },
+  "e28812ad5e560dd1": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "e28812ad5e560dd1",
+    "status": "machine",
+    "text": "L’ébauche arm doit plus que le secret. Le build s’arrête, une valeur à la fois, jusqu’à ce que chacune soit renseignée, et chaque arrêt nomme sa valeur et sa correction : les `delegated_subnet_id` et `private_dns_zone_id` du placement, le nom du serveur de base de données, `storage.size`, l’origine du secret, le `client_tls` du cache et le nom du coffre."
   },
   "e28a6e305ccb252b": {
     "at": "2026-11-02T20:12:02.178Z",
@@ -175068,6 +176022,17 @@
     "status": "machine",
     "text": "Le moteur CEL traite différemment un objet de paramètres non déclaré, et l’indique dans sa propre section plus bas."
   },
+  "e4171c22f0332c4d": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "revision": {
+      "from": "8bf476df679c348f",
+      "reviewed": false
+    },
+    "srcHash": "e4171c22f0332c4d",
+    "status": "machine",
+    "text": "`helm` (avec source, synthétisé, artifacts uniquement) ; `compose` (avec source, synthétisé)"
+  },
   "e418946d6f5706ab": {
     "at": "2026-11-14T23:59:36.096Z",
     "job": "session-0020-20261114235936",
@@ -175713,6 +176678,17 @@
     "srcHash": "e4e93e7e4686bc48",
     "status": "machine",
     "text": "L’import lit `langgraph.json` et jamais le code de l’application, de sorte que l’exemple ne contient que la configuration. À côté, un `.aggrega-config.yaml` fait du dossier un espace de travail :"
+  },
+  "e4eb686d98bfa5f7": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "97e42119808cd4e0",
+      "reviewed": false
+    },
+    "srcHash": "e4eb686d98bfa5f7",
+    "status": "machine",
+    "text": "Dans un checkout du dépôt de la documentation, qui contient l’outil de build partagé qu’une copie écrite par `aggrega draft --example` n’apporte pas, `./check.sh` construit chaque Release, vérifie chaque résultat, vérifie que `graph/pyproject.toml` fixe la version d’Aegra que nomme le guide, et compare les blocs que cite le guide avec ce qu’ont écrit les builds. Il affiche une ligne par Release, une pour la version fixée et une pour le guide, et ne se termine avec 0 que lorsque chacune a abouti comme le décrit le guide :"
   },
   "e4ef0a34b8ef522c": {
     "at": "2026-11-04T06:48:44.911Z",
@@ -176561,6 +177537,13 @@
     "srcHash": "e6141c513d6a19f6",
     "status": "machine",
     "text": "**Présentez la clé OpenAI sur la connexion au modèle de chaque agent**, comme le demandent les commentaires. Le modèle est un service hébergé ; le Component de l’agent refuse donc une connexion vers lui qui ne porte aucun identifiant, en nommant la connexion. Chaque connexion attache un `core/secret-value` dont l’`origin` est la référence de variable Compose `${OPENAI_API_KEY}`."
+  },
+  "e61681263f825db6": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "e61681263f825db6",
+    "status": "machine",
+    "text": "[`langgraph-cli` 0.5.2](https://pypi.org/pypi/langgraph-cli/0.5.2/json)"
   },
   "e61d6a34bb03acdc": {
     "at": "2026-10-22T21:56:12.149Z",
@@ -178967,6 +179950,17 @@
     "srcHash": "e999b1a6b0f904c3",
     "status": "machine",
     "text": "Le texte."
+  },
+  "e99b0af9c968943e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "1da4b0bf9a2fc948",
+      "reviewed": false
+    },
+    "srcHash": "e99b0af9c968943e",
+    "status": "machine",
+    "text": "Ce tutoriel pas à pas importe la configuration d’une application LangGraph — un graphe qui répond aux questions des clients sur leurs commandes — et construit l’application pour Docker Compose. L’import rédige en brouillon chaque fichier que lit le build : le graphe, la base de données PostgreSQL dans laquelle son checkpointer conserve l’état, le modèle qu’il appelle, les mots de passe et la clé sous forme de références à des variables, et les réalisations de chacun. Il demande une seule fois les deux valeurs qu’aucune configuration ne contient : le modèle qu’appelle le code du graphe et l’image dans laquelle l’application s’exécute. Chaque fichier et chaque bloc de sortie ci-dessous proviennent d’une exécution réelle ; la configuration et chaque étape du tutoriel se trouvent dans l’exemple [import-langgraph](../../language-reference/examples/import-langgraph/README.md), où un script de vérification relance l’import, compare ce qu’il écrit, ce qu’il affiche et les blocs que cite cette page avec les fichiers qui y sont conservés, puis valide et construit ce que l’import a écrit. Pour servir vos graphes avec Aegra sur votre propre cluster Kubernetes, aux côtés de PostgreSQL et de Redis, consultez [Exécuter une application de graphes sur Kubernetes avec Aegra](../kubernetes/aegra.md)."
   },
   "e99dba3295d0b951": {
     "at": "2026-11-04T00:08:18.382Z",
@@ -183685,6 +184679,13 @@
     "status": "machine",
     "text": "et un autre vers celui de la console, dans un second terminal :"
   },
+  "ef7588549f191674": {
+    "at": "2026-12-17T21:02:06.776Z",
+    "job": "dd0d4583efb8",
+    "srcHash": "ef7588549f191674",
+    "status": "machine",
+    "text": "Fichiers ajoutés par une Recipe ou une Feature"
+  },
   "ef759570a41a551c": {
     "at": "2026-11-03T03:00:32.047Z",
     "job": "session-0041-20261103030032",
@@ -184545,6 +185546,13 @@
     "srcHash": "f07013302c0ccb10",
     "status": "machine",
     "text": "l’instance est chiffrée avec la clé que nomme la Release"
+  },
+  "f07403ef7a656b87": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "f07403ef7a656b87",
+    "status": "machine",
+    "text": "`release.yaml` nomme le Secret depuis lequel le mot de passe est lu,\n`aegra-credentials`, place les trois composants dans une frontière, `platform`,\net désigne l’image :"
   },
   "f078a310659a0700": {
     "at": "2026-11-04T10:56:34.629Z",
@@ -187272,6 +188280,13 @@
     "status": "machine",
     "text": "enum"
   },
+  "f3ec8e880a46c8a6": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "f3ec8e880a46c8a6",
+    "status": "machine",
+    "text": "Licence"
+  },
   "f3f2e61880d1598e": {
     "at": "2026-12-13T22:13:57.700Z",
     "job": "27a677264744",
@@ -188221,6 +189236,17 @@
     "srcHash": "f5387f9bb6ed7031",
     "status": "machine",
     "text": "Type"
+  },
+  "f539cf493e2cabc2": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "revision": {
+      "from": "1415ab2df4a62e07",
+      "reviewed": false
+    },
+    "srcHash": "f539cf493e2cabc2",
+    "status": "machine",
+    "text": "Utilisez uniquement les outils Aggrega et ne créez vous-même aucun dossier. Si le dossier de l’espace de travail ne contient pas encore de dossier `aegra-on-kubernetes`, appelez une fois l’outil `draft` avec `example` défini sur `aegra-on-kubernetes` et sans `dir` : il écrit l’exemple dans un nouveau dossier `aegra-on-kubernetes`. Appelez ensuite l’outil `build` avec `workspace_root` défini sur `aegra-on-kubernetes`, `release` défini sur `release.yaml`, `auto_pull` défini sur true et `write` défini sur true. Indiquez-moi quels fichiers le build a écrits ; ils se trouvent sous `aegra-on-kubernetes/dist/`."
   },
   "f53a63e79de51b35": {
     "at": "2026-10-22T12:20:05.813Z",
@@ -190850,6 +191876,13 @@
     "status": "machine",
     "text": "Les trois fournisseurs — chaque Release le déclare"
   },
+  "f8847e4e47900d09": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "f8847e4e47900d09",
+    "status": "machine",
+    "text": "Une application de graphe sur Kubernetes avec Aegra : PostgreSQL, Redis, réplicas et une base de données existante"
+  },
   "f8879fa58a2bd4e4": {
     "at": "2026-12-13T20:02:51.939Z",
     "job": "181ebe7041a3",
@@ -190909,6 +191942,13 @@
     "srcHash": "f8959f16aad13400",
     "status": "machine",
     "text": "Dans l’**ancienne syntaxe à tête entre crochets**, la valeur qu’une règle collecte se trouve entre crochets dans la tête de la règle, et le corps la suit directement. Un module dans cette syntaxe ne déclare rien, car il est reconnu au fait qu’il ne s’analyse pas comme la syntaxe actuelle :"
+  },
+  "f895f6396db1683b": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "f895f6396db1683b",
+    "status": "machine",
+    "text": "Ce que chaque réplica exécute"
   },
   "f896ee1e06d0a07e": {
     "at": "2026-11-18T23:01:54.229Z",
@@ -192897,6 +193937,13 @@
     "status": "machine",
     "text": "**Terraform :** un module est copié fichier par fichier, et un corps rédigé est émis exactement tel qu’il est écrit, en HCL natif (`main.tf`) comme en Terraform JSON (`.tf.json`) — la CLI `terraform` lit les deux. La configuration racine du boundary, `aggrega.modules.tf`, appelle le répertoire de chaque composant comme un bloc `module`, et la sortie `valuesMapping:` d’un module sourcé devient les arguments de ce bloc. Voir [le provider terraform](../providers/terraform.md)."
   },
+  "fb196c9669c9ee12": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "fb196c9669c9ee12",
+    "status": "machine",
+    "text": "Le dossier contient un exemple de graphe dans `graph/`, les fichiers ci-dessous et les\nReleases que construit chaque section de ce guide. Vous pouvez aussi les écrire vous-même,\ndans un dossier contenant un fichier `.aggrega-config.yaml` qui en fait un espace de travail\nlisant le catalogue depuis le registre du hub :"
+  },
   "fb19857356d673ec": {
     "at": "2026-11-03T20:25:36.476Z",
     "job": "session-0153-20261103202536",
@@ -192924,6 +193971,13 @@
     "srcHash": "fb252d587dd84a7b",
     "status": "machine",
     "text": "Cet exemple enseigne une seule chose : un Component qui en `extends` un autre hérite de tout le contrat de données de cette base, si bien que chaque Recipe écrite pour la base implémente déjà le Component qui l’étend. Publier une variante spécialisée d’un composant de la bibliothèque standard coûte donc une entité de catalogue et une ligne de Manifest — aucune Recipe propre, et aucune modification de la base."
+  },
+  "fb254e8b79c2a994": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "fb254e8b79c2a994",
+    "status": "machine",
+    "text": "Chaque réplica exécute l’API et ses propres boucles de worker, qui prennent les exécutions dans la\nfile. Le guide d’architecture des workers d’Aegra les décrit\n([Architecture des workers](https://github.com/aegra/aegra/blob/v0.14.0/docs/guides/worker-architecture.mdx)) :"
   },
   "fb284eeb0d0ee783": {
     "at": "2026-11-04T18:55:35.607Z",
@@ -193097,6 +194151,13 @@
     "srcHash": "fb5d4822ff471989",
     "status": "machine",
     "text": "2. Le compiler et appeler chaque rôle à la main"
+  },
+  "fb5ed3650c8972fd": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "fb5ed3650c8972fd",
+    "status": "machine",
+    "text": "**Le worker** lui demande directement, lorsqu’il exécute la vérification des mises à niveau de plugins,\n  les manifestes de plugins de la marketplace\n  ([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L142-L161))."
   },
   "fb5fdf15ee792c90": {
     "at": "2026-11-18T11:54:36.513Z",
@@ -193581,6 +194642,13 @@
     "srcHash": "fbe6c3cbae280670",
     "status": "machine",
     "text": "La logique de politique (règles de sécurité, contrôles de conformité, calculs FinOps) ne vit jamais dans le cœur du compilateur Go. Les politiques relèvent du socket de gouvernance Wasm que les entreprises activent sur option — un plugin rattaché dans un rôle de verdict (`ir-verdict` / `render-verdict`) pour accepter ou rejeter une build, ou dans un rôle de transformation (`label-transform`) pour façonner les étiquettes."
+  },
+  "fbe9553253aa2e9e": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "fbe9553253aa2e9e",
+    "status": "machine",
+    "text": "Le build écrit un workload et ses Services pour chacun des trois\ncomponents sous `dist/boundaries/platform/helm/`. Le Deployment d’Aegra exécute\nl’image avec `aegra serve`, la commande que la documentation d’Aegra indique pour un pod\n(« Utilisez `aegra serve` comme commande du conteneur dans la spec de votre pod », dans son guide\n[Deployment](https://github.com/aegra/aegra/blob/v0.14.0/docs/guides/deployment.mdx)),\nlui transmet l’adresse, l’utilisateur et la base de la base de données, son mot de passe issu de\n`aegra-credentials`, ainsi que l’adresse du cache, et sonde les deux routes de santé\nqu’Aegra expose :"
   },
   "fbf0fbc6550d0afb": {
     "at": "2026-11-03T16:27:42.239Z",
@@ -194211,6 +195279,13 @@
     "srcHash": "fcb072e7d2e09ca3",
     "status": "machine",
     "text": "Le nom du socket."
+  },
+  "fcb11bab0666ee5d": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "fcb11bab0666ee5d",
+    "status": "machine",
+    "text": "La documentation de LangChain sur l’exécution de son Agent Server sur votre\npropre infrastructure,\n[Deploy standalone Agent Servers](https://docs.langchain.com/langsmith/deploy-standalone-server),\ncite parmi les variables nécessaires « `LANGGRAPH_CLOUD_LICENSE_KEY` : clé de\nlicence LangSmith. Elle sera utilisée pour s’authentifier UNE SEULE FOIS au\ndémarrage du serveur. », et parmi ses prérequis « Un accès sortant vers\n`https://beacon.langchain.com` depuis votre réseau. Il est nécessaire à la\nvérification de la licence et au signalement de l’utilisation en dehors du mode\nisolé (air-gapped). » Sa page\n[Self-hosted LangSmith](https://docs.langchain.com/langsmith/self-hosted)\nindique : « LangSmith auto-hébergé est une option du forfait Enterprise conçue\npour les clients les plus importants et les plus soucieux de sécurité de\nLangChain. » Sa page\n[data plane](https://docs.langchain.com/langsmith/data-plane) indique :\n« Agent Server est automatiquement configuré pour effectuer la validation de la\nclé de licence. »"
   },
   "fcb2fc50eddb386a": {
     "at": "2026-11-12T09:43:55.100Z",
@@ -195643,6 +196718,13 @@
     "srcHash": "fea8623803c72819",
     "status": "machine",
     "text": "La suppression d’un plugin se trouve sur la ligne de ce plugin. Elle demande d’abord une confirmation et indique quel fichier de configuration elle écrit, car cela dépend du type du plugin — un plugin `cli` est retiré de la configuration globale partagée entre tous les espaces de travail de cette machine, tout autre type de la configuration propre à ce projet — et elle n’opère que sur le texte de la configuration, de sorte que rien d’autre n’est supprimé sur cette machine. La suppression n’est proposée que sur un plugin configuré pour lequel le compilateur a répondu : un plugin intégré au compilateur n’est pas du tout une entrée de configuration, et un rattachement que rien n’a pu résoudre ou décrire arrive sans type, dont la suppression a besoin en plus de la référence — sur ces lignes, elle est donc omise plutôt que proposée sous forme d’un contrôle qui ne pourrait que signaler un argument manquant. L’ajout d’un plugin `cli` n’est pas proposé depuis le panneau, car l’installer confirme ses capacités déclarées dans un terminal et il n’y en a aucun derrière un bouton — exécutez-le depuis un terminal et appuyez sur actualiser. La synchronisation des enregistrements gérés par la machine d’une entité de plugin n’est pas proposée non plus : elle prend le fichier de l’entité et l’artefact `.wasm` comme deux chemins, et une ligne ne nomme ni l’un ni l’autre."
+  },
+  "feb133d7c3547706": {
+    "at": "2026-12-17T18:49:59.280Z",
+    "job": "80d0563ff8f0",
+    "srcHash": "feb133d7c3547706",
+    "status": "machine",
+    "text": "[`langgraph-sdk` 0.4.17](https://pypi.org/pypi/langgraph-sdk/0.4.17/json)"
   },
   "feb2e5b4ab4bcbdb": {
     "at": "2026-12-13T22:13:57.700Z",
