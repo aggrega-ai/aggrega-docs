@@ -9,7 +9,7 @@ Nothing here is a Backstage plugin or module. The template uses actions Backstag
 
 ## The workspace the template creates
 
-The template creates its workspace from [`quickstart-web/4`](../language-reference/examples/quickstart-web/README.md), a web application with PostgreSQL and Redis built for AWS through Terraform. Its Aggregate, Manifest, Release and `.aggrega-config.yaml` are the files the template copies, and the example's page says what each one holds. The template carries no second copy of them: it fetches the example's folder, so a change to the example is a change to what the template creates.
+The template creates its workspace from [`quickstart-web/4`](../language-reference/examples/quickstart-web/README.md), a web application with PostgreSQL and Redis built for AWS through Terraform. Its Aggregate, Manifest, Release and `.aggrega-config.yaml` are the files the template copies, and the example's page says what each one holds. The template carries no second copy of them: it fetches the example's folder at the `v0.10.7` tag of `aggrega-docs`, and the workflow installs `AGGREGA_VERSION=0.10.7`. The fetch address and `AGGREGA_VERSION` name the same release and move together.
 
 To create a workspace of your own, replace the `fetch:plain` address in the template below with the address of a folder in your own repository that holds your Aggregate and Release.
 
@@ -66,7 +66,7 @@ Save it as `skeleton/.github/workflows/aggrega-build.yaml` beside the template.
 
 ## The Backstage software template
 
-The template has one parameter, the repository to create, and three steps: copy the example's workspace, copy the skeleton folder holding the workflow, and publish the result to GitHub. Both copies use `fetch:plain`, which copies files as they are; the workflow holds `${{ }}` expressions of its own, and `fetch:template` would read them as the template's.
+The template has one parameter, the repository to create, and three steps: copy the example's workspace, copy the skeleton folder holding the workflow, and publish the result to GitHub. Both copies use `fetch:plain`. Backstage's [source for the action](https://github.com/backstage/backstage/blob/v1.58.0/plugins/scaffolder-backend/src/scaffolder/actions/builtin/fetch/plain.ts) at `v1.58.0` describes it as "Downloads content and places it in the workspace", and its `url` input as a "Relative path or absolute URL pointing to the directory tree to fetch". The `fetch:template` action [describes itself](https://github.com/backstage/backstage/blob/v1.58.0/plugins/scaffolder-backend/src/scaffolder/actions/builtin/fetch/template.ts) as one that "templates variables into file and directory names and content"; the workflow holds `${{ }}` expressions of its own, so the template uses `fetch:plain` for it.
 
 ```yaml
 apiVersion: scaffolder.backstage.io/v1beta3
@@ -95,7 +95,7 @@ spec:
       name: Copy the Aggregate, Manifest and Release
       action: fetch:plain
       input:
-        url: https://github.com/aggrega-ai/aggrega-docs/tree/main/language-reference/examples/quickstart-web/4
+        url: https://github.com/aggrega-ai/aggrega-docs/tree/v0.10.7/language-reference/examples/quickstart-web/4
     - id: ci
       name: Add the CI workflow
       action: fetch:plain
@@ -118,7 +118,7 @@ spec:
 
 ## Calling the workflow from a portal's self-service action
 
-A portal action that calls an HTTP endpoint can start the workflow above. The endpoint that starts the workflow above is GitHub's "Create a workflow dispatch event", [documented by GitHub](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event): "You can use this endpoint to manually trigger a GitHub Actions workflow run." and "The inputs are configured in the workflow file." The request is
+A portal action that calls an HTTP endpoint can start the workflow above, through GitHub's "Create a workflow dispatch event" endpoint. [GitHub's documentation](https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event) says: "You can use this endpoint to manually trigger a GitHub Actions workflow run." Its `inputs` body parameter is "Input keys and values configured in the workflow file." The request is
 
 ```http
 POST https://api.github.com/repos/{owner}/{repo}/actions/workflows/aggrega-build.yaml/dispatches
@@ -131,11 +131,8 @@ Content-Type: application/json
 
 with the workflow's file name in place of an id, and a token GitHub's documentation lists for the endpoint. The portal fills `{owner}`, `{repo}` and the `release` input from its form.
 
-None of these portal products was run for this page, so none is claimed to work. What was run is described under [What was run](#what-was-run).
+## What the files are checked against
 
-## What was run
-
-- **The template** was validated against Backstage's published Template schema, `plugins/scaffolder-common/src/Template.v1beta3.schema.json` at the `v1.58.0` tag of `backstage/backstage`, together with the catalog model's `Entity`, `EntityMeta` and `common` schemas at the same tag. The same validation rejects the template with its `steps` removed. The template was not run in a Backstage instance.
-- **The workspace** the template fetches builds with `aggrega build --release release.yaml --auto-pull`, which exits 0.
-- **The workflow** passes zizmor 1.32.0, and zizmor reports a finding on the same file with the `uses:` pin of `actions/checkout` replaced by a tag. The workflow was not run on GitHub Actions; its install and build commands were run on a Linux host, with the release `0.10.7` of `aggrega` the install command fetched.
-- **The dispatch request** was not sent; its shape is GitHub's documented one.
+- **The template** validates against Backstage's published Template schema, [`Template.v1beta3.schema.json`](https://github.com/backstage/backstage/blob/v1.58.0/plugins/scaffolder-common/src/Template.v1beta3.schema.json) at tag `v1.58.0` of `backstage/backstage`, together with the catalog model's `Entity`, `EntityMeta` and `common` schemas at the same tag. The same validation rejects the template with its `steps` removed.
+- **The workflow** passes the audits of zizmor 1.32.0, which reports `unpinned-uses` on the same file when the `actions/checkout` pin is replaced by a tag.
+- **The workspace** builds with `aggrega build --release release.yaml --auto-pull`, which exits 0 and writes `dist/`.
