@@ -66,7 +66,7 @@ published port 8080.
 | Command | `aggrega import`, then `aggrega build` | `kompose convert` | `docker compose bridge convert` |
 | Writes | an Aggregate, a Release and a Manifest, and the 7 files a build of that Release renders in `dist/helm/` | 5 Kubernetes files | 14 files: 11 under `base/`, 3 under `overlays/desktop/` |
 | Kinds written | 2 Deployments (`api`, `cache`), 1 StatefulSet (`db`), 4 Services | 3 Deployments, 1 Service, 1 PersistentVolumeClaim | Namespace, 3 Deployments, 4 Services, 1 PersistentVolumeClaim and 1 NetworkPolicy in `base/`; in the overlay a Service patch, a PersistentVolumeClaim patch and a Kustomization, beside the one in `base/` |
-| The password | the `db` StatefulSet reads `POSTGRES_PASSWORD` from the key `value` of the Secret `notes-db-password`, the name the answers file gives; no Secret is written; the `api` Deployment sets `PGHOST` and `REDIS_HOST` and no other variable, and `release.yaml` lists the others, `PGPASSWORD` among them, in a comment | with the variable unset, `PGPASSWORD` and `POSTGRES_PASSWORD` entries with no value; with it set, the value is written as `value:` in both Deployments; no Secret is written | with the variable unset, `value: ""` for both; with it set, the value is written as `value:` in both Deployments; no Secret is written |
+| The password | the `db` StatefulSet reads `POSTGRES_PASSWORD` from the key `value` of the Secret `notes-db-password`, the name the answers file gives; no Secret is written; the `api` Deployment sets `PGHOST` and `REDIS_HOST` and no other variable, and `release.yaml` lists the others, `PGPASSWORD` among them, in a comment; the import warns that `PGPASSWORD` is left undelivered | with the variable unset, `PGPASSWORD` and `POSTGRES_PASSWORD` entries with no value; with it set, the value is written as `value:` in both Deployments; no Secret is written | with the variable unset, `value: ""` for both; with it set, the value is written as `value:` in both Deployments; no Secret is written |
 | The volume `db-data` | a `volumeClaimTemplates` entry named `data`, `ReadWriteOnce`, 10Gi, mounted at `/var/lib/postgresql/data` | a PersistentVolumeClaim `db-data`, `ReadWriteOnce`, 100Mi, mounted at `/var/lib/postgresql/data` | a PersistentVolumeClaim `db-db-data`, `ReadWriteOnce`, 100Mi, mounted at `/var/lib/postgresql/data`; the `desktop` overlay sets its storage class to `hostpath` |
 | The port 8080 | the `api` container declares port 8080; the Service `api-default` is of type `ClusterIP` on 8080; Services for `db` and `cache` as well | the `api` container declares port 8080; a Service `api` exposes 8080; no Service for `db` or `cache`, which publish no port | the `api` container declares port 8080; Services `api` and `api-published` on 8080, and the `desktop` overlay sets `api-published` to `LoadBalancer`; Services for `db` and `cache` as well |
 
@@ -115,6 +115,16 @@ aggrega build --release release.yaml --auto-pull
 The import wrote `aggregate.yaml`, `release.yaml`, `manifest.yaml` and
 `.aggrega-import.json`, and the build wrote the 7 files in `dist/helm/`. Both
 exited 0.
+
+Among the import's warnings, one names the credential the helm draft leaves for
+you to supply: the API reads the password through `PGPASSWORD`, and the
+Kubernetes realization of `core/compute/server` takes a credential only as a
+value written into the Deployment.
+
+<!-- quotes: draft/import.txt -->
+```text
+warn: the variable PGPASSWORD of service api reads the secret POSTGRES_PASSWORD, and the helm draft does not deliver it: the Kubernetes realization of core/compute/server takes a credential only as a value written into the Deployment, so PGPASSWORD is left in the comment above api in release.yaml for you to supply; the rest of the draft is unchanged
+```
 
 Kompose, from the release binary `kompose-linux-amd64` of v1.39.0, whose SHA-256
 `9a233e1e654f9cfb9ab179acc7d8b3082d509f3a3d3f587e46b095c1d183e538` is the one
