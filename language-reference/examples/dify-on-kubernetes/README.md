@@ -30,6 +30,7 @@ Release places the installation in the boundary `platform`, in the namespace
 | Release | Manifest | what it adds | the build |
 |---|---|---|---|
 | `release.yaml` | `manifest.yaml` | the installation, reached through a port forward | completes |
+| `release-marketplace.yaml` | `manifest.yaml` | `marketplace_enabled` on the API server, the worker and the scheduler, so the console installs plugins from Dify's marketplace | completes |
 | `release-network-policies.yaml` | `manifest.yaml` | `core/caller-allowlist` and `core/egress-allowlist` on the module's components | completes |
 | `release-gateway-api.yaml` | `manifest.yaml` | `core/http-route` on the API server and the console, one hostname each | completes |
 | `release-ingress.yaml` | `manifest.yaml` | `core/public-ingress` on the same two | completes |
@@ -80,6 +81,7 @@ describes:
 RELEASE                              EXIT  EXPECTED  VERDICT
 ----------------------------------------------------------------------------------------------------
 release.yaml                         0     complete  OK: completed, as the guide shows
+release-marketplace.yaml             0     complete  OK: completed, as the guide shows
 release-network-policies.yaml        0     complete  OK: completed, as the guide shows
 release-gateway-api.yaml             0     complete  OK: completed, as the guide shows
 release-ingress.yaml                 0     complete  OK: completed, as the guide shows

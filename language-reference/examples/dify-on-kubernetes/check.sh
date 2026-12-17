@@ -14,6 +14,10 @@
 #     ingress, one replica of each workload, every credential read from the
 #     Secret dify-credentials under its five data keys, and the console and
 #     the API at the two local addresses a port forward serves.
+#   - release-marketplace.yaml writes the same installation with the plugin
+#     marketplace on: MARKETPLACE_ENABLED is absent from the API server, the
+#     worker and the scheduler, where release.yaml writes it as "false" on
+#     each of the three.
 #   - release-network-policies.yaml writes 18 network policies: a caller
 #     allowlist on each component but the worker and the scheduler, an egress
 #     allowlist on all ten. The API server's connections are admitted at both
@@ -122,7 +126,7 @@ guide_command command-forward-console 'kubectl port-forward -n dify svc/dify-zdc
 guide_command command-health 'curl -sS http://127.0.0.1:5001/health'
 guide_command command-remove 'kubectl delete namespace dify'
 
-RELEASES="release release-network-policies release-gateway-api release-ingress release-external-postgres release-plugin-replicas release-proxy-destination release-worker-callers release-plugin-route release-plugin-ingress release-route-path release-cache-credential"
+RELEASES="release release-marketplace release-network-policies release-gateway-api release-ingress release-external-postgres release-plugin-replicas release-proxy-destination release-worker-callers release-plugin-route release-plugin-ingress release-route-path release-cache-credential"
 
 # What each Release does: complete, or halt with this refusal.
 expectation() {
@@ -271,6 +275,18 @@ inspect() {
       read_file "$d" "$H/dify-zdapi-statefulset.yaml"
       want "$text" $'- name: CONSOLE_CORS_ALLOW_ORIGINS\n              value: http://127.0.0.1:3000' "the API server does not admit the console at http://127.0.0.1:3000"
       want "$text" $'- name: APP_WEB_URL\n              value: http://127.0.0.1:3000' "the API server's APP_WEB_URL is not the console's address"
+      for f in zdapi-statefulset zdworker-deployment zdscheduler-deployment; do
+        read_file "$d" "$H/dify-$f.yaml"
+        want "$text" $'- name: MARKETPLACE_ENABLED\n              value: "false"' "dify-$f.yaml does not write MARKETPLACE_ENABLED as \"false\""
+      done
+      ;;
+    release-marketplace)
+      n="$(find "$d" -type f | wc -l | tr -d ' ')"
+      [ "$n" = 23 ] || problem "wrote $n files instead of 23"
+      for f in zdapi-statefulset zdworker-deployment zdscheduler-deployment; do
+        read_file "$d" "$H/dify-$f.yaml"
+        refuse "$text" 'MARKETPLACE_ENABLED' "dify-$f.yaml writes MARKETPLACE_ENABLED, so the marketplace setting is not on for it"
+      done
       ;;
     release-network-policies)
       [ "$(count "$d" 'kind: NetworkPolicy')" = 18 ] || problem "wrote $(count "$d" 'kind: NetworkPolicy') network policies instead of 18"

@@ -275,6 +275,107 @@ in at <http://127.0.0.1:3000>. Use `127.0.0.1` rather than `localhost`: the
 browser treats the two as different origins, and the API server answers the
 console's requests only from the one `console_url` names.
 
+## Plugin marketplace
+
+Dify installs its model providers, such as OpenAI's or Ollama's, as plugins,
+and offers them in a marketplace at `marketplace.dify.ai`. The catalog writes
+`MARKETPLACE_ENABLED` as `"false"` on the API server, the worker and the
+scheduler, so the installation above reaches that host from none of them, and
+a plugin installs only from an uploaded package or from GitHub. The setting
+`infra.marketplace_enabled` turns it on; `release-marketplace.yaml` of the
+example is `release.yaml` with the setting set to `true` on the three:
+
+<!-- quotes: release-marketplace.yaml -->
+```yaml
+            api:
+              infra:
+                # The Dify version the installation runs: every component that
+                # runs a Dify image names it, and the plugin runtime names the
+                # version of its own release line.
+                engine_version: "1.21.0"
+                console_url: "http://127.0.0.1:3000"
+                # The console installs model providers from Dify's plugin
+                # marketplace, which the task worker and the scheduler (the
+                # daily plugin upgrade check) reach too.
+                marketplace_enabled: true
+            console:
+              infra:
+                engine_version: "1.21.0"
+                external_base_url: "http://127.0.0.1:5001"
+            worker:
+              infra:
+                engine_version: "1.21.0"
+                marketplace_enabled: true
+            scheduler:
+              infra:
+                engine_version: "1.21.0"
+                marketplace_enabled: true
+[… omitted: the plugin runtime]
+```
+
+<!-- quotes: command-build-release-marketplace -->
+```bash
+aggrega build --release release-marketplace.yaml --auto-pull
+```
+
+<!-- quotes: output:release-marketplace.txt -->
+```text
+Pull complete: release-marketplace.lock (entities=33, source_artifacts=0, external_inputs=0)
+  notice: LINT: Feature "core/referenced-secret" at core/referenced-secret:1.0.0 declares property "origin" in both values: and infra: pillars (path: origin)
+[… omitted: the total build time, which differs per run]
+Build completed: 23 files written to <workspace>/dist
+```
+
+The build writes the same 23 files as `release.yaml`, and the three workloads
+no longer carry `MARKETPLACE_ENABLED`, so each runs with Dify's own default,
+which is enabled
+([`api/configs/feature/__init__.py`](https://github.com/langgenius/dify/blob/1.21.0/api/configs/feature/__init__.py#L363-L366),
+Dify 1.21.0). Set it on all three: the API server installs, upgrades and looks
+up plugins, and the scheduler puts the plugin upgrade check on the queue only
+while the setting is on, for the worker to run.
+
+The installation then reaches `marketplace.dify.ai` from four places, which a
+Release that restricts egress has to admit:
+
+- **The API server** asks the marketplace directly for plugin manifests, search
+  results and install counts
+  ([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L30-L63)).
+- **The worker** asks it directly, when it runs the plugin upgrade check, for
+  the marketplace's plugin manifests
+  ([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L142-L161)).
+- **The scheduler** needs the setting to schedule that check; it asks nothing
+  itself.
+- **The egress proxy** fetches the plugin package when the console installs one:
+  the download is a request through the proxy
+  ([`remote_fetcher.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/file/remote_fetcher.py#L58-L74)),
+  and the proxy's configuration already names the host, whatever address it
+  resolves to:
+
+<!-- quotes: release-marketplace:boundaries/platform/helm/dify.proxy/config/dify-ssrf-proxy-config.yaml -->
+```text
+    # Domains permitted by name regardless of the address they resolve to.
+    # The plugin marketplace the platform installs from is always named;
+    # anything else is named by the Aggregate.
+    acl allowed_domains dstdomain .marketplace.dify.ai
+```
+
+The console's own browsing of the marketplace goes from your browser to the
+marketplace, not through the installation. With the network policies of
+[Network policies](#network-policies) applied, the egress policies of the API
+server, the worker and the proxy admit only the installation's components and
+the cluster's DNS, so none of those requests leaves the cluster. The catalog
+writes no rule admitting an address outside the cluster, and the example holds
+no Release that combines the two; a Release that restricts egress and turns the
+marketplace on opens `marketplace.dify.ai` for the API server, the worker and
+the proxy outside what the build writes.
+
+With the setting on, the console installs a plugin from the marketplace: the
+API server downloads the package and the plugin runtime installs it, where
+without the setting the same request is refused. On a local cluster, this
+Release installed the `langgenius/ollama` plugin through the console's
+marketplace install: the install task ended in success and the plugin listed as
+installed.
+
 ## Network policies
 
 The sandbox runs the Python and JavaScript of a workflow's code nodes. Its
