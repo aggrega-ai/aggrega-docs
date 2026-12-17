@@ -338,11 +338,12 @@ Build completed: 41 files written to <workspace>/dist
 ```
 
 The build writes 18 network policies beside the installation, each written into
-the namespace of the pods it selects, `dify`, as every policy file shows. Every connection the module wires is admitted at
-both ends: each component's egress policy admits the components it connects to,
-and each of those admits it in its caller allowlist. The API server, for one,
-reaches the database, the cache, the vector store, the sandbox, the plugin
-runtime and the proxy, and each of those admits it.
+the namespace of the pods it selects, `dify`, as every policy file shows. Every
+connection the module wires is admitted at both ends: each component's egress
+policy admits the components it connects to, and each of those admits it in its
+caller allowlist. The API server, for one, reaches the database, the cache, the
+vector store, the sandbox, the plugin runtime and the proxy, and each of those
+admits it.
 
 **What the build does not write: egress to addresses outside the cluster.**
 `core/egress-allowlist` admits an address range only for the target of one of
