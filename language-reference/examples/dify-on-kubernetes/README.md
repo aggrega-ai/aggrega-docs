@@ -37,9 +37,10 @@ Release places the installation in the boundary `platform`, in the namespace
 | `release-gateway-api.yaml` | `manifest-one-hostname.yaml` | `core/http-route` on the proxy for the API's hostname and on the console for the console's | completes |
 | `release-ingress.yaml` | `manifest-one-hostname.yaml` | `core/public-ingress` on the same two | completes |
 | `release-external-postgres.yaml` | `manifest-external-postgres.yaml` | the database as an existing server, through `helm/postgres-external` | completes |
+| `release-external-redis.yaml` | `manifest-external-redis.yaml` | the cache as an existing server with a password, through `helm/redis-external`, and the credential on the four connections to it | completes |
+| `release-external-redis-image.yaml` | `manifest-external-redis.yaml` | a container image on the cache, which an existing server does not take | halts |
 | `release-plugin-replicas.yaml` | `manifest-plugin-replicas.yaml` | two plugin runtimes sharing an object store, which `aggregate-plugin-replicas.yaml` composes beside the module and the Release wires to their `package_store` connection | completes |
 | `release-worker-callers.yaml` | `manifest.yaml` | a caller allowlist on the worker, which serves no port | halts |
-| `release-cache-credential.yaml` | `manifest.yaml` | a password credential on the connection to the cache, which has no slot for it | halts |
 
 ## Draft the example
 
@@ -86,9 +87,10 @@ release-one-hostname-ingress.yaml    0     complete  OK: completed, as the guide
 release-gateway-api.yaml             0     complete  OK: completed, as the guide shows
 release-ingress.yaml                 0     complete  OK: completed, as the guide shows
 release-external-postgres.yaml       0     complete  OK: completed, as the guide shows
+release-external-redis.yaml          0     complete  OK: completed, as the guide shows
+release-external-redis-image.yaml    1     halt      OK: halted with the expected refusal
 release-plugin-replicas.yaml         0     complete  OK: completed, as the guide shows
 release-worker-callers.yaml          1     halt      OK: halted with the expected refusal
-release-cache-credential.yaml        1     halt      OK: halted with the expected refusal
 authoring/kubernetes/dify.md         -     quotes    OK: names the tested versions and quotes what it marks
 
 check: every build ended as expected, and the guide quotes what it marks.

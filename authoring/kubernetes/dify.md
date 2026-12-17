@@ -794,13 +794,114 @@ database `dify_plugin`, where the plugin runtime keeps its catalogue. On the
 server, create the user and the two databases it owns, and put the user's
 password in `dify-credentials` under `db-password`.
 
-**What the catalog does not offer: a Redis server you already run.** The
-connection from a Dify component to the cache has one slot for an attachment,
-for the authority that signs a cache's certificate, and none for a password. A
-Release that attaches a credential to it halts the build, naming the slot the
-socket declares, `server_ca`. A Redis server that asks for a password cannot be
-reached, so every Release here runs the cache the module composes, with no
-authentication.
+**Redis** can be a server you already run, with a password. A third Manifest,
+`manifest-external-redis.yaml`, maps `core/datastore/redis` to
+`helm/redis-external`, which runs no cache:
+
+<!-- quotes: manifest-external-redis.yaml -->
+```yaml
+        # The referenced realization: it runs no cache and points the
+        # installation at the server the Release names.
+        core/datastore/redis: helm/redis-external
+```
+
+Its Release names that Manifest, the address the server answers on, on the
+module's `cache` component, and on the four components that connect to the
+cache (the API server, the worker, the scheduler and the plugin runtime) the
+Secret that holds the password, through the `credential` slot of their
+connection:
+
+<!-- quotes: release-external-redis.yaml -->
+```yaml
+  manifest: dify-on-kubernetes-external-redis
+[… omitted: the parameters and the boundary, as in release.yaml]
+            worker:
+              infra:
+                engine_version: "1.21.0"
+              uses:
+                cache:
+                  redis:
+                    features:
+                      credential:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-cache
+[… omitted: the same attachment on the API server, the scheduler and the plugin runtime]
+            # The address the existing Redis server answers on, and the
+            # password it asks for.
+            cache:
+              infra:
+                overrides:
+                  host: redis.example.com
+              features:
+                password:
+                  type: core/referenced-secret
+                  infra:
+                    origin: dify-cache
+```
+
+<!-- quotes: command-build-release-external-redis -->
+```bash
+aggrega build --release release-external-redis.yaml --auto-pull
+```
+
+The build writes an `ExternalName` Service in place of the cache:
+
+<!-- quotes: release-external-redis:boundaries/platform/helm/dify-zdcache-service.yaml -->
+```yaml
+spec:
+  type: ExternalName
+  externalName: redis.example.com
+  ports:
+    - port: 6379
+```
+
+and the API server reads the password from the Secret `dify-cache`, under the
+data key `value`, and puts it into the broker's address:
+
+<!-- quotes: release-external-redis:boundaries/platform/helm/dify-zdapi-statefulset.yaml -->
+```yaml
+            - name: REDIS_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: dify-cache
+                  key: value
+[… omitted: the other variables]
+            - name: CELERY_BROKER_URL
+              value: redis://:$(REDIS_PASSWORD)@redis.example.com:6379/1
+```
+
+The worker and the scheduler carry the same two variables. The plugin runtime
+carries `REDIS_PASSWORD` alone, which is how it reads the password. Kubernetes
+fills `$(REDIS_PASSWORD)` into the address as it is, so the password goes into
+an address unescaped: it holds only characters an address carries as they are,
+which excludes `@`, `/` and `:`. Generate it with `openssl rand -hex`, which
+writes only digits and the letters a to f:
+
+<!-- quotes: command-cache-secret -->
+```bash
+kubectl create secret generic dify-cache -n dify \
+  --from-literal=value="$(openssl rand -hex 32)"
+```
+
+and set the same value as the password of the Redis server. When the server
+serves TLS alone, set `client_tls: true` on the `cache` component's `infra`,
+and the address begins `rediss://`.
+
+The reference stands for a server this Release does not run, so it refuses a
+setting that would configure one, naming it. A container image on the cache
+halts the build, as `release-external-redis-image.yaml` shows:
+
+<!-- quotes: output:release-external-redis-image.txt -->
+```text
+[CATALOG_ERROR E0033]
+  Recipe/FeatureRecipe assertions
+  caused by: Recipe "redis-external" instance "dify.cache" assertion "no_image_runs": template: Recipe/redis-external/dify.cache/no_image_runs:1:186: executing "Recipe/redis-external/dify.cache/no_image_runs" at <fail (printf "infra.overrides.image is %q, and this realization reaches a server this Release does not run, so no container image runs here: remove infra.overrides.image from the Release, or map this component to redis on helm, which runs the image it names" (toString $image))>: error calling fail: assertion failed: infra.overrides.image is "redis:7", and this realization reaches a server this Release does not run, so no container image runs here: remove infra.overrides.image from the Release, or map this component to redis on helm, which runs the image it names
+```
+
+The memory cap, the eviction policy, the number of databases, the append-only
+file, a persistent volume and a certificate attached to the server are refused
+the same way: they belong to whoever runs the server.
 
 ## Gateway API and Ingress
 
