@@ -119,11 +119,12 @@ exited 0.
 Among the import's warnings, one names the credential the helm draft leaves for
 you to supply: the API reads the password through `PGPASSWORD`, and the
 Kubernetes realization of `core/compute/server` takes a credential only as a
-value written into the Deployment.
+value written into the Deployment. The same warning appears on `--target arm`,
+naming the two Azure realizations of `core/compute/server` and what each reads.
 
 <!-- quotes: draft/import.txt -->
 ```text
-warn: the variable PGPASSWORD of service api reads the secret POSTGRES_PASSWORD, and the helm draft does not deliver it: the Kubernetes realization of core/compute/server takes a credential only as a value written into the Deployment, so PGPASSWORD is left in the comment above api in release.yaml for you to supply; the rest of the draft is unchanged
+warn: the variable PGPASSWORD of service api reads the secret POSTGRES_PASSWORD, and the draft does not deliver it: the Kubernetes realization of core/compute/server takes a credential only as a value written into the Deployment; PGPASSWORD is left in the comment above api in release.yaml for you to supply, and the rest of the draft is unchanged
 ```
 
 Kompose, from the release binary `kompose-linux-amd64` of v1.39.0, whose SHA-256

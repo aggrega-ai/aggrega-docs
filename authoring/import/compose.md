@@ -565,11 +565,11 @@ prints `db-default`, `notes`, `notes` and `cache-default`. The API does not
 receive its database password on Kubernetes yet: the Secret
 `notes-db-password` reaches the database alone, so `DATABASE_PASSWORD` is not
 set in the `api` container. The import says so as it runs: for each variable
-of a service that reads a secret the helm draft cannot deliver, it prints a
+of a service that reads a secret the draft cannot deliver, it prints a
 `credential-not-delivered` warning naming the service, the variable and the
 secret, and leaves the variable in the comment above the service's entry in
-`release.yaml` for you to supply. With `--target compose` the draft delivers
-the secret and the warning is not printed.
+`release.yaml` for you to supply. The warning appears for `--target helm` and for `--target arm`; with
+`--target compose` the draft delivers the secret and it is not printed.
 
 ## When the Compose file changes
 
