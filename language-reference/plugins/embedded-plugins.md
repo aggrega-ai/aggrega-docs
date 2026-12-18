@@ -8,19 +8,19 @@ The Version column is the version the build in front of you reports for each plu
 
 | Type | Name | Capabilities | Version |
 | --- | --- | --- | --- |
-| governance | `governance/cel` | — | `0.10.7 (commit 9b288f93f)` |
-| governance | `governance/label-injector` | — | `0.10.7 (commit 9b288f93f)` |
-| governance | `governance/rego` | — | `0.10.7 (commit 9b288f93f)` |
-| governance | `governance/selector-tagger` | — | `0.10.7 (commit 9b288f93f)` |
-| linter | `linter/publishing` | — | `0.10.7 (commit 9b288f93f)` |
-| parser | `parser/hcl` | parse:hcl | `0.10.7 (commit 9b288f93f)` |
-| parser | `parser/json` | parse:json | `0.10.7 (commit 9b288f93f)` |
-| parser | `parser/jsonc` | parse:jsonc | `0.10.7 (commit 9b288f93f)` |
-| parser | `parser/toml` | parse:toml | `0.10.7 (commit 9b288f93f)` |
-| parser | `parser/yaml` | parse:yaml | `0.10.7 (commit 9b288f93f)` |
-| provider | `provider/arm` | arm | `0.10.7 (commit 9b288f93f)` |
-| provider | `provider/cloudformation` | cloudformation | `0.10.7 (commit 9b288f93f)` |
-| provider | `provider/compose` | compose | `0.10.7 (commit 9b288f93f)` |
-| provider | `provider/helm` | helm | `0.10.7 (commit 9b288f93f)` |
-| provider | `provider/helm-chart` | helm-chart | `0.10.7 (commit 9b288f93f)` |
-| provider | `provider/terraform` | terraform | `0.10.7 (commit 9b288f93f)` |
+| governance | `governance/cel` | — | `0.10.8 (commit f92cbeefb)` |
+| governance | `governance/label-injector` | — | `0.10.8 (commit f92cbeefb)` |
+| governance | `governance/rego` | — | `0.10.8 (commit f92cbeefb)` |
+| governance | `governance/selector-tagger` | — | `0.10.8 (commit f92cbeefb)` |
+| linter | `linter/publishing` | — | `0.10.8 (commit f92cbeefb)` |
+| parser | `parser/hcl` | parse:hcl | `0.10.8 (commit f92cbeefb)` |
+| parser | `parser/json` | parse:json | `0.10.8 (commit f92cbeefb)` |
+| parser | `parser/jsonc` | parse:jsonc | `0.10.8 (commit f92cbeefb)` |
+| parser | `parser/toml` | parse:toml | `0.10.8 (commit f92cbeefb)` |
+| parser | `parser/yaml` | parse:yaml | `0.10.8 (commit f92cbeefb)` |
+| provider | `provider/arm` | arm | `0.10.8 (commit f92cbeefb)` |
+| provider | `provider/cloudformation` | cloudformation | `0.10.8 (commit f92cbeefb)` |
+| provider | `provider/compose` | compose | `0.10.8 (commit f92cbeefb)` |
+| provider | `provider/helm` | helm | `0.10.8 (commit f92cbeefb)` |
+| provider | `provider/helm-chart` | helm-chart | `0.10.8 (commit f92cbeefb)` |
+| provider | `provider/terraform` | terraform | `0.10.8 (commit f92cbeefb)` |
