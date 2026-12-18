@@ -12728,6 +12728,13 @@
     "status": "machine",
     "text": "Điều mà mã không thể cho biết là plugin nào đã gặp điều kiện đó, và một phần đầu báo cáo điều kiện do plugin phát sinh sẽ mang danh tính của plugin ngay trước mã:"
   },
+  "0f0ef04bd35eae37": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "0f0ef04bd35eae37",
+    "status": "machine",
+    "text": "core/ai-agent/dify-reverse-proxy phục vụ một bản cài đặt Dify trên một hostname duy nhất, định tuyến console, các API và các endpoint của plugin."
+  },
   "0f1363e4d1a7a5a9": {
     "at": "2026-11-26T03:48:57.980Z",
     "job": "session-0013-20261126034857",
@@ -20875,6 +20882,17 @@
     "srcHash": "18fd1ce92dc47f70",
     "status": "machine",
     "text": "Khi nội dung của một artifact không phân tích được, adapter không âm thầm cho phép nó: nó giữ nội dung thô, không cung cấp tài liệu đã phân tích nào cho artifact đó, và ghi thông báo của parser vào `input.artifacts[_].parse_error`, để một chính sách có thể dừng bản build một cách tường minh trên một artifact bị lỗi định dạng. Như với engine Rego trong compiler, một chính sách gọi một builtin mà bộ đánh giá nhúng không triển khai sẽ **thất bại rõ ràng** — một lỗi nêu tên plugin, không bao giờ là một sự cho phép âm thầm."
+  },
+  "18fdd4b0b9074786": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "revision": {
+      "from": "dd97964b6fdd13df",
+      "reviewed": false
+    },
+    "srcHash": "18fdd4b0b9074786",
+    "status": "machine",
+    "text": "`<path>`: plugins.linter[`<n>`] names no plugin `uri`; add the `uri` of the plugin this attachment runs: workspace configuration is invalid (mục plugins.linter không nêu URI của plugin nào; hãy thêm URI của plugin mà mục gắn này chạy: cấu hình workspace không hợp lệ)"
   },
   "18fef8d18a6f305b": {
     "at": "2026-10-22T23:53:36.766860+00:00",
@@ -37008,6 +37026,13 @@
     "status": "machine",
     "text": "**Các dòng `made no choice`** cho biết không có bản nháp nào được tạo cho các tác vụ: một tác vụ là logic mà chương trình của nhóm chạy."
   },
+  "2c10b96eea811223": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "2c10b96eea811223",
+    "status": "machine",
+    "text": "**Cách khắc phục:** xóa mục metadata `aggrega.ai/deployment-name` khỏi fragment ghi nó. Liên kết đã ghi tên mà template được triển khai dưới đó cho Release, nên không cần mục này."
+  },
   "2c1122dbfb5ad228": {
     "at": "2026-11-05T19:04:48.718Z",
     "job": "session-0014-20261105190448",
@@ -41678,6 +41703,13 @@
     "status": "machine",
     "text": "Trước khi bất kỳ byte nào được ghi, publish chạy các bước kiểm tra của nó. Thực thể được đọc theo schema `Plugin` trước tiên, giống như cách một lần nạp catalog đọc nó, nên một `metadata.version` không phải là phiên bản ngữ nghĩa — hoặc bất kỳ sai lệch nào khác so với schema — sẽ bị từ chối trước khi `.wasm` được đọc. Sau đó `.wasm` được nạp và bản tự báo cáo `describe()` của nó được đối chiếu với các khai báo năng lực do tác giả viết trong thực thể — nếu không khớp, quá trình dừng lại kèm báo lỗi rõ ràng, nên một thực thể đã publish không bao giờ mâu thuẫn với plugin mà nó phân phối. Một guest có phiên bản nguồn gốc build trong `describe()` mang dấu `-dirty` — dấu được đóng lên một bản build từ working tree có thay đổi chưa commit — sẽ bị từ chối: phiên bản đó chỉ đến một commit không chứa những gì đã được build. Một phiên bản phát triển được build từ một commit (`1.0.0-3-g1a2b3c4`) và một bản prerelease (`1.0.0-rc.1`) đều publish được. `metadata.version` được ghi nhận sẽ được đối chiếu với phiên bản nguồn gốc build trong `describe()` của guest, và nếu có sai khác thì publish dừng lại, nên hai giá trị phải khớp nhau. Cả hai trường hợp từ chối đều được khắc phục theo cùng một cách: build plugin từ một bản checkout sạch của commit mà tag của bản phát hành chỉ đến, để nó báo cáo đúng phiên bản phát hành — với một bản phát hành mới, hãy commit thực thể cùng với mã nguồn mà nó phát hành và gắn tag cho commit đó trước. Sao chép phiên bản mà một bản build phát triển báo cáo vào thực thể không phải là cách sửa: làm vậy sẽ publish bản build đó dưới một phiên bản mà không tag phát hành nào chỉ đến. Các hàm host mà `.wasm` import được suy ra từ tệp nhị phân và so sánh với bản ghi đã commit trong `spec.runtime.hostFunctions`; nếu có sai khác thì publish dừng lại và nêu tên `aggrega plugin sync`, lệnh ghi lại trường này, vì trường này do máy quản lý và một lần publish không bao giờ ghi đè tệp thực thể đã commit. Thực thể được publish mang bản ghi hàm host đã được đóng dấu; digest nội dung của `.wasm` là một thuộc tính của manifest mà cặp này được publish thành, và nó được ghi lại cho bên sử dụng trong lockfile của Release thay vì được ghi vào thực thể."
   },
+  "31ac0015eb2722be": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "31ac0015eb2722be",
+    "status": "machine",
+    "text": "và một mục không nêu hàm lẫn plugin nào:"
+  },
   "31ac16e6f0c4f09d": {
     "at": "2026-10-22T10:27:55.857345+00:00",
     "job": "msgbatch_01St5AJWD4JFUsFvC38dR1rN",
@@ -44411,6 +44443,17 @@
     "srcHash": "3509b896173507d5",
     "status": "machine",
     "text": "Secret `ai-gateway-webhook-tls`"
+  },
+  "350bbaacdba05401": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "revision": {
+      "from": "da607b99ff9f07d0",
+      "reviewed": false
+    },
+    "srcHash": "350bbaacdba05401",
+    "status": "machine",
+    "text": "một mục gắn linter hoặc mục gắn quản trị nêu một hàm điểm vào nhưng không nêu plugin nào, thông báo nêu tên danh sách, mục và hàm, ở đây trên `plugins.linter`:"
   },
   "350cd91baa05babc": {
     "at": "2026-11-26T12:09:16.062Z",
@@ -47626,6 +47669,17 @@
     "srcHash": "3918f8a89b42ba9a",
     "status": "machine",
     "text": "Cấu trúc đã phân tích cú pháp của thực thể phiên bản trước, dành cho các quy tắc thực hiện so sánh theo cặp (schema-evolution), với các giá trị tham số bị loại bỏ đúng như cách chúng bị loại bỏ khỏi proposed. Bị bỏ qua khi quy tắc không cần tham chiếu phiên bản trước (ví dụ: lần xuất bản đầu tiên, các quy tắc chỉ về cấu trúc)."
+  },
+  "39199aabad617263": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "revision": {
+      "from": "763ab6766d2d365e",
+      "reviewed": false
+    },
+    "srcHash": "39199aabad617263",
+    "status": "machine",
+    "text": "Một mục gắn nêu plugin của nó bằng `uri:`, và `function:` nêu một hàm điểm vào trên plugin đó. Một mục nêu `function:` mà không có `uri:` là nêu một hàm không thuộc plugin nào, nên cấu hình bị từ chối ngay khi được đọc, dưới mã [`E0224`](../errors/fatal-halts.md#the-workspace-configuration-is-invalid), kèm tên tệp và vị trí của mục trong danh sách của nó — hãy thêm `uri` của plugin xuất ra hàm đó. Một mục không nêu `function:` cũng không nêu `uri:` cũng bị từ chối theo cùng cách, dưới cùng mã đó: mục này không nêu plugin nào, nên hãy thêm `uri` của plugin mà mục đó chạy."
   },
   "391d5fbc2208cfb7": {
     "at": "2026-10-30T18:36:11.533Z",
@@ -60596,6 +60650,17 @@
     "srcHash": "483286ec245585ed",
     "status": "machine",
     "text": "Bộ tổng hợp lắng nghe các bản ghi được chuyển tiếp trên `localhost:24224`. Hãy gửi cho nó một\nbản ghi thử bằng bất kỳ bộ chuyển tiếp Fluentd hay Fluent Bit nào trỏ tới port đó, và\ncác bản ghi nhận được sẽ xuất hiện trên đầu ra chuẩn của bộ tổng hợp. Dỡ bỏ bằng\n`docker compose -f dist/app/compose/docker-compose.yaml down`."
+  },
+  "4833718a90ca52e1": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "revision": {
+      "from": "3100184f77d9c49c",
+      "reviewed": false
+    },
+    "srcHash": "4833718a90ca52e1",
+    "status": "machine",
+    "text": "signing: unsupported signing key type: pinned key is `<the key's algorithm>`, want ECDSA P-256 (signing: loại khóa ký không được hỗ trợ: khóa đã ghim dùng thuật toán đã nêu, cần ECDSA P-256)"
   },
   "48339efa79fb4e7c": {
     "at": "2026-10-22T23:16:14.159554+00:00",
@@ -76634,6 +76699,13 @@
     "status": "machine",
     "text": "thu hẹp một kiểu, hoặc tập giá trị mà một trường chấp nhận;"
   },
+  "5ba639c33ab21d5b": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "5ba639c33ab21d5b",
+    "status": "machine",
+    "text": "Phần [where] để trống khi output nằm ở cấp cao nhất của template, và có nội dung (its nested deployment `<symbol>`) khi nó nằm trong một deployment lồng nhau."
+  },
   "5bab9baa1fee6862": {
     "at": "2026-10-22T10:44:41.513626+00:00",
     "job": "msgbatch_01SU94FsDLwMBbtBG2UdzNK5",
@@ -77541,6 +77613,17 @@
     "srcHash": "5d0838cca552dda9",
     "status": "machine",
     "text": "Id của schema: `https://aggrega.ai/schemas/entity-lock-v1beta1.schema.json`"
+  },
+  "5d0c076500ab093e": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "revision": {
+      "from": "3aea5e824e0aacf5",
+      "reviewed": false
+    },
+    "srcHash": "5d0c076500ab093e",
+    "status": "machine",
+    "text": "signing: unsupported signing key type: held key is `<the key's algorithm>`, want ECDSA P-256 (signing: loại khóa ký không được hỗ trợ: khóa nắm giữ dùng thuật toán đã nêu, cần ECDSA P-256)"
   },
   "5d0e6db483b664e6": {
     "at": "2026-10-22T10:27:55.857345+00:00",
@@ -78545,6 +78628,13 @@
     "srcHash": "5e4a2db31c747e5f",
     "status": "machine",
     "text": "**Cú pháp inject đa hình:** Khối `inject` hỗ trợ hai cú pháp: dạng map rút gọn và dạng mảng đầy đủ. Ý nghĩa của dạng rút gọn phụ thuộc vào ngữ cảnh vị trí đặt. Dạng đầy đủ dùng các từ khóa tường minh (`from:` hoặc `value:`) không gây nhầm lẫn ở bất kỳ đâu."
+  },
+  "5e4b8d8aff12b9ec": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "5e4b8d8aff12b9ec",
+    "status": "machine",
+    "text": "An output a link writes meets another body in the template (Một output do liên kết ghi gặp một phần thân khác trong template)"
   },
   "5e4caf71fa6cf719": {
     "at": "2026-10-30T04:13:10.969Z",
@@ -86211,6 +86301,13 @@
     "status": "machine",
     "text": "`declared` nghĩa là có một khai báo bao phủ lá đó. Một payload hoàn toàn không thể\nđọc được sẽ bị giữ lại toàn bộ, với lý do `unreadable`, vì không lá nào\nbên trong nó có thể được đánh giá."
   },
+  "672c0cf0e0a9aadb": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "672c0cf0e0a9aadb",
+    "status": "machine",
+    "text": "**Một đầu ra mà liên kết ghi đã chứa một nội dung khác.** Một giá trị được cung cấp được ghi thành đầu ra của template dưới một tên mà template đã gán cho một nội dung khác sẽ làm quá trình render dừng lại. Hãy đổi tên đầu ra mà template đang chứa, hoặc xóa nó. Xem [An output a link writes meets another body in the template (Một đầu ra mà liên kết ghi gặp một nội dung khác trong template)](../errors/fatal-halts.md#an-output-a-link-writes-meets-another-body-in-the-template)."
+  },
   "672c67b809dbb1b4": {
     "at": "2026-10-22T01:27:18.778Z",
     "job": "session-0005-20261022012718",
@@ -93350,6 +93447,13 @@
     "srcHash": "6f6fdefb454e7671",
     "status": "machine",
     "text": "`--registry <host>` khởi tạo một registry khác — một hub cách ly mạng hoặc riêng tư — thay cho registry chính thức. Registry như vậy không có đường cơ sở tích hợp sẵn, nên khi nó không công bố gì, mục sẽ được ghi mà không có chính sách, và **trong một workspace ngoại tuyến, việc khởi tạo nó bị từ chối** (mã ngắn `E0310`): chính sách không thể tải về, và `init` không nhận `--identity` hay `--key` để ghim chính sách bằng tay. Hãy khởi tạo nó một lần khi trực tuyến, hoặc thêm nó bằng [`aggrega registry add`](aggrega-registry.md) cùng một chính sách do bạn cung cấp."
+  },
+  "6f71dbf35f089f9c": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "6f71dbf35f089f9c",
+    "status": "machine",
+    "text": "Các Recipes Compose của Dify chuyển mật khẩu cache; các Recipes đám mây của nó từ chối mật khẩu này và nêu tên, vì các dịch vụ container không thể tạo được địa chỉ của broker."
   },
   "6f72d5abfdd8f863": {
     "at": "2026-10-22T03:40:32.071Z",
@@ -109675,6 +109779,17 @@
     "srcHash": "835cd0ea7623f9f5",
     "status": "machine",
     "text": "**Hộp đen (tính toán đóng gói):** Component là một hệ thống đóng (ví dụ: Redis, một API Gateway được quản lý). Ops Recipe *đã biết* chính xác hệ thống tiêu thụ dữ liệu của nó như thế nào. Do đó, thực thể catalog Component **bỏ qua** allowlist, điều này cấm hẳn việc chỉ định thay vì thu hẹp nó — bỏ qua `spec.inject` sẽ cấm self-inject ở cấp component, và một socket được khai báo mà không có allowlist `inject:` sẽ cấm mọi khối `inject:` trên một cạnh được nối qua nó. Developer chỉ cần cung cấp đích phụ thuộc qua `uses`, và nền tảng xử lý việc nối nội bộ một cách tự nhiên qua `valuesMapping` của Recipe."
+  },
+  "835f1be9170b8549": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "revision": {
+      "from": "935327187abbbcdc",
+      "reviewed": false
+    },
+    "srcHash": "835f1be9170b8549",
+    "status": "machine",
+    "text": "An authored export name is one the build derives for a cross-stack reference (Một tên export do tác giả viết trùng với tên mà bản build suy ra cho một tham chiếu xuyên stack); The output a cross-stack reference publishes on already carries an Export (Output mà một tham chiếu xuyên stack công bố trên đó đã mang một Export); Two entries reach one stack output name (Hai mục cùng tới một tên output của stack); A CloudFormation fragment writes one key twice (Một fragment CloudFormation ghi một khóa hai lần); An output a link writes meets another body in the template (Một output mà một liên kết ghi gặp một phần thân khác trong template); A template records a deployment name other than the one a link records (Một template ghi một tên triển khai khác với tên mà một liên kết ghi); Two rendered resources land at one output file (Hai tài nguyên đã render rơi vào cùng một tệp đầu ra)"
   },
   "835fd7abb277e0d5": {
     "at": "2026-10-22T23:34:48.466793+00:00",
@@ -132855,6 +132970,13 @@
     "status": "machine",
     "text": "**Không tìm thấy Feature.** Giá trị `feature:` tham chiếu một URI Feature không có trong catalog đã tải."
   },
+  "9fc458aa30821293": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "9fc458aa30821293",
+    "status": "machine",
+    "text": "**Một template ghi lại tên bản triển khai khác với tên mà một liên kết ghi lại.** Metadata `aggrega.ai/deployment-name` của template chứa một giá trị khác với tên mà liên kết ghi lại cho Release. Hãy xóa mục metadata đó khỏi đoạn ghi nó. Xem [A template records a deployment name other than the one a link records (Một template ghi lại tên bản triển khai khác với tên mà một liên kết ghi lại)](../errors/fatal-halts.md#a-template-records-a-deployment-name-other-than-the-one-a-link-records)."
+  },
   "9fc765afbaed4361": {
     "at": "2026-10-22T10:44:41.513626+00:00",
     "job": "msgbatch_01SU94FsDLwMBbtBG2UdzNK5",
@@ -136398,6 +136520,13 @@
     "status": "machine",
     "text": "Văn bản trợ giúp ngắn một dòng của lệnh, hiển thị trong danh sách lệnh và đầu ra trợ giúp. Chỉ là tài liệu; host không xử lý nó."
   },
+  "a3b8838b86c41b3e": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "a3b8838b86c41b3e",
+    "status": "machine",
+    "text": "`2026.12.18 - 2026-12-18`"
+  },
   "a3b88ce80a4485cd": {
     "at": "2026-10-23T00:02:43.446982+00:00",
     "job": "msgbatch_013KkBfZb9E8JzDFk2rQG1By",
@@ -139252,6 +139381,13 @@
     "srcHash": "a6e4de34151fb189",
     "status": "machine",
     "text": "**Ngân sách theo kỳ:** `core/period-budget` giới hạn lượng mà lưu lượng đi qua một gateway được phép tiêu thụ trong một kỳ: một `limit`, `period` mà nó bao phủ, một `scope` — mọi thứ gateway phục vụ, từng bên gọi hoặc từng mô hình — và một `unit` — chi phí tính bằng đô la Mỹ hoặc token — và một khi lượng mà gateway đã đếm trong kỳ vượt quá giới hạn, các yêu cầu mô hình tiếp theo bị từ chối. Nó gắn vào bất kỳ thành phần nào khai báo `dataplane.aggrega.ai/period-budget`. Thư viện chuẩn hiện thực nó trên gateway AI, có ngân sách bao phủ mọi thứ gateway phục vụ, được tính bằng đô la Mỹ và bắt đầu lại vào đầu mỗi kỳ — một số ngày tính từ nửa đêm UTC, hoặc một tháng dương lịch tính từ ngày đầu tiên của tháng: phần hiện thực ghi giới hạn và kỳ vào cấu hình mà Recipe của gateway kết xuất, từ chối theo tên mọi đơn vị, phạm vi hoặc kỳ khác — trong đó có `30d`, mà gateway tính là một tháng dương lịch — và dừng lại trừ khi cả hai khe thông tin xác thực `database_url` và `api_key` của gateway đều được gắn, vì không có cơ sở dữ liệu sổ sách thì gateway không giữ bộ đếm nào và không có khóa quản trị thì nó không kiểm tra bên gọi nào theo ngân sách. Một khi bộ đếm vượt quá giới hạn, gateway từ chối các yêu cầu mô hình của khóa quản trị cũng như của mọi bên gọi; danh sách mô hình và chức năng quản lý khóa của nó vẫn trả lời khóa đó. Trên gateway được lưu trữ, nó được hiện thực thành một quy tắc giới hạn chi tiêu trên tài nguyên của gateway, tính bằng đô la Mỹ trong một cửa sổ trượt tới theo thời gian — `period` gần nhất, cho các mô hình mà gateway biết giá — cho mọi thứ gateway phục vụ: ngân sách theo bên gọi hoặc theo mô hình, token và tháng dương lịch bị từ chối theo tên. Trên `core/gateway/apisix`, nó được hiện thực trên Recipe chart, ghi lên các tuyến của các mô hình được kết nối dưới dạng giới hạn tốc độ theo token của APISIX: được đếm bằng token mà phản hồi của từng mô hình báo cáo — `total_tokens`, `prompt_tokens` hoặc `completion_tokens` — trong một cửa sổ cố định dài `period` mở ra cùng yêu cầu mô hình đầu tiên sau khi cửa sổ trước đóng lại thay vì theo đồng hồ, cho mọi thứ gateway phục vụ, cho từng mô hình được kết nối riêng biệt, hoặc cho từng bên gọi mà Release của nó khai báo trong `infra.callers` riêng biệt, gateway phân biệt chúng bằng khóa mà mỗi bên xuất trình. Một khi bộ đếm đạt giới hạn, gateway trả lời các yêu cầu mô hình bằng HTTP 503 cho đến khi cửa sổ đóng lại; token của một yêu cầu được cộng vào khi phản hồi của nó hoàn tất, nên yêu cầu chạm tới giới hạn vẫn được phục vụ, và một phản hồi do bộ nhớ đệm ngữ nghĩa của nó phục vụ không được tính gì và được phục vụ vượt quá giới hạn. APISIX không đếm token trên yêu cầu completion, nên khi ngân sách được gắn, mỗi mô hình được kết nối chỉ nhận tuyến chat của nó, và APISIX giữ bộ đếm trong bộ nhớ của tiến trình gateway, nên chart chạy một bản sao và một lần khởi động lại mở ra một cửa sổ mới. Ngân sách bằng đô la Mỹ, ngân sách theo bên gọi khi `infra.callers` không khai báo bên gọi nào, tháng dương lịch và ngân sách thứ hai trên cùng một gateway bị từ chối theo tên, cũng như một lần gắn lên Recipe workload của nó, vốn không kết xuất tuyến nào. Trên `core/gateway/envoy-gateway`, nó được hiện thực thành giới hạn tốc độ dựa trên mức sử dụng của Envoy Gateway, trên tuyến AI phục vụ các mô hình được kết nối với gateway: tuyến khai báo số đếm token mà `unit` chỉ định — `total_tokens`, `prompt_tokens` hoặc `completion_tokens` — làm chi phí mà Envoy AI Gateway đọc từ mỗi phản hồi, và một traffic policy trên tuyến đó tính phí khi phản hồi hoàn tất, trừ vào `limit` token cho mỗi đơn vị giới hạn tốc độ của Envoy Gateway, cho mọi thứ gateway phục vụ hoặc cho từng mô hình được kết nối riêng biệt. Mỗi cửa sổ được cố định theo đồng hồ UTC — một giây, một phút, một giờ, một ngày tính từ nửa đêm, một tuần tính từ thứ Năm, hoặc 30 hay 365 ngày tính từ ngày 1 tháng 1 năm 1970 — và `1mo` là một tháng dương lịch, theo một thiết lập của dịch vụ giới hạn tốc độ của Envoy Gateway mà khi đó áp dụng cho mọi giới hạn tốc độ hằng tháng mà bản cài đặt đó duy trì. Bộ đếm được duy trì bởi dịch vụ giới hạn tốc độ mà control plane của Envoy Gateway tạo và bật cho mọi gateway nó phục vụ, trong kho lưu trữ dùng giao thức Redis được kết nối với socket `cache` của gateway. Một khi bộ đếm vượt quá giới hạn, gateway trả lời các yêu cầu mô hình bằng HTTP 429 cho đến khi cửa sổ kết thúc; token của một yêu cầu được cộng vào khi phản hồi của nó hoàn tất, nên yêu cầu vượt qua giới hạn vẫn được phục vụ. Khi không thể truy cập kho lưu trữ hoặc dịch vụ giới hạn tốc độ, hoặc một lần kiểm tra mất nhiều thời gian hơn thời gian chờ giới hạn tốc độ của Envoy, các yêu cầu mô hình bị từ chối bằng HTTP 500, theo một thiết lập của control plane của Envoy Gateway mà khi đó áp dụng cho mọi giới hạn tốc độ mà bản cài đặt đó duy trì, nên một giới hạn tốc độ được áp dụng thủ công lên nó cũng thất bại ở trạng thái đóng; một yêu cầu được chấp nhận ngay trước sự cố vẫn được phục vụ và không được tính, vì token của nó được tính phí sau phản hồi, và một kho lưu trữ giữ bộ đếm trong bộ nhớ sẽ bắt đầu lại mọi cửa sổ khi khởi động lại. Ngân sách bằng đô la Mỹ, ngân sách theo bên gọi — gateway chỉ phân biệt các bên gọi bằng một header do chính bên gọi ghi, và không có gì trên đường đi đó xác minh nó — mọi kỳ khác và ngân sách thứ hai trên cùng một gateway bị từ chối theo tên, cũng như một lần gắn mà không có gì được kết nối với socket `models` hoặc socket `cache`. Trên `core/gateway/azure-api-management`, nó được hiện thực thành giới hạn token của Azure, ghi vào chính sách của API: được đếm bằng token prompt và completion mà mỗi phản hồi báo cáo, gộp chung, cho mọi thứ API phục vụ hoặc cho từng gói đăng ký API Management, có khóa được gateway xác minh — hoặc là một hạn ngạch trong một cửa sổ cố định theo đồng hồ UTC, một giờ, một ngày, một tuần, một tháng dương lịch hoặc một năm dương lịch (`1h`, `1d`, `7d`, `1mo` hoặc `12mo`; Microsoft không nói một tuần bắt đầu vào ngày nào), được trả lời bằng HTTP 403 khi bị vượt quá, hoặc là một tốc độ trong một phút (`1m`), được trả lời bằng HTTP 429 và được đếm trên cửa sổ trượt ở các bậc cổ điển và dưới dạng token bucket ở các bậc v2. Bộ đếm là mức sử dụng mà mỗi phản hồi báo cáo, nên các yêu cầu đồng thời có thể vượt qua giới hạn, và mỗi gateway của phiên bản giữ bộ đếm riêng. Ngân sách bằng đô la Mỹ hoặc chỉ bằng token prompt hoặc completion, ngân sách theo mô hình — mô hình mà một yêu cầu chỉ định do bên gọi ghi, và nhiều tên có thể dẫn đến cùng một mô hình — ngân sách theo gói đăng ký trên một API không yêu cầu khóa đăng ký, mọi kỳ khác và một giới hạn không phải số nguyên bị từ chối theo tên. Bậc Consumption không chạy giới hạn token nào. Trên `core/gateway/kong-enterprise`, nó được hiện thực trên Recipe chart, ghi vào các tuyến mà gateway nhập dưới dạng AI Rate Limiting Advanced của Kong: được đếm bằng token mà phản hồi của từng mô hình báo cáo — `total_tokens`, `prompt_tokens` hoặc `completion_tokens` — trong các cửa sổ cố định dài `period`, một số giây, phút, giờ hoặc ngày, mỗi yêu cầu được đếm trong đúng một cửa sổ mà thời điểm của nó rơi vào, cho mọi thứ gateway phục vụ hoặc cho từng mô hình được kết nối riêng biệt, một yêu cầu thuộc phạm vi `model` được tính vào alias mà nó chỉ định, bất kể mô hình nào đã trả lời nó. Một khi bộ đếm đạt giới hạn, yêu cầu mô hình kế tiếp được trả lời bằng HTTP 429 cho đến khi cửa sổ kết thúc, nên yêu cầu vượt qua giới hạn vẫn được phục vụ; Kong cũng có thể từ chối sớm một yêu cầu, dựa trên ước tính riêng của nó về số token prompt mà yêu cầu mang theo. Bộ đếm được lưu trong backend PostgreSQL của gateway, được chia sẻ bởi mọi bản sao và được giữ qua các lần khởi động lại. Ngân sách bằng đô la Mỹ — Kong chỉ tính chi phí từ một mức giá mà cấu hình của nó gán cho từng mô hình, và danh mục không cung cấp mức giá nào — ngân sách theo bên gọi — Kong chỉ phân biệt các bên gọi dưới dạng các consumer mà một plugin xác thực chỉ định, và gateway không khai báo bên gọi nào, vì những lý do mà “Kong đứng trước các mô hình” ở trên đưa ra — tháng dương lịch, ngân sách thứ hai trên cùng một gateway và một image gateway cũ hơn 3.15 bị từ chối theo tên, cũng như một lần gắn mà không có gì được kết nối với socket `models`. Trên `core/gateway/agentgateway`, nó được hiện thực trên Recipe chart, ghi vào cấu hình của gateway và được đếm bằng tổng số token mà mỗi phản hồi báo cáo: trong phạm vi `caller`, dưới dạng ngân sách trên khóa API của từng bên gọi mà Release của nó khai báo trong `infra.callers`, trong các cửa sổ cố định dài `period` căn theo epoch Unix, một ngày bắt đầu lúc nửa đêm UTC, lưu trong kho SQLite trên một volume mà Recipe kết xuất, với một bản sao; trong phạm vi `gateway` hoặc `model`, dưới dạng token bucket cho mọi thứ gateway phục vụ hoặc cho từng tên mô hình mà một yêu cầu yêu cầu, được nạp đầy tới giới hạn sau mỗi `period` kể từ khi gateway đọc cấu hình của nó và được giữ trong bộ nhớ của nó, nên một lần khởi động lại hoặc một cấu hình bị thay đổi sẽ nạp đầy lại. Một khi lượng đã đếm đạt giới hạn, các yêu cầu mô hình được trả lời bằng HTTP 429 cho đến khi cửa sổ kết thúc hoặc bucket được nạp đầy; yêu cầu chạm tới giới hạn vẫn được phục vụ. Ngân sách bằng đô la Mỹ — danh mục chi phí mô hình của gateway không định giá mô hình nào được kết nối với nó, nên ngân sách sẽ không đếm được gì — chỉ bằng token prompt hoặc completion, ngân sách theo bên gọi khi `infra.callers` không khai báo bên gọi nào, tháng dương lịch, một giới hạn không phải số nguyên và ngân sách thứ hai trên cùng một gateway bị từ chối theo tên, cũng như một lần gắn mà không có gì được kết nối với socket `models`; Recipe compose của nó không có phần hiện thực nào cho việc này. Trên `core/gateway/traefik-hub`, nó được hiện thực trên Recipe chart dưới dạng middleware hạn ngạch của Traefik Hub trên tuyến của từng mô hình được kết nối, giữ bộ đếm trong kho lưu trữ dùng giao thức Redis được kết nối với socket `cache` của gateway: nó đếm token mà mỗi phản hồi báo cáo — `total_tokens`, `prompt_tokens` hoặc `completion_tokens` — hoặc, với `usd`, chi phí của chúng bằng đô la Mỹ, được định giá từ một danh sách mô hình đi kèm middleware, một mô hình mà nó không có giá sẽ bị từ chối bằng HTTP 422, trong một cửa sổ trượt theo thời gian, trong đó lượng được đếm tại một thời điểm được giải phóng lại sau một kỳ, cho từng mô hình được kết nối riêng biệt, hoặc cho mọi thứ gateway phục vụ khi chỉ một mô hình được kết nối. Một khi bộ đếm đạt giới hạn, các yêu cầu mô hình bị từ chối bằng HTTP 429; số đếm của một yêu cầu được cộng vào khi phản hồi của nó hoàn tất, nên yêu cầu vượt qua giới hạn, và mọi yêu cầu được phục vụ song song với nó, vẫn được phục vụ, và một phản hồi do bộ nhớ đệm ngữ nghĩa phục vụ không được tính gì. Tài liệu tham khảo của Traefik nói rằng hạn ngạch phục vụ các yêu cầu mà không đếm khi không thể truy cập kho lưu trữ. Ngân sách theo bên gọi — hạn ngạch phân biệt các yêu cầu bằng địa chỉ của client, một header yêu cầu hoặc host của yêu cầu, và không cái nào trong số đó là bên gọi mà bước kiểm tra khóa của gateway đã xác minh — ngân sách cho toàn bộ gateway khi nhiều mô hình được kết nối, vì tài liệu tham khảo của Traefik không nói các tuyến chỉ định cùng một hạn ngạch có dùng chung bộ đếm hay không, tháng dương lịch và mọi kỳ không tính bằng giờ hoặc ngày, hay bằng phút hoặc giây tạo thành số giờ tròn, bị từ chối theo tên, cũng như một giới hạn không phải số nguyên token và một lần gắn mà không có gì được kết nối với socket `models` hoặc socket `cache`. Trên `core/gateway/higress`, nó được hiện thực trên Recipe chart dưới dạng plugin giới hạn token của Higress trên tuyến của từng mô hình được kết nối, giữ bộ đếm trong kho lưu trữ dùng giao thức Redis được kết nối với socket `cache` của gateway: nó cộng token prompt và completion mà mỗi phản hồi báo cáo, gộp chung, khi phản hồi hoàn tất, trong một cửa sổ cố định dài `period` — một giây, một phút, một giờ hoặc một ngày — mở ra khi phản hồi đầu tiên trong đó được đếm, cho mọi thứ gateway phục vụ hoặc cho từng alias riêng biệt. Trong khi bộ đếm vượt quá giới hạn, các yêu cầu mô hình được trả lời bằng HTTP 429 cho đến khi cửa sổ kết thúc, nên yêu cầu vượt qua giới hạn vẫn được phục vụ. Một phản hồi không báo cáo mức sử dụng thì không được tính gì, nên Recipe yêu cầu mô hình của một yêu cầu streaming báo cáo mức sử dụng và từ chối bằng HTTP 403 một yêu cầu streaming tắt báo cáo đó, một yêu cầu có content type vừa không chứa `application/json` vừa không bắt đầu bằng `multipart/form-data`, mà proxy AI chuyển tiếp mà không yêu cầu báo cáo, và một yêu cầu có body mà các plugin của gateway không đọc — body nén, content type chứa `octet-stream` hoặc `grpc`, upgrade; một client cố ý gửi một body mà bước kiểm tra hợp lệ của gateway không giải mã được sẽ vượt qua những lần từ chối đó, và yêu cầu streaming như vậy không được đếm. Khi không gắn cơ chế che dữ liệu nào, một yêu cầu có body vượt quá bộ đệm 32 KiB của gateway có thể bị từ chối bằng HTTP 413, tùy vào thời điểm kho lưu trữ trả lời. Khi không thể truy cập kho lưu trữ, các yêu cầu mô hình được phục vụ và không được đếm: plugin không có thiết lập nào để từ chối chúng khi đó. Ngân sách bằng đô la Mỹ hoặc chỉ bằng token prompt hoặc completion, ngân sách theo bên gọi — gateway không khai báo bên gọi nào, nên không xác minh bên gọi nào — mọi kỳ khác, một giới hạn không phải số nguyên và ngân sách thứ hai trên cùng một gateway bị từ chối theo tên, cũng như một lần gắn mà không có gì được kết nối với socket `models` hoặc socket `cache`."
+  },
+  "a6e595fb7874dfee": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "a6e595fb7874dfee",
+    "status": "machine",
+    "text": "more than one thing a plugin produced occupies one name in its output (nhiều hơn một thứ mà một plugin tạo ra chiếm cùng một tên trong output của nó)\n> arm-provider: the metadata of the template of boundary `\"<boundary>\"` records `\"aggrega.ai/deployment-name\"` with another value than the name a link records there, the one the template is deployed under for Release `\"<release>\"`; remove that metadata entry from the fragment that writes it (arm-provider: metadata của template của ranh giới ghi khóa này với một giá trị khác với tên mà một liên kết ghi ở đó, tức tên mà template được triển khai dưới đó cho Release; hãy xóa mục metadata đó khỏi fragment ghi nó)"
   },
   "a6ecf696dd85b624": {
     "at": "2026-10-23T00:02:41.868223+00:00",
@@ -148831,6 +148967,17 @@
     "status": "machine",
     "text": "Chỉ dùng các công cụ của Aggrega và không tự tạo thư mục nào. Nếu thư mục không gian làm việc chưa có thư mục `workload-library-import`, hãy gọi công cụ `scaffold` một lần với `example` đặt thành `workload-library-import` và không có `dir`: công cụ này ghi ví dụ vào một thư mục `workload-library-import` mới. Sau đó gọi công cụ `build` với `workspace_root` đặt thành `workload-library-import`, `release` đặt thành `release.yaml`, `auto_pull` đặt thành true và `write` đặt thành true. Hãy cho tôi biết lần build đã ghi những tệp nào; chúng nằm dưới `workload-library-import/dist/`."
   },
+  "b2234ff3ef9cb2dd": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "revision": {
+      "from": "526e49cb558ca2d4",
+      "reviewed": false
+    },
+    "srcHash": "b2234ff3ef9cb2dd",
+    "status": "machine",
+    "text": "Việc ký bằng một khóa và xác minh với một khóa đã ghim dùng một key profile duy nhất, và khóa thuộc bất kỳ loại nào khác đều bị từ chối thay vì được thử. Đây là nhận định về loại của khóa, không phải về việc nó có xác minh được gì hay không."
+  },
   "b22420c9018c1d91": {
     "at": "2026-10-22T23:26:42.562574+00:00",
     "job": "msgbatch_01Gwcz9eKAWPkMYYYxx6Quyc",
@@ -154383,6 +154530,17 @@
     "status": "machine",
     "text": "**Khi không tìm thấy workspace nào và cũng không có workspace nào được chỉ định, một lần push cần tải một nguồn từ xa để so sánh sẽ bị từ chối trước khi tải, giống như `aggrega pin`.** Phép so sánh tải từng nguồn từ xa mà thực thể viết đầy đủ vào bộ nhớ đệm artifact, đúng như bước ghim, và một bộ nhớ đệm được ghi trong một thư mục mà từ đó không tìm thấy workspace nào sẽ biến thư mục đó thành một workspace. Vì vậy, khi không có gì chỉ định một thư mục gốc và không có gì neo một thư mục gốc — từ thư mục bạn chạy push, hoặc, với một thực thể được chỉ định bằng đường dẫn tuyệt đối, từ chính thư mục của thực thể — một lần push một Recipe hoặc FeatureRecipe có nguồn như vậy sẽ dừng trước khi tải nguồn, kể cả dry run và `--pin-sources`, và nêu tên nguồn, thư mục cùng hai cách giải quyết: chỉ định workspace của bạn bằng `--workspace-root` hoặc `AGGREGA_WORKSPACE_ROOT`, hoặc thêm vào thư mục đó một tệp `.aggrega-config.yaml` có khối `workspace:`. Phép so sánh không tải gì cho hai loại thực thể ở trên, cũng như cho thực thể có nguồn cục bộ, nên mỗi thực thể đó được so sánh với tệp lock của nó và được xuất bản ở đó như ở bất kỳ nơi nào khác; còn mọi loại khác không bị ràng buộc với tệp lock và không bị từ chối vì lý do này. [Cấu hình](configuration.md#the-other-ways-a-project-root-is-recognised) liệt kê các lệnh khác mà điều này áp dụng."
   },
+  "b8a739422bdd7afd": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "revision": {
+      "from": "eeda4d1bffb980c2",
+      "reviewed": false
+    },
+    "srcHash": "b8a739422bdd7afd",
+    "status": "machine",
+    "text": "`function:` nêu một export trên plugin mà `uri` nêu. Một mục gắn ở bất kỳ vai trò nào nêu `function:` mà không có `uri:` là nêu một hàm không thuộc plugin nào, còn mục không nêu cả hai thì không gắn plugin nào cả, nên cấu hình bị từ chối ngay khi được đọc, dưới mã [`E0224`](../errors/fatal-halts.md#the-workspace-configuration-is-invalid), kèm tên tệp và vị trí của mục trong danh sách của nó: hãy thêm `uri` của plugin mà mục gắn đó chạy. Một mục gắn không có `role:`, hoặc có vai trò không xác định, thì thay vào đó bị bước kiểm tra vai trò từ chối, bước này liệt kê các vai trò có thể chọn."
+  },
   "b8a7813416fec794": {
     "at": "2026-10-22T23:34:49.752518+00:00",
     "job": "msgbatch_01TcV2pobuFt4qNmD9rzSXon",
@@ -156956,6 +157114,17 @@
     "status": "machine",
     "text": "**File-not-validated và validation-in-flight báo cáo hai trạng thái trái ngược nhau, và hành động mà mỗi mã đòi hỏi cũng trái ngược nhau.** File-not-validated nghĩa là daemon không giữ gì cho tệp, ở trạng thái hiện tại của nó, mà yêu cầu có thể dựa vào để trả lời — không có kết quả phân tích nào của tệp, hoặc, đối với `aggrega/diagnostics`, không có kết quả phân tích nào của tệp hoặc không giữ gì cho tệp là câu trả lời của một lần xác thực cho văn bản mà daemon hiện đang giữ: hãy gửi `aggrega/validate` rồi hỏi lại. Một lần xác thực bị hủy giữa chừng sẽ để tệp ở trạng thái này, vì nó không lưu gì và những gì một lần xác thực trước đó tìm thấy về một văn bản khác không phải là câu trả lời cho văn bản mà daemon hiện đang giữ; một câu trả lời trước đó vẫn còn hiệu lực khi văn bản vẫn là văn bản mà nó đã kiểm tra. Những phát hiện mà daemon đẩy về một tệp do chính nó đọc từ đĩa — một lockfile đã bị lệch, một Release không nạp được — không phải là một lần xác thực văn bản bạn đang giữ, nên chúng cũng không trả lời yêu cầu này. Hai lần xác thực cho hai văn bản khác nhau được gửi sát nhau cũng có thể khiến bạn rơi vào trạng thái này, khi lần xác thực có văn bản được daemon giữ lại hoàn tất trước: yêu cầu bị từ chối dù văn bản đó đã được kiểm tra, và xác thực lại sẽ trả lời được yêu cầu. Mã này được phát biểu theo kết quả phân tích chứ không theo tệp, vì một buffer mà không trình phân tích nào đọc cũng ở đúng vị trí đó — lần xác thực đã chạy và báo cáo những gì nó tìm thấy, nhưng vẫn không có kết quả phân tích nào để trả lời. Validation-in-flight nghĩa là một lần xác thực tệp đang chạy và chưa hoàn tất trong khoảng thời gian mà yêu cầu đang chờ cho phép: hãy hỏi lại sau ít lâu và không gửi gì thêm, vì trạng thái bạn cần đã đang trên đường tới và một lần xác thực thứ hai chỉ thêm việc. Coi hai mã là một điều kiện sẽ khiến client gửi một lần xác thực trong đúng trường hợp mà việc gửi là sai. Hai dải mã có ý nghĩa khác nhau đối với client: một mã 1xxx nêu tên một trạng thái của workspace mà người dùng có thể xử lý — xác thực tệp, tạo lockfile — còn một mã chuẩn như invalid-params nêu tên một yêu cầu sai dạng, mà client sửa chứ không phải người dùng. Một giá trị `release` có mặt nhưng sai dạng — là đường dẫn tuyệt đối, hoặc phân giải ra ngoài gốc workspace — thuộc dải thứ hai: không phải workspace ở trạng thái người dùng phải sửa, mà là yêu cầu. Việc bỏ qua `release` không thuộc dải nào, vì đó hoàn toàn không phải là lỗi; nó chọn câu trả lời hẹp hơn trong hai câu trả lời được mô tả ở [Xác thực trực tiếp](#live-validation)."
   },
+  "bb7d49c51f54ede3": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "revision": {
+      "from": "3c62ed4d6ac04030",
+      "reviewed": false
+    },
+    "srcHash": "bb7d49c51f54ede3",
+    "status": "machine",
+    "text": "Những dạng sau được báo ở đây ngoài một phản đối schema thông thường, mỗi dạng vì riêng schema chỉ có thể nói điều gì đó quá chung chung để hành động: một khóa `workspace:` được viết mà không có gì bên dưới, một khóa vốn thuộc cấp cao nhất lại được viết bên dưới `workspace:`, một khối `cache:` được viết dưới một tên mà tệp không dùng, một host registry không được viết theo cách một host registry được viết, và ba thiết lập có giá trị mà schema chấp nhận nhưng workspace không dùng được — một `artifact_cache_dir` là đường dẫn tuyệt đối hoặc chỉ chính thư mục gốc của workspace, một mục `signing.kinds` nêu một thứ không phải loại artifact có thể phát hành, và một mục `plugins.providers` hoặc `providers_append` có `uri` là một vị trí registry được viết với `oci://`. Một liên kết provider nêu plugin của nó theo định danh, `provider/<name>` với `:<version>` tùy chọn, vì định danh đó chính là thứ mà liên kết được đối chiếu khi một capability được phân giải; một vị trí registry cho biết plugin được phát hành ở đâu, không cho biết đó là plugin nào, nên một mục được viết như vậy không bao giờ có thể chọn được gì. Một mục không nêu `uri:` của plugin nào cũng được báo ở đây, khi đó là một mục `plugins.linter` hoặc `linter_append`, hoặc một mục `plugins.governance` hoặc `governance_append` ở bất kỳ vai trò nào: các mục gắn đó chọn plugin của chúng theo `uri`, nên một mục như vậy không gắn plugin nào, và hàm mà nó nêu sẽ không bao giờ được gọi — một lần lint sẽ tiếp tục chạy như thể mục đó không tồn tại, một mục gắn phán quyết chỉ dừng bản build muộn hơn, khi đến lúc phân giải một plugin mà mục đó chưa bao giờ nêu, và một mục gắn biến đổi sẽ bị bỏ đi mà không có lời nào. Một mục quản trị không có `role:` hoặc có vai trò không xác định thì bị kiểm tra vai trò từ chối thay vào đó."
+  },
   "bb7e2eb9ecbc1ee8": {
     "at": "2026-10-22T10:44:41.513626+00:00",
     "job": "msgbatch_01SU94FsDLwMBbtBG2UdzNK5",
@@ -157513,6 +157682,13 @@
     "status": "machine",
     "text": "a plugin has no representation for a value it was given (một plugin không có cách biểu diễn cho một giá trị nó được cung cấp) arm-provider: provides key `<key>` of component `<component>`, which the link on socket `<socket>` carries to another deployment, splices a template call into literal text, which that deployment would receive unevaluated, as text; write the provides value as one expression, such as [format('postgres://{0}:5432', reference('Db').outputs.fqdn.value)] (arm-provider: khóa provides của component được nêu, mà liên kết trên socket được nêu mang sang một lần triển khai khác, ghép một lệnh gọi template vào văn bản nguyên văn, mà lần triển khai đó sẽ nhận được dưới dạng văn bản chưa được đánh giá; hãy ghi giá trị provides thành một biểu thức duy nhất, chẳng hạn [format('postgres://{0}:5432', reference('Db').outputs.fqdn.value)])"
   },
+  "bc2408d309cc1e60": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "bc2408d309cc1e60",
+    "status": "machine",
+    "text": "Trên Kubernetes, helm/redis-external kết nối tới một máy chủ Redis có sẵn, và các component của Dify kết nối được tới một cache yêu cầu mật khẩu."
+  },
   "bc25dd1b64242cca": {
     "at": "2026-10-23T00:02:44.489841+00:00",
     "job": "msgbatch_017Co8FT9U2dpLww3D8gVXkh",
@@ -157830,6 +158006,13 @@
     "srcHash": "bc9c42acde25c0ce",
     "status": "machine",
     "text": "[`architecture/02-ecosystem-philosophy.md`](../../architecture/02-ecosystem-philosophy.md) — Phân vùng API nghiêm ngặt và cách định hình thiết kế Bộ siêu dữ liệu doanh nghiệp."
+  },
+  "bc9c662436f7d5bf": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "bc9c662436f7d5bf",
+    "status": "machine",
+    "text": "**Cách khắc phục:** đổi tên output mà fragment ghi dưới tên đó, để nó không còn trùng tên mà liên kết ghi; hoặc xóa nó và để liên kết ghi output, mà khi đó mọi bên đọc khóa sẽ sử dụng."
   },
   "bc9d3874aa759b9d": {
     "at": "2026-11-05T19:30:28.584Z",
@@ -172801,6 +172984,13 @@
     "status": "machine",
     "text": "[Đọc đầu ra trên các trang này](../examples/reading-the-output.md) — quy ước\n  mà các khối đầu ra ở trên tuân theo."
   },
+  "ce115882ed3bae8a": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "ce115882ed3bae8a",
+    "status": "machine",
+    "text": "Một template có thể ghi tên mà nó được triển khai dưới đó trong metadata của nó, dưới khóa `aggrega.ai/deployment-name`. Liên kết tự ghi tên đó, cho Release mà nó được triển khai. Khi metadata của template chứa một giá trị khác, hai bên không thống nhất về tên, nên quá trình render dừng lại thay vì chọn một."
+  },
   "ce18a04a5b2ef834": {
     "at": "2026-10-17T20:18:43.436Z",
     "job": "8d592c9c4a6c",
@@ -176859,6 +177049,13 @@
     "srcHash": "d294fcce0cc88587",
     "status": "machine",
     "text": "platform"
+  },
+  "d295cd8888da7f82": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "d295cd8888da7f82",
+    "status": "machine",
+    "text": "A template records a deployment name other than the one a link records (Một template ghi một tên triển khai khác với tên mà một liên kết ghi)"
   },
   "d296bab87ebca40c": {
     "at": "2026-10-23T00:02:41.868223+00:00",
@@ -194742,6 +194939,13 @@
     "status": "machine",
     "text": "trên một mục `attachments` của container, `connection: <alias>` bên cạnh `from: <slot>`;"
   },
+  "e757f5f48d5ecd90": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "srcHash": "e757f5f48d5ecd90",
+    "status": "machine",
+    "text": "Một giá trị được cung cấp mà một liên kết `arm` ghi thành một output của template sẽ lấy tên của output từ khóa provides. Khi template đã có sẵn một output dưới tên đó với phần thân khác, liên kết sẽ ghi đè lên nó hoặc bị nó ghi đè, nên một trong hai sẽ bị thiếu trong template được triển khai. Thay vào đó, quá trình render dừng lại và nêu tên cả output lẫn khóa mà nó xuất phát từ đó."
+  },
   "e75971d22a6a7712": {
     "at": "2026-10-22T10:27:55.857345+00:00",
     "job": "msgbatch_01St5AJWD4JFUsFvC38dR1rN",
@@ -208476,6 +208680,17 @@
     "srcHash": "f7857b43787d3b3a",
     "status": "machine",
     "text": "**Những gì được phát hành hiện nay.** Các [trình nhập lõi](../language-reference/plugins/core-importers.md) mà trình biên dịch phát hành đọc các định dạng sau, mỗi định dạng một trình nhập:"
+  },
+  "f78773986dfd930f": {
+    "at": "2026-12-18T11:39:55.552Z",
+    "job": "9297e4e79920",
+    "revision": {
+      "from": "8d680de6d98df4eb",
+      "reviewed": false
+    },
+    "srcHash": "f78773986dfd930f",
+    "status": "machine",
+    "text": "more than one thing a plugin produced occupies one name in its output (nhiều hơn một thứ mà một plugin tạo ra chiếm cùng một tên trong output của nó)\n> arm-provider: in the template of boundary `\"<boundary>\"` [where], the output `\"<name>\"` holds a different body than the one a link writes there for provides key `\"<key>\"` of component `\"<component>\"`; the fragment of `\"<component>\"` writes an output `\"<key>\"`, which lands under that name, so rename that output, or remove it and let the link write the output every reader of the key uses (arm-provider: trong template của ranh giới [vị trí], output mang một phần thân khác với phần thân mà một liên kết ghi ở đó cho khóa provides của component; fragment của component ghi một output rơi vào đúng tên đó, nên hãy đổi tên output đó, hoặc xóa nó và để liên kết ghi output mà mọi bên đọc khóa sử dụng)"
   },
   "f7883d0ead85aae3": {
     "at": "2026-10-22T22:51:15.481474+00:00",
