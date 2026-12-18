@@ -1124,8 +1124,8 @@ kubectl port-forward -n dify svc/proxy-default 8080:8080
 
 The console and the API can each have a hostname of their own instead. The
 same Aggregate serves them: the Release attaches the API hostname's route to
-the proxy, so that `/e/` answers there, and the console hostname's route to the
-front end; `core/http-route` goes on the proxy and on the `console` component,
+the proxy, whose table sends `/e/` to the plugin runtime, and the console
+hostname's route to the front end; `core/http-route` goes on the proxy and on the `console` component,
 and the two addresses name the two hostnames:
 
 <!-- quotes: release-gateway-api.yaml -->
@@ -1197,7 +1197,7 @@ The console's route is the same for `dify.example.com`, to
 composes from the two hostnames: the links to the pages the front end serves,
 such as a published application's, on the console's hostname, and the API's
 other addresses on the API's hostname, among them the address the console shows
-for a plugin endpoint, which the proxy answers:
+for a plugin endpoint, which the proxy's table sends to the plugin runtime:
 
 <!-- quotes: release-gateway-api:boundaries/platform/helm/dify-zdapi-statefulset.yaml -->
 ```yaml
@@ -1209,6 +1209,13 @@ for a plugin endpoint, which the proxy answers:
             - name: APP_WEB_URL
               value: https://dify.example.com
 ```
+
+The example's check script asserts what the build writes in this layout: the
+proxy's routing table, that the API hostname's route (or Ingress) targets the
+proxy, and that `ENDPOINT_URL_TEMPLATE` names the API hostname. A request for
+`/e/` through the proxy is made live in the one-hostname layout on a local
+cluster; the route from the API hostname to the proxy is asserted by the build,
+not requested, since that cluster runs no gateway.
 
 With an Ingress controller, `release-ingress.yaml` does the same with
 `core/public-ingress` on the proxy and on the `console` component:
