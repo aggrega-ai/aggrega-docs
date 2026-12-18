@@ -147,7 +147,7 @@ const sidebar = labelSidebar([
       "architecture/14-extensibility",
       ...present("architecture/15-aggrega-studio", "architecture/15-editors-assistants-and-frontends"),
       "architecture/16-recipe-input-composition",
-      "architecture/17-verified-core",
+      ...present("architecture/17-verified-core"),
     ],
   },
   // Bringing a project written in another format: what aggrega import
