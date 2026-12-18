@@ -522,12 +522,11 @@ and the plugin runtime's, the same block in its own file:
 
 A range admits its addresses on any port and for every connection of the
 component, since a network policy cannot tie an address to one connection. What
-each component now reaches:
+each component reaches:
 
 - **The proxy** reaches any public IPv4 address, on any port. A request of a
   workflow that goes through it, such as an HTTP request node, reaches a public
-  address, and the proxy still refuses a private, loopback, link-local or
-  multicast destination itself.
+  address.
 - **The plugin runtime** reaches any public IPv4 address on any port, which is
   what a plugin needs to install its Python packages and a model plugin needs
   to call its provider.
