@@ -79,7 +79,7 @@ the same file serves an import for Docker Compose, as
 # Values the import could not draft from the source, keyed by the drafted file and the key path inside
 # it. Write each one beside its key; an import of the same source, and a sync, read them from here and
 # ask nothing. A secret is never written here: its key asks where the secret comes from — a variable
-# name, ${NAME}, or the name of a Kubernetes Secret.
+# name, ${NAME}, or the form the key's comment names for the target drafted.
 release.yaml:
   # Passed down to core/dify's secret_key parameter, which has no default; that parameter's description
   # in core/dify says what the value is.
