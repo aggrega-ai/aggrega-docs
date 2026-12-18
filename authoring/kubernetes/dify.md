@@ -696,14 +696,18 @@ spec:
 ```
 
 **What the store shares, and what stays on each pod.** The bucket holds the
-installed plugin packages. Each plugin runtime lists it every 30 seconds and
-launches a plugin another one installed
-([the plugin runtime's own comment](https://github.com/langgenius/dify-plugin-daemon/blob/0.6.18/internal/core/control_panel/server_local.go)
-reads "installed plugins were stored in `c.installedBucket`; it's a stateless
-across all plugin_daemon nodes"). The working path, where each plugin's Python
-environment is prepared, stays on the pod's own volume, because the volume
-claim is a template: each pod gets its own `storage`, and the environments are
-prepared again on every pod.
+installed plugin packages. Each plugin runtime lists it every 30 seconds
+([`startLocalMonitor`](https://github.com/langgenius/dify-plugin-daemon/blob/0.6.18/internal/core/control_panel/server_local.go#L17-L24)
+calls `handleNewLocalPlugins` on that tick) and launches a plugin another one
+installed; the function's own comment reads "it's a cluster system, the
+installation of a plugin may be triggered by other nodes"
+([`handleNewLocalPlugins`](https://github.com/langgenius/dify-plugin-daemon/blob/0.6.18/internal/core/control_panel/server_local.go#L56-L62)).
+So for up to 30 seconds after an install, a call that reaches the other plugin
+runtime fails with a 404 from it, until its next listing launches the plugin.
+The working path, where each plugin's Python environment is prepared, stays on
+the pod's own volume, because the volume claim is a template: each pod gets its
+own `storage`, and each pod installs the plugin's dependencies (`uv sync`) for
+itself.
 
 **What upstream says about replicas.** The plugin runtime's README at the
 tested version
@@ -718,11 +722,17 @@ The Release above is the catalog's rendering of the settings the plugin runtime
 reads to keep its packages in an object store; whether scaling out is smooth
 for your plugins is the product's to say, so try it on the plugins you run.
 
-**Docker Compose.** The Compose Recipe of the plugin runtime refuses
-`replicas` above one, and a connection to an object store by name. That is a
-refusal of the catalog's rendering, which runs the plugin runtime as one Docker
-Compose service with a named volume, not of the product: a Manifest that maps
-the plugin runtime to the Helm Recipe runs the replicas on Kubernetes.
+**Docker Compose.** The Compose Recipe of the plugin runtime refuses both.
+With `replicas: 2` and a Manifest that maps the plugin runtime to it, the build
+halts: "infra.replicas is 2 on "dify-zdplugins", and this realization runs the
+Dify plugin runtime as one Docker Compose service, one container, which keeps
+no replica count: set infra.replicas to 1 in the Release, or map
+core/ai-agent/dify-plugin-daemon to helm/dify-plugin-daemon in the Manifest".
+With an object store wired to `package_store` it halts too: "this realization
+runs one plugin runtime, which keeps installed plugins on its own named volume,
+so it takes no object store". Both are refusals of the catalog's rendering,
+which runs the plugin runtime as one Docker Compose service with a named
+volume, not of the product: the Helm Recipe runs the replicas on Kubernetes.
 
 ## External PostgreSQL and Redis
 
