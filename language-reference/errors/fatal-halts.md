@@ -2951,15 +2951,15 @@ Emitted message, naming the path and quoting what the read reported:
 
 <!-- covers: pkg/signing.ErrUnsupportedKey -->
 
-Signing and verifying against a held key use one key profile, and a key of any other kind is refused rather than attempted. It is a statement about the key's type, not about whether it verifies anything.
+Signing with a key and verifying against a pinned key use one key profile, and a key of any other kind is refused rather than attempted. It is a statement about the key's type, not about whether it verifies anything.
 
 **The two moments it reports at are different jobs.** One is loading a key to sign with, which happens where an artifact is published; the other is checking a signature against a key pinned for a registry, which happens where an artifact is verified. The refusal is the same in both.
 
 **Emitted messages**, each naming the algorithm of the key that was actually supplied — `an RSA key` or `an Ed25519 key`. A pinned verification key:
-> signing: unsupported held-key type: pinned key is `<the key's algorithm>`, want ECDSA P-256
+> signing: unsupported signing key type: pinned key is `<the key's algorithm>`, want ECDSA P-256
 
 and a key loaded to sign with:
-> signing: unsupported held-key type: held key is `<the key's algorithm>`, want ECDSA P-256
+> signing: unsupported signing key type: held key is `<the key's algorithm>`, want ECDSA P-256
 
 **How to fix:** supply a key of the profile the message names. Where you are verifying, the key is the one pinned for the registry in `.aggrega-config.yaml` and it has to be the public half of the key the publisher signs with — a mismatch here usually means the wrong file was pinned, since a key that is the right type but the wrong key reports as a signature that does not verify instead. Where you are signing, generate a key of the named profile, or use the keyless path, which needs no held key at all.
 
@@ -7096,7 +7096,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0181` | `signing: signing policy requires a signature for this artifact kind; refusing to push unsigned content` | An unsigned publish targets a registry or a policy that requires a signature |
 | `E0182` | `signing: cannot load pinned trust root` | The pinned trust root cannot be read |
 | `E0183` | `signing: registry requires signatures; refusing to push unsigned content` | An unsigned publish targets a registry or a policy that requires a signature |
-| `E0184` | `signing: unsupported held-key type` | A pinned verification key is not the key profile the verifier accepts |
+| `E0184` | `signing: unsupported signing key type` | A pinned verification key is not the key profile the verifier accepts |
 | `E0185` | `signing: signature identity is not trusted for this registry` | A signature verifies but its signer is not one the registry trusts |
 | `E0186` | `no source adapter serves the source kind` | A Recipe's `source:` names a kind nothing knows how to acquire |
 | `E0187` | `cacheslot: empty workspaceRoot` | A source artifact is cached without a workspace root to anchor it |

@@ -330,7 +330,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrSigningPolicyRequiresSignature()` | `signing-policy-requires-signature` | `signing: signing policy requires a signature for this artifact kind; refusing to push unsigned content` |
 | `ErrTrustRootLoad()` | `trust-root-not-loadable` | `signing: cannot load pinned trust root` |
 | `ErrUnsignedPushRefused()` | `unsigned-push-refused` | `signing: registry requires signatures; refusing to push unsigned content` |
-| `ErrUnsupportedKey()` | `unsupported-key` | `signing: unsupported held-key type` |
+| `ErrUnsupportedKey()` | `unsupported-key` | `signing: unsupported signing key type` |
 | `ErrUntrustedIdentity()` | `untrusted-identity` | `signing: signature identity is not trusted for this registry` |
 
 ### pkg/sourcecache
@@ -705,7 +705,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0181` | `signing-policy-requires-signature` | `signing: signing policy requires a signature for this artifact kind; refusing to push unsigned content` |
 | `E0182` | `trust-root-not-loadable` | `signing: cannot load pinned trust root` |
 | `E0183` | `unsigned-push-refused` | `signing: registry requires signatures; refusing to push unsigned content` |
-| `E0184` | `unsupported-key` | `signing: unsupported held-key type` |
+| `E0184` | `unsupported-key` | `signing: unsupported signing key type` |
 | `E0185` | `untrusted-identity` | `signing: signature identity is not trusted for this registry` |
 | `E0186` | `unknown-source-kind` | `no source adapter serves the source kind` |
 | `E0187` | `empty-workspace-root` | `cacheslot: empty workspaceRoot` |
