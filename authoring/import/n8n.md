@@ -108,7 +108,7 @@ file names that Secret (see [On Kubernetes](#on-kubernetes)):
 # Values the import could not draft from the source, keyed by the drafted file and the key path inside
 # it. Write each one beside its key; an import of the same source, and a sync, read them from here and
 # ask nothing. A secret is never written here: its key asks where the secret comes from — a variable
-# name, ${NAME}, or the name of a Kubernetes Secret.
+# name, ${NAME}, or the form the key's comment names for the target drafted.
 release.yaml:
   # The origin of the secret value, written by the operator in the Release. Read exactly as
   # values.origin is. Write it here or in values.origin, never in both. A secret: name where it comes
