@@ -97,7 +97,7 @@ no-op and removes nothing.
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--max-size` | — | size cap for the compiled-module cache (e.g. 5GiB, 512MiB, or a byte count); required |
+| `--max-size` | — | `size` cap for the compiled-module cache (e.g. 5GiB, 512MiB, or a byte count); required |
 
 **`aggrega cache prune` synopsis**
 

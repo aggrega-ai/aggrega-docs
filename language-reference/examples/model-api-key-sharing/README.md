@@ -101,18 +101,25 @@ researcher:
 
 An attachment on a connection becomes one of the agent's own attachments, named
 for the connection and the slot — here `gateway.credential` — so two Secrets are
-emitted, one per agent, each carrying that agent's own material:
+emitted, one per agent, each carrying that agent's own material. The researcher's,
+in
+`dist/per-consumer/helm/researcher--gateway-zdcredential--researcher-secret-researcher-gateway-credential.yaml`:
 
+<!-- quotes: per-consumer/helm/researcher--gateway-zdcredential--researcher-secret-researcher-gateway-credential.yaml -->
 ```yaml
-# dist/per-consumer/helm/researcher--gateway-zdcredential--researcher-secret-researcher-gateway-credential.yaml
 [… omitted: the apiVersion and the Secret kind]
 metadata:
   name: researcher-gateway.credential
   [… omitted: the labels and annotations every rendered document carries]
 stringData:
   OPENAI_API_KEY: "researcher-key-change-me"
+```
 
-# dist/per-consumer/helm/writer--gateway-zdcredential--writer-secret-writer-gateway-credential.yaml
+The writer's, in
+`dist/per-consumer/helm/writer--gateway-zdcredential--writer-secret-writer-gateway-credential.yaml`:
+
+<!-- quotes: per-consumer/helm/writer--gateway-zdcredential--writer-secret-writer-gateway-credential.yaml -->
+```yaml
 [… omitted: the apiVersion and the Secret kind]
 metadata:
   name: writer-gateway.credential
@@ -121,17 +128,22 @@ stringData:
   OPENAI_API_KEY: "writer-key-change-me"
 ```
 
-and each Deployment references its own:
+and each Deployment references its own. The `env` entry of
+`dist/per-consumer/helm/researcher-deployment.yaml`:
 
+<!-- quotes: per-consumer/helm/researcher-deployment.yaml -->
 ```yaml
-# dist/per-consumer/helm/researcher-deployment.yaml
 - name: OPENAI_API_KEY
   valueFrom:
     secretKeyRef:
       name: researcher-gateway.credential
       key: OPENAI_API_KEY
+```
 
-# dist/per-consumer/helm/writer-deployment.yaml
+and that of `dist/per-consumer/helm/writer-deployment.yaml`:
+
+<!-- quotes: per-consumer/helm/writer-deployment.yaml -->
+```yaml
 - name: OPENAI_API_KEY
   valueFrom:
     secretKeyRef:
@@ -174,17 +186,22 @@ components:
 The release binds the credential to `k8s-existing-secret`, which reads `origin`
 as the name of a Secret that already exists in the namespace. It renders no
 Secret at all — only the gateway's Service and the two Deployments are written —
-and both Deployments reference the one Secret the parameter names:
+and both Deployments reference the one Secret the parameter names. The `env`
+entry of `dist/shared/helm/researcher-deployment.yaml`:
 
+<!-- quotes: shared/helm/researcher-deployment.yaml -->
 ```yaml
-# dist/shared/helm/researcher-deployment.yaml
 - name: OPENAI_API_KEY
   valueFrom:
     secretKeyRef:
       name: team-model-key
       key: OPENAI_API_KEY
+```
 
-# dist/shared/helm/writer-deployment.yaml
+and that of `dist/shared/helm/writer-deployment.yaml`:
+
+<!-- quotes: shared/helm/writer-deployment.yaml -->
+```yaml
 - name: OPENAI_API_KEY
   valueFrom:
     secretKeyRef:
@@ -238,17 +255,22 @@ writer:
 ```
 
 The override is what that one connection authors; nothing cascades onto it, and
-`writer` keeps the shared Secret untouched:
+`writer` keeps the shared Secret untouched. The `env` entry of
+`dist/composed/helm/researcher-deployment.yaml`:
 
+<!-- quotes: composed/helm/researcher-deployment.yaml -->
 ```yaml
-# dist/composed/helm/researcher-deployment.yaml
 - name: OPENAI_API_KEY
   valueFrom:
     secretKeyRef:
       name: researcher-model-key
       key: OPENAI_API_KEY
+```
 
-# dist/composed/helm/writer-deployment.yaml
+and that of `dist/composed/helm/writer-deployment.yaml`:
+
+<!-- quotes: composed/helm/writer-deployment.yaml -->
+```yaml
 - name: OPENAI_API_KEY
   valueFrom:
     secretKeyRef:

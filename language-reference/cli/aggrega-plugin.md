@@ -261,7 +261,7 @@ command defaults to the global config shared across every workspace. --global an
 **`aggrega plugin run-local` synopsis**
 
 ```
-aggrega plugin run-local [plugin.yaml] [flags]
+aggrega plugin run-local --export <name> --plugin <file.wasm> [plugin.yaml] [flags]
 ```
 
 **`aggrega plugin run-local` description**
@@ -325,8 +325,8 @@ what a build would accept.
 
 | Flag | Default | Description |
 | --- | --- | --- |
-| `--export` | — | the declared export to call |
-| `--plugin` | — | filesystem path to the .wasm artifact |
+| `--export` | — | the declared export `name` to call |
+| `--plugin` | — | filesystem path to the `<file.wasm>` artifact |
 | `--type` | — | the plugin type the guest's describe() self-report must match |
 | `--with` | — | payload for the export: inline JSON, or @<path> to read from a file; defaults to {} when omitted |
 

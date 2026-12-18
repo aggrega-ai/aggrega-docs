@@ -26,6 +26,7 @@ the badge on a link that leads to another site:
 - `install`: Install
 - `architecture`: Concepts & Architecture
 - `import`: Import
+- `kubernetes`: Run on Kubernetes
 - `visualStudioCode`: Visual Studio Code
 - `authoring`: Authoring
 - `languageReference`: Language Reference

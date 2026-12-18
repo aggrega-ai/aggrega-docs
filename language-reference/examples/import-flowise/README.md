@@ -22,6 +22,8 @@ builds. This folder holds each stage of that walkthrough:
 | `source/` | the chatflow, `support-chat.json`; the `.aggrega-config.yaml` that makes the folder a workspace; and `import-answers.yaml`, the answers to what no chatflow can hold: the owner account's email, and the names of the Kubernetes Secrets an import for Kubernetes asks for |
 | `draft/` | the files `aggrega import support-chat.json --target compose` wrote, unchanged, and what it printed: `stdout.txt` on standard output, `import.txt` on standard error |
 
+Flowise's feature development stopped on 29 July 2026 and its repository is archived ([announcement](https://flowiseai.com/sunset)); the importer keeps working on exported chatflows.
+
 `source/support-chat.json` is written for this example, in the shape Flowise's
 editor exports a chatflow.
 

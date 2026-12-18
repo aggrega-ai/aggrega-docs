@@ -117,7 +117,7 @@ spec:
       inject: [env]
 ```
 
-The two levels are not a convenience duplicate of one another, and the referenceable-credential shape is the worked case that shows why. A referenceable credential publishes `provides.name` and `provides.key` — the resource's locator and the data key within it — and **neither is sensitive**: a Kubernetes Secret's name is public, and so is the key inside it. Both are rendered in the clear into the consumer's own manifest as a `secretKeyRef`. Yet the slot that credential fills unquestionably handles secret material. One level alone cannot express both facts: marking the published locators to make the slot read as sensitive would state something false about them and carry that error everywhere the declaration is read.
+The two levels are not a convenience duplicate of one another, and the referenceable credential is the worked case that shows why. A referenceable credential publishes `provides.name` and `provides.key` — the resource's locator and the data key within it — and **neither is sensitive**: a Kubernetes Secret's name is public, and so is the key inside it. Both are rendered in the clear into the consumer's own manifest as a `secretKeyRef`. Yet the slot that credential fills unquestionably handles secret material. One level alone cannot express both facts: marking the published locators to make the slot read as sensitive would state something false about them and carry that error everywhere the declaration is read.
 
 From those two declarations the compiler derives, per attachment, whether the attachment handles declared-sensitive material — true when the attached Feature declares a sensitive leaf, or when the slot it binds declares one, either alone sufficing. It derives this from the attachment as it stands after every authoring scope has folded, so a broader-scope declaration a narrower fill displaced does not linger, and a slot's demand applies to whichever fill actually won. A credential Feature that declares no sensitive leaf at all — because the target engine owns the material and the author writes nothing — still yields a sensitive attachment when it binds a sensitive slot.
 
@@ -143,7 +143,7 @@ Protecting material remains the job of the secret store, the cluster, and the pi
 
 ## How a credential reaches a container
 
-Two delivery shapes, chosen by the attachment's FeatureRecipe rather than by the developer:
+A credential reaches a container in one of two ways, an injected value or a referenceable resource, chosen by the attachment's FeatureRecipe rather than by the developer:
 
 **Injected value.** The FeatureRecipe declares an `injectMapping` and no resources. Its output is deep-merged into the consuming component's delivery pipe before the base Recipe renders, so a Recipe reading `.context.inject.env.<KEY>` receives the value. Nothing standalone is emitted.
 
@@ -183,7 +183,7 @@ So each standard-library credential Feature that carries a caller's locator — 
 
 That placement is what makes the two forms below deployment choices at all: with the slot on the consumer, one build can give each consumer its own key and another can give them all the same one, with no catalog entity changing between them.
 
-The same catalog entity serves both shapes, and the **author** chooses which:
+The same catalog entity serves a per-consumer credential and a shared one, and the **author** chooses which:
 
 - **Per-consumer.** Each consumer fills its own slot with its own credential attachment — on the component, or on its connection where the slot is a socket's. Each gets its own rendered resource.
 - **Shared.** For a slot a component declares, one credential is attached once at a shared scope — a subsystem in the Aggregate, a boundary in the Release — and cascades to every component in that scope. A slot a socket declares is filled per connection, and nothing cascades into a connection, so there the shared shape is authored on each connection: every connection's credential reads one parameter. Where the consumers must reference one physical resource, that parameter names it — `core/referenced-secret` bound to the existing-Secret realization points every connection at one Secret by name, and a generated credential is one request and many references, as [below](#a-credential-the-target-generates).

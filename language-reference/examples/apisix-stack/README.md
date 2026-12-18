@@ -122,6 +122,7 @@ file into the container's conf directory; the config carries the store's
 in-cluster Service name and, where the Admin API key goes, the name of the
 environment variable APISIX reads the key from when it loads the file:
 
+<!-- quotes: app/helm/gateway.gateway/config-configmap.yaml -->
 ```yaml
 apisix:
   node_listen: 9080
@@ -148,6 +149,7 @@ deployment:
 The Deployment delivers that variable from the Secret, so the key appears in
 no rendered file:
 
+<!-- quotes: app/helm/gateway-zdgateway-deployment.yaml -->
 ```yaml
 env:
   - name: APISIX_ADMIN_KEY

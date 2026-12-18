@@ -46,6 +46,7 @@ conventional Fluentd forward port.
 | `manifest-helm-synth.yaml` | Maps the Fluentd type to the synthesized helm Recipe (`helm/fluentd`). |
 | `release-compose.yaml` / `release-helm-synth.yaml` | Operator records for the two realizations. |
 | `release-helm-synth-buffer.yaml` | The synthesized helm realization with durable buffering enabled (`infra.storage.size` set). |
+| `.aggrega-config.yaml` | Makes the directory its own workspace and names the hub registry as the default registry. |
 
 Because both a Compose and a synthesized helm Recipe carry the name `fluentd`,
 the Manifests reference them provider-scoped as `compose/fluentd` and
@@ -95,9 +96,9 @@ cd fluentd-aggregator
 
 ## Build
 
-This workspace carries no `.aggrega-config.yaml`, so the standard-library
-entities resolve from the hub registry, `hub.aggrega.ai`, and no catalog flag is
-needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
+The `.aggrega-config.yaml` beside the Release files makes this directory its own
+workspace and names the hub registry, `hub.aggrega.ai`, as the default registry,
+so the standard-library entities resolve from it and no catalog flag is needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
 
 ```sh
 # Local development (Docker Compose)
@@ -126,6 +127,7 @@ can do the same: paste this prompt into it.
 On Compose, the aggregator writes a `fluent.conf` with a `forward` input source
 bound to the forward port, and routes matched records to standard output:
 
+<!-- quotes: release-compose.yaml:app/compose/docker-compose.yaml -->
 ```text
 <source>
     @type forward
@@ -140,6 +142,7 @@ bound to the forward port, and routes matched records to standard output:
 On Kubernetes, the synthesized helm Recipe writes the same `fluent.conf` at
 start-up, and the ClusterIP Service exposes the forward port:
 
+<!-- quotes: release-helm-synth-buffer.yaml:app-buffer/helm/aggregator-default-service.yaml -->
 ```yaml
 spec:
   type: ClusterIP
@@ -153,6 +156,7 @@ spec:
 The Deployment references the pinned image and exposes the forward port on the
 container:
 
+<!-- quotes: release-helm-synth-buffer.yaml:app-buffer/helm/aggregator-deployment.yaml -->
 ```yaml
 image: fluent/fluentd:v1.19.3-debian-2.1
 [… omitted: the start-up command that writes the fluent.conf shown above]

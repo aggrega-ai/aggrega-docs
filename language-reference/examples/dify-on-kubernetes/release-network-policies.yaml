@@ -1,0 +1,144 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Release
+metadata:
+  name: dify-on-kubernetes-network-policies
+  environment: production
+  version: "1.0.0"
+spec:
+  aggregate: dify-on-kubernetes
+  manifest: dify-on-kubernetes
+  # Each credential is read from the Secret dify-credentials, under the data
+  # key core/dify names for it.
+  parameters:
+    secret_key: dify-credentials
+    db_password: dify-credentials
+    code_execution_key: dify-credentials
+    plugin_daemon_key: dify-credentials
+    inner_api_key: dify-credentials
+  boundaries:
+    platform:
+      annotations:
+        aggrega.ai/namespace: dify
+      aggregates:
+        dify:
+          components:
+            # A browser opens the console at the API server's console_url and
+            # calls the API at the console's external_base_url: the two local
+            # ports a port forward to each Service serves.
+            api:
+              infra:
+                engine_version: "1.21.0"
+                console_url: "http://127.0.0.1:3000"
+              features:
+                callers:
+                  type: core/caller-allowlist
+                  infra:
+                    control_plane_present: true
+                    # The namespace of the gateway in front of the API and the
+                    # console, which is outside the installation.
+                    admitted_sources:
+                      - namespace: gateway-system
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true
+            console:
+              infra:
+                engine_version: "1.21.0"
+                external_base_url: "http://127.0.0.1:5001"
+              features:
+                callers:
+                  type: core/caller-allowlist
+                  infra:
+                    control_plane_present: true
+                    # The namespace of the gateway in front of the API and the
+                    # console, which is outside the installation.
+                    admitted_sources:
+                      - namespace: gateway-system
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true
+            # The worker and the scheduler serve no port, so no caller
+            # allowlist applies to them.
+            worker:
+              infra:
+                engine_version: "1.21.0"
+              features:
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true
+            scheduler:
+              infra:
+                engine_version: "1.21.0"
+              features:
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true
+            sandbox:
+              features:
+                callers:
+                  type: core/caller-allowlist
+                  infra:
+                    control_plane_present: true
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true
+            plugins:
+              infra:
+                engine_version: "0.6.18-local"
+              features:
+                callers:
+                  type: core/caller-allowlist
+                  infra:
+                    control_plane_present: true
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true
+            proxy:
+              features:
+                callers:
+                  type: core/caller-allowlist
+                  infra:
+                    control_plane_present: true
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true
+            db:
+              features:
+                callers:
+                  type: core/caller-allowlist
+                  infra:
+                    control_plane_present: true
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true
+            cache:
+              features:
+                callers:
+                  type: core/caller-allowlist
+                  infra:
+                    control_plane_present: true
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true
+            vector:
+              features:
+                callers:
+                  type: core/caller-allowlist
+                  infra:
+                    control_plane_present: true
+                egress:
+                  type: core/egress-allowlist
+                  infra:
+                    control_plane_present: true

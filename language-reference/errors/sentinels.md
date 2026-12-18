@@ -205,7 +205,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrReferrerDiscoveryUnavailable()` | `referrer-discovery-unavailable` | `oci: referrer discovery could not be completed` |
 | `ErrRegistryTooBusy()` | `registry-too-busy` | `oci: the registry kept asking to slow down` |
 | `ErrRetiredMediaType()` | `retired-media-type` | `oci: artifact carries a media type this compiler no longer reads` |
-| `ErrSignatureBundleDigestMismatch()` | `signature-bundle-digest-mismatch` | `cached signature bundle does not match its recorded digest` |
+| `ErrSignatureBundleDigestMismatch()` | `signature-bundle-digest-mismatch` | `cached signature bundle is missing or does not match its recorded digest` |
 | `ErrSignatureForAnotherArtifact()` | `signature-for-another-artifact` | `signing: the recorded signature was made for a different artifact` |
 | `ErrUnknownEntityKind()` | `unknown-entity-kind` | `oci: unknown entity kind for mediatype dispatch` |
 
@@ -287,6 +287,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrInheritedBoundaryDirectoryIsLiteral()` | `inherited-boundary-directory-is-literal` | `inherited boundary directory carries no template variable, so it resolves to the path the extended Release writes to` |
 | `ErrInjectDeliveryShape()` | `inject-delivery-shape` | `` inject delivery: shape must be a list of entries, each `in:` with exactly one of `from:` or `value:` `` |
 | `ErrInjectEntryAmbiguous()` | `inject-entry-ambiguous` | ``inject entry carries both `value:` and `from:`; schema requires exactly one`` |
+| `ErrInjectEntryNamesNoKey()` | `inject-entry-names-no-key` | `inject entry's in: is empty, so it names nothing to deliver under` |
 | `ErrInjectKeyCollision()` | `inject-key-collision` | `duplicate delivery key across inject sources` |
 | `ErrInvalidInjectKey()` | `invalid-inject-key` | `invalid inject key: the from-key must name a provides key its source publishes` |
 | `ErrInvalidParameterRef()` | `invalid-parameter-ref` | `invalid parameter reference: a {{ .parameters.* }} expression does not parse as a Go template or reads a parameter nothing declares` |
@@ -300,6 +301,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrNoRecipeResolved()` | `no-recipe-resolved` | `no recipe resolved for component/feature instance` |
 | `ErrParameterContractViolation()` | `parameter-contract-violation` | `parameter contract violated` |
 | `ErrParameterMissing()` | `parameter-missing` | `required parameter not supplied` |
+| `ErrPillarEntrySchemaDeclaresSensitive()` | `pillar-entry-schema-declares-sensitive` | `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold` |
 | `ErrProvidesKeyNotDeclared()` | `provides-key-not-declared` | `Recipe publishes a provides key its Component does not declare` |
 | `ErrReleaseChainComposesBothRoutingKeys()` | `release-chain-composes-both-routing-keys` | `release extends chain composes both named boundaries and top-level components` |
 | `ErrSchemaConformance()` | `schema-conformance` | `authored pillar does not conform to its declared schema` |
@@ -666,7 +668,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0141` | `oci-location-collision` | `oci: distinct catalog identities map to the same OCI repository location` |
 | `E0142` | `referrer-discovery-unavailable` | `oci: referrer discovery could not be completed` |
 | `E0143` | `unknown-entity-kind` | `oci: unknown entity kind for mediatype dispatch` |
-| `E0144` | `signature-bundle-digest-mismatch` | `cached signature bundle does not match its recorded digest` |
+| `E0144` | `signature-bundle-digest-mismatch` | `cached signature bundle is missing or does not match its recorded digest` |
 | `E0145` | `plugin-entity-not-found` | `plugin reference is not a Plugin entity` |
 | `E0146` | `reference-cycle` | `circular reference expansion` |
 | `E0147` | `malformed-trust-policy` | `registrytrust: advertised trust config is malformed` |
@@ -888,6 +890,11 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0390` | `plugin-output-name-too-long` | `a name a plugin derived for its output is longer than the product admits` |
 | `E0391` | `inert-field-on-importer-socket` | `an importer socket attachment sets a field with no referent on that socket` |
 | `E0392` | `sensitive-slot-pins-secret-kind` | `an attachment slot declares that it handles secret material but admits a fill of any kind` |
+| `E0393` | `pillar-entry-schema-declares-sensitive` | `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold` |
+| `E0394` | `pillar-value-has-no-encoding` | `a component's values or infra hold a value the build cannot carry: a non-finite number (.nan, .inf, -.inf) or a map with a key that is not text` |
+| `E0395` | `pillar-value-nests-too-deep` | `a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels)` |
+| `E0396` | `inject-entry-names-no-key` | `inject entry's in: is empty, so it names nothing to deliver under` |
+| `E0397` | `attachment-leaf-spelled-two-ways` | `an attachment's configuration writes one leaf both as a key holding a dot and as a nested path` |
 
 - `E0002` is retired: nothing reports it now, and the number is never handed to a different condition. It named a catalog lookup that fails while the graph's static contracts are checked — a fault in the compiler rather than in an authored document — and the condition raised when a build resolves a component type the catalog it reads then holds no entry for reports that state now, and its code is `E0154`.
 - `E0134` is retired: nothing reports it now, and the number is never handed to a different condition. It named a publishable entity whose directory was not named after the version the entity declares; a publication does not judge a directory's name, and the condition raised when an entity shares its directory with another entity where its kind has a directory of its own is `E0303`.

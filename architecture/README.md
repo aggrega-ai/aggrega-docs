@@ -22,3 +22,4 @@ Cross-references between chapters use relative links; external references to the
 14. [Extensibility](14-extensibility.md)
 15. [Editors, assistants and other frontends](15-editors-assistants-and-frontends.md)
 16. [Recipe Input Composition](16-recipe-input-composition.md)
+17. [The Verified Core](17-verified-core.md)

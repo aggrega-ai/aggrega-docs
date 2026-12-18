@@ -74,10 +74,11 @@ features:
 ```
 
 The Manifest maps `core/referenced-secret-set` to the `k8s-secret-set`
-FeatureRecipe, which renders one Secret carrying both keys:
+FeatureRecipe, which renders one Secret carrying both keys, in
+`dist/helm/helm/app--app-zucredentials--app-secret-app-app-credentials.yaml`:
 
+<!-- quotes: helm/helm/app--app-zucredentials--app-secret-app-app-credentials.yaml -->
 ```yaml
-# app--app-zucredentials--app-secret-app-app-credentials.yaml
 [… omitted: the apiVersion and the Secret kind]
 metadata:
   name: app-app-credentials
@@ -107,20 +108,21 @@ attachments:
 ```
 
 The synthesizer renders one env `secretKeyRef` per entry. Both reference the
-same Secret (`provides.name`), each with its own data key:
+same Secret (`provides.name`, which is the Secret's `metadata.name` above), each
+with its own data key. The container `env` of `dist/helm/helm/app-deployment.yaml`:
 
+<!-- quotes: helm/helm/app-deployment.yaml -->
 ```yaml
-# app-deployment.yaml (container env)
 - name: APP_DB_USER
   valueFrom:
     secretKeyRef:
-      name: app-app-credentials   # == the Secret's metadata.name
+      name: app-app-credentials
       key: db_username
 - name: APP_DB_PASSWORD
   valueFrom:
     secretKeyRef:
-      name: app-app-credentials   # same Secret
-      key: db_password            # different data key
+      name: app-app-credentials
+      key: db_password
 [… omitted: the GREETING variable, set from the Aggregate's greeting value]
 ```
 

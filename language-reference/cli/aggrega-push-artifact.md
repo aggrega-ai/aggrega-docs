@@ -6,7 +6,7 @@ Publish a standalone data artifact (such as a documentation bundle) to an OCI re
 **Synopsis**
 
 ```
-aggrega push-artifact <file> [flags]
+aggrega push-artifact [file] [flags]
 ```
 
 **Description**

@@ -1,0 +1,121 @@
+name: Upstream releases
+
+# Weekly, and on demand, notices when Dify or Aegra has released a version past
+# the one a guide is tested against, and opens an issue saying so.
+#
+# Each tested version is read from the one file that holds it: the `api`
+# component's engine_version in the Dify example's release.yaml, and the
+# `aegra-api==` pin in the Aegra example's graph/pyproject.toml. The upstream
+# version is the tag of the product's latest GitHub release (`gh api
+# repos/<owner>/<repo>/releases/latest`, which leaves out drafts and
+# pre-releases), with a leading `v` dropped from both sides. The two are
+# compared as versions with `sort -V`, so 1.10.0 is newer than 1.9.0. No version
+# is written in this file.
+#
+# The issue is titled "<Product> <version> is out; the guide is tested on
+# <tested>" and is opened only when no issue of exactly that title exists, open
+# or closed: a closed one records that someone already read the release, and the
+# title changes once the guide's tested version does. A tested version at or
+# past the latest release opens nothing.
+#
+# It never gates anything. It reports through an issue. It runs on its schedule
+# or by hand, never on a pull request, so no pull request's checks carry it, and
+# a release the guides have not caught up with blocks no merge. It fails only when it cannot compare: a tested
+# version or a release it cannot read, or one that is not a dotted number
+# sequence. The run uses no secret beyond the GITHUB_TOKEN the job is given,
+# which reads two public repositories and writes issues here. DRY_RUN is for
+# running the step's script locally; the workflow never sets it.
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    name: ${{ matrix.product }} against its latest release
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - product: Dify
+            upstream: langgenius/dify
+            file: language-reference/examples/dify-on-kubernetes/release.yaml
+            format: yaml
+            query: .spec.boundaries.platform.aggregates.dify.components.api.infra.engine_version
+            prefix: ''
+          - product: Aegra
+            upstream: aegra/aegra
+            file: language-reference/examples/aegra-on-kubernetes/graph/pyproject.toml
+            format: toml
+            query: '.project.dependencies[] | select(test("^aegra-api=="))'
+            prefix: 'aegra-api=='
+    steps:
+      - name: Check out the documentation
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          persist-credentials: false
+
+      - name: Compare the tested version with the latest release
+        # yq is on the runner image and parses the YAML and TOML files, so no
+        # pattern is matched over their text. DRY_RUN=1 prints the issue the
+        # step would open instead of opening it.
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PRODUCT: ${{ matrix.product }}
+          UPSTREAM: ${{ matrix.upstream }}
+          HOME_FILE: ${{ matrix.file }}
+          HOME_FORMAT: ${{ matrix.format }}
+          HOME_QUERY: ${{ matrix.query }}
+          HOME_PREFIX: ${{ matrix.prefix }}
+        run: |
+          set -euo pipefail
+          fail() { echo "::error::$PRODUCT: $*"; exit 1; }
+          is_version() { [[ "$1" =~ ^[0-9]+(\.[0-9]+)*$ ]]; }
+
+          [ -f "$HOME_FILE" ] || fail "$HOME_FILE, which holds the tested version, does not exist"
+          values="$(yq -p "$HOME_FORMAT" -o yaml "$HOME_QUERY" "$HOME_FILE")" \
+            || fail "cannot read the tested version from $HOME_FILE with $HOME_QUERY"
+          [ "$(printf '%s\n' "$values" | grep -c .)" -eq 1 ] \
+            || fail "$HOME_QUERY must select exactly one value in $HOME_FILE, found: $values"
+          [ "$values" != null ] || fail "$HOME_QUERY selects nothing in $HOME_FILE"
+          raw="${values#"$HOME_PREFIX"}"
+          tested="${raw#v}"
+          is_version "$tested" || fail "the tested version '$raw' in $HOME_FILE is not a dotted number sequence"
+
+          tag="$(gh api "repos/$UPSTREAM/releases/latest" --jq .tag_name)" \
+            || fail "cannot read the latest release of $UPSTREAM"
+          latest="${tag#v}"
+          is_version "$latest" || fail "the latest release tag '$tag' of $UPSTREAM is not a dotted number sequence"
+
+          echo "$PRODUCT: the guide is tested on $tested; the latest release is $latest"
+          if [ "$latest" = "$tested" ] || [ "$(printf '%s\n%s\n' "$tested" "$latest" | sort -V | tail -n 1)" = "$tested" ]; then
+            echo "$PRODUCT: the guide is current; no issue to open"
+            exit 0
+          fi
+
+          title="$PRODUCT $latest is out; the guide is tested on $tested"
+          existing="$(gh issue list --state all --limit 1000 --json title --jq '.[].title')" \
+            || fail "cannot list the issues of $GH_REPO"
+          if grep -Fxq -- "$title" <<<"$existing"; then
+            echo "$PRODUCT: an issue titled \"$title\" exists; nothing to open"
+            exit 0
+          fi
+          body="$PRODUCT's latest release is $latest ($(gh api "repos/$UPSTREAM/releases/latest" --jq .html_url)). The guide and its example are tested on $tested, held in $HOME_FILE."
+          if [ -n "${DRY_RUN:-}" ]; then
+            echo "$PRODUCT: would open the issue \"$title\""
+            exit 0
+          fi
+          gh issue create --title "$title" --body "$body"
+          echo "$PRODUCT: opened the issue \"$title\""

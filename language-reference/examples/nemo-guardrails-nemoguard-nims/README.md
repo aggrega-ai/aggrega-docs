@@ -167,6 +167,7 @@ The Aggregate writes only where inside a Secret the key sits, the data key
 images are pulled with, `ngc-registry`. In
 `dist/helm/safety-statefulset.yaml`, and likewise in the jailbreak classifier's:
 
+<!-- quotes: helm/jailbreak-statefulset.yaml -->
 ```yaml
           env:
             - name: NGC_API_KEY
@@ -209,6 +210,7 @@ declared sensitive.
 The guard's configuration, the `config.yaml` key of
 `dist/helm/guard/nemo-guardrails-config.configmap.yaml`, up to its prompts:
 
+<!-- quotes: helm/guard/config/config.yaml -->
 ```yaml
 models:
   - type: main

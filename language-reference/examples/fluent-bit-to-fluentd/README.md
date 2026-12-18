@@ -51,6 +51,7 @@ ahead of time from a single edge.
 | `manifest-compose.yaml` | Maps the Fluent Bit type to the Compose Recipe (`compose/fluent-bit`) and the Fluentd type to the Compose Recipe (`compose/fluentd`). |
 | `manifest-helm-synth.yaml` | Maps the Fluent Bit type to the synthesized helm Recipe (`helm/fluent-bit`) and the Fluentd type to the synthesized helm Recipe (`helm/fluentd`). |
 | `release-compose.yaml` / `release-helm-synth.yaml` | Operator records for the two realizations. |
+| `.aggrega-config.yaml` | Makes the directory its own workspace and names the hub registry as the default registry. |
 
 Because both a Compose and a synthesized helm Recipe carry the names
 `fluent-bit` and `fluentd`, the Manifests reference them provider-scoped
@@ -100,9 +101,9 @@ cd fluent-bit-to-fluentd
 
 ## Build
 
-This workspace carries no `.aggrega-config.yaml`, so the standard-library
-entities resolve from the hub registry, `hub.aggrega.ai`, and no catalog flag is
-needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
+The `.aggrega-config.yaml` beside the Release files makes this directory its own
+workspace and names the hub registry, `hub.aggrega.ai`, as the default registry,
+so the standard-library entities resolve from it and no catalog flag is needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
 
 ```sh
 # Local development (Docker Compose)
@@ -128,6 +129,7 @@ can do the same: paste this prompt into it.
 On Compose, the forwarder writes a `fluent-bit.conf` whose `forward` output
 targets the aggregator's compose service name and forward port:
 
+<!-- quotes: release-compose.yaml:app/compose/docker-compose.yaml -->
 ```ini
 [OUTPUT]
     Name   forward
@@ -138,6 +140,7 @@ targets the aggregator's compose service name and forward port:
 
 On Kubernetes, the same output targets the aggregator's in-cluster Service name:
 
+<!-- quotes: release-helm-synth.yaml:app/helm/forwarder/config/fluent-bit-config.yaml -->
 ```ini
 [OUTPUT]
     Name   forward

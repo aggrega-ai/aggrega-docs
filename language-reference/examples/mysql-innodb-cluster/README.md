@@ -116,8 +116,11 @@ can do the same: paste this prompt into it.
 
 ## What the database renders to
 
+`aggrega build --release release-single.yaml` writes the database as
+`dist/stack/helm/db/innodbcluster.yaml`:
+
+<!-- quotes: release-single.yaml:stack/helm/db/innodbcluster.yaml -->
 ```yaml
-# dist/stack/helm/db/innodbcluster.yaml  —  aggrega build --release release-single.yaml
 apiVersion: mysql.oracle.com/v2
 kind: InnoDBCluster
 metadata:
@@ -172,8 +175,11 @@ example varies, which is why the line sits in the diff above without changing.
 
 ## The control plane
 
+The controller's Deployment, `dist/stack/helm/mysql-operator/deployment.yaml`,
+reads the same from either Release:
+
+<!-- quotes: release-single.yaml:stack/helm/mysql-operator/deployment.yaml -->
 ```yaml
-# dist/stack/helm/mysql-operator/deployment.yaml
 [… omitted: the Deployment's metadata, selector and pod template up to the containers]
       containers:
         - name: controller

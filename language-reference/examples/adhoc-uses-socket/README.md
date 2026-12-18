@@ -133,6 +133,7 @@ can do the same: paste this prompt into it.
 
 `dist/compose/docker-compose.yaml`, the `web` service:
 
+<!-- quotes: compose/docker-compose.yaml -->
 ```yaml
   web:
     image: adminer:4

@@ -53,10 +53,10 @@ what the directory holds is the consuming provider's business.
 Only a commit names content that cannot change under you. A tag or a branch is a
 name the repository can repoint at a different commit, so `aggrega pull` resolves
 the reference and records **both** — the reference you wrote, and the commit it
-resolved to:
+resolved to, in `release-chart.lock`:
 
+<!-- quotes: release-chart.lock -->
 ```yaml
-# release-chart.lock
 source_artifacts:
     - kind: git-repository
       url: https://github.com/helm/examples.git
@@ -103,11 +103,11 @@ needs a lockfile, which is why `--auto-pull` is passed here; running
 `aggrega pull --release release-chart.yaml` once beforehand does the same and
 lets every later build run with no flag.
 
-The rendered Deployment carries the values the Release supplied, mapped onto the
-chart's own value names:
+The rendered Deployment, `dist/app/helm/web-deployment-web-hello-world.yaml`,
+carries the values the Release supplied, mapped onto the chart's own value names:
 
+<!-- quotes: app/helm/web-deployment-web-hello-world.yaml -->
 ```yaml
-# dist/app/helm/web-deployment-web-hello-world.yaml
 apiVersion: apps/v1
 kind: Deployment
 metadata:

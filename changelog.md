@@ -6,6 +6,73 @@ This page lists the changes of each Aggrega release (the compiler, its documenta
 
 ## Aggrega releases
 
+### `0.10.8 - 2026-12-18`
+
+#### Added
+
+- A guide runs the full Dify installation on your own Kubernetes cluster, with network policies, Gateway API routes and external PostgreSQL.
+- A page shows what Aggrega, Kompose and Compose Bridge each write from the same Compose file.
+- A page shows a developer portal's template or self-service action running aggrega build through a CI job.
+- A guide runs your LangGraph application on your own Kubernetes cluster with Aegra, PostgreSQL and Redis.
+- The Dify guide shows a Release that turns the plugin marketplace on, so the console installs model providers from it.
+
+#### Changed
+
+- The skills package's plugin.json states a version and keywords, as awesome-copilot's external plugin listing asks.
+- aggrega import --target helm warns when a draft leaves a service's credential undelivered; --target arm attaches it by reference, naming the identity to set.
+
+#### Fixed
+
+- On Kubernetes, ConfigMaps and other files a Recipe or Feature adds now land in the boundary's declared namespace, without a warning.
+- On --target arm the answers file asks for a Key Vault secret's resource ID and accepts it; a secret's question names its target's form.
+
+### `0.10.7 - 2026-12-16`
+
+#### Added
+
+- A CI overlay adds plugin runtime limits with `plugins.runtime_append` without dropping those other files set; the later file's entry for a plugin wins.
+- The verified core is documented: Lean theorems over a model of the compiler's core, checked against the compiler, with `scripts/verification-report.sh` to re-run them.
+
+#### Changed
+
+- A pillar whose own entry schema declares `sensitive: true` is now refused at catalog load; declare those entries under a named property instead.
+- Usage lines show optional arguments and argument-free flag forms as the command enforces them; a refused argument count names what the command takes.
+- The third-party notices list only the crates an embedded Rust plugin's release build links, no longer build-only, other-platform or unused crates.
+- Custom inject mechanisms and their keys keep the order you wrote them; where two deliver one key, `.context.inject.all` takes the later one's value.
+- Usage lines name the flags a command requires and a selecting flag's value; `cache evict` now refuses a missing `--max-size` as a required flag.
+- A module whose `exportedComponents` aliases loop (`a: b`, `b: a`) now halts with `reexport-cycle` (E0070) even when nothing connects to them.
+- The Dify import example's assistant now answers from three support plans, and its walkthrough explains the console's debugging-key notice on Integrations.
+
+#### Fixed
+
+- A build's trace now writes each component's resolved provides into `02-provides-evaluation.yaml`, a key declared sensitive as `<redacted>`.
+- An empty Feature value or infra key now keeps its own provenance entry, so a child `x` under it no longer shares the key `x`.
+- A Feature value or infra key holding a dot stays one key through every tier, no longer split into nested keys.
+- A pull against a local catalog drops lockfile signature rows nothing backs, so the next build no longer halts with E0144.
+- An attachment's scalar and a mapping under the same name from two scopes now resolve by rank, not by which arrived last.
+- A module that cannot be loaded now halts with the not-loadable code, E0072, and prints its cause beneath, not the cause's code.
+- A Release attachment keeps its explicit origin when an annotation-transform plugin injects an annotation of the same name.
+- The arm provider's refusal of an instance id with no ASCII letter or digit now names that rule.
+- An assistant can now pass arguments to a command a CLI plugin adds; the command's usage line shows `[<argument>...]`.
+- The assistant tools' `validate` now shows a refused entity's or plugin's short code, as `aggrega validate` does.
+- The assistant tools no longer offer `aggrega cache evict` positional arguments, and every command tool states how many arguments its command takes.
+- A plugin call that fails with its memory at its page limit now says so and names `maxMemoryPages` and `plugins.runtime` to raise it.
+- An import no longer says the build halts where a secret meets a slot the service generates; its decision says the reader is not carried.
+- A Recipe's boundary file that lands on a path its own component's output occupies now halts as an assembled-output collision instead of replacing the output.
+- A component's values or infra holding `.nan`, `.inf` or a map with a non-text key now halt the build instead of rendering an empty pillar.
+- A component whose values or infra, with its Component's schema defaults, nest deeper than 100 levels now halts instead of losing keys.
+- A connection's inject entry with an empty `from:` now halts as an invalid inject key instead of delivering nothing.
+- An inject entry with an empty `in:` now halts naming the mechanism and the entry instead of being dropped.
+- A malformed number literal in HCL source now yields its halt diagnostic instead of crashing the HCL parser.
+- A `sensitive: true` inside array items, a map's entry schema or a composition branch is now honoured: the whole array or map is withheld.
+- A nested value one component's Feature attachment writes no longer reaches the same attachment on other components or the boundary's own attachment.
+- An empty mapping in a Feature attachment that a narrower scope fills no longer takes that value on other components or the block itself.
+- A Release may name a module component's connection target by its identity in the composition, such as `data.store`, and configures that connection.
+- A structured annotation's nested value written for one component no longer reaches other components carrying the annotation, nor the authored annotation.
+- An attachment writing one leaf both as a key holding a dot and as a nested path now halts, naming both blocks.
+- A module's exported alias may now name another alias of its own list: connecting to it directly reaches the same component a re-export reaches.
+- A connection reaching a component an `active: false` toggle removed through a module's alias or re-export now halts with `uses-target-not-active` (E0077), naming it.
+
 ### `0.10.6 - 2026-12-11`
 
 #### Added
@@ -445,6 +512,22 @@ This page lists the changes of each Aggrega release (the compiler, its documenta
 Earlier releases are in the [full changelog](https://github.com/aggrega-ai/aggrega-cli/blob/main/CHANGELOG.md).
 
 ## Catalog releases
+
+### `2026.12.17 - 2026-12-17`
+
+#### Added
+
+- core/ai-agent/aegra runs a graph server for your LangGraph application, with PostgreSQL and an optional Redis, on Kubernetes and Docker Compose.
+- core/egress-allowlist admits address ranges for the whole component, with exceptions, such as the internet for a forward proxy.
+- Dify's plugin runtime runs several replicas on Kubernetes, sharing installed plugins through an S3-API object store.
+
+#### Fixed
+
+- arm/server-app-service 1.2.0 delivers a core/referenced-secret attachment as a Key Vault reference app setting, and halts while infra.overrides.identity_ids is unset.
+- terraform/server-app-service 1.2.0 delivers a core/referenced-secret attachment as a Key Vault reference app setting, instead of ignoring it.
+- arm/redis-azure-managed 1.1.0 builds a Release that gives the cache no infra.overrides, instead of failing with a template type error.
+- Dify's API server on Kubernetes gets the time its first start needs before its liveness check counts.
+- Dify's published app links follow the console's address, and plugin endpoint and trigger addresses follow the public base URL, on every target.
 
 ### `2026.12.11 - 2026-12-11`
 

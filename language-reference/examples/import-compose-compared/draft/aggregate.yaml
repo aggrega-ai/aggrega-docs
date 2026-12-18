@@ -1,0 +1,36 @@
+# Not carried, since the draft reads the services and the models alone: volumes.
+apiVersion: aggrega.ai/v1beta1
+kind: Aggregate
+metadata:
+  name: imported/notes
+  version: 0.1.0
+  description: Draft Aggregate imported from a source in the compose format.
+spec:
+  components:
+    api:
+      type: core/compute/server
+      uses:
+        cache:
+          cache:
+            target: cache
+            # The variables the source sets to what cache publishes, delivered from it under the names the source gives them.
+            inject:
+              env:
+                - in: "REDIS_HOST"
+                  from: host
+        db:
+          db:
+            target: db
+            # The variables the source sets to what db publishes, delivered from it under the names the source gives them.
+            inject:
+              env:
+                - in: "PGHOST"
+                  from: host
+    db:
+      type: core/datastore/postgres
+      # The values of core/datastore/postgres the source sets as POSTGRES_USER, POSTGRES_DB, the variables its Compose Recipes set from them.
+      values:
+        user: "notes"
+        database: "notes"
+    cache:
+      type: core/datastore/redis

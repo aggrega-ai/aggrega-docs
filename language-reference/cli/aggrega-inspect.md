@@ -529,7 +529,7 @@ For the underlying mechanics — how annotations cascade, how the side-vs-pillar
 **Synopsis**
 
 ```
-aggrega inspect [identifier] [flags]
+aggrega inspect <identifier> | --plugin <file.wasm> [flags]
 ```
 
 **Description**

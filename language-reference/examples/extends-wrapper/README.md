@@ -152,6 +152,7 @@ below declares an instance of the base itself.
 
 The rendered `dist/compose/docker-compose.yaml` carries the evidence:
 
+<!-- quotes: release-reviewed.yaml:compose/docker-compose.yaml -->
 ```yaml
   edge:
     image: nginx:1.27.5-alpine

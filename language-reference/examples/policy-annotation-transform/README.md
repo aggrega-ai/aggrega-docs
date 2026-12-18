@@ -181,8 +181,10 @@ aggrega build --release release.yaml --config governance-rego.yaml --auto-pull
 writes twelve files under `dist/shop/helm/`: a Deployment and a Service for
 each component, the ServiceMonitor its monitoring annotation expands into, and
 the ServiceAccount its `aws-role` annotation expands into. The `spec` of `api`'s
-ServiceMonitor, from the annotation the policy injected:
+ServiceMonitor, from the annotation the policy injected, in
+`dist/shop/helm/api--feature-zdaggrega-zdai-zsmonitoring--api-servicemonitor-shop-api-scrape.yaml`:
 
+<!-- quotes: release-by-hand.yaml:shop/helm/api--feature-zdaggrega-zdai-zsmonitoring--api-servicemonitor-shop-api-scrape.yaml -->
 ```yaml
 spec:
   selector:
@@ -195,8 +197,10 @@ spec:
 ```
 
 `gateway`'s carries `interval: 10s`, the value its Release entry writes. The
-ServiceAccount `api` runs under, from the injected `aws-role`:
+ServiceAccount `api` runs under, from the injected `aws-role`, in
+`dist/shop/helm/api--aws-role--api-serviceaccount-shop-api-aws-role.yaml`:
 
+<!-- quotes: release-by-hand.yaml:shop/helm/api--aws-role--api-serviceaccount-shop-api-aws-role.yaml -->
 ```yaml
 apiVersion: v1
 kind: ServiceAccount
@@ -206,6 +210,7 @@ metadata:
   annotations:
     eks.amazonaws.com/role-arn: "arn:aws:iam::123456789012:role/shop-api"
     aggrega.ai/boundary-path: shop
+    [… omitted: the annotation recording the compiler version]
     aggrega.ai/recipe-uri: "aws-irsa:1.0.0"
   [… omitted: the labels, which carry the version of the aggrega binary that built the file]
 ```
@@ -220,7 +225,8 @@ aggrega build --release release-by-hand.yaml --auto-pull
 ```
 
 it writes the same twelve files, byte for byte, as `release.yaml` with the
-policy attached on either engine. Nothing is excluded from that comparison:
+policy attached on either engine; the two files quoted above are read from this
+build. Nothing is excluded from that comparison:
 whether an annotation was injected is not recorded in any rendered file.
 `check.sh` compares the trees on every run.
 

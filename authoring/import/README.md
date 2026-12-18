@@ -21,7 +21,6 @@ workspace, and what happens to them next is up to you.
 <li class="diagram-chip diagram-chip-source">n8n</li>
 <li class="diagram-chip diagram-chip-source">Dify</li>
 <li class="diagram-chip diagram-chip-source">Langflow</li>
-<li class="diagram-chip diagram-chip-source">Flowise</li>
 <li class="diagram-chip diagram-chip-source">Google ADK</li>
 <li class="diagram-chip diagram-chip-source">Microsoft Agent Framework</li>
 <li class="diagram-chip diagram-chip-source">MCP client configurations</li>

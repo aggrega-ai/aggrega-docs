@@ -1,6 +1,6 @@
 # The import answers file
 
-Some values no source can hold: the image of an application built from your own code, the email of an owner account, a model the source does not name, the name of a Kubernetes Secret. [`aggrega import`](cli/aggrega-import.md) drafts each such value as an empty string, under a comment saying what it is, and takes it from you once — from the answers file, or from a question at a terminal. The answers are kept in the answers file, `import-answers.yaml`, so every later import of the same source reads them from there and asks nothing.
+Some values no source can hold: the image of an application built from your own code, the email of an owner account, a model the source does not name, the name of a secret resource. [`aggrega import`](cli/aggrega-import.md) drafts each such value as an empty string, under a comment saying what it is, and takes it from you once — from the answers file, or from a question at a terminal. The answers are kept in the answers file, `import-answers.yaml`, so every later import of the same source reads them from there and asks nothing.
 
 This page describes where the file lives, what it holds, how the values get into it, and what an import does when a value is still missing. What an import is for, and walkthroughs from a source to a build, are in [Import](../authoring/import/README.md).
 
@@ -31,7 +31,7 @@ For example, the [Google ADK import](../authoring/import/google-adk.md) drafted 
 # Values the import could not draft from the source, keyed by the drafted file and the key path inside
 # it. Write each one beside its key; an import of the same source, and a sync, read them from here and
 # ask nothing. A secret is never written here: its key asks where the secret comes from — a variable
-# name, ${NAME}, or the name of a Kubernetes Secret.
+# name, ${NAME}, or the form the key's comment names for the target drafted.
 release.yaml:
   # Container image running the application built on ADK, serving its API on infra.port on every
   # interface.
@@ -58,15 +58,16 @@ Every answer you give is written into the drafts and into the answers file, and 
 
 ## Secrets
 
-A secret's value — one whose schema marks it sensitive — is answered with where the secret comes from, never with the secret itself. Its question asks for that, and the answer is one of these names:
+A secret's value — one whose schema marks it sensitive — is answered with where the secret comes from, never with the secret itself. Its question asks for that, and names the form the drafted target takes it in: on `--target helm` the name of a Kubernetes Secret, on `--target arm` the resource ID of an Azure Key Vault secret. The answer is one of these:
 
 | Answer | Example |
 |---|---|
 | a variable name | `OPENAI_API_KEY` |
 | a reference to a variable | `${OPENAI_API_KEY}` |
 | the name of a Kubernetes Secret | `openai-api-key` |
+| a resource's identifier of at least four segments joined by slashes or colons | `/subscriptions/<subscription>/resourceGroups/<group>/providers/Microsoft.KeyVault/vaults/<vault>/secrets/<secret>` |
 
-The import checks that the answer has the form of one of these names, and refuses anything else:
+The import checks that the answer has the form of one of these, and refuses anything else:
 
 - at a terminal, the answer is refused, the reason is shown, and the question is asked again;
 - in the answers file, the import stops, naming the answers file, the drafted file and the key — never the answer, which may be the secret itself — and writes nothing.

@@ -209,6 +209,7 @@ attachments, named for the connection's alias, a dot and the slot:
 last four entries of the store's container `env`, from
 `dist/matched/helm/memory-statefulset.yaml`:
 
+<!-- quotes: matched/helm/memory-statefulset.yaml -->
 ```yaml
 - name: LLM_API_KEY
   valueFrom:
@@ -281,6 +282,7 @@ reads `origin` as the name of a Secret the namespace already holds and renders
 nothing. So both ends reference that one Secret. In the server's container
 `env`, from `dist/matched/helm/embeddings-statefulset.yaml`:
 
+<!-- quotes: matched/helm/embeddings-statefulset.yaml -->
 ```yaml
 - name: API_KEY
   valueFrom:
@@ -291,6 +293,7 @@ nothing. So both ends reference that one Secret. In the server's container
 
 and in the store's, from `dist/matched/helm/memory-statefulset.yaml`:
 
+<!-- quotes: matched/helm/memory-statefulset.yaml -->
 ```yaml
 - name: EMBEDDING_API_KEY
   valueFrom:
@@ -314,6 +317,7 @@ The hosted model shows it plainly. It renders one file, a Service mapping an
 in-cluster name onto the provider's host — the whole `spec` of
 `dist/matched/helm/llm-service.yaml`:
 
+<!-- quotes: matched/helm/llm-service.yaml -->
 ```yaml
 spec:
   type: ExternalName
@@ -372,6 +376,7 @@ secret-store operator in the cluster reconciles into a Secret. The whole `spec`
 of
 `dist/matched/helm/memory--llm-zdcredential--memory-externalsecret-memory-memory-llm-credential.yaml`:
 
+<!-- quotes: matched/helm/memory--llm-zdcredential--memory-externalsecret-memory-memory-llm-credential.yaml -->
 ```yaml
 spec:
   refreshInterval: "1h"
@@ -409,15 +414,19 @@ Each target draws the scope in its own terms. On Kubernetes, which this
 workspace builds for, it is the namespace: a workload references a Secret only
 in its own. Each release here places its one boundary in one namespace,
 `aggrega.ai/namespace: memory`, and every rendered document carries it — the
-head of both StatefulSets:
+head of both StatefulSets. The store's, from `dist/matched/helm/memory-statefulset.yaml`:
 
+<!-- quotes: matched/helm/memory-statefulset.yaml -->
 ```yaml
-# dist/matched/helm/memory-statefulset.yaml
 metadata:
   name: memory
   namespace: memory
+```
 
-# dist/matched/helm/embeddings-statefulset.yaml
+and the embedding server's, from `dist/matched/helm/embeddings-statefulset.yaml`:
+
+<!-- quotes: matched/helm/embeddings-statefulset.yaml -->
+```yaml
 metadata:
   name: embeddings
   namespace: memory
@@ -471,6 +480,7 @@ the Manifest's name tier binds it the same way. Beside the label naming the
 Aggregate, two lines differ between `dist/operator-wired/` and
 `dist/matched/`. The `data` of the `ExternalSecret`:
 
+<!-- quotes: operator-wired/helm/memory--llm-zdcredential--memory-externalsecret-memory-memory-llm-credential.yaml -->
 ```yaml
 data:
   - secretKey: value
@@ -481,6 +491,7 @@ data:
 and the store's reference to the Secret it fills, in
 `dist/operator-wired/helm/memory-statefulset.yaml`:
 
+<!-- quotes: operator-wired/helm/memory-statefulset.yaml -->
 ```yaml
 - name: LLM_API_KEY
   valueFrom:
@@ -532,6 +543,7 @@ evaluates each attachment it is given and compares nothing between the two
 ends. The server still references `embedding-server-key`, and the store now
 presents another, from `dist/mismatched/helm/memory-statefulset.yaml`:
 
+<!-- quotes: mismatched/helm/memory-statefulset.yaml -->
 ```yaml
 - name: EMBEDDING_API_KEY
   valueFrom:

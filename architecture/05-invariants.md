@@ -41,6 +41,8 @@ Two consequences follow:
 
 The topology triad — `provides` on the producing Recipe, `uses` on the consuming Aggregate, `inject` on the edge — is the Injection Contract. The compiler evaluates labels and passes strings; interpretation is the authoring contract between Recipe and Component.
 
+Theorems about a model of the shared core state which provides values reach which consumers; see [The Verified Core](17-verified-core.md#connection-values-reach-exactly-their-consumers).
+
 ## 4. No Ghost Infrastructure: the compiler never invents compute or features
 
 The compiler never silently injects compute, Features, annotations, routing proxies, or any other resource the author did not explicitly declare. Policy violations produce **Loud Guardrails** — the build halts with a specific error telling the author what to fix, in the document they wrote — not silent mutations that produce infrastructure mysteries at debug time.
@@ -53,6 +55,8 @@ Resources enter the graph through explicit authoring-time declarations:
 - Recipe-level resource production: the Recipe's `source` rendering produces the primary artifact; `workload` synthesis emits the provider-specific deployment shape (Pod spec, Compose service, etc.); `artifacts:` entries (inline or `$import:`-loaded) emit Recipe-intrinsic auxiliary manifests; FeatureRecipe Resource Generation emits per-Feature auxiliary resources triggered by an explicit Feature attachment.
 
 Recipe-level paths are authoring-time declarations one step removed: the Recipe author writes `source` / `workload` / `artifacts` / `valuesMapping` against a Component contract, and the developer's Aggregate selects which Components participate. A resource appearing in rendered output traces back to either a declaration in the Aggregate, the Release, an annotation binding, or the Recipe authoring that the Aggregate's component types selected.
+
+Theorems about a model of the shared core state that the graph's nodes, edges and attachments come only from such declarations; see [The Verified Core](17-verified-core.md#nothing-undeclared-is-emitted).
 
 Synthesis transforms author-declared shapes into provider-specific output formats. A Workload spec authored as a map of containers may render as a Kubernetes Pod spec, a Compose service block, or a Terraform module — the transformation is provider-driven, but the resources trace back to the author's Workload declaration.
 
@@ -123,6 +127,8 @@ Deterministic output is maintained through three disciplines:
 The compiler's `--trace` flag (see [`language-reference/cli/aggrega-build.md`](../language-reference/cli/aggrega-build.md)) gives authors and operators a verification surface for this invariant. Two compiles of the same input with `--trace` enabled produce byte-identical trace dumps; any per-pass diff localises a regression. Determinism is not just a release-time property — it is observable at every intermediate compiler state through the per-node trace layout.
 
 Deterministic output is the contract that makes Aggrega safe to use as the source of truth in a GitOps loop.
+
+The order-dependent parts of the shared core are stated as theorems about a model, compared with the compiler by a differential test; see [The Verified Core](17-verified-core.md#identical-output).
 
 ### Invariance scope across the resolution tiers
 

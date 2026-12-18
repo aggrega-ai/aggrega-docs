@@ -133,6 +133,7 @@ per connection on the `models` socket, written from what each model publishes �
 its endpoint, OpenAI's API base URL, and its model name — and naming the
 variable the gateway's Recipe delivers that connection's key under:
 
+<!-- quotes: helm/router/litellm-gateway-config/configmap.yaml -->
 ```yaml
 model_list:
   - model_name: "assistant"
@@ -153,6 +154,7 @@ Here is the gateway's configuration body, the `config.yaml` key of
 `dist/helm/router/litellm-gateway-config/configmap.yaml`, from its
 `litellm_settings` on:
 
+<!-- quotes: helm/router/litellm-gateway-config/configmap.yaml -->
 ```yaml
 [… omitted: the routing table]
 litellm_settings:
@@ -184,6 +186,7 @@ variables through the gateway's own indirection, and the gateway's Recipe sets
 those from the `cache_store` edge. From `dist/helm/router-deployment.yaml`, the
 `env` of the gateway's container:
 
+<!-- quotes: helm/router-deployment.yaml -->
 ```yaml
           env:
             - name: LITELLM_MASTER_KEY

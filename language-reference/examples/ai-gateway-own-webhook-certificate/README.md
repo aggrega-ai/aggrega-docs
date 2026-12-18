@@ -208,10 +208,12 @@ The cert-manager mode's tree holds a `Certificate` and an `Issuer` and no
 `Secret`. The own-certificate mode's holds none of the three: no `Certificate`
 and no `Issuer`, because the chart renders neither in that mode, and no `Secret`,
 because the Recipe's entry left out the one the chart did render. What the
-controller mounts instead is the Secret the Release named:
+controller mounts instead is the Secret the Release named, in
+`dist/helm/ai-controller-deployment-envoy-ai-gateway-system-ai-controller.yaml`
+as `release-own-certificate.yaml` builds it:
 
+<!-- quotes: release-own-certificate.yaml:helm/ai-controller-deployment-envoy-ai-gateway-system-ai-controller.yaml -->
 ```yaml
-# dist/helm/ai-controller-deployment-envoy-ai-gateway-system-ai-controller.yaml
 [… omitted: the chart's licence header, four comment lines]
 apiVersion: apps/v1
 kind: Deployment
@@ -282,10 +284,11 @@ lockfile is still written.
 Built without the flag, the same Release completes. Its tree holds the chart's
 documents the own-certificate Release's holds — less the resource definitions,
 which the teaching Recipe does not emit — and one more, the Secret the chart
-generated:
+generated,
+`dist/helm/ai-controller-secret-envoy-ai-gateway-system-ai-gateway-webhook-tls.yaml`:
 
+<!-- quotes: helm/ai-controller-secret-envoy-ai-gateway-system-ai-gateway-webhook-tls.yaml -->
 ```yaml
-# dist/helm/ai-controller-secret-envoy-ai-gateway-system-ai-gateway-webhook-tls.yaml
 apiVersion: v1
 kind: Secret
 metadata:

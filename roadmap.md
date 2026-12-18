@@ -63,7 +63,7 @@ What 0.9.0 adds:
 - [x] **The standard-library catalog and its public hub.** Components for agents, models, gateways,
   datastores, messaging, observability, security and storage, organized by type, category and capability
   labels and served from `hub.aggrega.ai`.
-- [x] **`aggrega import`.** Importer plugins draft Aggrega files from Langflow, Flowise, n8n, Dify, CrewAI,
+- [x] **`aggrega import`.** Importer plugins draft Aggrega files from Langflow, n8n, Dify, CrewAI,
   LangGraph, Google ADK, Microsoft Agent Framework, MCP and Docker Compose projects and from Azure
   Resource Manager and AWS CloudFormation templates and from Terraform and OpenTofu configurations, scoring each mapping against the catalog; `--sync` keeps the drafts in step with their source.
 - [x] **A gentle start.** A Release or an Aggregate with a single scope needs no boundaries or subsystems, and
@@ -85,9 +85,10 @@ What 0.9.0 adds:
   those for Cloud Run, Cloud SQL, Memorystore and Cloud Storage.
 - [ ] **A larger catalog.** More components, and Recipes for every target, Terraform and CloudFormation
   realizations of the base components included.
-- [ ] **A formally verified core.** The compiler's core properties proved as theorems in Lean: identical input
-  gives identical output, nothing is emitted that was not declared, and every connection value reaches
-  exactly the consumers its `uses` connections name. Property-based tests cover the built-in plugins.
+- [x] **A formally verified core.** Theorems in Lean over a model of the compiler's shared core state that identical
+  input gives identical output, that nothing is emitted that was not declared, and that every connection value
+  reaches exactly the consumers its `uses` connections name. A differential test holds the model to the compiler,
+  and property-based tests cover the built-in plugins. See [The Verified Core](architecture/17-verified-core.md).
 
 ## Further directions
 

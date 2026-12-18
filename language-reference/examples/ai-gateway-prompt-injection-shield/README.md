@@ -129,6 +129,7 @@ gateway's configuration.
 The gateway's configuration body, the `config.yaml` key of
 `dist/helm/router/litellm-gateway-config/configmap.yaml`:
 
+<!-- quotes: helm/router/litellm-gateway-config/configmap.yaml -->
 ```yaml
 model_list:
   - model_name: assistant
@@ -181,6 +182,7 @@ This gateway sends every model request through a prompt-injection guard, which c
 The guard's configuration, the `config.yaml` key of
 `dist/helm/guard/nemo-guardrails-config.configmap.yaml`, from its rails on:
 
+<!-- quotes: helm/guard/config/config.yaml -->
 ```yaml
 rails:
   config:

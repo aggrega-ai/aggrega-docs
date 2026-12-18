@@ -115,7 +115,7 @@ spec:
 ```
 
 The two realizations publish the Secret's name the same way, so a component reading the credential renders the same
-reference under either Manifest; [One developer intent, two credential delivery shapes](credential-shape-per-target/README.md)
+reference under either Manifest; [One developer intent, two ways a credential reaches a container](credential-shape-per-target/README.md)
 builds both and compares them.
 
 ## Two labels: the type and the category

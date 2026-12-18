@@ -147,6 +147,7 @@ const sidebar = labelSidebar([
       "architecture/14-extensibility",
       ...present("architecture/15-aggrega-studio", "architecture/15-editors-assistants-and-frontends"),
       "architecture/16-recipe-input-composition",
+      "architecture/17-verified-core",
     ],
   },
   // Bringing a project written in another format: what aggrega import
@@ -158,6 +159,7 @@ const sidebar = labelSidebar([
     items: [
       "authoring/import",
       "authoring/import/compose",
+      "authoring/import/compose-compared",
       "authoring/import/mcp",
       "authoring/import/langflow",
       "authoring/import/flowise",
@@ -168,6 +170,17 @@ const sidebar = labelSidebar([
       "authoring/import/google-adk",
       "authoring/import/agent-framework",
       "authoring/import/resource-schemas",
+    ],
+  }),
+  // Running a whole product on your own Kubernetes cluster: what the run
+  // guides are, then one guide for each product. The pages live in the
+  // authoring guide's folder and are listed nowhere else in the sidebar.
+  ...present({
+    key: "kubernetes",
+    items: [
+      "authoring/kubernetes",
+      "authoring/kubernetes/dify",
+      "authoring/kubernetes/aegra",
     ],
   }),
   // Working with Aggrega in Visual Studio Code: what the extension needs,
@@ -188,8 +201,8 @@ const sidebar = labelSidebar([
       "authoring/editor/language-server",
     ],
   }),
-  // The authoring guide's pages other than those Start here, Import and
-  // Visual Studio Code list.
+  // The authoring guide's pages other than those Start here, Import, Run on
+  // Kubernetes and Visual Studio Code list.
   ...present({
     key: "authoring",
     items: [
@@ -197,6 +210,7 @@ const sidebar = labelSidebar([
       "authoring/getting-started",
       "authoring/personas",
       "authoring/entities-by-role",
+      "authoring/developer-portals",
     ],
   }),
   {

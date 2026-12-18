@@ -560,16 +560,27 @@ The line names the leaf at its authored coordinate and the Recipe or FeatureReci
 
 ### Where the declaration is read, and where it is not
 
-The keyword is read on the node it sits on, and the read then follows every route by which a declaration can reach that datum: nested property maps, each composition branch, and the target of a `$ref`. A branch and a reference target both compose onto the property carrying them, so a declaration found through either is collected for that property; only a `properties` descent extends the path.
+The keyword is read on the node it sits on, and the read then follows every route by which a declaration can reach that datum: nested property maps, every composition branch, the target of a `$ref`, and the schemas describing an array's elements or a map's entries. A branch and a reference target both compose onto the property carrying them, so a declaration found through either is collected for that property; only a `properties` descent extends the path.
 
-A marker is read whether it sits beside one of those keywords or inside what the keyword reaches, so two shapes need no deliberate placement:
+A marker is read whether it sits beside one of those keywords or inside what the keyword reaches:
 
 - **Beside a `$ref`, or inside the reference's target.** A marker on the referring leaf declares that leaf. A marker in the referenced schema is collected for the referring leaf too, at that leaf's path plus the chain below it — never at a path inside the definition, where no authored value lives.
-- **Beside a composition keyword (`allOf` / `anyOf` / `oneOf`), or inside a branch's own `properties`.** A branch composes onto the object carrying it, so every branch is descended — the conditional branches of a node authored as JSON Schema included — and a declaration inside one is collected at the composing property's own path plus its chain.
+- **Beside a composition keyword, or inside a branch's own `properties`.** A branch composes onto the object carrying it, so every branch is descended: `allOf`, `anyOf` and `oneOf`; the conditional branches `if`, `then`, `else` and `not`; and each entry of `dependentSchemas`, which applies to the object carrying it when the property it is named after is present. A declaration inside a branch is collected at the composing property's own path plus its chain. A branch written on the pillar's own node composes onto the pillar, so a property it declares is collected at that property's own name.
+- **Inside an element or entry schema.** A declaration under `items`, `prefixItems`, `contains` or `unevaluatedItems` describes an array's elements; one under `additionalProperties`, `patternProperties` or `unevaluatedProperties` describes a map's entries; and one under `contentSchema` describes a string's decoded content. None of those has a path of its own, so the declaration declares the property carrying it, and the whole array or map is withheld — a named property written beside an entry schema included.
 
-One shape does need the marker placed deliberately:
+```yaml
+values:
+  tokens:                  # the whole array is withheld
+    type: array
+    items: { type: string, sensitive: true }
+  labels:                  # the whole map is withheld, team included
+    type: object
+    properties:
+      team: { type: string }
+    additionalProperties: { type: string, sensitive: true }
+```
 
-- **On the array leaf itself**, not on its `items` element type. An array whose elements carry material is declared sensitive at the array, because an element type is not a property map and is not descended into.
+One shape is refused: an element or entry schema written on the pillar's own node that declares sensitivity, such as `values: { type: object, additionalProperties: { type: string, sensitive: true } }`, whether written there, reached through a `$ref`, or written in a pillar-level branch. No property carries those entries, so the declaration marks nothing a surface can withhold, and the catalog load fails with `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold`, naming the field and the keyword. Declare the map under a named property of the pillar instead, where the property carrying it is withheld.
 
 ### `parameters:` is a different vocabulary
 

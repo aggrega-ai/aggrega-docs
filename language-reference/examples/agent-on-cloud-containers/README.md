@@ -115,6 +115,7 @@ version when an instance starts.
 
 The root configuration passes the agent its configuration, in `aggrega.modules.tf`:
 
+<!-- quotes: infra/terraform/aggrega.modules.tf -->
 ```hcl
 module "agent" {
   source = "./modules/agent"
@@ -125,6 +126,7 @@ module "agent" {
 
 and `modules/agent/service/main.tf` declares the two secret variables as references to the secret versions, holding no value:
 
+<!-- quotes: infra/terraform/modules/agent/service/main.tf -->
 ```hcl
 env {
   name = "LANGGRAPH_CHECKPOINTER_PASSWORD"

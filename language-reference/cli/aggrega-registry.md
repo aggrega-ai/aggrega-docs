@@ -178,7 +178,7 @@ default_registry is written as a host or as another entry's name.
 **`aggrega registry update` synopsis**
 
 ```
-aggrega registry update [<name|host>] [flags]
+aggrega registry update [name|host] [flags]
 ```
 
 **`aggrega registry update` description**

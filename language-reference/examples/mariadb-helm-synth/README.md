@@ -92,21 +92,28 @@ component and the slot name as the attachment's own coordinates, encoded for a
 filename alphabet that admits only lowercase letters and digits, so the
 underscore appears there as an escape rather than as a hyphen.
 
+The Secret, from `dist/helm/helm/db--user-zupassword--db-secret-db-user-password.yaml`:
+
+<!-- quotes: helm/helm/db--user-zupassword--db-secret-db-user-password.yaml -->
 ```yaml
-# db--user-zupassword--db-secret-db-user-password.yaml
 [… omitted: the apiVersion and the Secret kind]
 metadata:
   name: db-user-password
   [… omitted: the labels and annotations every rendered document carries]
 stringData:
   MARIADB_PASSWORD: "dev-user-pw-change-me"
+```
 
-# db-statefulset.yaml (container env)
+The container's `env`, from `dist/helm/helm/db-statefulset.yaml`, takes its
+`name` from the Secret's `metadata.name` and its `key` from the Secret's data key:
+
+<!-- quotes: helm/helm/db-statefulset.yaml -->
+```yaml
 - name: MARIADB_PASSWORD
   valueFrom:
     secretKeyRef:
-      name: db-user-password    # == the Secret's metadata.name
-      key: MARIADB_PASSWORD      # == the Secret's data key
+      name: db-user-password
+      key: MARIADB_PASSWORD
 ```
 
 Leaving `user_password` unattached is also valid: the Recipe falls back to an

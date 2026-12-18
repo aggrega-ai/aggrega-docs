@@ -31,6 +31,7 @@ the Manifest changes per target.
 | `aggregate.yaml` | Developer intent for the local Compose target: the same `db` component with both credential slots delivered as inject-value credentials. |
 | `manifest-compose.yaml` | Maps the MySQL type to the Compose Recipe (`mysql`) and the credential to `dotenv-secret`. |
 | `release-compose.yaml` | Operator record for the local Compose target, including a provider-specific `infra.overrides` entry that pins the exact container image. |
+| `.aggrega-config.yaml` | Makes the directory its own workspace and names the hub registry as the default registry. |
 
 ## What it demonstrates
 
@@ -94,9 +95,9 @@ cd mysql-standalone
 
 ## Build
 
-This workspace carries no `.aggrega-config.yaml`, so the standard-library
-entities resolve from the hub registry, `hub.aggrega.ai`, and no catalog flag is
-needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
+The `.aggrega-config.yaml` beside the Release files makes this directory its own
+workspace and names the hub registry, `hub.aggrega.ai`, as the default registry,
+so the standard-library entities resolve from it and no catalog flag is needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
 
 ```sh
 # Kubernetes — synthesized helm StatefulSet (base: root credential only)
@@ -146,8 +147,10 @@ infra:
     image: "registry.internal.example/library/mysql:8.4"
 ```
 
-The rendered service carries the override verbatim:
+The rendered service carries the override verbatim, in
+`dist/app/compose/docker-compose.yaml`:
 
+<!-- quotes: app/compose/docker-compose.yaml -->
 ```yaml
 services:
   db:

@@ -70,8 +70,10 @@ as `host` in the form `${module.db.address}`.
 **That `module` block carries no arguments, and the reason is the shape of this
 example.** The Recipe authored the body, so it substituted the Release's values
 straight into the resource; the module declares no `variable` blocks and there is
-nothing left for the compiler to pass in:
+nothing left for the compiler to pass in. The block, in
+`dist/infra/terraform/aggrega.modules.tf`:
 
+<!-- quotes: infra/terraform/aggrega.modules.tf -->
 ```hcl
 module "db" {
   source = "./modules/db"
@@ -142,8 +144,9 @@ when nothing says otherwise. The operator changes that by attaching
 The Manifest binds the Feature to `terraform/backup-native`, which renders
 nothing of its own: the backup is a setting of the instance, so the Recipe
 reads the attachment and writes it into the resource it already renders. The
-backup section of `aws_db_instance` in `main.tf`:
+backup section of `aws_db_instance` in `dist/infra/terraform/modules/db/main.tf`:
 
+<!-- quotes: infra/terraform/modules/db/main.tf -->
 ```hcl
   ## ── Backup ───────────────────────────────────────────────
   backup_retention_period = 14

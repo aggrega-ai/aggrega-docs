@@ -34,18 +34,14 @@
 #      folder runs unverified; and on either route, the warning that the import
 #      read the workspace's catalog folders alone because the registry holding
 #      the published catalog could not be reached ("The published catalog" below);
-#   4. compares the walkthrough page --page names with the example: each fenced
-#      block — read by the rules check-getting-started-commands.mjs reads blocks
-#      by, see "The block reader" below — that the page marks, on the line
-#      directly above its opening fence, with
+#   4. compares the walkthrough page --page names with the example, through
+#      check-quoted-blocks.sh, whose header states the matching rules: each fenced
+#      block that the page marks, on the line directly above its opening fence, with
 #        <!-- quotes: <path> -->         a file of the example, by its path
 #                                        inside the example (draft/stdout.txt and
 #                                        draft/import.txt included), or
 #        <!-- quotes: import-command --> the command the import ran,
-#      must match it. A file block matches when its lines appear in the file as
-#      written and in order, where a line of the form "[… omitted: …]" (indented
-#      or not) marks a gap; lines with no such line between them are consecutive
-#      in the file. The command block must hold exactly
+#      must match it. The command block must hold exactly
 #      `aggrega import <the arguments>`. A page with no command marker, or a
 #      marker naming a file the example does not hold, fails. Unmarked blocks —
 #      a validation's or a build's output, a rendered file — are not compared.
@@ -80,19 +76,19 @@
 # to their builds as AGGREGA_BIN, so the builds' provenance reads it as an
 # override.
 #
-# The block reader. Step 4 reads a page's fenced blocks with
-# scripts/lib/fenced-blocks.awk, whose header states the rules it reads them by,
-# and pairs each marker with its block with scripts/lib/marked-blocks.awk.
+# The block reader. Step 4 reads a page's fenced blocks through
+# check-quoted-blocks.sh, which reads them with scripts/lib/fenced-blocks.awk,
+# whose header states the rules it reads them by, and pairs each marker with its
+# block with scripts/lib/marked-blocks.awk.
 # 🔴 That reader is a DELIBERATE NEAR-DUPLICATE of fencedBlocks() in
 # check-getting-started-commands.mjs: this script runs in the examples workflow's
 # step that builds the examples, before that workflow sets up Node, so it cannot
 # call the Node reader. The two are held together by
 # scripts/check-fenced-block-parity.sh, which runs both over one fixture and
 # fails where either reads it differently. Step 4 runs that parity check first
-# wherever node is on PATH, and says so where it is not. The matcher beside it,
-# contains(), is no copy of that script's holds(): a quoted file block is matched
-# to a file as runs with gaps, a command block to a page's blocks as one
-# consecutive run.
+# wherever node is on PATH, and says so where it is not. The matcher is no copy
+# of that script's holds(): a quoted file block is matched to a file as runs with
+# gaps, a command block to a page's blocks as one consecutive run.
 #
 # The catalogs. An import weighs the source against the Components of the
 # workspace's own catalog, and drafts a Manifest from its Recipes, so the import
@@ -192,8 +188,6 @@ export NO_COLOR=1
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$SCRIPT_DIR/.." && pwd)"
 HELPER="$SCRIPT_DIR/build-release.sh"
-BLOCK_READER="$SCRIPT_DIR/lib/fenced-blocks.awk"
-MARKER_READER="$SCRIPT_DIR/lib/marked-blocks.awk"
 
 die() { printf 'check-import: %s\n' "$*" >&2; exit 2; }
 
@@ -387,86 +381,10 @@ if command -v node >/dev/null 2>&1; then
 else
   printf 'check-import: fenced-block parity not run: no node on PATH\n'
 fi
-# Each marked block is written to its own file, beside a file naming its target.
-# A marker is the page's line directly above a block's opening fence, paired with
-# its block by scripts/lib/marked-blocks.awk; a marker with no block opening on
-# the next line is reported.
-mkdir -p "$WORK/quotes"
-awk -f "$BLOCK_READER" "$PAGE" > "$WORK/blocks" || die "the block reader failed on $PAGE"
-awk -v blocks="$WORK/blocks" -f "$MARKER_READER" "$PAGE" > "$WORK/marked" || die "the marker reader failed on $PAGE"
-awk -v out="$WORK/quotes" '
-  /^marker / {
-    n = $2
-    printf "%s\n", $4 > (out "/" n ".target")
-    close(out "/" n ".target")
-    if (f != "") close(f)
-    f = out "/" n ".block"
-    if ($3 == "unfenced") printf "UNFENCED\n" > f
-    else printf "" > f
-    next
-  }
-  { printf "%s\n", substr($0, 3) > f }
-  END { if (f != "") close(f) }
-' "$WORK/marked"
-
-# contains <block> <file>: the block lines, in runs separated by omission lines,
-# each run consecutive in the file, the runs in order. Prints the first block
-# line that could not be placed, and fails.
-contains() {
-  awk '
-    FNR == NR { f[++nf] = $0; next }
-    /^[ ]*\[… omitted: .*\]$/ { runs++; next }
-    { if (runs == 0) runs = 1; r[runs, ++len[runs]] = $0 }
-    END {
-      pos = 1
-      for (k = 1; k <= runs; k++) {
-        if (len[k] == 0) continue
-        found = 0
-        for (s = pos; s + len[k] - 1 <= nf; s++) {
-          ok = 1
-          for (j = 1; j <= len[k]; j++) if (f[s + j - 1] != r[k, j]) { ok = 0; break }
-          if (ok) { found = 1; pos = s + len[k]; break }
-        }
-        if (!found) { print "    no place for the lines from: " r[k, 1]; exit 1 }
-      }
-    }
-  ' "$2" "$1"
-}
-
 expected_cmd="aggrega import ${IMPORT_ARGS[*]}"
-quoted=0
-command_seen=0
-for target_file in "$WORK"/quotes/*.target; do
-  [ -f "$target_file" ] || continue
-  i="${target_file%.target}"
-  target="$(cat "$target_file")"
-  quoted=$((quoted + 1))
-  if [ "$(cat "$i.block")" = UNFENCED ]; then
-    printf 'check-import: %s marks a quote of %s with no fenced block on the next line\n' "${PAGE##*/}" "$target"
-    rc=1; continue
-  fi
-  if [ "$target" = import-command ]; then
-    command_seen=1
-    if [ "$(cat "$i.block")" != "$expected_cmd" ]; then
-      printf 'check-import: %s quotes the command as:\n%s\n  but the example runs: %s\n' "${PAGE##*/}" "$(cat "$i.block")" "$expected_cmd"
-      rc=1
-    fi
-    continue
-  fi
-  if [ ! -f "$EXAMPLE/$target" ]; then
-    printf 'check-import: %s quotes %s, which the example does not hold\n' "${PAGE##*/}" "$target"
-    rc=1; continue
-  fi
-  if ! msg="$(contains "$i.block" "$EXAMPLE/$target")"; then
-    printf 'check-import: %s quotes %s with lines it does not hold, in that order:\n%s\n' "${PAGE##*/}" "$target" "$msg"
-    rc=1
-  fi
-done
-if [ "$command_seen" -eq 0 ]; then
-  printf 'check-import: %s marks no block quoting the import command\n' "${PAGE##*/}"
+if ! "$SCRIPT_DIR/check-quoted-blocks.sh" --page "$PAGE" --root "$EXAMPLE" \
+  --literal "import-command=$expected_cmd" --require import-command; then
   rc=1
-elif [ "$rc" -eq 0 ]; then
-  printf 'check-import: %s quotes what the example holds (%d marked blocks)\n' "${PAGE##*/}" "$quoted"
 fi
 
 # validate_and_build <origin> <workspace copy> <release file>: validate one

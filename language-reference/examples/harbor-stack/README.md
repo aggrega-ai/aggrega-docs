@@ -32,6 +32,7 @@ the module's component in the Release.
 | `aggregate.yaml` | Developer intent: imports the container-registry module (`core/harbor`) and passes it three of the registry's keys from parameters of its own. |
 | `manifest-helm-synth.yaml` | Maps the registry's component type to the Recipe that wraps its Helm chart, and the credential Feature to the realization that reads a Secret already in the namespace — except the administrator's password, which it binds by name to the realization that emits a Secret from the module's parameter. |
 | `release-helm-synth.yaml` | Operator record for the Kubernetes target. Names the Secrets holding the three keys the Aggregate passes down, sizes the module's component by its module-scoped ID, and attaches the token-signing key, the services' shared secret and the key stored credentials are encrypted with to it by naming the Secrets that hold them; anything else is left to schema defaults. |
+| `.aggrega-config.yaml` | Makes the directory its own workspace and names the hub registry as the default registry. |
 
 ## What it demonstrates
 
@@ -139,9 +140,9 @@ cd harbor-stack
 
 ## Build
 
-This workspace carries no `.aggrega-config.yaml`, so the standard-library
-entities resolve from the hub registry, `hub.aggrega.ai`, and no catalog flag is
-needed. The Recipe fetches a chart, so resolve the dependencies into the lockfile
+The `.aggrega-config.yaml` beside the Release files makes this directory its own
+workspace and names the hub registry, `hub.aggrega.ai`, as the default registry,
+so the standard-library entities resolve from it and no catalog flag is needed. The Recipe fetches a chart, so resolve the dependencies into the lockfile
 first:
 
 ```sh
@@ -202,6 +203,7 @@ encryption key from `harbor-secret-key`, and the services read the others from
 Exactly one of those Services is the address consumers wire to —
 `dist/app/helm/harbor.registry-service-default-harbor-zdregistry.yaml`:
 
+<!-- quotes: app/helm/harbor.registry-service-default-harbor-zdregistry.yaml -->
 ```yaml
 apiVersion: v1
 kind: Service

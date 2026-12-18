@@ -12,7 +12,9 @@ and each stage of the walkthrough are in the
 [import-langgraph](../../language-reference/examples/import-langgraph/README.md)
 example, where a check script runs the import again, compares what it writes,
 what it prints and the blocks this page quotes with the files kept there, and
-validates and builds what the import wrote.
+validates and builds what the import wrote. To serve your graphs with Aegra on
+your own Kubernetes cluster, beside PostgreSQL and Redis, see
+[Run a graph application on Kubernetes with Aegra](../kubernetes/aegra.md).
 
 ## Draft the example
 

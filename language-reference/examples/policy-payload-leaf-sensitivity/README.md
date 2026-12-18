@@ -204,6 +204,7 @@ The delegated release builds, exits `0`, and writes two files.
 `dist/infra-delegated/terraform/aggrega.modules.tf`, the boundary's root
 configuration:
 
+<!-- quotes: infra-delegated/terraform/aggrega.modules.tf -->
 ```hcl
 # Root configuration for this boundary. Each component rendered here is one
 # module block below, and the directory that block points at holds that
@@ -219,6 +220,7 @@ and `dist/infra-delegated/terraform/modules/db/main.tf`, which opens with a
 `#`-comment block identifying the build and then carries the AWS provider
 constraint, the resource and the address output the Recipe publishes:
 
+<!-- quotes: infra-delegated/terraform/modules/db/main.tf -->
 ```hcl
 terraform {
   required_providers {

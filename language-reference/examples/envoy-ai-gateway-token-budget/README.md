@@ -165,6 +165,7 @@ resources reaching the model, and the control plane's configuration,
 
 From `models.yaml`, the AI route:
 
+<!-- quotes: helm/edge/models.yaml -->
 ```yaml
 apiVersion: aigateway.envoyproxy.io/v1beta1
 kind: AIGatewayRoute
@@ -194,6 +195,7 @@ spec:
 and, from the same file, the traffic policy that limits it, named like the route
 it targets:
 
+<!-- quotes: helm/edge/models.yaml -->
 ```yaml
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: BackendTrafficPolicy
@@ -226,6 +228,7 @@ spec:
 
 Here is the `envoy-gateway.yaml` key of the control plane's configuration:
 
+<!-- quotes: helm/edge-configmap-envoy-gateway-system-envoy-gateway-config.yaml -->
 ```yaml
 apiVersion: gateway.envoyproxy.io/v1alpha1
 kind: EnvoyGateway
@@ -342,6 +345,7 @@ same Secret.
 
 From `assistant-deployment.yaml`, the `env` of the agent's container:
 
+<!-- quotes: helm/assistant-deployment.yaml -->
 ```yaml
           env:
             - name: OPENAI_BASE_URL
@@ -376,6 +380,7 @@ The backend reaches OpenAI at the endpoint the model publishes:
 an `AIServiceBackend` for the OpenAI API under `/v1`, and the security policy
 presenting the key, `edge-assistant`, whose `spec` is:
 
+<!-- quotes: helm/edge/models.yaml -->
 ```yaml
 spec:
   targetRefs:

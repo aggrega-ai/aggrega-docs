@@ -229,7 +229,7 @@ The directory layout is per-boundary, per-instance:
 Each slot captures a specific compiler state:
 
 - `01-pillars-initial.yaml` — the per-node snapshot of the context a template reads, taken after resolution and before any per-stage mutation. Carries `.values`, `.infra`, `.context`, `.parameters`, `.metadata`.
-- `02-provides-evaluation.yaml` — the resolved `provides:` outputs after provides evaluation.
+- `02-provides-evaluation.yaml` — the component's resolved `provides:` outputs after provides evaluation, beside the pillars of slot 01. A key its Component declares sensitive is written as `<redacted>`.
 - `03-inject-hydration.yaml` — the merged `.context.inject` pipe after inject hydration (consumer-side view of upstream `provides`).
 - `04-inject-mapping.yaml` — the `.context.inject` pipe after the FeatureRecipe `injectMapping` rewrites.
 - `05-source-resolution.yaml` — the parsed `source:` content the provider will consume. Present only when the Recipe declares `source:`.
@@ -335,7 +335,7 @@ After the compile, inspect `.trace/boundaries/<boundary>/<instance>/` for per-pa
 **Synopsis**
 
 ```
-aggrega build [flags]
+aggrega build --release <file> [flags]
 ```
 
 **Description**
@@ -377,7 +377,7 @@ the rendered tree reviewable as a diff.
 | `--policy-input` | — | Write, into this directory, the payload each governance role hands a plugin attached there, as one line of JSON: exactly what the build hands the plugin, every value the build withholds from it withheld. For annotation-transform, label-transform and ir-verdict the file is the `input` document a policy at that role reads. For render-verdict the policy engine reshapes the payload before a policy reads it — each artifact's `documents` are parsed from it — so a render-verdict policy on a built-in engine is tested in a build, attached so that it reports at `warn` or `info`; for a plugin whose `.wasm` you built yourself, `aggrega plugin run-local --plugin <plugin.wasm> --export verdict_render --with @<dir>/render-verdict.json` runs it on that file. A role with nothing attached is written too, as the payload an attachment with no sources and no settings would receive, so a policy can be written before it is attached. Each role is written to `<role>.json` (annotation-transform, label-transform, ir-verdict, render-verdict); where the attachments at one role receive different payloads — one carries its own sources or settings, or a transform changes what the next one reads — each is written to `<role>.<position>.<plugin>.json` instead, position counting that role's attachments from 1 in the order the workspace configuration lists them and plugin being the last segment of the plugin's reference without its version, with any character a file name cannot hold escaped. Files of those names already in the directory are replaced and nothing else there is touched. The files are written whether the build finishes or stops, and a build that stops before a role runs names each role it wrote no file for. Asking for them changes no artifact and no verdict. Combines with --dry-run, which then writes these files and nothing else: the output directory and the lockfile are left untouched |
 | `--progress` | `false` | Force the build-progress surface on even when stderr is not a terminal, printing one plain line per step as it completes, with its time. The default is auto: the interactive phase checklist is shown only when stderr is a terminal that interprets escape sequences, a terminal that does not gets the same plain lines, and redirected or piped output gets none. --quiet and --debug both override --progress |
 | `--quiet` | `false` | Silence the build-progress surface on stderr. Does not affect stdout. Takes precedence over --progress |
-| `--release` | — | Path to Release YAML file (required). A relative path resolves against the directory you run the command in, not against the workspace root. Where that directory is in no workspace and no root is named, an absolute path finds the workspace from the Release's own folder |
+| `--release` | — | Path to the Release YAML `file` (required). A relative path resolves against the directory you run the command in, not against the workspace root. Where that directory is in no workspace and no root is named, an absolute path finds the workspace from the Release's own folder |
 | `--trace` | `false` | write per-node intermediate files to .trace/ beneath the workspace root, beside dist/, for post-mortem inspection |
 | `--trace-unredacted` | `false` | Write the declared-sensitive values into the .trace/ files instead of the <redacted> text that stands in for them, and stamp every file the trace writes with a header saying so. Requires --trace. It reaches .trace/ and nothing else: rendered artifacts, aggrega inspect output and diagnostic text are identical with and without it. Invocation-only — there is no workspace-config setting for it, so it can never be left on for a later build |
 | `--unredacted` | `false` | Print the values an author declared sensitive instead of withholding them. Anything the output reaches — a terminal, a pipe, a file, a screen recording — then carries those values in the clear. Reaches the graph --ir-graph writes and nothing else, so it requires --ir-graph; the .trace/ files take --trace-unredacted instead |

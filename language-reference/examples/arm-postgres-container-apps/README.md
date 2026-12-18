@@ -115,6 +115,7 @@ pinned to a git tag whose commit and archive digest the Recipe's `entity.lock`
 records, so every build vendors exactly the same bytes. The head of the server's entry,
 with the module's template omitted:
 
+<!-- quotes: one-deployment/arm/arm-template.json -->
 ```json
     "OrdersApi": {
       "apiVersion": "2025-04-01",
@@ -145,6 +146,7 @@ Each Recipe turns telemetry off. The module deploys a telemetry resource by
 default, reporting to Microsoft, and the Recipe binds `enableTelemetry` to
 `false` on each nested deployment, so the template carries none:
 
+<!-- quotes: one-deployment/arm/arm-template.json -->
 ```json
           "enableTelemetry": {
             "value": false
@@ -158,6 +160,7 @@ address of a flexible server does not exist until Azure creates it, so the
 build pipes an expression through and Azure Resource Manager evaluates it while
 the template deploys:
 
+<!-- quotes: one-deployment/arm/arm-template.json -->
 ```json
                 "env": [
                   {
@@ -204,6 +207,7 @@ resource: it publishes the ID as written, and the database Recipe splits it
 into the vault's ID and the secret's name. The nested deployment receives a
 Key Vault reference in place of a password:
 
+<!-- quotes: one-deployment/arm/arm-template.json -->
 ```json
           "administratorLoginPassword": {
             "reference": {
@@ -279,6 +283,7 @@ a string output for each, named for the component and the entry. The host is the
 expression of the single template, passed through `string()` so every value
 crosses as text:
 
+<!-- quotes: two-deployments-database/arm/arm-template.json -->
 ```json
     "payments_zhdb__host": {
       "type": "string",
@@ -288,6 +293,7 @@ crosses as text:
 
 The template also records the name it is deployed under, in its `metadata`:
 
+<!-- quotes: two-deployments-database/arm/arm-template.json -->
 ```json
   "metadata": {
     "aggrega.ai/deployment-name": "aggrega--orders--two-deployments-database-zsarm"
@@ -299,6 +305,7 @@ The template also records the name it is deployed under, in its `metadata`:
 The server cannot reference a resource that another template declares, so it
 reads the database's deployment by its resource ID and takes the output from it:
 
+<!-- quotes: two-deployments-server/arm/arm-template.json -->
 ```json
                     "value": "[reference(format('/subscriptions/{0}/resourceGroups/{1}/providers/Microsoft.Resources/deployments/{2}', subscription().subscriptionId, resourceGroup().name, 'aggrega--orders--two-deployments-database-zsarm'), '2025-04-01').outputs.payments_zhdb__host.value]"
 ```

@@ -7,7 +7,7 @@ example:
   shows: [multi-target, recipe-selection, credentials]
 ---
 
-# One developer intent, two credential delivery shapes
+# One developer intent, two ways a credential reaches a container
 
 How a credential reaches a running container is a property of **where you
 deploy**, not of the application. One cluster has no secret store, so the
@@ -59,7 +59,7 @@ Both Releases declare the same `environment`. That is deliberate: the
 environment name is stamped onto every rendered document as a label, so holding
 it still leaves exactly one thing free to move — the FeatureRecipe the Manifest
 binds. A real pair of Releases would of course name their own environments,
-and the credential shapes would differ in exactly the same way.
+and the two ways the credential reaches the container would differ in exactly the same way.
 
 ## The developer's side, once
 
@@ -96,6 +96,7 @@ the targets differ.
 **Local target**, from `k8s-secret-from-parameter`, at
 `dist/helm/helm/db--password--db-secret-db-password.yaml`:
 
+<!-- quotes: release-local.yaml:helm/helm/db--password--db-secret-db-password.yaml -->
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -109,6 +110,7 @@ stringData:
 **Store target**, from `k8s-external-secret`, at
 `dist/helm/helm/db--password--db-externalsecret-db-password.yaml`:
 
+<!-- quotes: release-store.yaml:helm/helm/db--password--db-externalsecret-db-password.yaml -->
 ```yaml
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
@@ -131,7 +133,7 @@ spec:
 
 Different API group, different kind, different body. On the local target the
 credential material is in the rendered document, readable by anyone who can read
-the deployment — which is why that shape suits local and development clusters
+the rendered file — which is why shipping the material in it suits local and development clusters
 rather than a production one. On the store target the rendered document carries
 only the entry name; the material stays in the store and the operator reconciles
 it into a Secret named `db-password`.
@@ -164,6 +166,7 @@ are identical rather than merely similar.
 The database container reads both credentials as environment variables backed by
 a `secretKeyRef`. This block is byte-identical in both targets:
 
+<!-- quotes: release-local.yaml:helm/helm/db-statefulset.yaml -->
 ```yaml
 - name: POSTGRES_PASSWORD
   valueFrom:
@@ -183,7 +186,7 @@ publish the same two keys because the Feature declares them, so either one
 satisfies the consumer — and on the store target the reference resolves once the
 operator has reconciled the ExternalSecret into a Secret under that name.
 
-**This invariance is what makes the two shapes substitutable.** If the consuming
+**This invariance is what makes the two FeatureRecipes substitutable.** If the consuming
 side had derived the Secret name itself, swapping the binding would have left it
 pointing at a resource that no longer existed under that name.
 
@@ -196,7 +199,7 @@ leaves its interpretation to the FeatureRecipe:
 - `k8s-external-secret` reads it as the key to fetch from the store.
 
 The compiler pipes the string through unchanged; it is agnostic to which of those a
-given string is. That is what lets one attachment serve both shapes with no edit
+given string is. That is what lets one attachment serve both FeatureRecipes with no edit
 on the developer's side — and it is the thing to check before swapping a
 binding, because the same authored string has to be meaningful to whichever
 FeatureRecipe reads it.
@@ -208,6 +211,7 @@ object name may not contain an underscore, so the published `provides.name`
 normalizes underscores to hyphens, and the resource lands as
 `db-app-user-password`:
 
+<!-- quotes: release-local.yaml:helm/helm/db-statefulset.yaml -->
 ```yaml
 - name: APP_USER_PASSWORD
   valueFrom:
@@ -226,7 +230,7 @@ that one published value.
 cluster requires a secret-store operator to be running there, and a
 `ClusterSecretStore` named `platform-secret-store` to exist. Nothing in this
 workspace installs either: the example renders what such a cluster consumes, and
-teaches how the shape is chosen.
+teaches how the FeatureRecipe is chosen.
 
 Which store a cluster runs, and under what name, is a property of the target
 rather than of the application, so `k8s-external-secret` carries no authoring key

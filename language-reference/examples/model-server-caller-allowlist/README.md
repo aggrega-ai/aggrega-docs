@@ -93,14 +93,13 @@ This workspace resolves the catalog entities from the default registry
 The build prints, with `<workspace>` standing for this example's folder:
 
 ```text
-  warning: node "model" (provider "helm"): target "helm" does not support annotation aggrega.ai/namespace on artifacts-only input and ignored it
 [… omitted: the resolution's summary and a total build time, which differ per run]
-Build completed: 6 files written to <workspace>/dist
+Build completed: 7 files written to <workspace>/dist
 ```
 
-The warning is about the policy. The target does not place a Feature's own
-manifests in a namespace, so the attachment's template writes into the policy
-the namespace the model server's StatefulSet is emitted into —
+The build places each file a Recipe or Feature adds in the namespace its
+boundary declares, unless the file writes one. The policy's template writes into
+it the namespace the model server's StatefulSet is emitted into —
 `namespace: "models"` below.
 
 ## With an AI assistant
@@ -142,6 +141,7 @@ the qualifier is the attachment's.
 
 `dist/models/helm/model--allowlist--networkpolicy.yaml`, from its `spec` on:
 
+<!-- quotes: models/helm/model--allowlist--networkpolicy.yaml -->
 ```yaml
 spec:
   podSelector:

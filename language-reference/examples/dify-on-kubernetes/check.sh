@@ -1,0 +1,462 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+#
+# Builds every Release of this example and checks each outcome against the one
+# the guide authoring/kubernetes/dify.md of this repository describes, then
+# holds the guide's quoted blocks to what the builds wrote and printed.
+#
+#   - Every Release that completes writes the Dify images at the versions the
+#     guide says it is tested against, which its one sentence names and this
+#     script reads, and places every file it writes in the namespace dify,
+#     the egress proxy's configuration included.
+#   - release.yaml writes the installation alone: no network policy, route or
+#     ingress, one replica of each workload, every credential read from the
+#     Secret dify-credentials under its five data keys, and the console and
+#     the API at the two local addresses a port forward serves.
+#   - release-marketplace.yaml writes the same installation with the plugin
+#     marketplace on: MARKETPLACE_ENABLED is absent from the API server, the
+#     worker and the scheduler, where release.yaml writes it as "false" on
+#     each of the three.
+#   - release-network-policies.yaml writes 18 network policies: a caller
+#     allowlist on each component but the worker and the scheduler, an egress
+#     allowlist on all ten. The API server's connections are admitted at both
+#     ends; the proxy's egress policy admits its own pods and the cluster's DNS
+#     and nothing else; no policy admits an address range; and the API
+#     server's and the console's caller allowlists admit the namespace
+#     gateway-system.
+#   - release-gateway-api.yaml writes one HTTP route for the API server and
+#     one for the console, each on its own hostname, path / to the component's
+#     Service; release-ingress.yaml writes one Ingress for each, the same way.
+#   - release-external-postgres.yaml runs no database: it writes an
+#     ExternalName Service for the existing server, and the API server reads
+#     the database password from dify-credentials.
+#   - The Releases that halt exit non-zero and write no dist/, with the
+#     refusal written below for it, which names the one fault the Release
+#     carries (release-plugin-replicas.yaml: two plugin runtimes and no store;
+#     release-proxy-destination.yaml: a destination the proxy has no connection
+#     to; release-worker-callers.yaml: a caller allowlist on the worker;
+#     release-plugin-route.yaml and release-plugin-ingress.yaml: a route and an
+#     Ingress on the plugin runtime; release-route-path.yaml: a path written
+#     as a value; release-cache-credential.yaml: a password on the connection
+#     to the cache). Each refusal is written as the parts each of its lines
+#     carries, in order.
+#   - The guide names the tested versions in one sentence, and every
+#     block it marks with a quotes marker matches what it names
+#     (scripts/check-quoted-blocks.sh): a file of this folder; a file a build
+#     wrote, under the name of its Release file without .yaml; what a build
+#     printed, as output:<Release file without .yaml>.txt, with this folder
+#     written <workspace>; or a command, by the name the commands below give
+#     it, each Release's build command among them.
+#
+# Every build runs through ./build-release.sh, with the aggrega binary that
+# helper resolves -- AGGREGA_BIN, when it is set. Each build passes
+# --auto-pull, because lockfiles are not shipped, and --no-color, so the
+# output is read as plain text.
+#
+# Usage: ./check.sh [-- EXTRA aggrega build args]
+#   Everything after -- is passed to every build, after the arguments above.
+#
+# Prints one line per build and one for the guide, and exits 1 if any outcome
+# differs from its expectation, printing the output of each build that
+# differed. Exits 2 before building anything if a dist/ directory is already
+# here: each build writes dist/, and the script moves each tree away to read
+# it, so it starts from none and leaves none.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DOCS="$(cd "$HERE/../../.." && pwd)"
+GUIDE="$DOCS/authoring/kubernetes/dify.md"
+
+# The upstream versions the guide says it is tested against, read from its one
+# sentence naming them: the image tags every completed build must write.
+SENTENCE_RE='tested against Dify ([^ ,]+), its plugin runtime ([^ ,]+) and its code sandbox ([^ ,]+),'
+DIFY_VERSION=""
+PLUGIN_RUNTIME_VERSION=""
+SANDBOX_VERSION=""
+if [ -f "$GUIDE" ]; then
+  guide_text="$(tr '\n' ' ' < "$GUIDE" | tr -s ' ')"
+  if [[ "$guide_text" =~ $SENTENCE_RE ]]; then
+    DIFY_VERSION="${BASH_REMATCH[1]}"
+    PLUGIN_RUNTIME_VERSION="${BASH_REMATCH[2]}"
+    SANDBOX_VERSION="${BASH_REMATCH[3]}"
+  fi
+fi
+
+die() { printf 'check: %s\n' "$*" >&2; exit 2; }
+
+declare -a EXTRA=()
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    --) shift; EXTRA=("$@"); break ;;
+    -h|--help)
+      printf 'Usage: ./check.sh [-- EXTRA aggrega build args]\n'
+      printf '  Builds every Release and checks each outcome against the guide\n'
+      printf '  authoring/kubernetes/dify.md: what each Release that completes writes,\n'
+      printf '  and the refusal the one that halts prints. Then checks the blocks the\n'
+      printf '  guide quotes. Exits 1 on any mismatch. The binary is the one\n'
+      printf '  ./build-release.sh resolves (AGGREGA_BIN when set).\n'
+      exit 0 ;;
+    *) die "unknown argument: $1 (pass aggrega build arguments after --)" ;;
+  esac
+done
+
+# The commands the guide gives that no build here runs: drafting the example
+# and running it on a cluster. Each block of the guide marked with one of these
+# names holds exactly its text. They are written here as well as in the guide,
+# on purpose, so a change to a command the guide gives is a change made beside
+# the builds that check the rest of the page.
+COMMANDS=()
+guide_command() { COMMANDS+=(--literal "$1=$2"); }
+guide_command command-draft 'aggrega draft --example dify-on-kubernetes'
+guide_command command-enter 'cd dify-on-kubernetes'
+# Text the guide shows, so what the shell would expand in it is written
+# unexpanded.
+# shellcheck disable=SC2016
+guide_command command-secret 'kubectl create namespace dify
+kubectl create secret generic dify-credentials -n dify \
+  --from-literal=secret-key="$(openssl rand -hex 32)" \
+  --from-literal=db-password="$(openssl rand -hex 32)" \
+  --from-literal=code-execution-key="$(openssl rand -hex 32)" \
+  --from-literal=plugin-daemon-key="$(openssl rand -hex 32)" \
+  --from-literal=inner-api-key="$(openssl rand -hex 32)"'
+guide_command command-apply 'kubectl apply -n dify -R -f dist/boundaries/platform/helm/
+kubectl get deploy,sts -n dify -o name | xargs -n1 kubectl rollout status -n dify --timeout=15m'
+guide_command command-forward-api 'kubectl port-forward -n dify svc/dify-zdapi-default 5001:5001'
+guide_command command-forward-console 'kubectl port-forward -n dify svc/dify-zdconsole-default 3000:3000'
+guide_command command-health 'curl -sS http://127.0.0.1:5001/health'
+guide_command command-remove 'kubectl delete namespace dify'
+
+RELEASES="release release-marketplace release-network-policies release-gateway-api release-ingress release-external-postgres release-plugin-replicas release-proxy-destination release-worker-callers release-plugin-route release-plugin-ingress release-route-path release-cache-credential"
+
+# What each Release does: complete, or halt with this refusal.
+expectation() {
+  case "$1" in
+    release-plugin-replicas|release-proxy-destination|release-worker-callers|release-plugin-route|release-plugin-ingress|release-route-path|release-cache-credential) printf 'halt' ;;
+    *) printf 'complete' ;;
+  esac
+}
+
+# refusal <release>: the refusal a Release that halts prints. Each line holds
+# the parts one line of the output carries, in order, separated by a tab.
+refusal() {
+  case "$1" in
+    release-plugin-replicas)
+      printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.plugins'
+      printf '%s\t%s\t%s\n' 'infra.replicas is 2 on "dify-zdplugins"' 'nothing wired to its package_store socket' 'wire an S3-API object store, such as core/storage/s3-object-store, to the package_store socket, or set infra.replicas to 1' ;;
+    release-proxy-destination)
+      printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.proxy'
+      printf '%s\t%s\t%s\n' 'core/egress-allowlist attachment "egress" on "dify-zdproxy"' 'entry 1 of infra.admitted_destinations names the target "internet"' 'but "dify-zdproxy" has no connection to it' ;;
+    release-worker-callers)
+      printf '%s\t%s\n' '[CATALOG_ERROR E0364]' 'instance dify.worker'
+      printf '%s\t%s\n' 'core/caller-allowlist attachment "callers" on "dify-zdworker"' '"dify-zdworker" declares no container port in its render' ;;
+    release-plugin-route)
+      printf '%s\t%s\n' '[OPS_ERROR E0007]' 'release-plugin-route.yaml'
+      printf '%s\t%s\t%s\n' 'selector violation ("component.aggrega.ai/type=server"' 'declared by Feature "core/http-route"' 'not satisfied by the labels of "dify.plugins"' ;;
+    release-plugin-ingress)
+      printf '%s\t%s\n' '[OPS_ERROR E0007]' 'release-plugin-ingress.yaml'
+      printf '%s\t%s\t%s\n' 'selector violation ("component.aggrega.ai/type=server"' 'declared by Feature "core/public-ingress"' 'not satisfied by the labels of "dify.plugins"' ;;
+    release-route-path)
+      printf '%s\t%s\n' '[OPS_ERROR E0215]' 'release-route-path.yaml'
+      printf '%s\t%s\t%s\n' 'document envelope validation failed (Release' 'components.api.features.route.values' 'unexpected property: "values"' ;;
+    release-cache-credential)
+      printf '%s\t%s\n' '[OPS_ERROR E0315]' 'components.worker.uses.cache.redis'
+      printf '%s\t%s\t%s\n' 'a connection carries an attachment under a name its socket declares no slot for' '"credential", on the connection "redis"' 'the socket declaring the slots "server_ca"' ;;
+  esac
+}
+
+# carries <text> <parts>: succeeds when one line of text holds every part, in
+# order; parts are separated by a tab.
+carries() {
+  local line rest part found
+  local -a parts
+  IFS=$'\t' read -r -a parts <<< "$2"
+  while IFS= read -r line; do
+    rest="$line"; found=1
+    for part in "${parts[@]}"; do
+      case "$rest" in
+        *"$part"*) rest="${rest#*"$part"}" ;;
+        *) found=0; break ;;
+      esac
+    done
+    [ "$found" -eq 1 ] && return 0
+  done <<< "$1"
+  return 1
+}
+
+ls "$HERE"/release*.lock > /dev/null 2>&1 && die "$HERE holds a release*.lock; remove it first: two refusals write one while they halt"
+[ -e "$HERE/dist" ] && die "$HERE/dist exists; remove it first — the builds write dist/ and this script reads each tree it gets"
+[ -f "$GUIDE" ] || die "no guide at $GUIDE"
+[ -n "$DIFY_VERSION" ] || die "no sentence of $GUIDE reads \"tested against Dify <version>, its plugin runtime <version> and its code sandbox <version>\""
+
+WORK="$(mktemp -d)"
+trap 'rm -rf "$WORK" "$HERE/dist"; rm -f "$HERE"/release*.lock' EXIT
+mkdir -p "$WORK/bin" "$WORK/output"
+
+# One binary for every build, resolved once by the shared helper the builds
+# run through.
+AGGREGA_BIN="$("$DOCS/scripts/build-release.sh" --print-binary --build-into "$WORK/bin" 2>"$WORK/binary.log")" \
+  || { cat "$WORK/binary.log" >&2; die "build-release.sh resolved no aggrega binary"; }
+export AGGREGA_BIN
+
+# build <release>: one build, its output to $WORK/<release>.log and, with this
+# folder written <workspace>, to $WORK/output/<release>.txt; its tree to
+# $WORK/<release>.dist. Prints its exit status.
+build() {
+  local status=0
+  "$HERE/build-release.sh" "$1.yaml" -- --auto-pull --no-color ${EXTRA[@]+"${EXTRA[@]}"} \
+    > "$WORK/$1.log" 2>&1 || status=$?
+  if [ -d "$HERE/dist" ]; then mv "$HERE/dist" "$WORK/$1.dist"; fi
+  sed "s|$HERE|<workspace>|g" "$WORK/$1.log" > "$WORK/output/$1.txt"
+  printf '%s' "$status"
+}
+
+# problem <text>: records why a completed build does not match what the guide
+# shows. The first one recorded is the one reported.
+PROBLEM=""
+problem() { [ -n "$PROBLEM" ] || PROBLEM="$1"; }
+want() { case "$1" in *"$2"*) ;; *) problem "$3" ;; esac; }
+refuse() { case "$1" in *"$2"*) problem "$3" ;; *) ;; esac; }
+
+H=boundaries/platform/helm
+
+# read_file <dir> <file>: records a problem when dir/file is missing, and sets
+# text to the file's content, or to nothing when it is missing.
+read_file() {
+  text=""
+  if [ -f "$1/$2" ]; then text="$(cat "$1/$2")"; else problem "wrote no $2"; fi
+}
+
+# count <dir> <text>: the number of files under dir holding text.
+count() { grep -rlF -- "$2" "$1" | wc -l | tr -d ' '; }
+
+# common <dir>: what every completed build writes.
+common() {
+  local d="$1" f
+  read_file "$d" "$H/dify-zdapi-statefulset.yaml"
+  want "$text" "image: langgenius/dify-api:$DIFY_VERSION" "the API server does not run langgenius/dify-api:$DIFY_VERSION"
+  read_file "$d" "$H/dify-zdworker-deployment.yaml"
+  want "$text" "image: langgenius/dify-api:$DIFY_VERSION" "the worker does not run langgenius/dify-api:$DIFY_VERSION"
+  read_file "$d" "$H/dify-zdscheduler-deployment.yaml"
+  want "$text" "image: langgenius/dify-api:$DIFY_VERSION" "the scheduler does not run langgenius/dify-api:$DIFY_VERSION"
+  read_file "$d" "$H/dify-zdconsole-deployment.yaml"
+  want "$text" "image: langgenius/dify-web:$DIFY_VERSION" "the console does not run langgenius/dify-web:$DIFY_VERSION"
+  read_file "$d" "$H/dify-zdplugins-statefulset.yaml"
+  want "$text" "image: langgenius/dify-plugin-daemon:$PLUGIN_RUNTIME_VERSION" "the plugin runtime does not run langgenius/dify-plugin-daemon:$PLUGIN_RUNTIME_VERSION"
+  want "$text" $'  replicas: 1\n' "the plugin runtime does not run one replica"
+  want "$text" $'  volumeClaimTemplates:\n    - apiVersion: v1\n      kind: PersistentVolumeClaim\n      metadata:\n        name: storage' "the plugin runtime keeps no volume of its own"
+  want "$text" $'- name: PLUGIN_STORAGE_TYPE\n              value: local' "the plugin runtime does not keep its plugins on its own volume"
+  read_file "$d" "$H/dify-zdsandbox-deployment.yaml"
+  want "$text" "image: langgenius/dify-sandbox:$SANDBOX_VERSION" "the sandbox does not run langgenius/dify-sandbox:$SANDBOX_VERSION"
+  while IFS= read -r f; do
+    if ! grep -Eq '^  namespace: "?dify"?$' "$d/$f"; then
+      problem "$f is not placed in the namespace dify"
+    fi
+  done < <(cd "$d" && find . -type f | sed 's|^\./||' | LC_ALL=C sort)
+}
+
+# inspect <release> <dir>: checks the tree a completed build wrote.
+inspect() {
+  local d="$2" text n
+  common "$d"
+  case "$1" in
+    release)
+      n="$(find "$d" -type f | wc -l | tr -d ' ')"
+      [ "$n" = 23 ] || problem "wrote $n files instead of 23"
+      [ "$(count "$d" 'kind: NetworkPolicy')" = 0 ] || problem "wrote a network policy"
+      [ "$(count "$d" 'kind: HTTPRoute')" = 0 ] || problem "wrote an HTTP route"
+      [ "$(count "$d" 'kind: Ingress')" = 0 ] || problem "wrote an Ingress"
+      [ "$(grep -rh '^  replicas:' "$d" | sort -u)" = '  replicas: 1' ] || problem "a workload does not run one replica"
+      [ "$(grep -rh -A1 'secretKeyRef:' "$d" | sed -n 's/^ *name: //p' | sort -u)" = 'dify-credentials' ] \
+        || problem "a credential is read from a Secret other than dify-credentials"
+      [ "$(grep -rh -A2 'secretKeyRef:' "$d" | sed -n 's/^ *key: //p' | LC_ALL=C sort -u | tr '\n' ' ')" = 'code-execution-key db-password inner-api-key plugin-daemon-key secret-key ' ] \
+        || problem "the credentials are not read under the five data keys"
+      read_file "$d" "$H/dify-zdconsole-deployment.yaml"
+      want "$text" $'- name: CONSOLE_API_URL\n              value: http://127.0.0.1:5001' "the browser does not call the API at http://127.0.0.1:5001"
+      read_file "$d" "$H/dify-zdapi-statefulset.yaml"
+      want "$text" $'- name: CONSOLE_CORS_ALLOW_ORIGINS\n              value: http://127.0.0.1:3000' "the API server does not admit the console at http://127.0.0.1:3000"
+      want "$text" $'- name: APP_WEB_URL\n              value: http://127.0.0.1:3000' "the API server's APP_WEB_URL is not the console's address"
+      for f in zdapi-statefulset zdworker-deployment zdscheduler-deployment; do
+        read_file "$d" "$H/dify-$f.yaml"
+        want "$text" $'- name: MARKETPLACE_ENABLED\n              value: "false"' "dify-$f.yaml does not write MARKETPLACE_ENABLED as \"false\""
+      done
+      ;;
+    release-marketplace)
+      n="$(find "$d" -type f | wc -l | tr -d ' ')"
+      [ "$n" = 23 ] || problem "wrote $n files instead of 23"
+      for f in zdapi-statefulset zdworker-deployment zdscheduler-deployment; do
+        read_file "$d" "$H/dify-$f.yaml"
+        refuse "$text" 'MARKETPLACE_ENABLED' "dify-$f.yaml writes MARKETPLACE_ENABLED, so the marketplace setting is not on for it"
+      done
+      ;;
+    release-network-policies)
+      [ "$(count "$d" 'kind: NetworkPolicy')" = 18 ] || problem "wrote $(count "$d" 'kind: NetworkPolicy') network policies instead of 18"
+      [ "$(find "$d/$H" -name '*--callers--networkpolicy.yaml' | wc -l | tr -d ' ')" = 8 ] || problem "wrote a caller allowlist for other than eight components"
+      [ "$(find "$d/$H" -name '*--egress--networkpolicy.yaml' | wc -l | tr -d ' ')" = 10 ] || problem "wrote an egress allowlist for other than ten components"
+      refuse "$(find "$d/$H" -name 'dify-zdworker--callers*' -o -name 'dify-zdscheduler--callers*')" 'callers' "wrote a caller allowlist for the worker or the scheduler"
+      [ "$(count "$d" 'ipBlock')" = 0 ] || problem "a policy admits an address range"
+      for t in db cache vector sandbox plugins proxy; do
+        read_file "$d" "$H/dify-zdapi--egress--networkpolicy.yaml"
+        want "$text" "\"app\": \"dify-zd$t\"" "the API server's egress policy does not admit dify-zd$t"
+        read_file "$d" "$H/dify-zd$t--callers--networkpolicy.yaml"
+        want "$text" '"app": "dify-zdapi"' "dify-zd$t's caller allowlist does not admit the API server"
+      done
+      # Every connection is admitted at both ends: each component an egress
+      # policy admits, other than the component itself, admits it in its
+      # caller allowlist, and each component a caller allowlist admits, other
+      # than itself, admits it in its egress policy.
+      local ef cf self peer
+      for ef in "$d/$H"/*--egress--networkpolicy.yaml; do
+        self="$(basename "$ef" --egress--networkpolicy.yaml)"
+        for peer in $(sed -n 's/^ *"app": "\(dify-zd[a-z]*\)"$/\1/p' "$ef" | sort -u); do
+          [ "$peer" = "$self" ] && continue
+          grep -qF "\"app\": \"$self\"" "$d/$H/$peer--callers--networkpolicy.yaml" 2>/dev/null \
+            || problem "$self's egress policy admits $peer, whose caller allowlist does not admit $self"
+        done
+      done
+      for cf in "$d/$H"/*--callers--networkpolicy.yaml; do
+        self="$(basename "$cf" --callers--networkpolicy.yaml)"
+        for peer in $(sed -n 's/^ *"app": "\(dify-zd[a-z]*\)"$/\1/p' "$cf" | sort -u); do
+          [ "$peer" = "$self" ] && continue
+          grep -qF "\"app\": \"$self\"" "$d/$H/$peer--egress--networkpolicy.yaml" 2>/dev/null \
+            || problem "$self's caller allowlist admits $peer, whose egress policy does not admit $self"
+        done
+      done
+      read_file "$d" "$H/dify-zdproxy--egress--networkpolicy.yaml"
+      [ "$(sed -n '/^  egress:/,$p' <<< "$text")" = "$(cat <<'EOF'
+  egress:
+    - to:
+        -
+          namespaceSelector:
+            matchLabels:
+              "kubernetes.io/metadata.name": "dify"
+          podSelector:
+            matchLabels:
+              "app": "dify-zdproxy"
+      ports:
+        - port: 3128
+          protocol: "TCP"
+    - to:
+        -
+          namespaceSelector:
+            matchLabels:
+              "kubernetes.io/metadata.name": "kube-system"
+          podSelector:
+            matchLabels:
+              "k8s-app": "kube-dns"
+      ports:
+        - port: 53
+          protocol: "UDP"
+        - port: 53
+          protocol: "TCP"
+EOF
+)" ] || problem "the proxy's egress policy admits more than its own pods and the cluster's DNS"
+      read_file "$d" "$H/dify-zdapi--callers--networkpolicy.yaml"
+      want "$text" $'          namespaceSelector:\n            matchLabels:\n              "kubernetes.io/metadata.name": "gateway-system"\n      ports:\n        - port: 5001' "the API server's caller allowlist does not admit the namespace gateway-system on 5001"
+      read_file "$d" "$H/dify-zdconsole--callers--networkpolicy.yaml"
+      want "$text" $'          namespaceSelector:\n            matchLabels:\n              "kubernetes.io/metadata.name": "gateway-system"\n      ports:\n        - port: 3000' "the console's caller allowlist does not admit the namespace gateway-system on 3000"
+      ;;
+    release-gateway-api)
+      [ "$(count "$d" 'kind: HTTPRoute')" = 2 ] || problem "wrote $(count "$d" 'kind: HTTPRoute') HTTP routes instead of 2"
+      read_file "$d" "$H/dify-zdapi--route--dify.api-httproute-dify-dify-zdapi-route.yaml"
+      want "$text" $'  parentRefs:\n    - name: dify-gateway\n      namespace: gateway-system\n  hostnames:\n    - api.dify.example.com' "the API server's route does not attach to dify-gateway for api.dify.example.com"
+      want "$text" $'            type: PathPrefix\n            value: /\n      backendRefs:\n        - name: dify-zdapi-default\n          port: 5001' "the API server's route does not send / to dify-zdapi-default:5001"
+      read_file "$d" "$H/dify-zdconsole--route--dify.console-httproute-dify-dify-zdconsole-route.yaml"
+      want "$text" $'  parentRefs:\n    - name: dify-gateway\n      namespace: gateway-system\n  hostnames:\n    - dify.example.com' "the console's route does not attach to dify-gateway for dify.example.com"
+      want "$text" $'            type: PathPrefix\n            value: /\n      backendRefs:\n        - name: dify-zdconsole-default\n          port: 3000' "the console's route does not send / to dify-zdconsole-default:3000"
+      read_file "$d" "$H/dify-zdapi-statefulset.yaml"
+      want "$text" $'- name: APP_WEB_URL\n              value: https://dify.example.com' "the API server's APP_WEB_URL is not the console's hostname"
+      want "$text" $'- name: ENDPOINT_URL_TEMPLATE\n              value: https://api.dify.example.com/e/{hook_id}' "the API server's plugin endpoint address is not the API's hostname with /e/{hook_id}"
+      want "$text" $'- name: TRIGGER_URL\n              value: https://api.dify.example.com' "the API server's TRIGGER_URL is not the API's hostname"
+      want "$text" $'- name: CONSOLE_CORS_ALLOW_ORIGINS\n              value: https://dify.example.com' "the API server does not admit the console at https://dify.example.com"
+      ;;
+    release-ingress)
+      [ "$(count "$d" 'kind: Ingress')" = 2 ] || problem "wrote $(count "$d" 'kind: Ingress') Ingresses instead of 2"
+      read_file "$d" "$H/dify-zdapi--ingress--dify.api-ingress-dify-dify-zdapi-ingress.yaml"
+      want "$text" $'    - host: api.dify.example.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: dify-zdapi-default\n                port:\n                  name: http' "the API server's Ingress does not send api.dify.example.com/ to dify-zdapi-default"
+      want "$text" $'    - secretName: dify-tls\n      hosts:\n        - api.dify.example.com' "the API server's Ingress does not serve its host with the certificate in dify-tls"
+      read_file "$d" "$H/dify-zdapi-statefulset.yaml"
+      want "$text" $'- name: APP_WEB_URL\n              value: https://dify.example.com' "the API server's APP_WEB_URL is not the console's hostname"
+      want "$text" $'- name: ENDPOINT_URL_TEMPLATE\n              value: https://api.dify.example.com/e/{hook_id}' "the API server's plugin endpoint address is not the API's hostname with /e/{hook_id}"
+      read_file "$d" "$H/dify-zdconsole--ingress--dify.console-ingress-dify-dify-zdconsole-ingress.yaml"
+      want "$text" $'    - host: dify.example.com\n      http:\n        paths:\n          - path: /\n            pathType: Prefix\n            backend:\n              service:\n                name: dify-zdconsole-default\n                port:\n                  name: http' "the console's Ingress does not send dify.example.com/ to dify-zdconsole-default"
+      ;;
+    release-external-postgres)
+      [ ! -e "$d/$H/dify-zddb-statefulset.yaml" ] || problem "runs a database"
+      read_file "$d" "$H/dify-zddb-service.yaml"
+      want "$text" $'  type: ExternalName\n  externalName: postgres.example.com' "writes no ExternalName Service for postgres.example.com"
+      read_file "$d" "$H/dify-zdapi-statefulset.yaml"
+      want "$text" $'- name: DB_PASSWORD\n              valueFrom:\n                secretKeyRef:\n                  name: dify-credentials\n                  key: db-password' "the API server does not read DB_PASSWORD from dify-credentials under db-password"
+      want "$text" $'- name: DB_HOST\n              value: postgres.example.com' "the API server does not reach the database at postgres.example.com"
+      want "$text" $'- name: DB_USERNAME\n              value: dify\n            - name: DB_DATABASE\n              value: dify' "the API server does not connect as dify to the database dify"
+      read_file "$d" "$H/dify-zdplugins-statefulset.yaml"
+      want "$text" $'- name: DB_DATABASE\n              value: dify_plugin' "the plugin runtime does not keep its catalogue in the database dify_plugin"
+      ;;
+  esac
+}
+
+row() { printf '%-36s %-5s %-9s %s\n' "$@"; }
+
+rc=0
+FAILED=""
+row RELEASE EXIT EXPECTED VERDICT
+printf '%.0s-' {1..100}; printf '\n'
+
+TREES=()
+for rel in $RELEASES; do
+  expected="$(expectation "$rel")"
+  ec="$(build "$rel")"
+  if [ "$expected" = "complete" ]; then
+    PROBLEM=""
+    if [ "$ec" -ne 0 ]; then
+      verdict="MISMATCH: exited $ec"
+    elif [ ! -d "$WORK/$rel.dist" ]; then
+      verdict="MISMATCH: completed, but wrote no dist/"
+    else
+      TREES+=(--tree "$rel=$WORK/$rel.dist")
+      inspect "$rel" "$WORK/$rel.dist"
+      if [ -n "$PROBLEM" ]; then verdict="MISMATCH: $PROBLEM"; else verdict="OK: completed, as the guide shows"; fi
+    fi
+  else
+    verdict="OK: halted with the expected refusal"
+    if [ "$ec" -eq 0 ]; then
+      verdict="MISMATCH: completed"
+    elif [ -d "$WORK/$rel.dist" ]; then
+      verdict="MISMATCH: halted, but wrote dist/"
+    else
+      while IFS= read -r parts; do
+        if ! carries "$(cat "$WORK/$rel.log")" "$parts"; then
+          verdict="MISMATCH: exited $ec without a line carrying, in order: \"${parts//$'\t'/\" … \"}\""
+          break
+        fi
+      done < <(refusal "$rel")
+    fi
+  fi
+  case "$verdict" in OK*) ;; *) rc=1; FAILED="$FAILED $rel" ;; esac
+  row "$rel.yaml" "$ec" "$expected" "$verdict"
+  COMMANDS+=(--literal "command-build-$rel=aggrega build --release $rel.yaml --auto-pull")
+done
+
+# The guide: the tested versions in one sentence, and every quoted block.
+guide_verdict="OK: names the tested versions and quotes what it marks"
+if ! "$DOCS/scripts/check-quoted-blocks.sh" --page "$GUIDE" --root "$HERE" \
+     ${TREES[@]+"${TREES[@]}"} --tree "output=$WORK/output" "${COMMANDS[@]}" > "$WORK/guide.log" 2>&1; then
+  case "$guide_verdict" in OK*) guide_verdict="MISMATCH: a quoted block differs from what it quotes" ;; esac
+fi
+case "$guide_verdict" in OK*) ;; *) rc=1 ;; esac
+row "authoring/kubernetes/dify.md" "-" "quotes" "$guide_verdict"
+
+printf '\n'
+if [ "$rc" -ne 0 ]; then
+  n=0
+  for rel in $FAILED; do
+    n=$((n + 1))
+    printf '=== output of %s.yaml\n' "$rel"
+    cat "$WORK/$rel.log"
+    printf '\n'
+  done
+  case "$guide_verdict" in OK*) ;; *) n=$((n + 1)); printf '=== the guide\n'; cat "$WORK/guide.log"; printf '\n' ;; esac
+  printf 'check: %d check(s) did not end as expected.\n' "$n"
+else
+  printf 'check: every build ended as expected, and the guide quotes what it marks.\n'
+fi
+exit "$rc"

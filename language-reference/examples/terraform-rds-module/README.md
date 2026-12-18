@@ -30,8 +30,9 @@ own files:
 - `aggrega.provenance.tf` beside those files — a `#`-comment file identifying the
   build.
 
-The `db` block this example emits:
+The `db` block this example emits, in `dist/infra/terraform/aggrega.modules.tf`:
 
+<!-- quotes: infra/terraform/aggrega.modules.tf -->
 ```hcl
 module "db" {
   source = "./modules/db"

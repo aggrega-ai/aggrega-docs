@@ -36,6 +36,7 @@ Release.
 | `aggregate.yaml` | Developer intent: imports the Thanos read-tier module (`core/thanos`). |
 | `manifest-helm-synth.yaml` | Maps the object store, Store Gateway, and Query types to their synth helm Recipes, and the credential Feature the module attaches to the realization that emits a Secret from each of the module's two key parameters. |
 | `release-helm-synth.yaml` | Operator record for the Kubernetes target. Sizes the module's internal components by their module-scoped IDs; anything left to schema defaults renders self-contained. |
+| `.aggrega-config.yaml` | Makes the directory its own workspace and names the hub registry as the default registry. |
 
 ## Runtime prerequisite
 
@@ -65,9 +66,9 @@ cd thanos-stack
 
 ## Build
 
-This workspace carries no `.aggrega-config.yaml`, so the standard-library
-entities resolve from the hub registry, `hub.aggrega.ai`, and no catalog flag is
-needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
+The `.aggrega-config.yaml` beside the Release files makes this directory its own
+workspace and names the hub registry, `hub.aggrega.ai`, as the default registry,
+so the standard-library entities resolve from it and no catalog flag is needed; `--auto-pull` writes the lockfile a fresh clone lacks during the build:
 
 ```sh
 aggrega build --release release-helm-synth.yaml --auto-pull
@@ -94,8 +95,10 @@ stanza built from the endpoint the object store publishes — its in-cluster
 Service name and port, with `insecure: true` because that endpoint is served
 over plain HTTP. That configuration selects the AWS SDK credential chain,
 so it carries no secret; both halves of the access key arrive as environment
-variables read from Secrets:
+variables read from Secrets. The container's `args` and `env`, in
+`dist/app/helm/metrics-zdstore-deployment.yaml`:
 
+<!-- quotes: app/helm/metrics-zdstore-deployment.yaml -->
 ```yaml
 args:
   - store
@@ -104,7 +107,7 @@ args:
   - --http-address
   - 0.0.0.0:10902
   - --data-dir
-  - /var/thanos/store
+  - /tmp/thanos/store
   - |-
     --objstore.config=type: S3
     config:
@@ -129,8 +132,10 @@ env:
 
 Query renders as a stateless Deployment plus a ClusterIP Service on its HTTP
 port. Its container is started with `thanos query` and dials the Store Gateway's
-StoreAPI on the endpoint composed from the store edge:
+StoreAPI on the endpoint composed from the store edge. Its `args`, in
+`dist/app/helm/metrics-zdquery-deployment.yaml`:
 
+<!-- quotes: app/helm/metrics-zdquery-deployment.yaml -->
 ```yaml
 args:
   - query

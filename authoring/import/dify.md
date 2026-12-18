@@ -11,6 +11,11 @@ example, where a check script runs the import again, compares what it writes,
 what it prints and the blocks this page quotes with the files kept there, and
 validates and builds what the import wrote.
 
+[Run a Dify installation on Kubernetes](../kubernetes/dify.md) runs the same
+installation on a cluster of your own, with no application imported, and
+takes up network policies, Gateway API routes and an existing PostgreSQL
+server.
+
 ## Draft the example
 
 You can run this import with the commands on this page, or
@@ -36,8 +41,8 @@ cd import-dify
 
 `support-assistant.yml`, written for this walkthrough, is a chat application in
 Dify's DSL, the YAML Dify exports for an application, at DSL version `0.7.0`:
-an opening statement, a short prompt, and the model it answers with, named by
-its provider:
+an opening statement, a prompt holding the company's three support plans, and
+the model it answers with, named by its provider:
 
 <!-- quotes: source/support-assistant.yml -->
 ```yaml
@@ -511,6 +516,12 @@ address, the console's requests get no such answer and the browser refuses
 each reply; publish the console on another port and change `console_url` with
 it.
 
+The console's Integrations page shows a `404 Not Found` notice for an address
+ending in `/debugging/key`. The page asks the plugin runtime for a key to debug
+a plugin running on a developer's own machine, and the plugin runtime runs with
+that remote debugging switched off, so it answers no such request. The rest of
+the page, the installed model providers among it, is unaffected.
+
 The application also answers through the API, with no browser involved. In a
 terminal where `DIFY_OWNER_PASSWORD` is set, sign in as the owner. The console
 API takes the password Base64-encoded, and signing in leaves the session in
@@ -597,7 +608,7 @@ and send the application a message with the key, the reply's `token`:
 ```bash
 curl -sS http://127.0.0.1:5001/v1/chat-messages \
   -H 'Authorization: Bearer <app key>' -H 'Content-Type: application/json' \
-  -d '{"inputs": {}, "query": "In one short sentence: what does a support plan cover?", "response_mode": "blocking", "user": "test-it"}'
+  -d '{"inputs": {}, "query": "In one short sentence: which plan answers within one hour, and what does it cost?", "response_mode": "blocking", "user": "test-it"}'
 ```
 
 With the placeholder refused, the model has no key, and Dify says so:
@@ -607,7 +618,12 @@ With the placeholder refused, the model has no key, and Dify says so:
 ```
 
 The runs on Kubernetes and on Docker Compose got the same replies. With a key
-the provider accepts, the reply carries the model's answer at `answer`.
+the provider accepts, the reply carries the model's answer at `answer`, drawn
+from the plans the prompt holds. A run on Kubernetes with such a key got:
+
+```text
+{"event":"message",[… omitted: the task, message and conversation identifiers],"mode":"chat","answer":"The Enterprise plan answers within one hour and costs 299 EUR a month.",[… omitted: the token usage and when it was created]}
+```
 
 On Kubernetes, stop the port forward, then remove what you applied, the
 Secrets and the session file:

@@ -38,7 +38,7 @@ Two scopes, and only one of them makes input kind a meaningful axis:
 
 | Annotation | Applied by | Purpose | Default |
 | --- | --- | --- | --- |
-| `aggrega.ai/namespace` | `helm` (sourced, synthesized); `compose` (sourced, synthesized) | Kubernetes namespace (helm); Docker network name (compose) | Not injected if absent (helm); a network named for the path of the compose file, shared by every node in that file without the annotation (compose) |
+| `aggrega.ai/namespace` | `helm` (sourced, synthesized, artifacts-only); `compose` (sourced, synthesized) | Kubernetes namespace (helm); Docker network name (compose) | Not injected if absent (helm); a network named for the path of the compose file, shared by every node in that file without the annotation (compose) |
 | `aggrega.ai/project-name` | reserved; no provider reads it | Reserved for a Docker Compose project name | — |
 | `aggrega.ai/region` | reserved; no provider reads it | Reserved for a cloud region at placement scope | — |
 | `aggrega.ai/account-id` | reserved; no provider reads it | Reserved for a cloud account identifier at placement scope | — |
@@ -145,7 +145,7 @@ The node-scoped keys, per provider per input kind. Column headers drop the `aggr
 | --- | --- | --- | --- | --- | --- | --- |
 | `helm` | sourced | applied | — | — | — | applied |
 | `helm` | synthesized | applied | applied | applied | applied | — |
-| `helm` | artifacts-only | — | — | — | — | — |
+| `helm` | artifacts-only | applied | — | — | — | — |
 | `compose` | sourced | applied | — | — | — | — |
 | `compose` | synthesized | applied | applied | — | — | — |
 | `compose` | artifacts-only | — | — | — | — | — |
@@ -185,7 +185,7 @@ So a `workload:` alongside a `source:` is enough to make `aggrega.ai/service-acc
 
 The value still passes through untouched — the build does not halt, because a boundary spanning components on heterogeneous targets will always have some render that cannot act on a given key, and that is an ordinary Release rather than a mistake. A boundary annotation cascades, so one authored line yields one warning per render that cannot act on it, which is how you see *which* parts of your output are affected. It belongs to the `unsupported-field` class and is silenced with that class's flag; [Warnings](../errors/warnings.md) has the detail. Two limits worth knowing: only the bare `aggrega.ai/` keys are checked, since a sub-prefixed key is your own vocabulary, and a provider that declares no support claim at all produces no warning, because there is nothing to compare what you authored against. A provider declaring that it reads none of these keys is not silent in that way: `readsNoWellKnownAnnotations: true` on its Plugin entity is a claim covering no key, so every bare key reaching one of its renders draws the warning. The `terraform` provider declares it.
 
-**Why a vendored artifact applies fewer keys.** A node-scoped annotation is applied where the provider has a render slot for it. When the provider synthesizes the deployment unit itself it owns every field of the result, so a registry prefix, a pull secret and a service account all have somewhere to land. A vendored artifact — a Helm chart, a compose file, a Terraform module — carries its own configuration interface instead, and the compiler does not read that interface, so it cannot know which of the artifact's own keys a registry prefix or a service account would correspond to. Placement that the surrounding render call controls still applies, which is why `aggrega.ai/namespace` is applied to a chart rendered from source. Placement that would mean deciding where inside someone else's artifact a value belongs does not, and an author supplies it through that artifact's own values. This is why the sourced rows are sparse where the synthesized rows are full, and it is the shape to expect of any key added later.
+**Why a vendored artifact applies fewer keys.** A node-scoped annotation is applied where the provider has a render slot for it. When the provider synthesizes the resources itself it owns every field of the result, so a registry prefix, a pull secret and a service account all have somewhere to land. A vendored artifact — a Helm chart, a compose file, a Terraform module — carries its own configuration interface instead, and the compiler does not read that interface, so it cannot know which of the artifact's own keys a registry prefix or a service account would correspond to. Placement that the surrounding render call controls still applies, which is why `aggrega.ai/namespace` is applied to a chart rendered from source, and to the files a Recipe or Feature adds as `artifacts:`. Placement that would mean deciding where inside someone else's artifact a value belongs does not, and an author supplies it through that artifact's own values. This is why the sourced rows are sparse where the synthesized rows are full, and it is the shape to expect of any key added later.
 
 ### Keys resolved per assembly and per reference
 

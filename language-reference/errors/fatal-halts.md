@@ -1597,6 +1597,23 @@ A Feature is named `Feature "<name>:<version>"`, a socket's contract by its own 
 
 **How to fix:** open the field the diagnostic names and correct the fragment at the reported key and line — most often a mistyped keyword, checked against the keyword vocabulary in [`vocabulary/compact-form-authoring.md`](../vocabulary/compact-form-authoring.md), or a value written where a nested schema belongs. Where the failure names a format that is not supported, write one of the [named formats](../vocabulary/compact-form-authoring.md#named-formats) or remove the `format:`; a field carrying secret material declares [`sensitive: true`](../vocabulary/compact-form-authoring.md#declaring-a-leaf-sensitive--sensitive) instead, since `password` is not a format. For a SchemaLibrary entry, the correction goes in the library file the diagnostic names. Where the failure names a cross-document reference, confirm the SchemaLibrary entry exists and that the library is reachable from the Release's dependency closure. If the configuration that field covers genuinely needs no validation, remove the field rather than leaving a contract nothing can read.
 
+### A pillar's own entry schema declares sensitivity
+
+<!-- covers: pkg/resolver.ErrPillarEntrySchemaDeclaresSensitive -->
+
+A Component or Feature writes an element or entry schema on the node of a pillar itself, and that schema declares `sensitive: true`: `additionalProperties`, `patternProperties`, `items` or another keyword describing the contents of the value, on `values`, `infra` or `provides` of the entity, or on a socket's `valueSchema` or `infraSchema`. The node may be the pillar's own, one the pillar reads through a `$ref`, or one in a pillar-level `allOf`, `anyOf`, `oneOf`, `if`, `then`, `else`, `not` or `dependentSchemas` branch.
+
+A surface withholds a value by the path of the property that carries it, and a pillar's own node is no property. The declaration would mark no position a surface can withhold, and the entries would print in clear while the schema reads as though it protected them. The catalog load refuses the pillar rather than leave that marker in place. The same entry schema declared under a named property of the pillar is read, and withholds the whole value.
+
+The refusal is located at the pillar's authored field and source line, in the file the pillar is written in, and it is raised the same way from a build, from `aggrega validate` and from the build tool `aggrega mcp` exposes.
+
+Emitted message, naming the entity, the field and the keyword path inside it:
+> a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold (Component `"<type>:<version>"`: spec.schema.values declares sensitivity in its own values entry schema, at `"additionalProperties"`). Declare the entries under a named property, and mark that property or its entry schema with `sensitive: true`.
+
+A keyword inside a branch is reported with the branch in front of it, such as `allOf/0/additionalProperties`, and a pattern with its key, such as `patternProperties/^k`. A Feature is named `Feature "<name>:<version>"`, and a socket's contract by its own field, such as `spec.usesSchema.<socket>.valueSchema`.
+
+**How to fix:** declare the entries under a named property of the pillar, and mark that property or its entry schema with `sensitive: true`. For `values: { type: object, additionalProperties: { type: string, sensitive: true } }`, write `values: { tokens: { type: object, additionalProperties: { type: string, sensitive: true } } }`. See [Declaring a leaf sensitive](../vocabulary/compact-form-authoring.md#declaring-a-leaf-sensitive--sensitive).
+
 ### Recipe `source:` is an empty string
 
 <!-- covers: pkg/validator.ErrEmptySource -->
@@ -2259,25 +2276,30 @@ An artifact whose signature was verified when it was fetched carries that fact f
 
 **The re-check is a hash comparison and nothing more.** It re-verifies no signature, contacts no network and consults no trust material, so it holds in a build with no network access at all — which is what lets a verified-once artifact stay verified across later offline builds.
 
-**The next pull repairs it.** A pull holds every entry the content cache served to the same check, and where the check refuses an entry it asks the artifact's registry about the signature again — whatever the signing requirement says, through the same verification an artifact it fetches gets — records what that verifies on the entry, and caches the bundle it names, rewriting a cached copy that no longer matches its digest. A plugin attached at a verdict role is verified again on every pull whatever its entry records, and its bundle is cached the same way. So the message for an entry the content cache served names that pull. An entry read from a catalog directory, from the copy inside the compiler binary or from beside the Release is never asked about at a registry, so a pull leaves a signature recorded on it as it is, and its message names no pull.
+**The next pull repairs it.** A pull holds every entry the content cache served to the same check, and where the check refuses an entry it asks the artifact's registry about the signature again — whatever the signing requirement says, through the same verification an artifact it fetches gets — records what that verifies on the entry, and caches the bundle it names, rewriting a cached copy that no longer matches its digest. A plugin attached at a verdict role is verified again on every pull whatever its entry records, and its bundle is cached the same way. So the message for an entry the content cache served names that pull. An entry read from a catalog directory, from the copy inside the compiler binary or from beside the Release is never asked about at a registry, so a pull records no signature on it and drops one an earlier lockfile recorded on that entry, and its message names no pull.
 
-Emitted messages, naming the artifact, the cached file and — for an entry the content cache served — the pull that repairs it, the file it records the signature in and the Release it pulls. From the build's check, unreadable or absent:
-> artifact `"<reference>"`: cached signature bundle `<path>` is unreadable: cached signature bundle does not match its recorded digest. remediation: run `aggrega pull --release <release>` to verify the artifact's signature at its registry again, record it in `<file>` and cache the bundle it names
+Emitted messages, naming the artifact, the cached file and — for an entry the content cache served — the pull that repairs it, the file it records the signature in and the Release it pulls. From the build's check, absent:
+> artifact `"<reference>"`: cached signature bundle `<path>` is missing: cached signature bundle is missing or does not match its recorded digest: open `<path>`: no such file or directory. remediation: run `aggrega pull --release <release>` to verify the artifact's signature at its registry again, record it in `<file>` and cache the bundle it names
+
+unreadable:
+> artifact `"<reference>"`: cached signature bundle `<path>` is unreadable: cached signature bundle is missing or does not match its recorded digest. remediation: run `aggrega pull --release <release>` to verify the artifact's signature at its registry again, record it in `<file>` and cache the bundle it names
 
 and drifted:
-> artifact `"<reference>"`: cached signature bundle `<path>` has digest `<actual>`, recorded digest is `<recorded>`: cached signature bundle does not match its recorded digest. remediation: run `aggrega pull --release <release>` to verify the artifact's signature at its registry again, record it in `<file>` and cache the bundle it names
+> artifact `"<reference>"`: cached signature bundle `<path>` has digest `<actual>`, recorded digest is `<recorded>`: cached signature bundle is missing or does not match its recorded digest. remediation: run `aggrega pull --release <release>` to verify the artifact's signature at its registry again, record it in `<file>` and cache the bundle it names
 
 and, where a plugin's bytes are loaded from the content cache, naming where they came from as well:
-> plugin `"<reference>"` resolved from `<source>`: cached signature bundle `<path>` is unreadable: cached signature bundle does not match its recorded digest. remediation: run `aggrega pull --release <release>` to verify the artifact's signature at its registry again, record it in `<file>` and cache the bundle it names
+> plugin `"<reference>"` resolved from `<source>`: cached signature bundle `<path>` is missing: cached signature bundle is missing or does not match its recorded digest: open `<path>`: no such file or directory. remediation: run `aggrega pull --release <release>` to verify the artifact's signature at its registry again, record it in `<file>` and cache the bundle it names
 
-> plugin `"<reference>"` resolved from `<source>`: cached signature bundle `<path>` has digest `<actual>`, recorded digest is `<recorded>`: cached signature bundle does not match its recorded digest. remediation: run `aggrega pull --release <release>` to verify the artifact's signature at its registry again, record it in `<file>` and cache the bundle it names
+> plugin `"<reference>"` resolved from `<source>`: cached signature bundle `<path>` is unreadable: cached signature bundle is missing or does not match its recorded digest. remediation: run `aggrega pull --release <release>` to verify the artifact's signature at its registry again, record it in `<file>` and cache the bundle it names
+
+> plugin `"<reference>"` resolved from `<source>`: cached signature bundle `<path>` has digest `<actual>`, recorded digest is `<recorded>`: cached signature bundle is missing or does not match its recorded digest. remediation: run `aggrega pull --release <release>` to verify the artifact's signature at its registry again, record it in `<file>` and cache the bundle it names
 
 `<file>` is the Release's lockfile, or `plugins-trust.yaml` in the Release's directory. For an entry no pull asks about, the message ends before `remediation:`.
 
 **A pull that has no registry to ask stops instead.** A catalog entity or a library is named without a registry and is bound to one through the workspace's `default_registry`. Where the workspace names none — it did when the signature was recorded, and no longer does — no registry is configured to ask about the entry again, so the pull stops with this condition rather than write a lockfile the next build refuses, and leaves the lockfile as it was. Its message carries, after the step the pull was taking:
-> verify: `"<reference>"` records a signature a build does not accept, and no registry is configured to ask about it again: cached signature bundle `<path>` is unreadable: cached signature bundle does not match its recorded digest
+> verify: `"<reference>"` records a signature a build does not accept, and no registry is configured to ask about it again: cached signature bundle `<path>` is unreadable: cached signature bundle is missing or does not match its recorded digest
 
-**How to fix:** nothing in your entity files causes this — the cache is the build's, not yours. Run `aggrega pull --release <release>`, the command the message names: it verifies the artifact's signature again and writes the signature and its bundle together, which repairs a bundle removed or altered since the pull that cached it. Under the offline posture that pull stops — with the offline refusal, because repairing means asking the registry, or, for a plugin attached at a verdict role, before that, naming the plugin's `.wasm` as one it could not resolve, because a pull resolves that `.wasm` from the plugin's registry; allowing the network for that one run repairs it. Where the pull stops saying no registry is configured to ask about the entry, set `default_registry` to the registry the artifact was pulled from, and pull again. Where the workspace skips signature verification for the artifact, the pull records no signature on the entry instead, which the build admits under that same setting. Where the signature the registry serves does not verify, the pull stops with that verification's own refusal: the recorded signature and the material the publisher serves genuinely disagree, and that is a question for whoever publishes the artifact. For an entry whose message names no pull — one read from a catalog directory, from the copy inside the compiler binary or from beside the Release — remove the `signature` from its entry: such an entry is never held to a signing requirement, so the build then goes ahead.
+**How to fix:** nothing in your entity files causes this — the cache is the build's, not yours. Run `aggrega pull --release <release>`, the command the message names: it verifies the artifact's signature again and writes the signature and its bundle together, which repairs a bundle removed or altered since the pull that cached it. Under the offline posture that pull stops — with the offline refusal, because repairing means asking the registry, or, for a plugin attached at a verdict role, before that, naming the plugin's `.wasm` as one it could not resolve, because a pull resolves that `.wasm` from the plugin's registry; allowing the network for that one run repairs it. Where the pull stops saying no registry is configured to ask about the entry, set `default_registry` to the registry the artifact was pulled from, and pull again. Where the workspace skips signature verification for the artifact, the pull records no signature on the entry instead, which the build admits under that same setting. Where the signature the registry serves does not verify, the pull stops with that verification's own refusal: the recorded signature and the material the publisher serves genuinely disagree, and that is a question for whoever publishes the artifact. For an entry whose message names no pull — one read from a catalog directory, from the copy inside the compiler binary or from beside the Release — run `aggrega pull --release <release>`: it drops the `signature` an earlier lockfile recorded on that entry, and such an entry is never held to a signing requirement, so the build then goes ahead. Removing the `signature` from the entry by hand has the same effect.
 
 ### A recorded signature was made for a different artifact
 
@@ -3041,7 +3063,7 @@ Every offending attachment is reported as its own finding, so one build names th
 
 A Release per-edge `uses:` entry names a target that differs from the target the developer already wired for the same socket and alias. A Release may *configure* an edge the developer declared (set per-edge `infra`, naming the same target or omitting it) and may *wire* an edge into a declared-but-unbound socket, but it may not *retarget* an edge the developer declared — the developer owns the architecture they authored.
 
-Both targets are compared **as they were written**, not as they resolve. A `target:` may name a sub-aggregate's published alias rather than a component id, and that alias resolves to the component the module publishes it for — so a Release entry repeating the very alias the developer wrote is a configuration and is accepted, exactly as repeating a plain component id is.
+The Release's target is compared with the target the document that declared the connection wrote, and with that target's identity in the composition, the id the component carries once every module's published alias is resolved. A Release names every component by that id, while a module's own document names its components locally, so for a module's `store` the entry's `data.store` and `store` name one target and either configures the connection. A `target:` may also name a sub-aggregate's published alias: repeating the very alias the developer wrote is a configuration, exactly as repeating a plain component id is, and so is naming the component the alias publishes by its id in the composition. The alias written as a path in the composition (`data.<alias>`) is neither of the two names and is a retarget.
 
 The edge keeps the target the developer gave it whether or not this halt fires, and the Release entry's `infra:` is not applied to it. A refused retarget is never half-applied.
 
@@ -3288,6 +3310,8 @@ Emitted message:
 
 The sibling of the dangling-target halt above, reported separately so the author is told *why* the target is missing. The target is not absent because it was never declared — it is declared, and it was deliberately removed from this build because its `active:` toggle resolved to false, taking its edges with it. A component that survived still depends on it, and letting the edge vanish would leave that consumer's injected values silently empty at deploy time.
 
+A connection may reach the removed component through a module's exported alias, whether the alias carries the component's own name or another, and whether the connection names the module's alias or an alias a module importing it re-publishes. The message then quotes the removed component by its id in the composition, such as `"q.m.db"` for a connection to `q.d`, so it names the component whose toggle to look at rather than the alias the connection was written against.
+
 Emitted message. The refusal comes first, then the target the toggle removed and the socket the connection was wired into — then what to do about it:
 > uses edge target was pruned because its active toggle resolved to false (`"<target>"`, wired into socket `"<socket>"`). Keep the target's `active` toggle true, or drop the dependency on it.
 
@@ -3376,16 +3400,16 @@ Emitted message:
 
 <!-- covers: internal/compiler/topology.ErrReexportCycle -->
 
-A module publishes part of itself by exporting components under aliases, and an Aggregate that imports it may re-publish one of those aliases under a name of its own. Resolving such an alias follows the chain of re-publications to the component it ultimately names, so that an edge pointing at the public name reaches a real component.
+A module publishes part of itself by exporting components under aliases. An alias may name a component the module declares, another alias of the module's own list, or an alias a module it imports exports, and an Aggregate that imports the module may re-publish one of its aliases under a name of its own. Resolving an alias follows that chain to the component it ultimately names as the module is brought into the composition, so a connection to the alias and a module re-publishing it reach the same component.
 
 A chain that revisits an alias before reaching a component never lands. The walk stops rather than following it forever, and names the chain it walked so the link that closes the loop is visible.
 
-Nothing you can write produces such a chain. The import tree is acyclic, and each link names something nested more deeply than the link before it, so a chain assembled from imports descends and ends. This therefore backstops an alias table assembled by something other than the ordinary authoring path rather than a shape an Aggregate can declare.
+A module can write one without meaning to: its export list holds `a: b` and `b: a`, each naming an alias of the same list, neither of which leads to a component. The build halts here as soon as an Aggregate imports the module, whether a connection names one of the two, an Aggregate importing the module re-publishes one, or nothing names either. An alias that names itself, `db: db`, is not a loop: it publishes the component `db` under its own name.
 
 Emitted message:
 > re-exported component alias forms a cycle (alias chain `<first> -> <second> -> <first>`)
 
-**How to fix:** nothing in your files produces it, and there is no authoring change that clears it. Report it with the command you ran and the alias chain the message names, which is the detail that says where the loop closed.
+**How to fix:** in the module whose exports the message names, make each exported alias lead to a component, one the module declares or one a module it imports exports, so that no chain of aliases in its list comes back on itself. The alias chain in the message shows where the loop closes.
 
 ### An Aggregate reached graph building without being normalised
 
@@ -3423,6 +3447,51 @@ or the result of applying it was not the view the host handed over:
 
 **How to fix:** the fault is the plugin's rather than your documents'. Correct it so every operation it returns addresses an entry under some node's `labels`, and sets only string values — a numeric or boolean label value is the common one, since the surface accepts strings alone. Removing the attachment from `plugins.governance` is the immediate way to unblock a build while the plugin is corrected.
 
+### A node's values or infra hold a value the build cannot carry
+
+<!-- covers: internal/compiler/ir.ErrPillarValueHasNoEncoding -->
+
+A component's `values` (written in the Aggregate), its `infra` (written in the Release), or a default its Component's schema declares for either, holds something the build cannot store with the component: a number that is not finite (`.nan`, `.inf`, `-.inf`), or a map with a key that is not text, such as a number key read through a YAML alias. The build stores each component's `values` and `infra` as one document, and these have no form in it.
+
+Without this refusal the component would be built with that whole `values` or `infra` block empty, and every template reading it would see nothing. The build stops instead, at the component, naming the block and the key path of the first value at fault.
+
+Emitted message, with the component, the block and the key path at the end:
+> a component's values or infra hold a value the build cannot carry: a non-finite number (.nan, .inf, -.inf) or a map with a key that is not text (node `"<node>"`, pillar `<values|infra>`, key `<key path>`). write a finite number, a quoted string, or a map with text keys
+
+A `values` fault is reported under `DEVELOPER_ERROR`, an `infra` fault under `OPS_ERROR`. A list position in the key path is written in brackets, such as `probe[0]`.
+
+**How to fix:** at the key the message names, write a finite number, quote the text (`".nan"` is a string), or give the map text keys.
+
+### A node's values or infra nest deeper than the build reads
+
+<!-- covers: internal/compiler/ir.ErrPillarValueNestsTooDeep -->
+
+A component's `values` or `infra`, together with the defaults its Component's schema declares, nest more than 100 levels deep. The build reads these blocks back at that depth at most. A document you write is held to the same limit when it is read, so the usual source is a default in a Component's schema.
+
+Without this refusal the block would reach the templates cut off at the deep key, with every key after it missing. The build stops instead, at the component, naming the block and the first key that carries the depth.
+
+Emitted message, with the component, the block and the key at the end:
+> a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels) (node `"<node>"`, pillar `<values|infra>`, key `<key>`). flatten the schema default the Component declares at that key
+
+The halt is reported under `CATALOG_ERROR`, because the depth comes from the Component's schema.
+
+**How to fix:** flatten the default the Component declares at the key the message names, or move the deep structure out of the schema's default.
+
+### An attachment's configuration writes one leaf two ways
+
+<!-- covers: internal/compiler/ir.ErrAttachmentLeafSpelledTwoWays -->
+
+An attachment's `values` (written in the Aggregate) or `infra` (written in the Release) are merged from every block that configures it: the component's own block, the scope blocks above it, the Release's boundary and its entry for the component. Two of those blocks write one leaf in two spellings: a key that holds a dot, `"a.b"`, in one, and the nested path that key spells, `a: {b: ...}`, in the other. The same happens when one block writes both, and when the attachment's Feature declares a default at the nested path while a block writes the key holding the dot.
+
+The build names a leaf by its path joined with dots, which is the same for both spellings, so the two leaves would be carried under one name and one block's write would be reported as the other's. A key holding a dot is legal and is carried as written; only the double spelling halts. The build stops at the component, naming the attachment, the block and the two spellings with the block each was written in, or the Feature's declared defaults.
+
+Emitted message, with the component, the attachment, the block and the two spellings at the end:
+> an attachment's configuration writes one leaf both as a key holding a dot and as a nested path (node `"<node>"`, attachment `"<attachment>"`, pillar `<values|infra>`, `<the first spelling>` written in `<block>`, `<the second spelling>` written in `<block>`). write the key the same way in every block that configures this attachment
+
+A `values` fault is reported under `DEVELOPER_ERROR`, an `infra` fault under `OPS_ERROR`.
+
+**How to fix:** write the leaf one way in every block that configures the attachment: the key holding a dot everywhere, or the nested path everywhere. Where the Feature declares the default at the nested path, write the nested path.
+
 **Intentional omission: the topology is not required to be acyclic**
 
 Aggrega allows cycles in the topology: it does not require the dependency graph to be a Directed Acyclic Graph. Agent-to-agent architectures, callback patterns, and mutual-authentication pairs all produce cyclic edges, and the compiler accepts them. Ordering at deploy time is the renderer's concern (through per-boundary `syncWave` or equivalent), not the IR graph's.
@@ -3444,6 +3513,8 @@ Where the reference resolves depends on where it lives. A Component-level self-i
 **An attached Feature's own `inject:` block.** A `from:` there resolves against the keys the Feature's FeatureRecipe publishes in its `provides:`, as evaluated for the component the Feature is attached to, and it is checked when that component renders. A key the FeatureRecipe does not publish would put nothing into the component's environment, file or argument, so the build halts instead — unless the FeatureRecipe reads the attached Feature's entries itself, at `.inject`, in a template it evaluates against the attached Feature's own render context — the one carrying `.inject`: its values mapping, its workload, its artifacts, its omits or a pipeline step's `with:` or `when:`, written inline or imported. Its `locals:`, `provides:`, `source:` and `assertions:` carry no `.inject`, and its `injectMapping:` is evaluated against the component's context, so a read in any of them does not count. Such a FeatureRecipe receives every entry as written and delivers it its own way, so its entries are not refused, and a key it does not publish delivers nothing through the component's own delivery and is the FeatureRecipe's to use. Whether a FeatureRecipe reads `.inject` is decided from the paths its templates name: a template handing on its whole context (`toJson .`) or reaching the entries through a function such as `index . "inject"` does not count as reading them, and its entries naming an unpublished key are refused. A Feature attached at a boundary whose FeatureRecipe renders once for that boundary is checked against that one evaluation; where no boundary holding the component made one, there is nothing to check its keys against and they are not refused. A `from:` that names a published key delivers as before. The finding is positioned at the attached Feature's own entry, in the document that wrote it — `.spec.components.<component>.features.<attachment>` in the Aggregate, for example — and an entry whose delivery key another inject source already holds as well is reported under "An attachment delivers a key another inject source already claimed" too, since each needs its own fix.
 
 On a component's own `inject:` block a `value:` entry carries a literal and is resolved against nothing, so a literal that happens to read like a provides key is not refused there; on a connection a `value:` entry is refused, as "An `inject:` entry on a connection carries a literal" below describes. Only `from:` names a key.
+
+An empty `from:` on a connection (`from: ""`) names no key the target publishes, so it is refused here too, with the empty key at fault in the message. A component's own `inject:` block reads an empty `from:` as an entry that references nothing, as it does a `value:` entry.
 
 The Release's own per-edge `uses:` surface carries `target` and `infra` and no `inject:`, so a connection wired there dictates no delivery and has no `from:` key to check.
 
@@ -3665,6 +3736,21 @@ Emitted message:
 > inject entry carries both `value:` and `from:`; schema requires exactly one (`"<mechanism>"`, `"<in-1>"`, `"<in-2>"`)
 
 **How to fix:** open each entry the message names and delete whichever of the two it does not need. Keep `from:` where the value should come from the component the connection points at — it names a key that component's `provides:` declares. Keep `value:` where the value is a literal this side supplies, on a component's own block; on a connection and on an attached Feature's own block a literal is refused, so keep `from:` there.
+
+### An `inject:` entry's `in:` is empty
+
+<!-- covers: pkg/resolver.ErrInjectEntryNamesNoKey -->
+
+An `inject:` entry delivers under the key its `in:` names: the environment variable, argument or file entry the consuming component reads. An entry written with `in: ""` names nothing to deliver under, so every reader of the block skips it and the delivery written there would be lost without a word. It is refused instead.
+
+The authoring schemas admit any string for `in:`, so the empty one is refused only here. The check reads every `inject:` block the Aggregate and the Release carry while the two documents are resolved: a component's own, an attachment's, and the one on each connection.
+
+Each delivery mechanism holding such an entry is reported as its own finding, positioned at that mechanism in the document that wrote it, and every one in the build is reported at once. The finding names the mechanism and then each offending entry by its position in that mechanism's list, counted from one.
+
+Emitted message:
+> inject entry's in: is empty, so it names nothing to deliver under (`"<mechanism>"`, `"entry <n>"`)
+
+**How to fix:** open each entry the message names and write the key it should deliver under in `in:`, or delete the entry.
 
 ### An `inject:` entry on a connection carries a literal
 
@@ -6970,7 +7056,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0141` | `oci: distinct catalog identities map to the same OCI repository location` | Two catalog identities publish to one repository location |
 | `E0142` | `oci: referrer discovery could not be completed` | The registry could not answer what is attached to an artifact |
 | `E0143` | `oci: unknown entity kind for mediatype dispatch` | An entity kind has no artifact media type |
-| `E0144` | `cached signature bundle does not match its recorded digest` | A cached signature bundle does not match the digest recorded for it |
+| `E0144` | `cached signature bundle is missing or does not match its recorded digest` | A cached signature bundle does not match the digest recorded for it |
 | `E0145` | `plugin reference is not a Plugin entity` | A plugin reference is not a Plugin entity |
 | `E0146` | `circular reference expansion` | A library reference expands into itself |
 | `E0147` | `registrytrust: advertised trust config is malformed` | A registry serves a trust document that cannot be read as one |
@@ -7192,6 +7278,11 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0390` | `a name a plugin derived for its output is longer than the product admits` | A stack output name is longer than CloudFormation admits |
 | `E0391` | `an importer socket attachment sets a field with no referent on that socket` | A plugin binding sets a key the socket it attaches to does not read |
 | `E0392` | `an attachment slot declares that it handles secret material but admits a fill of any kind` | An attachment slot declares it handles secret material but admits a fill of any kind |
+| `E0393` | `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold` | A pillar's own entry schema declares sensitivity |
+| `E0394` | `a component's values or infra hold a value the build cannot carry: a non-finite number (.nan, .inf, -.inf) or a map with a key that is not text` | A node's values or infra hold a value the build cannot carry |
+| `E0395` | `a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels)` | A node's values or infra nest deeper than the build reads |
+| `E0396` | `inject entry's in: is empty, so it names nothing to deliver under` | An `inject:` entry's `in:` is empty |
+| `E0397` | `an attachment's configuration writes one leaf both as a key holding a dot and as a nested path` | An attachment's configuration writes one leaf two ways |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)

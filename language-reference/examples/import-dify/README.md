@@ -95,7 +95,7 @@ and setting the provider's key:
 ```sh
 curl -sS http://127.0.0.1:5001/v1/chat-messages \
   -H 'Authorization: Bearer <app key>' -H 'Content-Type: application/json' \
-  -d '{"inputs": {}, "query": "In one short sentence: what does a support plan cover?", "response_mode": "blocking", "user": "test-it"}'
+  -d '{"inputs": {}, "query": "In one short sentence: which plan answers within one hour, and what does it cost?", "response_mode": "blocking", "user": "test-it"}'
 ```
 
 The run's provider key was a placeholder, which Dify refused with OpenAI's
