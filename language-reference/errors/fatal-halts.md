@@ -5878,6 +5878,32 @@ Emitted message, opening with the condition and continuing with the provider's o
 
 **How to fix:** open the fragment at the two lines the message names. Where the two bodies were meant to be one thing, remove the one that is now redundant; where they were meant to be two, rename one so each has a key of its own. The fragment is a template, so check the rendered text rather than only the source where a key is composed rather than written literally.
 
+### An output a link writes meets another body in the template
+
+<!-- covers: internal/plugincondition.ErrPluginOutputNameCollision -->
+
+A provided value that an `arm` link writes as an output of the template takes the output's name from the provides key. When the template already holds an output under that name with a different body, the link would overwrite it or be overwritten by it, so one of the two would be missing from the deployed template. The render stops instead, and names both the output and the key it came from.
+
+Emitted message, opening with the condition and continuing with the provider's own detail:
+> more than one thing a plugin produced occupies one name in its output
+> arm-provider: in the template of boundary `"<boundary>"` [where], the output `"<name>"` holds a different body than the one a link writes there for provides key `"<key>"` of component `"<component>"`; the fragment of `"<component>"` writes an output `"<key>"`, which lands under that name, so rename that output, or remove it and let the link write the output every reader of the key uses
+
+The [where] part is empty when the output sits at the top level of the template, and reads (its nested deployment `<symbol>`) when it sits in a nested deployment.
+
+**How to fix:** rename the output the fragment writes under that name, so it no longer shares the name the link writes; or remove it and let the link write the output, which every reader of the key then uses.
+
+### A template records a deployment name other than the one a link records
+
+<!-- covers: internal/plugincondition.ErrPluginOutputNameCollision -->
+
+A template can record the name it is deployed under in its metadata, under the key `aggrega.ai/deployment-name`. The link records that name itself, for the Release it is deployed for. When the template's metadata holds a different value, the two disagree about the name, so the render stops rather than choose one.
+
+Emitted message, opening with the condition and continuing with the provider's own detail:
+> more than one thing a plugin produced occupies one name in its output
+> arm-provider: the metadata of the template of boundary `"<boundary>"` records `"aggrega.ai/deployment-name"` with another value than the name a link records there, the one the template is deployed under for Release `"<release>"`; remove that metadata entry from the fragment that writes it
+
+**How to fix:** remove the `aggrega.ai/deployment-name` metadata entry from the fragment that writes it. The link records the name the template is deployed under for the Release, so no entry is needed.
+
 ### An ARM expression does not parse
 
 <!-- covers: internal/plugincondition.ErrPluginValueNotRepresentable -->
@@ -7180,7 +7206,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0287` | `the importer reported a diagnostic that stops the import, so the source was not fully turned into draft authoring files` | An import stopped partway through translating a source |
 | `E0288` | `a plugin has no expression for a construct this build declares` | A workload declares a form compose cannot express; A container declares a field compose has no primitive for; An omits entry names a kind or a namespace a compose file does not have; An omits entry names a namespace a CloudFormation template does not have; A rule reads a bound CloudFormation parameter by name; The assembled CloudFormation stack cannot carry a transform |
 | `E0289` | `a plugin could not resolve something it requires to exactly one value` | A health probe cannot be turned into a compose healthcheck; A configmap volume has no file behind it; What an omits entry left out is still named by the compose file; What an omits entry left out is still named by a CloudFormation template; A valuesMapping key names no parameter of a sourced CloudFormation template; Another component references a CloudFormation parameter a sourced template's binding filled; Two components order one pair of transforms oppositely; An ARM reference names nothing in its template level; A sourced ARM template's required parameter is left unbound; A Terraform module input reads a module another root configuration declares; A cross-boundary reference has no consuming stack to be written into; A synthesized StatefulSet has no single service to govern it |
-| `E0290` | `more than one thing a plugin produced occupies one name in its output` | An authored export name is one the build derives for a cross-stack reference; The output a cross-stack reference publishes on already carries an Export; Two entries reach one stack output name; A CloudFormation fragment writes one key twice; Two rendered resources land at one output file |
+| `E0290` | `more than one thing a plugin produced occupies one name in its output` | An authored export name is one the build derives for a cross-stack reference; The output a cross-stack reference publishes on already carries an Export; Two entries reach one stack output name; A CloudFormation fragment writes one key twice; An output a link writes meets another body in the template; A template records a deployment name other than the one a link records; Two rendered resources land at one output file |
 | `E0291` | `a plugin has no representation for a value it was given` | A published port declares a transport compose cannot spell; A resources quantity cannot be converted to a compose value; A resource quantity the helm provider emits is not a quantity; A service type the helm provider cannot render; A Kubernetes version the helm provider cannot render a chart for; A value bound to a CloudFormation parameter cannot take the parameter's type; A value bound to a CloudFormation parameter is one its constraints refuse; A secret bound to a CloudFormation parameter would be written into the template; A dynamic reference is bound where CloudFormation does not resolve it; An ARM expression does not parse; A value is written inside an ARM expression; A secret is read across deployments; A value read from another deployment is written where ARM does not evaluate it; A provided value splices a call into literal text across deployments; A value declared sensitive would reach a Terraform module input; A cross-boundary reference was spliced into a longer string |
 | `E0292` | `a plugin reported a failure that none of the declared kinds names` | A plugin reported a failure it did not classify |
 | `E0293` | `wasm: guest plugin named a condition the socket does not declare` | A plugin named a condition the socket does not declare |
