@@ -884,8 +884,9 @@ The worker and the scheduler carry the same two variables. The plugin runtime
 carries `REDIS_PASSWORD` alone, which is how it reads the password. Kubernetes
 fills `$(REDIS_PASSWORD)` into the address as it is, so the password goes into
 an address unescaped: it holds only characters an address carries as they are,
-which excludes `@`, `/` and `:`. Generate it with `openssl rand -hex`, which
-writes only digits and the letters a to f:
+and none that an address reads as punctuation, such as `@`, `/` and `:`.
+Generate it with `openssl rand -hex`, which writes only digits and the letters
+a to f:
 
 <!-- quotes: command-cache-secret -->
 ```bash
@@ -1125,8 +1126,8 @@ kubectl port-forward -n dify svc/proxy-default 8080:8080
 The console and the API can each have a hostname of their own instead. The
 same Aggregate serves them: the Release attaches the API hostname's route to
 the proxy, whose table sends `/e/` to the plugin runtime, and the console
-hostname's route to the front end; `core/http-route` goes on the proxy and on the `console` component,
-and the two addresses name the two hostnames:
+hostname's route to the front end; `core/http-route` goes on the proxy and on
+the `console` component, and the two addresses name the two hostnames:
 
 <!-- quotes: release-gateway-api.yaml -->
 ```yaml
@@ -1280,6 +1281,9 @@ says what it does not compose:
 and how its cache and vector store run:
 
 > The cache and the vector datastore run without authentication.
+
+That describes the cache the module composes; [a Redis server you already
+run](#external-postgresql-and-redis) takes a password.
 
 Of what the first quote lists, the catalog offers the reverse proxy as a
 Component of its own: [Gateway API and Ingress](#gateway-api-and-ingress)
