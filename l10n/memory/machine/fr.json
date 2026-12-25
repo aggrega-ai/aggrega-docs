@@ -17322,6 +17322,17 @@
     "status": "machine",
     "text": "`SkippedRepo`"
   },
+  "1650ffffecebb672": {
+    "at": "2026-12-25T18:27:59.675955+00:00",
+    "job": "msgbatch_01VWabRutLsrr7AuHfthH5U2",
+    "revision": {
+      "from": "2195d7bf65176c56",
+      "reviewed": false
+    },
+    "srcHash": "1650ffffecebb672",
+    "status": "machine",
+    "text": "**La marketplace n’est pas couverte par ces plages.** La Release ci-dessus laisse\nla marketplace désactivée. Une Release qui restreint la sortie de cette manière et active aussi\nla marketplace doit également donner une plage au serveur d’API et au worker,\ncar ils appellent `marketplace.dify.ai` directement, et non via le proxy\n([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.1/api/core/helper/marketplace.py#L30-L63),\n[`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.1/api/core/helper/marketplace.py#L142-L161)).\nUne plage sur le serveur d’API ou le worker permet à chacune de leurs requêtes qui\nn’utilise pas le proxy d’atteindre internet, ce que le proxy est justement là pour\nempêcher ; la Release présentée ici ne la donne donc pas. Cette combinaison n’est pas éprouvée\nsur un cluster local : l’installation a été éprouvée sous ces politiques avec la\nmarketplace désactivée."
+  },
   "16520ddd07f3bef6": {
     "at": "2026-11-04T07:36:16.499Z",
     "job": "session-0215-20261104073616",
@@ -59404,6 +59415,13 @@
     "status": "machine",
     "text": "Le graphe reçoit l’adresse du modèle, son nom et sa clé, ainsi que l’hôte et le port de la base de données, sous les noms que le Component LangGraph fournit par défaut ; un bloc `inject:` sur une connexion les fournit à la place sous les noms que lit votre code. Le conteneur propre à la base de données, dans `postgres-statefulset.yaml`, lit son mot de passe depuis le Secret :"
   },
+  "4d41cb5bcbbc49ae": {
+    "at": "2026-12-25T18:27:59.675955+00:00",
+    "job": "msgbatch_01VWabRutLsrr7AuHfthH5U2",
+    "srcHash": "4d41cb5bcbbc49ae",
+    "status": "machine",
+    "text": "Aggrega est un compilateur open source pour l’infrastructure as code à l’ère de l’IA. Vous pouvez décrire vos applications et vos systèmes à l’aide d’un catalogue de composants configurables. Le compilateur vérifie et valide la description, en signalant chaque erreur qu’il trouve. Le build est reproductible et compatible avec les concepts GitOps. Le compilateur produit des fichiers dans les langages que vous connaissez déjà, qui peuvent être déployés avec les outils de CI et de déploiement dont vous avez l’habitude. Le langage et le catalogue prennent en charge des concepts avancés comme les relations entre composants et les politiques, par exemple un système d’IA agentique avec des flux d’information et des garde-fous."
+  },
   "4d46d7df1b33ae39": {
     "at": "2026-10-22T22:35:51.476Z",
     "job": "session-0052-20261022223551",
@@ -75935,6 +75953,17 @@
     "status": "machine",
     "text": "Le wrapper est ici **`example/gateway/nginx-reviewed`**. Il est livré dans le catalogue à côté de `core/gateway/nginx`, le composant qu’il étend."
   },
+  "62da41e1d7141660": {
+    "at": "2026-12-25T18:27:59.675955+00:00",
+    "job": "msgbatch_01VWabRutLsrr7AuHfthH5U2",
+    "revision": {
+      "from": "49c321e6e9226055",
+      "reviewed": false
+    },
+    "srcHash": "62da41e1d7141660",
+    "status": "machine",
+    "text": "La compilation écrit les 23 mêmes fichiers que `release.yaml`, et les trois charges de travail\nne portent plus `MARKETPLACE_ENABLED`, si bien que chacune s’exécute avec la valeur par défaut de Dify,\nqui est activée\n([`api/configs/feature/__init__.py`](https://github.com/langgenius/dify/blob/1.21.1/api/configs/feature/__init__.py#L379-L382),\nDify 1.21.1). Définissez-le sur les trois : le serveur d’API installe, met à niveau et\nrecherche les plugins, et le planificateur ne place la vérification des mises à niveau de plugins dans la file\nque tant que le paramètre est activé, pour que le worker l’exécute."
+  },
   "62daa75315f65c18": {
     "at": "2026-10-22T21:56:12.149Z",
     "job": "session-0050-20261022215612",
@@ -87877,6 +87906,17 @@
     "srcHash": "72776ae03c12e300",
     "status": "machine",
     "text": "Le nom l’emporte sur le type, si bien que `greeter-special` est déployé via `greeter-green` et `greeter-default` via `greeter-blue`."
+  },
+  "727776d396703d24": {
+    "at": "2026-12-25T18:27:59.675955+00:00",
+    "job": "msgbatch_01VWabRutLsrr7AuHfthH5U2",
+    "revision": {
+      "from": "230a32c13ef29495",
+      "reviewed": false
+    },
+    "srcHash": "727776d396703d24",
+    "status": "machine",
+    "text": "**Le serveur d’API** demande directement à la marketplace les manifestes de plugins, les résultats\n  de recherche et les nombres d’installations\n  ([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.1/api/core/helper/marketplace.py#L30-L63))."
   },
   "72786aaba55bb874": {
     "at": "2026-11-03T08:33:46.400Z",
@@ -109573,6 +109613,17 @@
     "status": "machine",
     "text": "Un pod à deux conteneurs dans lequel le conteneur principal gère la logique applicative et le sidecar gère une préoccupation transversale (terminaison TLS, expédition des journaux, proxy de service mesh, garde-fou d’IA). L’ordre de rédaction dans `containers:` est déterminant — le fournisseur helm émet les conteneurs dans l’ordre déclaré ; la première clé (ici, `main`) est le conteneur cible par défaut de `kubectl logs` et des outils similaires."
   },
+  "8ec92fca352a7d11": {
+    "at": "2026-12-25T18:27:59.675955+00:00",
+    "job": "msgbatch_01VWabRutLsrr7AuHfthH5U2",
+    "revision": {
+      "from": "4633cbcf370d4983",
+      "reviewed": false
+    },
+    "srcHash": "8ec92fca352a7d11",
+    "status": "machine",
+    "text": "**Le proxy de sortie** récupère le paquet du plugin lorsque la console en installe un :\n  le téléchargement est une requête qui passe par le proxy\n  ([`remote_fetcher.py`](https://github.com/langgenius/dify/blob/1.21.1/api/core/file/remote_fetcher.py#L58-L74)),\n  et la configuration du proxy nomme déjà l’hôte, quelle que soit l’adresse vers laquelle il\n  se résout :"
+  },
   "8ec9a31af011283b": {
     "at": "2026-10-30T06:38:31.272Z",
     "job": "session-0070-20261030063831",
@@ -110797,6 +110848,17 @@
     "srcHash": "9058b48b9385dff8",
     "status": "machine",
     "text": "**Flux 5 : les annotations en cascade (métadonnées contextuelles) :** les données contextuelles larges (comme les domaines opérationnels, les namespaces ou les codes de facturation) sont gérées par des annotations en cascade, ce qui évite la pollution par diffusion de `infra`. Elles sont séparées en compartiments selon leur origine, et l’usage prévu de chaque compartiment ci-dessous est un **contrat social** : un template de Recipe peut lire les trois, et le compilateur n’impose pas la séparation (voir [labels-and-annotations](../language-reference/vocabulary/labels-and-annotations.md)) :"
+  },
+  "905a4d720f89659c": {
+    "at": "2026-12-25T18:27:59.675955+00:00",
+    "job": "msgbatch_01VWabRutLsrr7AuHfthH5U2",
+    "revision": {
+      "from": "50b5e1a9b6f6e6d8",
+      "reviewed": false
+    },
+    "srcHash": "905a4d720f89659c",
+    "status": "machine",
+    "text": "Ce guide est testé avec Dify 1.21.1, son environnement d’exécution de plugins 0.6.18-local et son bac à sable de code 0.2.15, les versions que nomme la Release de l’exemple (le bac à sable exécute la valeur par défaut du catalogue) ; [la licence de Dify dans cette version](https://github.com/langgenius/dify/blob/1.21.1/LICENSE) est citée sous [Licence de Dify](#difys-licence)."
   },
   "905f6f2781934cca": {
     "at": "2026-11-26T02:12:43.825Z",
@@ -183144,6 +183206,17 @@
     "status": "machine",
     "text": "**Forme de sortie (guest → hôte).** Un document `PolicyOutput` contenant :"
   },
+  "ec7be9f4ac8aeac9": {
+    "at": "2026-12-25T18:27:59.675955+00:00",
+    "job": "msgbatch_01VWabRutLsrr7AuHfthH5U2",
+    "revision": {
+      "from": "2a18bb9189838aa8",
+      "reviewed": false
+    },
+    "srcHash": "ec7be9f4ac8aeac9",
+    "status": "machine",
+    "text": "L’installation propre à Dify sert tout sur un seul nom d’hôte : son\n[proxy inverse](https://github.com/langgenius/dify/blob/1.21.1/docker/nginx/conf.d/default.conf.template)\nenvoie les chemins d’API de la console et l’API applicative vers le serveur d’API, le\nchemin de point de terminaison des plugins `/e/` vers le runtime de plugins, et tous les autres chemins vers le\nfront-end. Le catalogue fournit ce proxy sous la forme d’un Component à part entière,\n`core/ai-agent/dify-reverse-proxy`, qu’un Aggregate compose à côté du\nmodule et relie aux trois components que le module exporte pour lui, `api`,\n`console` et `plugins`. Chaque connexion fournit l’adresse du Service de la cible\nau moyen d’un bloc inject, et le proxy écrit sa table de routage à partir de ces\nadresses. `aggregate-one-hostname.yaml` est `aggregate.yaml` auquel ce\ncomponent est ajouté :"
+  },
   "ec81f791daf6b655": {
     "at": "2026-12-13T22:13:57.700Z",
     "job": "27a677264744",
@@ -195100,6 +195173,17 @@
     "srcHash": "fb8826663674ca4a",
     "status": "machine",
     "text": "Les clés de la map `spec.artifacts` correspondent au même motif via `propertyNames`."
+  },
+  "fb897483a0a19c0a": {
+    "at": "2026-12-25T18:27:59.675955+00:00",
+    "job": "msgbatch_01VWabRutLsrr7AuHfthH5U2",
+    "revision": {
+      "from": "fb5ed3650c8972fd",
+      "reviewed": false
+    },
+    "srcHash": "fb897483a0a19c0a",
+    "status": "machine",
+    "text": "**Le worker** lui demande directement, lorsqu’il exécute la vérification des mises à niveau de plugins,\n  les manifestes de plugins de la marketplace\n  ([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.1/api/core/helper/marketplace.py#L142-L161))."
   },
   "fb89e92231d6cb72": {
     "at": "2026-11-05T16:17:32.939Z",
