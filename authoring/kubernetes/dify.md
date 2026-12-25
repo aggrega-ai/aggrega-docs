@@ -13,9 +13,9 @@ Gateway API or an Ingress. Where the catalog writes what a question needs, the
 section shows the Release and what its build writes; where it does not, the
 section says what is missing and what the build does instead.
 
-This guide is tested against Dify 1.21.0, its plugin runtime 0.6.18-local and
+This guide is tested against Dify 1.21.1, its plugin runtime 0.6.18-local and
 its code sandbox 0.2.15, the versions the example's Release names (the sandbox
-runs the catalog's default); [Dify's licence at that version](https://github.com/langgenius/dify/blob/1.21.0/LICENSE)
+runs the catalog's default); [Dify's licence at that version](https://github.com/langgenius/dify/blob/1.21.1/LICENSE)
 is quoted under [Dify's licence](#difys-licence).
 
 Every file and every block of build output below comes from the
@@ -166,18 +166,18 @@ spec:
                 # The Dify version the installation runs: every component that
                 # runs a Dify image names it, and the plugin runtime names the
                 # version of its own release line.
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
                 console_url: "http://127.0.0.1:3000"
             console:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
                 external_base_url: "http://127.0.0.1:5001"
             worker:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
             scheduler:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
             plugins:
               infra:
                 engine_version: "0.6.18-local"
@@ -292,7 +292,7 @@ example is `release.yaml` with the setting set to `true` on the three:
                 # The Dify version the installation runs: every component that
                 # runs a Dify image names it, and the plugin runtime names the
                 # version of its own release line.
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
                 console_url: "http://127.0.0.1:3000"
                 # The console installs model providers from Dify's plugin
                 # marketplace, which the task worker and the scheduler (the
@@ -300,15 +300,15 @@ example is `release.yaml` with the setting set to `true` on the three:
                 marketplace_enabled: true
             console:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
                 external_base_url: "http://127.0.0.1:5001"
             worker:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
                 marketplace_enabled: true
             scheduler:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
                 marketplace_enabled: true
 [… omitted: the plugin runtime]
 ```
@@ -329,8 +329,8 @@ Build completed: 23 files written to <workspace>/dist
 The build writes the same 23 files as `release.yaml`, and the three workloads
 no longer carry `MARKETPLACE_ENABLED`, so each runs with Dify's own default,
 which is enabled
-([`api/configs/feature/__init__.py`](https://github.com/langgenius/dify/blob/1.21.0/api/configs/feature/__init__.py#L363-L366),
-Dify 1.21.0). Set it on all three: the API server installs, upgrades and looks
+([`api/configs/feature/__init__.py`](https://github.com/langgenius/dify/blob/1.21.1/api/configs/feature/__init__.py#L379-L382),
+Dify 1.21.1). Set it on all three: the API server installs, upgrades and looks
 up plugins, and the scheduler puts the plugin upgrade check on the queue only
 while the setting is on, for the worker to run.
 
@@ -339,13 +339,13 @@ Release that restricts egress has to admit:
 
 - **The API server** asks the marketplace directly for plugin manifests, search
   results and install counts
-  ([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L30-L63)).
+  ([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.1/api/core/helper/marketplace.py#L30-L63)).
 - **The worker** asks it directly, when it runs the plugin upgrade check, for
   the marketplace's plugin manifests
-  ([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L142-L161)).
+  ([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.1/api/core/helper/marketplace.py#L142-L161)).
 - **The egress proxy** fetches the plugin package when the console installs one:
   the download is a request through the proxy
-  ([`remote_fetcher.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/file/remote_fetcher.py#L58-L74)),
+  ([`remote_fetcher.py`](https://github.com/langgenius/dify/blob/1.21.1/api/core/file/remote_fetcher.py#L58-L74)),
   and the proxy's configuration already names the host, whatever address it
   resolves to:
 
@@ -400,7 +400,7 @@ scheduler:
 ```yaml
             api:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
                 console_url: "http://127.0.0.1:3000"
               features:
                 callers:
@@ -542,8 +542,8 @@ component; and every IPv6 address, since no IPv6 range is admitted.
 the marketplace off. A Release that restricts egress this way and also turns
 the marketplace on has to give the API server and the worker a range too,
 because they call `marketplace.dify.ai` directly, not through the proxy
-([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L30-L63),
-[`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.0/api/core/helper/marketplace.py#L142-L161)).
+([`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.1/api/core/helper/marketplace.py#L30-L63),
+[`marketplace.py`](https://github.com/langgenius/dify/blob/1.21.1/api/core/helper/marketplace.py#L142-L161)).
 A range on the API server or the worker lets every request of theirs that does
 not use the proxy reach the internet, which is what the proxy is there to
 prevent, so the Release here does not give it. This combination is not proved
@@ -826,7 +826,7 @@ connection:
 [… omitted: the parameters and the boundary, as in release.yaml]
             worker:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
               uses:
                 cache:
                   redis:
@@ -916,7 +916,7 @@ the same way: they belong to whoever runs the server.
 ## Gateway API and Ingress
 
 Dify's own installation serves everything on one hostname: its
-[reverse proxy](https://github.com/langgenius/dify/blob/1.21.0/docker/nginx/conf.d/default.conf.template)
+[reverse proxy](https://github.com/langgenius/dify/blob/1.21.1/docker/nginx/conf.d/default.conf.template)
 sends the console's API paths and the application API to the API server, the
 plugin endpoint path `/e/` to the plugin runtime, and every other path to the
 front end. The catalog has that proxy as a Component of its own,
@@ -988,12 +988,12 @@ the console's and the API's, to the one hostname:
             # calls the API at the console's external_base_url: the same one hostname.
             api:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
                 console_url: "https://dify.example.com"
                 external_base_url: "https://dify.example.com"
             console:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
                 external_base_url: "https://dify.example.com"
 ```
 
@@ -1149,12 +1149,12 @@ the `console` component, and the two addresses name the two hostnames:
             # the API's through the proxy.
             api:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
                 console_url: "https://dify.example.com"
                 external_base_url: "https://api.dify.example.com"
             console:
               infra:
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
                 external_base_url: "https://api.dify.example.com"
               features:
                 route:
@@ -1254,7 +1254,7 @@ example's Release names the version on each component that runs a Dify image,
                 # The Dify version the installation runs: every component that
                 # runs a Dify image names it, and the plugin runtime names the
                 # version of its own release line.
-                engine_version: "1.21.0"
+                engine_version: "1.21.1"
 [… omitted: the console's address and version, and the worker's and the scheduler's version, the same Dify version]
             plugins:
               infra:
