@@ -2,7 +2,7 @@
 
 ## What is Aggrega
 
-Aggrega is an open-source compiler for AI-era architecture. Describe the components of an application and how they connect; Aggrega turns them, deterministically, into the deployment files that run it.
+Aggrega is an open-source compiler for infrastructure as code in the AI era. You can describe your applications and systems using a catalog of configurable components. The compiler will check and validate the description, pointing at each error it finds. The build is reproducible and compatible with GitOps concepts. The compiler produces files in the languages you already know, which can be deployed with CI and deployment tools you are used to. The language and the catalog support advanced concepts like the relationship between components, policies, for example an agentic AI system with flows of information and guardrails.
 
 - **Developers describe, Ops implement.** Developers declare components, their features and who uses whom; the platform team decides how and where each one runs.
 - **One application, many platforms.** The same application runs on Docker Compose on a laptop and on Kubernetes in production: changing target changes a mapping, not your code.
