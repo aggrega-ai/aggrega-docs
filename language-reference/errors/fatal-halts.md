@@ -1120,7 +1120,7 @@ A workspace is described by an `.aggrega-config.yaml` at its root: which registr
 
 The check runs before the document is turned into typed settings. That ordering is what lets the message name the field path the schema objected to, rather than reporting a type mismatch from somewhere further along with no field to point at.
 
-These shapes report here beyond a plain schema objection, each because the schema alone can only say something too generic to act on: a `workspace:` key written with nothing under it, a key whose home is the top level written underneath `workspace:` instead, a `cache:` block written under a name the file does not use, a registry host not written the way a registry host is written, and three settings whose values the schema admits but the workspace cannot use — an `artifact_cache_dir` that is absolute or that names the workspace root itself, a `signing.kinds` entry naming something that is not a publishable artifact kind, and a `plugins.providers` or `providers_append` entry whose `uri` is a registry location written with `oci://`. A provider binding names its plugin by its identity, `provider/<name>` with an optional `:<version>`, because that identity is what the binding is matched against when a capability is resolved; a registry location says where a plugin is published, not which plugin it is, so an entry written as one could never select anything. An entry that names an entry function with `function:` and no `uri:` reports here too, when it is a `plugins.linter` or `linter_append` entry or a `plugins.governance` or `governance_append` entry in a verdict role, `ir-verdict` or `render-verdict`: those attachments select their plugin by `uri`, so such an entry attaches no plugin and the function it names would never be called — a lint would run on as though the entry were not there, and a build would stop only later, when it came to resolve a plugin the entry never named.
+These shapes report here beyond a plain schema objection, each because the schema alone can only say something too generic to act on: a `workspace:` key written with nothing under it, a key whose home is the top level written underneath `workspace:` instead, a `cache:` block written under a name the file does not use, a registry host not written the way a registry host is written, and three settings whose values the schema admits but the workspace cannot use — an `artifact_cache_dir` that is absolute or that names the workspace root itself, a `signing.kinds` entry naming something that is not a publishable artifact kind, and a `plugins.providers` or `providers_append` entry whose `uri` is a registry location written with `oci://`. A provider binding names its plugin by its identity, `provider/<name>` with an optional `:<version>`, because that identity is what the binding is matched against when a capability is resolved; a registry location says where a plugin is published, not which plugin it is, so an entry written as one could never select anything. An entry that names no plugin `uri:` reports here too, when it is a `plugins.linter` or `linter_append` entry or a `plugins.governance` or `governance_append` entry in any role: those attachments select their plugin by `uri`, so such an entry attaches no plugin, and a function it names would never be called — a lint would run on as though the entry were not there, a verdict attachment would stop the build only later, when it came to resolve a plugin the entry never named, and a transform attachment would be dropped without a word. A governance entry with no `role:` or an unknown one is refused by the role check instead.
 
 A catalog directory the configuration lists — under `workspace.catalog_dirs` or `catalog_dirs_append`, or in a Release's own entry under `workspace.releases`, in any file the configuration is read from — reports here too when it is not a directory: nothing exists at the path, or a file or a link leading nowhere stands there. It is judged when a catalog is about to be read through it, so every command that reads the catalog refuses it before reading or writing anything, while a command that reads no catalog still runs. Reading on without it would build against fewer catalogs than you listed, with nothing to say which. A directory `AGGREGA_CATALOG_DIRS` lists is held to the same rule, and the refusal names the variable in place of a file.
 
@@ -1138,8 +1138,11 @@ an unusable `signing.kinds` entry, which also names the wildcard that covers eve
 a provider binding written as a registry location, which names the entry, the capability and the form to write:
 > `<path>`: plugins.providers[`<n>`] binds capability `"<capability>"` to `"oci://<registry>/<repository>"`, which is where a plugin is published rather than which plugin it is; a provider binding names its plugin by its identity — write `uri: provider/<name>`, with an optional `:<version>`: workspace configuration is invalid
 
-a linter or verdict-role governance attachment naming an entry function and no plugin, which names the list, the entry and the function, here on `plugins.linter`:
+a linter or governance attachment naming an entry function and no plugin, which names the list, the entry and the function, here on `plugins.linter`:
 > `<path>`: plugins.linter[`<n>`] names the entry function `"<function>"` but no plugin `uri`; an attachment on this list selects its plugin by `uri`, so this one attaches no plugin and `"<function>"` is never called — add the `uri` of the plugin that exports it: workspace configuration is invalid
+
+and one naming neither a function nor a plugin:
+> `<path>`: plugins.linter[`<n>`] names no plugin `uri`; add the `uri` of the plugin this attachment runs: workspace configuration is invalid
 
 a registry host written in another spelling, here `HUB.AGGREGA.AI`:
 > `<path>`: default_registry `"HUB.AGGREGA.AI"` is not written as the registry host it names; write `"hub.aggrega.ai"` — lowercase, with no scheme, path, credentials or default port — which is the spelling that host's trust policy is kept under: workspace configuration is invalid
@@ -2948,15 +2951,15 @@ Emitted message, naming the path and quoting what the read reported:
 
 <!-- covers: pkg/signing.ErrUnsupportedKey -->
 
-Signing and verifying against a held key use one key profile, and a key of any other kind is refused rather than attempted. It is a statement about the key's type, not about whether it verifies anything.
+Signing with a key and verifying against a pinned key use one key profile, and a key of any other kind is refused rather than attempted. It is a statement about the key's type, not about whether it verifies anything.
 
 **The two moments it reports at are different jobs.** One is loading a key to sign with, which happens where an artifact is published; the other is checking a signature against a key pinned for a registry, which happens where an artifact is verified. The refusal is the same in both.
 
 **Emitted messages**, each naming the algorithm of the key that was actually supplied — `an RSA key` or `an Ed25519 key`. A pinned verification key:
-> signing: unsupported held-key type: pinned key is `<the key's algorithm>`, want ECDSA P-256
+> signing: unsupported signing key type: pinned key is `<the key's algorithm>`, want ECDSA P-256
 
 and a key loaded to sign with:
-> signing: unsupported held-key type: held key is `<the key's algorithm>`, want ECDSA P-256
+> signing: unsupported signing key type: held key is `<the key's algorithm>`, want ECDSA P-256
 
 **How to fix:** supply a key of the profile the message names. Where you are verifying, the key is the one pinned for the registry in `.aggrega-config.yaml` and it has to be the public half of the key the publisher signs with — a mismatch here usually means the wrong file was pinned, since a key that is the right type but the wrong key reports as a signature that does not verify instead. Where you are signing, generate a key of the named profile, or use the keyless path, which needs no held key at all.
 
@@ -5875,6 +5878,32 @@ Emitted message, opening with the condition and continuing with the provider's o
 
 **How to fix:** open the fragment at the two lines the message names. Where the two bodies were meant to be one thing, remove the one that is now redundant; where they were meant to be two, rename one so each has a key of its own. The fragment is a template, so check the rendered text rather than only the source where a key is composed rather than written literally.
 
+### An output a link writes meets another body in the template
+
+<!-- covers: internal/plugincondition.ErrPluginOutputNameCollision -->
+
+A provided value that an `arm` link writes as an output of the template takes the output's name from the provides key. When the template already holds an output under that name with a different body, the link would overwrite it or be overwritten by it, so one of the two would be missing from the deployed template. The render stops instead, and names both the output and the key it came from.
+
+Emitted message, opening with the condition and continuing with the provider's own detail:
+> more than one thing a plugin produced occupies one name in its output
+> arm-provider: in the template of boundary `"<boundary>"` [where], the output `"<name>"` holds a different body than the one a link writes there for provides key `"<key>"` of component `"<component>"`; the fragment of `"<component>"` writes an output `"<key>"`, which lands under that name, so rename that output, or remove it and let the link write the output every reader of the key uses
+
+The [where] part is empty when the output sits at the top level of the template, and reads (its nested deployment `<symbol>`) when it sits in a nested deployment.
+
+**How to fix:** rename the output the fragment writes under that name, so it no longer shares the name the link writes; or remove it and let the link write the output, which every reader of the key then uses.
+
+### A template records a deployment name other than the one a link records
+
+<!-- covers: internal/plugincondition.ErrPluginOutputNameCollision -->
+
+A template can record the name it is deployed under in its metadata, under the key `aggrega.ai/deployment-name`. The link records that name itself, for the Release it is deployed for. When the template's metadata holds a different value, the two disagree about the name, so the render stops rather than choose one.
+
+Emitted message, opening with the condition and continuing with the provider's own detail:
+> more than one thing a plugin produced occupies one name in its output
+> arm-provider: the metadata of the template of boundary `"<boundary>"` records `"aggrega.ai/deployment-name"` with another value than the name a link records there, the one the template is deployed under for Release `"<release>"`; remove that metadata entry from the fragment that writes it
+
+**How to fix:** remove the `aggrega.ai/deployment-name` metadata entry from the fragment that writes it. The link records the name the template is deployed under for the Release, so no entry is needed.
+
 ### An ARM expression does not parse
 
 <!-- covers: internal/plugincondition.ErrPluginValueNotRepresentable -->
@@ -7093,7 +7122,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0181` | `signing: signing policy requires a signature for this artifact kind; refusing to push unsigned content` | An unsigned publish targets a registry or a policy that requires a signature |
 | `E0182` | `signing: cannot load pinned trust root` | The pinned trust root cannot be read |
 | `E0183` | `signing: registry requires signatures; refusing to push unsigned content` | An unsigned publish targets a registry or a policy that requires a signature |
-| `E0184` | `signing: unsupported held-key type` | A pinned verification key is not the key profile the verifier accepts |
+| `E0184` | `signing: unsupported signing key type` | A pinned verification key is not the key profile the verifier accepts |
 | `E0185` | `signing: signature identity is not trusted for this registry` | A signature verifies but its signer is not one the registry trusts |
 | `E0186` | `no source adapter serves the source kind` | A Recipe's `source:` names a kind nothing knows how to acquire |
 | `E0187` | `cacheslot: empty workspaceRoot` | A source artifact is cached without a workspace root to anchor it |
@@ -7177,7 +7206,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0287` | `the importer reported a diagnostic that stops the import, so the source was not fully turned into draft authoring files` | An import stopped partway through translating a source |
 | `E0288` | `a plugin has no expression for a construct this build declares` | A workload declares a form compose cannot express; A container declares a field compose has no primitive for; An omits entry names a kind or a namespace a compose file does not have; An omits entry names a namespace a CloudFormation template does not have; A rule reads a bound CloudFormation parameter by name; The assembled CloudFormation stack cannot carry a transform |
 | `E0289` | `a plugin could not resolve something it requires to exactly one value` | A health probe cannot be turned into a compose healthcheck; A configmap volume has no file behind it; What an omits entry left out is still named by the compose file; What an omits entry left out is still named by a CloudFormation template; A valuesMapping key names no parameter of a sourced CloudFormation template; Another component references a CloudFormation parameter a sourced template's binding filled; Two components order one pair of transforms oppositely; An ARM reference names nothing in its template level; A sourced ARM template's required parameter is left unbound; A Terraform module input reads a module another root configuration declares; A cross-boundary reference has no consuming stack to be written into; A synthesized StatefulSet has no single service to govern it |
-| `E0290` | `more than one thing a plugin produced occupies one name in its output` | An authored export name is one the build derives for a cross-stack reference; The output a cross-stack reference publishes on already carries an Export; Two entries reach one stack output name; A CloudFormation fragment writes one key twice; Two rendered resources land at one output file |
+| `E0290` | `more than one thing a plugin produced occupies one name in its output` | An authored export name is one the build derives for a cross-stack reference; The output a cross-stack reference publishes on already carries an Export; Two entries reach one stack output name; A CloudFormation fragment writes one key twice; An output a link writes meets another body in the template; A template records a deployment name other than the one a link records; Two rendered resources land at one output file |
 | `E0291` | `a plugin has no representation for a value it was given` | A published port declares a transport compose cannot spell; A resources quantity cannot be converted to a compose value; A resource quantity the helm provider emits is not a quantity; A service type the helm provider cannot render; A Kubernetes version the helm provider cannot render a chart for; A value bound to a CloudFormation parameter cannot take the parameter's type; A value bound to a CloudFormation parameter is one its constraints refuse; A secret bound to a CloudFormation parameter would be written into the template; A dynamic reference is bound where CloudFormation does not resolve it; An ARM expression does not parse; A value is written inside an ARM expression; A secret is read across deployments; A value read from another deployment is written where ARM does not evaluate it; A provided value splices a call into literal text across deployments; A value declared sensitive would reach a Terraform module input; A cross-boundary reference was spliced into a longer string |
 | `E0292` | `a plugin reported a failure that none of the declared kinds names` | A plugin reported a failure it did not classify |
 | `E0293` | `wasm: guest plugin named a condition the socket does not declare` | A plugin named a condition the socket does not declare |

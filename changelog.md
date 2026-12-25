@@ -6,6 +6,23 @@ This page lists the changes of each Aggrega release (the compiler, its documenta
 
 ## Aggrega releases
 
+### `0.10.9 - 2026-12-18`
+
+#### Added
+
+- The Dify guide serves the whole installation on one hostname through Dify's own reverse proxy, with Gateway API or an Ingress.
+- The Dify guide's network policies let the egress proxy and the plugin runtime reach the internet while private addresses stay refused.
+- The Dify guide runs two plugin runtimes over an object store.
+- The Dify guide reaches a Redis server you already run, with a password.
+
+#### Fixed
+
+- A pull whose deprecation-marker lookup did not complete now says the lookup did not complete, instead of naming a published marker.
+- A chart version an HTTPS chart repository does not list now halts as not found, naming the version and repository, not as a network failure.
+- A build refused over a drifted local source now heads the refusal with the catalog category, as a verifying pull does.
+- A governance or linter attachment that names no plugin `uri:` is now refused as the configuration is read, naming the entry, in every role.
+- A pinned verification key of the wrong type now reads 'unsupported signing key type' instead of naming a held key.
+
 ### `0.10.8 - 2026-12-18`
 
 #### Added
@@ -512,6 +529,14 @@ This page lists the changes of each Aggrega release (the compiler, its documenta
 Earlier releases are in the [full changelog](https://github.com/aggrega-ai/aggrega-cli/blob/main/CHANGELOG.md).
 
 ## Catalog releases
+
+### `2026.12.18 - 2026-12-18`
+
+#### Added
+
+- core/ai-agent/dify-reverse-proxy serves a Dify installation on one hostname, routing the console, the APIs and plugin endpoints.
+- helm/redis-external reaches an existing Redis server, and Dify's components reach a cache that asks for a password, on Kubernetes.
+- Dify's Compose Recipes deliver a cache password; its cloud Recipes refuse one by name, since the container services cannot compose the broker's address.
 
 ### `2026.12.17 - 2026-12-17`
 
