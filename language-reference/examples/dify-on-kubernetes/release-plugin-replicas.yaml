@@ -8,8 +8,8 @@ metadata:
   environment: production
   version: "1.0.0"
 spec:
-  aggregate: dify-on-kubernetes-plugin-replicas
-  manifest: dify-on-kubernetes-plugin-replicas
+  aggregate: dify-on-kubernetes
+  manifest: dify-on-kubernetes
   # Each credential is read from the Secret dify-credentials, under the data
   # key core/dify names for it.
   parameters:
@@ -25,7 +25,7 @@ spec:
       components:
         # The object store's key pair: each key is read from a Secret of its
         # own, under the data key value.
-        packages:
+        files:
           features:
             access_key_id:
               type: core/referenced-secret
@@ -45,6 +45,21 @@ spec:
                 # version of its own release line.
                 engine_version: "1.21.1"
                 console_url: "http://127.0.0.1:3000"
+              # The object store, with the same key pair, for the API server
+              # here and for the worker below.
+              uses:
+                file_storage:
+                  store:
+                    target: files
+                    features:
+                      access_key_id:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-key-id
+                      secret_access_key:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-secret-key
             console:
               infra:
                 engine_version: "1.21.1"
@@ -52,16 +67,29 @@ spec:
             worker:
               infra:
                 engine_version: "1.21.1"
+              uses:
+                file_storage:
+                  store:
+                    target: files
+                    features:
+                      access_key_id:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-key-id
+                      secret_access_key:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-secret-key
             scheduler:
               infra:
                 engine_version: "1.21.1"
-            # Two plugin runtimes over the object store: the store is wired to
-            # the package_store connection, with the same key pair attached.
+            # Two plugin runtimes over the same object store, wired to the
+            # package_store connection with the same key pair.
             plugins:
               uses:
                 package_store:
                   store:
-                    target: packages
+                    target: files
                     features:
                       access_key_id:
                         type: core/referenced-secret

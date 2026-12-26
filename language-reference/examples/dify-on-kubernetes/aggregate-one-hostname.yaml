@@ -49,6 +49,13 @@ spec:
         plugin_daemon_key: "{{ .parameters.plugin_daemon_key }}"
         inner_api_key: "{{ .parameters.inner_api_key }}"
   components:
+    # The object store the API server and the worker share: uploaded files,
+    # the documents of a knowledge base and each workspace's private key. The
+    # Release wires it to the file_storage connection each of the two declares.
+    files:
+      type: core/storage/s3-object-store
+      values:
+        bucket: dify-files
     # Dify's reverse proxy, composed beside the module and wired to the three
     # components the module exports for it. Each connection delivers the
     # target's Service address through its inject block, which the proxy

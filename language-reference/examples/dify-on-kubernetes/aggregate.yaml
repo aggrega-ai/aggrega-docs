@@ -8,7 +8,8 @@ metadata:
   version: "1.0.0"
   description: >
     The Dify installation the catalog's core/dify module composes, imported
-    whole, with its five credentials passed down for each Release to name.
+    whole, with its five credentials passed down for each Release to name, and
+    beside it the object store Dify keeps its files in.
 spec:
   parameters:
     # The installation's five credentials, under the names core/dify gives
@@ -39,6 +40,14 @@ spec:
       required: true
       minLength: 1
       description: "Passed down to core/dify's inner_api_key: the key the plugin runtime presents when it calls the API server back."
+  components:
+    # The object store the API server and the worker share: uploaded files,
+    # the documents of a knowledge base and each workspace's private key. The
+    # Release wires it to the file_storage connection each of the two declares.
+    files:
+      type: core/storage/s3-object-store
+      values:
+        bucket: dify-files
   aggregates:
     dify:
       type: core/dify
