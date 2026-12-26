@@ -530,6 +530,12 @@ Earlier releases are in the [full changelog](https://github.com/aggrega-ai/aggre
 
 ## Catalog releases
 
+### `2026.12.26 - 2026-12-26`
+
+#### Added
+
+- Dify's API server and worker share files through an S3-API object store on the `file_storage` connection, which knowledge bases and streamed workflows need.
+
 ### `2026.12.18 - 2026-12-18`
 
 #### Added
