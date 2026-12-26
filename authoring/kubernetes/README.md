@@ -15,9 +15,9 @@ script builds every Release the guide shows and compares the guide's quoted
 blocks with what those builds write. Each names the upstream versions it is
 tested against.
 
-- [Run a Dify installation on Kubernetes](dify.md) — the full Dify installation
-  the `core/dify` module composes, with network policies, Gateway API routes,
-  an Ingress and an existing PostgreSQL server.
+- [Run a Dify installation on Kubernetes](dify.md) — the Dify installation the
+  `core/dify` module composes and an object store for its files, with network
+  policies, Gateway API routes, an Ingress and an existing PostgreSQL server.
 - [Run a graph application on Kubernetes with Aegra](aegra.md) — a graph
   built into an image on Aegra, with PostgreSQL, Redis, two replicas and an
   existing PostgreSQL server.

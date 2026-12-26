@@ -7,12 +7,13 @@ example:
   shows: [modules, boundaries, credentials, parameters, features, recipe-selection, guardrails]
 ---
 
-# Dify on Kubernetes: the full installation, with network policies, routes and an existing PostgreSQL
+# Dify on Kubernetes: the installation, with network policies, routes and an existing PostgreSQL
 
-The full Dify installation the catalog's `core/dify` module composes, built for
-Kubernetes with its five credentials read from one Secret, then with network
-policies, one hostname through Dify's reverse proxy with a Gateway API route or an Ingress, a PostgreSQL server that already
-exists and two plugin runtimes sharing an object store.
+The Dify installation the catalog's `core/dify` module composes and an object
+store for its files, built for Kubernetes with its five credentials read from
+one Secret, then with network policies, one hostname through Dify's reverse
+proxy with a Gateway API route or an Ingress, a PostgreSQL server that already
+exists and two plugin runtimes.
 
 [Run a Dify installation on Kubernetes](../../../authoring/kubernetes/dify.md)
 walks this example: it runs the installation on a cluster from these files,
@@ -23,9 +24,12 @@ does not.
 
 The Aggregate imports `core/dify` whole and passes down its five credentials,
 so each Release says where they come from: here, the Secret `dify-credentials`,
-which holds all five, each under the data key `core/dify` names for it. Every
-Release places the installation in the boundary `platform`, in the namespace
-`dify`.
+which holds all five, each under the data key `core/dify` names for it. Beside
+the module it composes an object store, `core/storage/s3-object-store`, which
+every Release wires to the API server and the worker: uploaded files, the
+documents of a knowledge base and each workspace's private key are written by
+one and read by the other. Every Release places the installation in the
+boundary `platform`, in the namespace `dify`.
 
 | Release | Manifest | what it adds | the build |
 |---|---|---|---|
@@ -39,7 +43,7 @@ Release places the installation in the boundary `platform`, in the namespace
 | `release-external-postgres.yaml` | `manifest-external-postgres.yaml` | the database as an existing server, through `helm/postgres-external` | completes |
 | `release-external-redis.yaml` | `manifest-external-redis.yaml` | the cache as an existing server with a password, through `helm/redis-external`, and the credential on the four connections to it | completes |
 | `release-external-redis-image.yaml` | `manifest-external-redis.yaml` | a container image on the cache, which an existing server does not take | halts |
-| `release-plugin-replicas.yaml` | `manifest-plugin-replicas.yaml` | two plugin runtimes sharing an object store, which `aggregate-plugin-replicas.yaml` composes beside the module and the Release wires to their `package_store` connection | completes |
+| `release-plugin-replicas.yaml` | `manifest.yaml` | two plugin runtimes, with the object store wired to their `package_store` connection too | completes |
 | `release-worker-callers.yaml` | `manifest.yaml` | a caller allowlist on the worker, which serves no port | halts |
 
 ## Draft the example

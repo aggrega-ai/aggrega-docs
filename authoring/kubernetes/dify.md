@@ -1,17 +1,20 @@
 # Run a Dify installation on Kubernetes
 
-Aggrega builds the full Dify installation that the standard library's
-`core/dify` module composes into Kubernetes manifests for your own cluster:
-Dify's API server, its worker, its scheduler, its web front end, its code
-sandbox, its plugin runtime, the egress proxy its outbound requests leave
-through, PostgreSQL, a Redis-compatible cache and Weaviate. This guide goes from
-an empty folder to a running installation reached from your machine, then
-answers four questions a cluster raises: network policies around the sandbox
-and the rest, more than one plugin runtime, a PostgreSQL or Redis server you
-already run, and publishing the whole installation on one hostname through the
-Gateway API or an Ingress. Where the catalog writes what a question needs, the
-section shows the Release and what its build writes; where it does not, the
-section says what is missing and what the build does instead.
+Aggrega builds the Dify installation that the standard library's `core/dify`
+module composes into Kubernetes manifests for your own cluster: Dify's API
+server, its worker, its scheduler, its web front end, its code sandbox, its
+plugin runtime, the egress proxy its outbound requests leave through,
+PostgreSQL, a Redis-compatible cache and Weaviate. The example adds the object
+store Dify keeps its files in; [what the installation leaves
+out](#what-the-installation-leaves-out) lists the parts of Dify's own
+installation it does not run. This guide goes from an empty folder to a running
+installation reached from your machine, then answers four questions a cluster
+raises: network policies around the sandbox and the rest, more than one plugin
+runtime, a PostgreSQL or Redis server you already run, and publishing the whole
+installation on one hostname through the Gateway API or an Ingress. Where the
+catalog writes what a question needs, the section shows the Release and what
+its build writes; where it does not, the section says what is missing and what
+the build does instead.
 
 This guide is tested against Dify 1.21.1, its plugin runtime 0.6.18-local and
 its code sandbox 0.2.15, the versions the example's Release names (the sandbox
@@ -60,7 +63,8 @@ default_registry: hub.aggrega.ai
 
 `aggregate.yaml` imports `core/dify` whole, under the name `dify`, and passes
 down its five credentials, each as a parameter of its own under the name the
-module gives it, so the Release says where each comes from:
+module gives it, so the Release says where each comes from. Beside the module it
+composes an object store, `files`, with the bucket Dify keeps its files in:
 
 <!-- quotes: aggregate.yaml -->
 ```yaml
@@ -77,6 +81,14 @@ spec:
       required: true
       minLength: 1
       [… omitted: the description of each parameter, and the four others, declared the same way]
+  components:
+    # The object store the API server and the worker share: uploaded files,
+    # the documents of a knowledge base and each workspace's private key. The
+    # Release wires it to the file_storage connection each of the two declares.
+    files:
+      type: core/storage/s3-object-store
+      values:
+        bucket: dify-files
   aggregates:
     dify:
       type: core/dify
@@ -111,6 +123,7 @@ spec:
         core/datastore/postgres: helm/postgres
         core/datastore/redis: helm/redis
         core/datastore/weaviate: helm/weaviate
+        core/storage/s3-object-store: helm/s3-object-store
         core/ai-agent/dify-ssrf-proxy: helm/dify-ssrf-proxy
         core/ai-agent/dify-sandbox: helm/dify-sandbox
         core/ai-agent/dify-plugin-daemon: helm/dify-plugin-daemon
@@ -127,10 +140,12 @@ spec:
         core/public-ingress: helm/public-ingress
 ```
 
-`release.yaml` names the Secret every credential is read from,
+`release.yaml` names the Secret the five credentials are read from,
 `dify-credentials`, places the installation in a boundary, `platform`, whose
 annotation puts it in the namespace `dify`, names the version each Dify
-component runs, and sets the two addresses a browser on your machine uses:
+component runs, and sets the two addresses a browser on your machine uses. It
+also names the two Secrets the object store's key pair is read from, and wires
+the store to the `file_storage` connection of the API server and of the worker:
 
 <!-- quotes: release.yaml -->
 ```yaml
@@ -155,6 +170,19 @@ spec:
     platform:
       annotations:
         aggrega.ai/namespace: dify
+      components:
+        # The object store's key pair: each key is read from a Secret of its
+        # own, under the data key value.
+        files:
+          features:
+            access_key_id:
+              type: core/referenced-secret
+              infra:
+                origin: dify-store-key-id
+            secret_access_key:
+              type: core/referenced-secret
+              infra:
+                origin: dify-store-secret-key
       aggregates:
         dify:
           components:
@@ -168,6 +196,21 @@ spec:
                 # version of its own release line.
                 engine_version: "1.21.1"
                 console_url: "http://127.0.0.1:3000"
+              # The object store, with the same key pair, for the API server
+              # here and for the worker below.
+              uses:
+                file_storage:
+                  store:
+                    target: files
+                    features:
+                      access_key_id:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-key-id
+                      secret_access_key:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-secret-key
             console:
               infra:
                 engine_version: "1.21.1"
@@ -175,6 +218,19 @@ spec:
             worker:
               infra:
                 engine_version: "1.21.1"
+              uses:
+                file_storage:
+                  store:
+                    target: files
+                    features:
+                      access_key_id:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-key-id
+                      secret_access_key:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-secret-key
             scheduler:
               infra:
                 engine_version: "1.21.1"
@@ -186,10 +242,23 @@ spec:
 The API server answers credentialed requests from a browser only for pages
 served at its `console_url`, so the console is opened at exactly that address.
 
+**Why the two share a store.** The API server and the worker each read what the
+other wrote. A document uploaded to a knowledge base is saved by the API server
+and indexed by the worker. A chatflow or a workflow called with a streamed
+answer runs in the worker
+([`app_generate_service.py`](https://github.com/langgenius/dify/blob/1.21.1/api/services/app_generate_service.py#L371-L389)),
+which decrypts the model provider's key with the workspace's private key, a file
+the API server wrote
+([`rsa.py`](https://github.com/langgenius/dify/blob/1.21.1/api/libs/rsa.py#L65-L74)).
+Dify's own Compose file mounts one directory into both
+([`docker-compose.yaml`](https://github.com/langgenius/dify/blob/1.21.1/docker/docker-compose.yaml#L351));
+here both reach one bucket.
+
 ## Run it
 
 The cluster needs a default storage class: the API server, the database, the
-plugin runtime and the vector store each claim a volume and name no class.
+plugin runtime, the vector store and the object store each claim a volume and
+name no class.
 Create the namespace, and the Secret holding the five credentials, each under
 the data key `core/dify` names for it, with a random value of its own:
 
@@ -209,6 +278,22 @@ so it is written in no file. `secret-key` is the key Dify signs sessions with
 and encrypts the model-provider keys it stores under: keep the Secret, since a
 new value makes the stored keys unreadable.
 
+Create the two Secrets of the object store's key pair, which the store, the API
+server and the worker all read:
+
+<!-- quotes: command-store-secret -->
+```bash
+kubectl create secret generic dify-store-key-id -n dify \
+  --from-literal=value="$(openssl rand -hex 16)"
+kubectl create secret generic dify-store-secret-key -n dify \
+  --from-literal=value="$(openssl rand -hex 32)"
+```
+
+On Kubernetes a credential attached by reference reads one data key of one
+Secret, `value` unless the Aggregate names another, so the two keys are two
+Secrets; a Release that names one Secret for both builds, and reads the same
+value for the access key and the secret key.
+
 Build:
 
 <!-- quotes: command-build-release -->
@@ -218,10 +303,10 @@ aggrega build --release release.yaml --auto-pull
 
 <!-- quotes: output:release.txt -->
 ```text
-Pull complete: release.lock (entities=33, source_artifacts=0, external_inputs=0)
+Pull complete: release.lock (entities=35, source_artifacts=0, external_inputs=0)
   notice: LINT: Feature "core/referenced-secret" at core/referenced-secret:1.0.0 declares property "origin" in both values: and infra: pillars (path: origin)
 [… omitted: the total build time, which differs per run]
-Build completed: 23 files written to <workspace>/dist
+Build completed: 26 files written to <workspace>/dist
 ```
 
 `<workspace>` stands for your folder. `--auto-pull` resolves the catalog
@@ -231,7 +316,7 @@ accepts its `origin` from the Aggregate's `values` or the Release's `infra`,
 and the notice reports that one leaf is declared in both. It changes no
 verdict.
 
-The build writes a workload and its Services for each of the ten components
+The build writes a workload and its Services for each of the eleven components
 under `dist/boundaries/platform/helm/`, each in the namespace `dify`, the egress
 proxy's configuration too, a ConfigMap in `dify.proxy/config/`; `-R` reaches it
 in its folder. Apply, then wait for each workload to report its pods ready:
@@ -298,6 +383,7 @@ example is `release.yaml` with the setting set to `true` on the three:
                 # marketplace, which the task worker and the scheduler (the
                 # daily plugin upgrade check) reach too.
                 marketplace_enabled: true
+[… omitted: the connection to the object store, as in release.yaml]
             console:
               infra:
                 engine_version: "1.21.1"
@@ -306,6 +392,7 @@ example is `release.yaml` with the setting set to `true` on the three:
               infra:
                 engine_version: "1.21.1"
                 marketplace_enabled: true
+[… omitted: the connection to the object store, as in release.yaml]
             scheduler:
               infra:
                 engine_version: "1.21.1"
@@ -320,13 +407,13 @@ aggrega build --release release-marketplace.yaml --auto-pull
 
 <!-- quotes: output:release-marketplace.txt -->
 ```text
-Pull complete: release-marketplace.lock (entities=33, source_artifacts=0, external_inputs=0)
+Pull complete: release-marketplace.lock (entities=35, source_artifacts=0, external_inputs=0)
   notice: LINT: Feature "core/referenced-secret" at core/referenced-secret:1.0.0 declares property "origin" in both values: and infra: pillars (path: origin)
 [… omitted: the total build time, which differs per run]
-Build completed: 23 files written to <workspace>/dist
+Build completed: 26 files written to <workspace>/dist
 ```
 
-The build writes the same 23 files as `release.yaml`, and the three workloads
+The build writes the same 26 files as `release.yaml`, and the three workloads
 no longer carry `MARKETPLACE_ENABLED`, so each runs with Dify's own default,
 which is enabled
 ([`api/configs/feature/__init__.py`](https://github.com/langgenius/dify/blob/1.21.1/api/configs/feature/__init__.py#L379-L382),
@@ -393,8 +480,8 @@ cluster's DNS. The Release attaches them to the module's components through the
 boundary entry that places the module, affirms with `control_plane_present`
 that the cluster enforces them, and keeps the namespace annotation: a policy
 names the pods it admits together with their namespace. A caller allowlist goes
-on every component that serves a port, which leaves out the worker and the
-scheduler:
+on every component of the module that serves a port, which leaves out the worker
+and the scheduler:
 
 <!-- quotes: release-network-policies.yaml -->
 ```yaml
@@ -402,6 +489,7 @@ scheduler:
               infra:
                 engine_version: "1.21.1"
                 console_url: "http://127.0.0.1:3000"
+[… omitted: the connection to the object store, as in release.yaml]
               features:
                 callers:
                   type: core/caller-allowlist
@@ -425,6 +513,13 @@ allowlist attached to the worker halts the build, since the worker "declares no
 container port in its render", so there is no port to admit its callers on; the
 example holds that Release as `release-worker-callers.yaml`.
 
+The object store carries neither policy. Both Features attach to a component of
+the types they name, such as a server or a worker, and
+`core/storage/s3-object-store` is a `resource`, so the build refuses either on
+it. The egress policies of the API server and the worker admit the store on its
+port, and nothing limits which pods connect to it: it answers a request only
+when the request is signed with the key pair.
+
 <!-- quotes: command-build-release-network-policies -->
 ```bash
 aggrega build --release release-network-policies.yaml --auto-pull
@@ -432,19 +527,19 @@ aggrega build --release release-network-policies.yaml --auto-pull
 
 <!-- quotes: output:release-network-policies.txt -->
 ```text
-Pull complete: release-network-policies.lock (entities=33, source_artifacts=0, external_inputs=0)
+Pull complete: release-network-policies.lock (entities=35, source_artifacts=0, external_inputs=0)
   notice: LINT: Feature "core/referenced-secret" at core/referenced-secret:1.0.0 declares property "origin" in both values: and infra: pillars (path: origin)
 [… omitted: the total build time, which differs per run]
-Build completed: 41 files written to <workspace>/dist
+Build completed: 44 files written to <workspace>/dist
 ```
 
 The build writes 18 network policies beside the installation, each written into
 the namespace of the pods it selects, `dify`, as every policy file shows. Every
-connection the module wires is admitted at both ends: each component's egress
-policy admits the components it connects to, and each of those admits it in its
-caller allowlist. The API server, for one, reaches the database, the cache, the
-vector store, the sandbox, the plugin runtime and the proxy, and each of those
-admits it.
+connection between two components of the module is admitted at both ends: each
+component's egress policy admits the components it connects to, and each of
+those admits it in its caller allowlist. The API server, for one, reaches the
+database, the cache, the vector store, the sandbox, the plugin runtime and the
+proxy, and each of those admits it.
 
 **Egress to the internet: the proxy and the plugin runtime.** The ranges that
 `core/egress-allowlist` admits for a component's own connections cover the
@@ -575,50 +670,20 @@ spec:
 **More than one plugin runtime needs an object store.** The Component's
 `replicas` setting runs several only with an S3-API object store wired to its
 `package_store` connection, so that the plugins installed through one replica
-are in the bucket every other replica reads. The catalog's
-`core/storage/s3-object-store` is one: an Aggregate that composes it beside the
-module declares it as a Component of its own, with the bucket the plugin
-runtimes use:
-
-<!-- quotes: aggregate-plugin-replicas.yaml -->
-```yaml
-  components:
-    packages:
-      type: core/storage/s3-object-store
-      values:
-        bucket: dify-plugins
-```
-
-The store runs on Kubernetes through a Helm Recipe the Manifest maps
-(`manifest-plugin-replicas.yaml` is `manifest.yaml` with that one mapping
-added, so the other Releases of the example build as before). The Release
-names the Secrets the store's two keys are read from, wires the store to the
-plugin runtime's `package_store` connection with the same two keys attached,
-and sets `replicas`:
+are in the bucket every other replica reads. The example already runs one, the
+store the API server and the worker keep their files in, so the Release wires
+the same store to the plugin runtime's `package_store` connection, with the same
+two keys attached, and sets `replicas`:
 
 <!-- quotes: release-plugin-replicas.yaml -->
 ```yaml
-      components:
-        # The object store's key pair: each key is read from a Secret of its
-        # own, under the data key value.
-        packages:
-          features:
-            access_key_id:
-              type: core/referenced-secret
-              infra:
-                origin: dify-store-key-id
-            secret_access_key:
-              type: core/referenced-secret
-              infra:
-                origin: dify-store-secret-key
-[… omitted: the settings that name the tested version and the two local addresses]
-            # Two plugin runtimes over the object store: the store is wired to
-            # the package_store connection, with the same key pair attached.
+            # Two plugin runtimes over the same object store, wired to the
+            # package_store connection with the same key pair.
             plugins:
               uses:
                 package_store:
                   store:
-                    target: packages
+                    target: files
                     features:
                       access_key_id:
                         type: core/referenced-secret
@@ -631,20 +696,6 @@ and sets `replicas`:
               infra:
                 engine_version: "0.6.18-local"
                 replicas: 2
-```
-
-On Kubernetes a credential attached by reference reads one data key of one
-Secret, `value`, so the two keys are two Secrets, `dify-store-key-id` and
-`dify-store-secret-key`; a Release that names one Secret for both builds, and
-reads the same value for the access key and the secret key. Create the two
-Secrets before you apply the files, with values of your own:
-
-<!-- quotes: command-store-secret -->
-```bash
-kubectl create secret generic dify-store-key-id -n dify \
-  --from-literal=value="$(openssl rand -hex 16)"
-kubectl create secret generic dify-store-secret-key -n dify \
-  --from-literal=value="$(openssl rand -hex 32)"
 ```
 
 <!-- quotes: command-build-release-plugin-replicas -->
@@ -676,9 +727,9 @@ spec:
             - name: PLUGIN_STORAGE_TYPE
               value: aws_s3
             - name: PLUGIN_STORAGE_OSS_BUCKET
-              value: dify-plugins
+              value: dify-files
             - name: S3_ENDPOINT
-              value: http://packages-default:8333
+              value: http://files-default:8333
             - name: AWS_REGION
               value: us-east-1
             - name: S3_USE_AWS
@@ -828,6 +879,7 @@ connection:
               infra:
                 engine_version: "1.21.1"
               uses:
+[… omitted: the connection to the object store, as in release.yaml]
                 cache:
                   redis:
                     features:
@@ -930,6 +982,7 @@ component added:
 <!-- quotes: aggregate-one-hostname.yaml -->
 ```yaml
   components:
+[… omitted: the object store, as in aggregate.yaml]
     # Dify's reverse proxy, composed beside the module and wired to the three
     # components the module exports for it. Each connection delivers the
     # target's Service address through its inject block, which the proxy
@@ -969,6 +1022,7 @@ the console's and the API's, to the one hostname:
 <!-- quotes: release-one-hostname.yaml -->
 ```yaml
       components:
+[… omitted: the object store and its key pair, as in release.yaml]
         # The one hostname goes to the reverse proxy, which sends each path
         # to its component.
         proxy:
@@ -991,6 +1045,7 @@ the console's and the API's, to the one hostname:
                 engine_version: "1.21.1"
                 console_url: "https://dify.example.com"
                 external_base_url: "https://dify.example.com"
+[… omitted: the connection to the object store, as in release.yaml]
             console:
               infra:
                 engine_version: "1.21.1"
@@ -1152,6 +1207,7 @@ the `console` component, and the two addresses name the two hostnames:
                 engine_version: "1.21.1"
                 console_url: "https://dify.example.com"
                 external_base_url: "https://api.dify.example.com"
+[… omitted: the connection to the object store, as in release.yaml]
             console:
               infra:
                 engine_version: "1.21.1"
@@ -1267,27 +1323,67 @@ then build and apply as in [Run it](#run-it). The build writes the new tags in
 the workloads of those components; the sandbox and the other components keep
 the catalog's defaults.
 
+## Adding the object store to a running installation
+
+An installation applied without the store keeps its files, the workspace's
+private key among them, on the volume the API server claims. The API server
+still claims that volume with the store wired, so the files can be copied from
+it with Dify's own command. That command loads Dify a second time in the API
+server's container, and at the default memory limit of `1Gi` the kernel ends it.
+For the copy, give the container more in the Release, under the `infra` of `api`:
+
+<!-- quotes: release-adopt-store -->
+```yaml
+            api:
+              infra:
+                compute:
+                  memory: 2Gi
+```
+
+Create the store's two Secrets, then build and apply the Release as in
+[Run it](#run-it). Dify now reads the store, which holds none of those files:
+uploads made before cannot be opened, and the model credentials stored before
+stop working once Dify's cached copy of them expires. Copy the files in the API
+server's pod:
+
+<!-- quotes: command-adopt-store -->
+```bash
+kubectl exec -n dify dify-zdapi-0 -- flask migrate-oss --force
+```
+
+The command reads the volume, writes each file the store does not hold yet, and
+records the store as the place of the uploaded files in Dify's database
+([`storage.py`](https://github.com/langgenius/dify/blob/1.21.1/api/commands/storage.py#L579-L612)).
+`--force` skips its confirmation prompt. The volume keeps its copy. Once the
+files are in the store you can take `compute` out of the Release again.
+
 ## What the installation leaves out
 
 The description of `core/dify`
-([the module as published](https://github.com/aggrega-ai/aggrega-hub/blob/main/aggrega-catalog/aggregate/core/dify/1.0.1/aggregate.yaml))
+([the module as published](https://github.com/aggrega-ai/aggrega-hub/blob/main/aggrega-catalog/aggregate/core/dify/1.0.2/aggregate.yaml))
 says what it does not compose:
 
 > It ships no reverse proxy, no agent shell-workspace tier and no real-time
-> workflow collaboration, and it wires no shared file storage, so document
-> upload and dataset indexing need a storage backend this module does not
-> compose.
+> workflow collaboration. Knowledge bases need an object store, which on helm
+> a Release wires to the file_storage connection of api and of worker.
 
-and how its cache and vector store run:
+Two of these the catalog offers as Components of their own. The object store is
+the one every Release of this guide runs, and [Gateway API and
+Ingress](#gateway-api-and-ingress) composes the reverse proxy beside the module.
+The other two are parts of Dify's own Docker Compose installation that this one
+does not run:
+
+- **The agent shell workspace**: the services `agent_backend`, `local_sandbox`
+  and `agent_ssrf_proxy`, which Dify's Compose file starts by default.
+- **Real-time workflow collaboration**: the service `api_websocket`, behind the
+  path `/socket.io/`.
+
+The description also says how the cache and the vector store run:
 
 > The cache and the vector datastore run without authentication.
 
 That describes the cache the module composes; [a Redis server you already
 run](#external-postgresql-and-redis) takes a password.
-
-Of what the first quote lists, the catalog offers the reverse proxy as a
-Component of its own: [Gateway API and Ingress](#gateway-api-and-ingress)
-composes it beside the module.
 
 ## Dify's licence
 

@@ -16,6 +16,15 @@ installation on a cluster of your own, with no application imported, and
 takes up network policies, Gateway API routes and an existing PostgreSQL
 server.
 
+The drafted installation keeps uploaded files and each workspace's private key
+on the API server's own volume, which Dify's worker does not read. A chat
+application like this one answers without it. Indexing the documents of a
+knowledge base, and a chatflow or a workflow called with a streamed answer,
+need the two to share an object store: the Kubernetes guide composes one beside
+the installation and [wires it in the Release](../kubernetes/dify.md#write-the-files).
+On Docker Compose a Release cannot wire one: the build halts on the store's two
+keys.
+
 ## Draft the example
 
 You can run this import with the commands on this page, or

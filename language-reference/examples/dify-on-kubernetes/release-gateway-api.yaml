@@ -23,6 +23,18 @@ spec:
       annotations:
         aggrega.ai/namespace: dify
       components:
+        # The object store's key pair: each key is read from a Secret of its
+        # own, under the data key value.
+        files:
+          features:
+            access_key_id:
+              type: core/referenced-secret
+              infra:
+                origin: dify-store-key-id
+            secret_access_key:
+              type: core/referenced-secret
+              infra:
+                origin: dify-store-secret-key
         # The API's hostname goes to the reverse proxy, so that /e/ reaches
         # the plugin runtime there; the console's hostname goes to the front
         # end.
@@ -47,6 +59,21 @@ spec:
                 engine_version: "1.21.1"
                 console_url: "https://dify.example.com"
                 external_base_url: "https://api.dify.example.com"
+              # The object store, with the same key pair, for the API server
+              # here and for the worker below.
+              uses:
+                file_storage:
+                  store:
+                    target: files
+                    features:
+                      access_key_id:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-key-id
+                      secret_access_key:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-secret-key
             console:
               infra:
                 engine_version: "1.21.1"
@@ -63,6 +90,19 @@ spec:
             worker:
               infra:
                 engine_version: "1.21.1"
+              uses:
+                file_storage:
+                  store:
+                    target: files
+                    features:
+                      access_key_id:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-key-id
+                      secret_access_key:
+                        type: core/referenced-secret
+                        infra:
+                          origin: dify-store-secret-key
             scheduler:
               infra:
                 engine_version: "1.21.1"

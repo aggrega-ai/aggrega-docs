@@ -11,16 +11,23 @@
 #     script reads, and places every file it writes in the namespace dify,
 #     the egress proxy's configuration included.
 #   - release.yaml writes the installation alone: no network policy, route or
-#     ingress, one replica of each workload, every credential read from the
-#     Secret dify-credentials under its five data keys, and the console and
+#     ingress, one replica of each workload, each of the five credentials read
+#     from the Secret dify-credentials under its data key, and the console and
 #     the API at the two local addresses a port forward serves.
+#   - Every Release that completes runs the object store the API server and
+#     the worker share: both write STORAGE_TYPE s3 with the store's address,
+#     the bucket dify-files, path addressing and the key pair the store itself
+#     reads, from the Secrets dify-store-key-id and dify-store-secret-key, and
+#     both start behind a step that waits for the store.
 #   - release-marketplace.yaml writes the same installation with the plugin
 #     marketplace on: MARKETPLACE_ENABLED is absent from the API server, the
 #     worker and the scheduler, where release.yaml writes it as "false" on
 #     each of the three.
 #   - release-network-policies.yaml writes 18 network policies: a caller
 #     allowlist on each component but the worker and the scheduler, an egress
-#     allowlist on all ten. The API server's connections are admitted at both
+#     allowlist on all ten. The object store carries neither, and the egress
+#     policies of the API server and the worker alone admit it, on port 8333.
+#     The API server's other connections are admitted at both
 #     ends; the egress policies of the proxy and the plugin runtime each admit
 #     0.0.0.0/0 except the private, loopback, link-local and multicast
 #     ranges, and no other policy admits an address range; and the API
@@ -48,11 +55,10 @@
 #     broker address that names it, which the plugin runtime reads alone.
 #     release-external-redis-image.yaml names a container image on the cache,
 #     which the reference refuses.
-#   - release-plugin-replicas.yaml writes two plugin runtimes over an object
-#     store (aggregate-plugin-replicas.yaml composes it, manifest-plugin-
-#     replicas.yaml maps it): two replicas, the bucket, the endpoint and path
-#     style and the two keys read from Secrets of their own, with the working
-#     path on each pod's own volume; the store runs with the same two keys.
+#   - release-plugin-replicas.yaml writes two plugin runtimes over the same
+#     object store: two replicas, the bucket, the endpoint and path style and
+#     the two keys read from the store's Secrets, with the working path on each
+#     pod's own volume.
 #   - The Releases that halt exit non-zero and write no dist/, with the
 #     refusal written below for it, which names the one fault the Release
 #     carries (release-worker-callers.yaml: a caller allowlist on the worker;
@@ -120,8 +126,9 @@ while [ "$#" -gt 0 ]; do
   esac
 done
 
-# The commands the guide gives that no build here runs: drafting the example
-# and running it on a cluster. Each block of the guide marked with one of these
+# The commands the guide gives that no build here runs, drafting the example
+# and running it on a cluster, and the lines it has a reader add to a Release
+# before copying files into the store. Each block of the guide marked with one of these
 # names holds exactly its text. They are written here as well as in the guide,
 # on purpose, so a change to a command the guide gives is a change made beside
 # the builds that check the rest of the page.
@@ -153,6 +160,11 @@ guide_command command-forward-api 'kubectl port-forward -n dify svc/dify-zdapi-d
 guide_command command-forward-console 'kubectl port-forward -n dify svc/dify-zdconsole-default 3000:3000'
 guide_command command-forward-proxy 'kubectl port-forward -n dify svc/proxy-default 8080:8080'
 guide_command command-health 'curl -sS http://127.0.0.1:5001/health'
+guide_command release-adopt-store '            api:
+              infra:
+                compute:
+                  memory: 2Gi'
+guide_command command-adopt-store 'kubectl exec -n dify dify-zdapi-0 -- flask migrate-oss --force'
 guide_command command-remove 'kubectl delete namespace dify'
 
 RELEASES="release release-marketplace release-network-policies release-one-hostname release-one-hostname-ingress release-gateway-api release-ingress release-external-postgres release-external-redis release-external-redis-image release-plugin-replicas release-worker-callers"
@@ -257,9 +269,26 @@ read_file() {
 # count <dir> <text>: the number of files under dir holding text.
 count() { grep -rlF -- "$2" "$1" | wc -l | tr -d ' '; }
 
+# file_store <dir>: the object store the API server and the worker share, wired
+# to both under one key pair.
+file_store() {
+  local d="$1" f
+  read_file "$d" "$H/files-statefulset.yaml"
+  want "$text" $'- name: AWS_ACCESS_KEY_ID\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-key-id\n                  key: value' "the object store does not read its access key from dify-store-key-id"
+  want "$text" $'- name: AWS_SECRET_ACCESS_KEY\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-secret-key\n                  key: value' "the object store does not read its secret key from dify-store-secret-key"
+  for f in dify-zdapi-statefulset dify-zdworker-deployment; do
+    read_file "$d" "$H/$f.yaml"
+    want "$text" $'- name: S3_ACCESS_KEY\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-key-id\n                  key: value' "$f.yaml does not read S3_ACCESS_KEY from dify-store-key-id under value"
+    want "$text" $'- name: S3_SECRET_KEY\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-secret-key\n                  key: value' "$f.yaml does not read S3_SECRET_KEY from dify-store-secret-key under value"
+    want "$text" $'- name: STORAGE_TYPE\n              value: s3\n            - name: S3_ENDPOINT\n              value: http://files-default:8333\n            - name: S3_REGION\n              value: us-east-1\n            - name: S3_BUCKET_NAME\n              value: dify-files\n            - name: S3_ADDRESS_STYLE\n              value: path' "$f.yaml does not keep its files in the bucket dify-files at http://files-default:8333"
+    want "$text" $'- name: wait-for-file-storage\n' "$f.yaml does not wait for the object store"
+  done
+}
+
 # common <dir>: what every completed build writes.
 common() {
   local d="$1" f
+  file_store "$d"
   read_file "$d" "$H/dify-zdapi-statefulset.yaml"
   want "$text" "image: langgenius/dify-api:$DIFY_VERSION" "the API server does not run langgenius/dify-api:$DIFY_VERSION"
   read_file "$d" "$H/dify-zdworker-deployment.yaml"
@@ -333,15 +362,17 @@ inspect() {
   case "$1" in
     release)
       n="$(find "$d" -type f | wc -l | tr -d ' ')"
-      [ "$n" = 23 ] || problem "wrote $n files instead of 23"
+      [ "$n" = 26 ] || problem "wrote $n files instead of 26"
       [ "$(count "$d" 'kind: NetworkPolicy')" = 0 ] || problem "wrote a network policy"
       [ "$(count "$d" 'kind: HTTPRoute')" = 0 ] || problem "wrote an HTTP route"
       [ "$(count "$d" 'kind: Ingress')" = 0 ] || problem "wrote an Ingress"
       [ "$(grep -rh '^  replicas:' "$d" | sort -u)" = '  replicas: 1' ] || problem "a workload does not run one replica"
-      [ "$(grep -rh -A1 'secretKeyRef:' "$d" | sed -n 's/^ *name: //p' | sort -u)" = 'dify-credentials' ] \
-        || problem "a credential is read from a Secret other than dify-credentials"
-      [ "$(grep -rh -A2 'secretKeyRef:' "$d" | sed -n 's/^ *key: //p' | LC_ALL=C sort -u | tr '\n' ' ')" = 'code-execution-key db-password inner-api-key plugin-daemon-key secret-key ' ] \
-        || problem "the credentials are not read under the five data keys"
+      # Each reference as "<Secret> <data key>": the five credentials from one
+      # Secret, the store's key pair from two of its own.
+      [ "$(grep -rh -A2 'secretKeyRef:' "$d" | sed -n 's/^ *name: //p; s/^ *key: //p' | paste -d' ' - - | LC_ALL=C sort -u)" = "$(printf '%s\n' \
+        'dify-credentials code-execution-key' 'dify-credentials db-password' 'dify-credentials inner-api-key' \
+        'dify-credentials plugin-daemon-key' 'dify-credentials secret-key' 'dify-store-key-id value' 'dify-store-secret-key value')" ] \
+        || problem "the credentials are not read from dify-credentials under the five data keys, and the store's key pair from its two Secrets"
       read_file "$d" "$H/dify-zdconsole-deployment.yaml"
       want "$text" $'- name: CONSOLE_API_URL\n              value: http://127.0.0.1:5001' "the browser does not call the API at http://127.0.0.1:5001"
       read_file "$d" "$H/dify-zdapi-statefulset.yaml"
@@ -354,7 +385,7 @@ inspect() {
       ;;
     release-marketplace)
       n="$(find "$d" -type f | wc -l | tr -d ' ')"
-      [ "$n" = 23 ] || problem "wrote $n files instead of 23"
+      [ "$n" = 26 ] || problem "wrote $n files instead of 26"
       for f in zdapi-statefulset zdworker-deployment zdscheduler-deployment; do
         read_file "$d" "$H/dify-$f.yaml"
         refuse "$text" 'MARKETPLACE_ENABLED' "dify-$f.yaml writes MARKETPLACE_ENABLED, so the marketplace setting is not on for it"
@@ -379,7 +410,15 @@ inspect() {
         read_file "$d" "$H/dify-zd$t--callers--networkpolicy.yaml"
         want "$text" '"app": "dify-zdapi"' "dify-zd$t's caller allowlist does not admit the API server"
       done
-      # Every connection is admitted at both ends: each component an egress
+      # The object store carries no policy, and two components connect to it.
+      [ -z "$(find "$d/$H" -name 'files--*--networkpolicy.yaml')" ] || problem "wrote a network policy for the object store"
+      [ "$(grep -lF '"app": "files"' "$d/$H"/*--networkpolicy.yaml | sed 's|.*/||' | LC_ALL=C sort | tr '\n' ' ')" = 'dify-zdapi--egress--networkpolicy.yaml dify-zdworker--egress--networkpolicy.yaml ' ] \
+        || problem "the object store is not admitted by the egress policies of the API server and the worker alone"
+      for t in api worker; do
+        read_file "$d" "$H/dify-zd$t--egress--networkpolicy.yaml"
+        want "$text" $'              "app": "files"\n      ports:\n        - port: 8333\n' "dify-zd$t's egress policy does not admit the object store on 8333"
+      done
+      # Every other connection is admitted at both ends: each component an egress
       # policy admits, other than the component itself, admits it in its
       # caller allowlist, and each component a caller allowlist admits, other
       # than itself, admits it in its egress policy.
@@ -439,7 +478,7 @@ EOF
       ;;
     release-one-hostname)
       n="$(find "$d" -type f | wc -l | tr -d ' ')"
-      [ "$n" = 27 ] || problem "wrote $n files instead of 27"
+      [ "$n" = 30 ] || problem "wrote $n files instead of 30"
       [ "$(count "$d" 'kind: HTTPRoute')" = 1 ] || problem "wrote $(count "$d" 'kind: HTTPRoute') HTTP routes instead of 1"
       proxy_table "$d"
       proxy_route "$d" dify.example.com
@@ -447,7 +486,7 @@ EOF
       ;;
     release-one-hostname-ingress)
       n="$(find "$d" -type f | wc -l | tr -d ' ')"
-      [ "$n" = 27 ] || problem "wrote $n files instead of 27"
+      [ "$n" = 30 ] || problem "wrote $n files instead of 30"
       [ "$(count "$d" 'kind: Ingress')" = 1 ] || problem "wrote $(count "$d" 'kind: Ingress') Ingresses instead of 1"
       proxy_table "$d"
       proxy_ingress "$d" dify.example.com
@@ -455,7 +494,7 @@ EOF
       ;;
     release-gateway-api)
       n="$(find "$d" -type f | wc -l | tr -d ' ')"
-      [ "$n" = 28 ] || problem "wrote $n files instead of 28"
+      [ "$n" = 31 ] || problem "wrote $n files instead of 31"
       [ "$(count "$d" 'kind: HTTPRoute')" = 2 ] || problem "wrote $(count "$d" 'kind: HTTPRoute') HTTP routes instead of 2"
       proxy_table "$d"
       proxy_route "$d" api.dify.example.com
@@ -466,7 +505,7 @@ EOF
       ;;
     release-ingress)
       n="$(find "$d" -type f | wc -l | tr -d ' ')"
-      [ "$n" = 28 ] || problem "wrote $n files instead of 28"
+      [ "$n" = 31 ] || problem "wrote $n files instead of 31"
       [ "$(count "$d" 'kind: Ingress')" = 2 ] || problem "wrote $(count "$d" 'kind: Ingress') Ingresses instead of 2"
       proxy_table "$d"
       proxy_ingress "$d" api.dify.example.com
@@ -480,17 +519,14 @@ EOF
       read_file "$d" "$H/dify-zdplugins-statefulset.yaml"
       want "$text" $'  replicas: 2\n' "the plugin runtime does not run two replicas"
       want "$text" $'- name: PLUGIN_STORAGE_TYPE\n              value: aws_s3' "the plugin runtime does not keep its plugins in an S3-API object store"
-      want "$text" $'- name: PLUGIN_STORAGE_OSS_BUCKET\n              value: dify-plugins' "the plugin runtime does not name the bucket dify-plugins"
-      want "$text" $'- name: S3_ENDPOINT\n              value: http://packages-default:8333' "the plugin runtime does not reach the store at http://packages-default:8333"
+      want "$text" $'- name: PLUGIN_STORAGE_OSS_BUCKET\n              value: dify-files' "the plugin runtime does not name the bucket dify-files"
+      want "$text" $'- name: S3_ENDPOINT\n              value: http://files-default:8333' "the plugin runtime does not reach the store at http://files-default:8333"
       want "$text" $'- name: S3_USE_PATH_STYLE\n              value: "true"' "the plugin runtime does not address the bucket by path"
       want "$text" $'- name: AWS_ACCESS_KEY\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-key-id\n                  key: value' "the plugin runtime does not read AWS_ACCESS_KEY from dify-store-key-id under value"
       want "$text" $'- name: AWS_SECRET_KEY\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-secret-key\n                  key: value' "the plugin runtime does not read AWS_SECRET_KEY from dify-store-secret-key under value"
       want "$text" $'- name: PLUGIN_WORKING_PATH\n              value: /app/storage/cwd' "the plugin runtime does not keep its working path under /app/storage"
       want "$text" $'          volumeMounts:\n            - name: storage\n              mountPath: /app/storage' "the plugin runtime does not mount its own volume at /app/storage"
       want "$text" $'  volumeClaimTemplates:\n    - apiVersion: v1\n      kind: PersistentVolumeClaim\n      metadata:\n        name: storage' "the plugin runtime keeps no volume of its own for each pod"
-      read_file "$d" "$H/packages-statefulset.yaml"
-      want "$text" $'- name: AWS_ACCESS_KEY_ID\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-key-id\n                  key: value' "the object store does not read its access key from dify-store-key-id"
-      want "$text" $'- name: AWS_SECRET_ACCESS_KEY\n              valueFrom:\n                secretKeyRef:\n                  name: dify-store-secret-key\n                  key: value' "the object store does not read its secret key from dify-store-secret-key"
       ;;
     release-external-postgres)
       [ ! -e "$d/$H/dify-zddb-statefulset.yaml" ] || problem "runs a database"
