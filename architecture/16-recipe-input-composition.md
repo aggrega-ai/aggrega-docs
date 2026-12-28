@@ -437,21 +437,21 @@ Multi-provider composition happens at the Release level. Boundaries hold mixed-p
 
 ## Provider Capability Matrix
 
-Each provider declares which input kinds it renders; a central input-kind gate accepts the supported combinations and rejects the rest with a uniform diagnostic when the node renders. Capability is a property of the provider, not the Recipe — a provider renders a subset of the three kinds. The `artifacts:` column distinguishes artifacts riding *alongside* a sourced/synthesized primary from a *standalone* artifacts-only Recipe (no `source:`, no `workload:`). The last two columns are the provider's claims that it honours `omits:` and that it accepts the files a Recipe contributes to its boundary's shared output under `boundary.artifacts:` ([above](#the-boundary-scope-files-for-a-boundarys-shared-output)); neither is an input kind.
+Each provider declares which input kinds it renders; a central input-kind gate accepts the supported combinations and rejects the rest with a uniform diagnostic when the node renders. Capability is a property of the provider, not the Recipe — a provider renders a subset of the three kinds. The `artifacts:` column distinguishes artifacts riding *alongside* a sourced/synthesized primary from a *standalone* artifacts-only Recipe (no `source:`, no `workload:`). The last three columns are the provider's claims that it honours `omits:`, that it sorts its render into the components a Recipe declares under `components:`, and that it accepts the files a Recipe contributes to its boundary's shared output under `boundary.artifacts:` ([above](#the-boundary-scope-files-for-a-boundarys-shared-output)); none of them is an input kind.
 
 **Read each column on its own.** A row says which kinds a provider renders taken one at a time. It does not say that two ticked kinds may be declared together. Because the kinds compose by addition, each declared kind is dispatched and emitted separately, so a pair can be refused for a reason neither column carries — most often because both kinds produce a file under the same output name. Which combinations each provider actually accepts is stated in prose under [What each provider accepts, in full](#what-each-provider-accepts-in-full).
 
 <!-- BEGIN GENERATED: provider-capability-matrix -->
-| Provider | `source:` + `valuesMapping:` | `workload:` | `artifacts:` (alongside) | artifacts-only (standalone) | `omits:` | `boundary.artifacts:` |
-| --- | --- | --- | --- | --- | --- | --- |
-| helm | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| compose | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
-| helm-chart | ✅ | ❌ | ✅ templated with `[[` `]]` delimiters | ❌ | ❌ | ❌ |
-| terraform | ✅ | ❌ | ✅ | ✅ | ❌ | ✅ |
-| cloudformation | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ |
-| arm | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ |
+| Provider | `source:` + `valuesMapping:` | `workload:` | `artifacts:` (alongside) | artifacts-only (standalone) | `omits:` | `components:` | `boundary.artifacts:` |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| helm | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| compose | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| helm-chart | ✅ | ❌ | ✅ templated with `[[` `]]` delimiters | ❌ | ❌ | ❌ | ❌ |
+| terraform | ✅ | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ |
+| cloudformation | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| arm | ✅ | ❌ | ✅ | ✅ | ✅ | ❌ | ❌ |
 
-*This grid covers the providers distributed with the compiler. A provider supplied separately declares the input kinds it accepts, whether it honours `omits:` and whether it accepts `boundary.artifacts:`, in the same way, and the compiler reads that declaration by the same route — it is not listed here, because a published page cannot enumerate providers it has never seen.*
+*This grid covers the providers distributed with the compiler. A provider supplied separately declares the input kinds it accepts, whether it honours `omits:`, whether it sorts its render into `components:` and whether it accepts `boundary.artifacts:`, in the same way, and the compiler reads that declaration by the same route — it is not listed here, because a published page cannot enumerate providers it has never seen.*
 <!-- END GENERATED: provider-capability-matrix -->
 
 *Cells marked `✅` are rendered; `❌` is a provider-capability decline surfaced by the gate. The per-node compose fragments are merged per assembly path, so boundaries sharing a `directory:` share one file.*
