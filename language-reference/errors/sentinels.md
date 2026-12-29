@@ -603,7 +603,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0074` | `unbound-release-edge-config` | `release per-edge configuration has no edge to apply to` |
 | `E0075` | `aggregate-not-in-canonical-form` | `aggregate reached topology un-normalized (non-empty root components alongside a synthesized default subsystem)` |
 | `E0076` | `unplaced-sub-module` | `sub-module placed in no boundary` |
-| `E0077` | `uses-target-not-active` | `uses edge target was pruned because its active toggle resolved to false` |
+| `E0077` | `uses-target-not-active` | `uses edge target is switched off in this build` |
 | `E0078` | `wasm-nested-producer-consumption-denied` | `producer-consumption re-entry denied: a producer reached through the host may not issue a further producer-consumption call` |
 | `E0079` | `wasm-command-set-mismatch` | `wasm: recorded command mirror does not match plugin describe()` |
 | `E0080` | `wasm-contract-mismatch` | `wasm: entity contract claim does not match plugin describe()` |

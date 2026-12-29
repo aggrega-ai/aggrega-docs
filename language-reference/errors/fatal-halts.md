@@ -3362,20 +3362,25 @@ Emitted message:
 
 **How to fix:** compare the id the message quotes against the components the composition actually holds. A missing module prefix and a subsystem name written into the id are the two common causes; drop the subsystem, add the module prefix, or correct the spelling. Where the entry is left over from a component that has since been removed or renamed, delete it.
 
-### A `uses` edge targets a component an `active:` toggle removed
+### A `uses` edge targets something switched off in this build
 
 <!-- covers: internal/compiler/topology.ErrUsesPrunedComponent -->
 
-The sibling of the dangling-target halt above, reported separately so the author is told *why* the target is missing. The target is not absent because it was never declared — it is declared, and it was deliberately removed from this build because its `active:` toggle resolved to false, taking its edges with it. A component that survived still depends on it, and letting the edge vanish would leave that consumer's injected values silently empty at deploy time.
+The sibling of the dangling-target halt above, reported separately so the author is told *why* nothing answers the connection. The target is declared, and this build leaves it out on purpose. Letting the connection through would leave the consumer's injected values empty, or pointing at an address nothing serves. Two things switch a target off, and the message says which of them did.
 
-A connection may reach the removed component through a module's exported alias, whether the alias carries the component's own name or another, and whether the connection names the module's alias or an alias a module importing it re-publishes. The message then quotes the removed component by its id in the composition, such as `"q.m.db"` for a connection to `q.d`, so it names the component whose toggle to look at rather than the alias the connection was written against.
+**An `active:` toggle removed the component.** The toggle resolved to false, which took the component out of the composition with its own edges, and a component that survived still depends on it. A connection may reach the removed component through a module's exported alias, whether the alias carries the component's own name or another, and whether the connection names the module's alias or an alias a module importing it re-publishes. The message then quotes the removed component by its id in the composition, such as `"q.m.db"` for a connection to `q.d`, so it names the component whose toggle to look at rather than the alias the connection was written against.
 
-Emitted message. The refusal comes first, then the target the toggle removed and the socket the connection was wired into — then what to do about it:
-> uses edge target was pruned because its active toggle resolved to false (`"<target>"`, wired into socket `"<socket>"`). Keep the target's `active` toggle true, or drop the dependency on it.
+> uses edge target is switched off in this build (`"<target>"`, removed by a false `"active"`, wired into socket `"<socket>"`). The target's `active` toggle read false: switch the target on, or drop the dependency on it.
 
-The finding is positioned at the authored entry it is about, on the same paths the dangling-target halt above names, and every offending connection is reported rather than only the first.
+**A Recipe's `when` left out the exported component.** The connection targets one component of another, `<component>.<name>`, and the Recipe rendering that component gives `<name>` a [`when`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) that read false in this build. The rest of the component renders, but no workload of `<name>` does. The first value quoted is the target as its author wrote it, which through a module is the module's alias; the exported component and the component exporting it follow.
 
-**How to fix:** decide which of the two belongs in this environment. Switch the target back on — where its toggle reads a parameter, that means supplying the parameter for this Release. Or gate the consumer behind the same toggle, so the two leave together and no edge is left pointing at nothing. Or, where the consumer genuinely no longer needs it, remove the edge from the consumer's `uses:` block.
+> uses edge target is switched off in this build (`"<target>"`, connection `"<alias>"`, wired into socket `"<socket>"`, exported component `"<name>"`, exported by `"<component>"`, switched off by Recipe `"<recipe>"`). That Recipe's `when` for it read false: switch `"<name>"` on in the configuration of `"<component>"`, or drop the connection.
+
+The value the `when` read is not quoted, since it can be one declared sensitive. A connection to the whole component builds, whatever its Recipe switches off.
+
+Either finding is positioned at the authored entry it is about, on the same paths the dangling-target halt above names, whether the Aggregate, a module, an attachment or the Release wrote it. Every offending connection to a removed component is reported rather than only the first, and so is every connection to the switched-off components of one Recipe, grouped under `connections to an exported component that is switched off` where there are several.
+
+**How to fix:** decide which of the two belongs in this environment. Switch the target back on: where its toggle or its `when` reads a parameter or a value, that means supplying it for this Release. Or gate the consumer behind the same parameter, so the two leave together and no edge is left pointing at nothing. Or, where the consumer no longer needs it, remove the edge from the consumer's `uses:` block.
 
 ### A `uses` target names a component its owner does not export
 
@@ -7171,7 +7176,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0074` | `release per-edge configuration has no edge to apply to` | Release per-edge configuration has no edge to apply to |
 | `E0075` | `aggregate reached topology un-normalized (non-empty root components alongside a synthesized default subsystem)` | An Aggregate reached graph building without being normalised |
 | `E0076` | `sub-module placed in no boundary` | A sub-module's components are placed in no boundary |
-| `E0077` | `uses edge target was pruned because its active toggle resolved to false` | A `uses` edge targets a component an `active:` toggle removed |
+| `E0077` | `uses edge target is switched off in this build` | A `uses` edge targets something switched off in this build |
 | `E0078` | `producer-consumption re-entry denied: a producer reached through the host may not issue a further producer-consumption call` | A plugin asks the host to parse a source while a parse is already running for it |
 | `E0079` | `wasm: recorded command mirror does not match plugin describe()` | A Plugin entity's recorded command set does not match the plugin |
 | `E0080` | `wasm: entity contract claim does not match plugin describe()` | A Plugin entity's claims disagree with the plugin's own self-report |

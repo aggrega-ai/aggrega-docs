@@ -233,6 +233,8 @@ The connection is one to the component `dify`, narrowed to `api`: it reads the [
 
 **How a target is resolved.** A target that names a component, or an alias a module exports, resolves to that. Only what is left is cut at its last dot: the first piece names a component, or a module's alias, and the second a name its Component exports. A name the Component does not export halts ([A `uses` target names a component its owner does not export](../errors/fatal-halts.md#a-uses-target-names-a-component-its-owner-does-not-export)). The cut is made on the name as you wrote it, so inside a module `db.read` means that module's own `db`, never a component outside it.
 
+**A part that is switched off.** The Recipe rendering `dify` can leave a part out of a build, such as an optional workload a value turns off. A connection that targets that part then halts, naming the part and the Recipe ([A `uses` edge targets something switched off in this build](../errors/fatal-halts.md#a-uses-edge-targets-something-switched-off-in-this-build)); one that targets the whole component builds.
+
 **Through a module.** A module publishes a part as it publishes a component, `exportedComponents: { api: dify.api }`, and its importer targets `<module>.api`. Do not name an alias after one of the module's components unless it stands for that whole component. With `dify: dify.api`, a target `<module>.dify` halts; write `api: dify.api`.
 
 **The alias of the list form.** The list form takes the target as the alias, so `uses: { apis: [dify.api] }` gives the alias `dify.api`. A template reads it as `index .context.uses "dify.api"`, and a Release, whose `uses` keys admit no dot, cannot configure it by that name. The keyed form, as above, gives the connection a name of your own.
