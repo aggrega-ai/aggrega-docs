@@ -5305,7 +5305,7 @@ A Recipe that declares `components` says with a `selector` which of the workload
 
 Such a component describes nothing: its render facts would be empty, and a network policy written from them would cover no pod while looking as if it did. The usual cause is a chart upgrade that changed its labels, or a typo.
 
-Emitted message. It names the component and its selector, then the workloads that are in no component, because the one the selector missed is usually among them; where there are none, that part is absent:
+Emitted message, positioned at `.spec.components.<component>.selector` in the Recipe. It names the component and its selector, then the workloads that are in no component, because the one the selector missed is usually among them; where there are none, that part is absent:
 
 > a component's selector matched none of the workloads the Recipe renders (node `"<node-id>"`, provider `"<provider>"`, `"<recipe>"` components.`<component>`, selector `"<selector>"`, in no component: `<workload>` with pod labels `<labels>`). correct the selector so that it matches the labels of this component's workloads; where a build renders none of them, give the component a when that is false in that build
 
@@ -5319,7 +5319,7 @@ The head carries this condition's short code, `E0400`.
 
 <!-- covers: internal/compiler/renderer.ErrWorkloadNotInOneComponent -->
 
-Every workload the Recipe's own render emits, from its source, its `workload` or its `artifacts`, has to be matched by exactly one of the `components` it declares. One in no component is in no component's render facts, so a network policy written for each component would leave its pods out without a word; one in several belongs to none of them alone. What an attached Feature renders is not judged: it is not part of the Recipe's render.
+Every workload the Recipe's own render emits, from its source, its `workload` or its `artifacts`, has to be matched by exactly one of the `components` it declares. One in no component is in no component's render facts, so a network policy written for each component would leave its pods out without a word; one in several belongs to none of them alone. What an attached Feature renders is not judged: it is not part of the Recipe's render. The check needs at least one component switched on: where every component's `when` is false the provider is handed none, and no workload it still renders is judged.
 
 Emitted message. It names every such workload with its labels, those in no component first:
 
@@ -5333,13 +5333,13 @@ The value of a label that a sensitive selector names is shown as `<redacted>`.
 
 The head carries this condition's short code, `E0401`.
 
-**How to fix:** for a workload in no component, extend the selector of the component it belongs to, or declare a component for it. Where the build should not have the workload at all, as with a chart's test hook, leave it out with an [`omits:` entry](../entities/recipe.md#the-omits-field--leaving-rendered-documents-out-of-a-source): a workload left out is neither matched nor reported. For a workload in several components, add a requirement to the selectors until only one matches it. A component switched off by its `when` matches nothing, so a workload the chart still renders for it is in no component.
+**How to fix:** for a workload in no component, extend the selector of the component it belongs to, or declare a component for it. Where the build should not have the workload at all, as with a chart's test hook, leave it out with an [`omits:` entry](../entities/recipe.md#the-omits-field--leaving-rendered-documents-out-of-a-source): a workload left out is neither matched nor reported. For a workload in several components, add a requirement to the selectors until only one matches it. A component switched off by its `when` matches nothing, so a workload the chart still renders for it is in no component while any other component is switched on.
 
 ### A provider's component report does not match the components it was handed
 
 <!-- covers: internal/compiler/renderer.ErrComponentReportMismatch -->
 
-A provider that declares it sorts its render into components returns, for each render it is handed them for, how many workloads each component matched, the workloads no component matched and the ones several did. A report that is missing, that lacks one of its three lists, that holds too few or too many counts or one below zero, or that comes back from a render handed no components leaves no way to tell whether a workload escaped every component, so the build stops. So does a render fact for a component the provider was not handed. Nothing you wrote causes this: it reports a provider whose returned output does not keep the contract it declares.
+A provider that declares it sorts its render into components returns, for each render it is handed them for, how many workloads each component matched, the workloads no component matched and the ones several did. A report that is missing, that lacks one of its three lists, that holds too few or too many counts or one below zero, or that comes back from a render handed no components, as an attached Feature's always is, leaves no way to tell whether a workload escaped every component, so the build stops. So does a render fact for a component the provider was not handed. Nothing you wrote causes this: it reports a provider whose returned output does not keep the contract it declares.
 
 Emitted message. It names the node and the provider, then how many components were handed over and what came back:
 
