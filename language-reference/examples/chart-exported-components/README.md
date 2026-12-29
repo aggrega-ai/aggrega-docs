@@ -9,15 +9,15 @@ example:
 
 # A chart that installs several services: name one of them, and restrict each
 
-An application connected to the console of a tracing platform that its
-maintainers' own chart installs, with a network policy for each of the
-platform's parts and one address admitted for the console alone.
+A chart that installs several services is one thing to a network policy written
+for the component. Langfuse's chart installs a console, which people and
+applications call, and a worker, which processes what arrives in the
+background. A rule for "the platform" lets an application that may call the
+console call the worker too, and opens an address the console needs to both.
 
-One chart can install several services. Langfuse's installs a console, which
-people and applications call, and a worker, which processes what arrives in the
-background. To a network policy written for "the platform" they are one thing:
-the application that may call the console may call the worker too, and an
-address the console needs is opened to both.
+This example names the two parts and restricts each on its own: an application
+connects to the console, each part gets its own network policies, and one
+address is admitted for the console alone.
 
 The `core/observability/langfuse` Component names these parts, `console` and
 `worker`, and its chart Recipe says which pods each one is. A connection can
@@ -26,6 +26,10 @@ own. The rules are on the pages of the
 [Component](../../entities/component.md#exported-components-exportedcomponents),
 the [Recipe](../../entities/recipe.md#the-components-field--naming-the-parts-of-one-render)
 and the [FeatureRecipe](../../entities/featurerecipe.md#reading-a-hosts-components).
+
+With another chart, look for the names a connection can target in the
+Component's `exportedComponents`, and for which rendered workloads each name is
+in the Recipe's `components`.
 
 ## Who writes what
 
@@ -116,15 +120,32 @@ them. An address can be admitted for one part by naming it:
                 control_plane_present: true
 ```
 
-The two addresses are documentation addresses: replace them with yours.
+These are documentation addresses: replace them with yours. Each is a range,
+admitted on every port. A network policy names addresses, never a host name, so
+give a provider whose addresses change by the ranges it publishes.
 
 ## The policies
 
-Each Feature writes one policy for each of the platform's two workloads.
+Each Feature writes one policy for each of the platform's workloads.
 
 **Who may call.** The console admits its own pods and the application's. The
 worker admits its own pods and nothing else: the application connected to the
 console, not to the platform.
+
+People are not admitted either: a browser arriving through an ingress
+controller is refused until the Release names where it comes from. With the
+controller in the namespace `ingress-nginx`, this entry admits it to the console
+and changes the console's policy only:
+
+```yaml
+            caller-allowlist:
+              type: core/caller-allowlist:1.1.0
+              infra:
+                control_plane_present: true
+                admitted_sources:
+                  - namespace: ingress-nginx
+                    component: console
+```
 
 <!-- quotes: boundaries/platform/helm/tracing--caller-allowlist--networkpolicy.yaml -->
 ```yaml
@@ -170,9 +191,9 @@ console, not to the platform.
           protocol: "TCP"
 ```
 
-**Where each may connect.** Both reach the database, the cache, the object store,
-the cluster's DNS and the analytics store. Only the console reaches the sign-in
-provider:
+**Where each may connect.** Each part reaches its own pods, the database, the
+cache, the object store, the cluster's DNS and the analytics store. Only the
+console also reaches the sign-in provider. Nothing else is reached:
 
 <!-- quotes: boundaries/platform/helm/tracing--egress-allowlist--networkpolicy.yaml -->
 ```yaml
@@ -208,9 +229,15 @@ The chart calls the console's workload `web`; the Component calls that part
 ## A Recipe that names no parts
 
 The catalog's other Kubernetes Recipe for this platform, `helm/langfuse:1.1.0`,
-declares no `components`, so with it neither Feature can tell the parts apart
-and this Release halts: connect to `tracing` and remove `component: console`
-from the range, and it builds.
+renders one Deployment that is both the console and the worker, and declares no
+`components`. With it in the Manifest, this Release halts, because neither
+Feature can tell the parts apart. It builds after two edits:
+
+1. In `aggregate.yaml`, change the target `tracing.console` to `tracing`.
+2. In `release.yaml`, remove the line `component: console` from the range.
+
+The application is then admitted to the platform's one pod, on the console's
+port and on the worker's.
 
 ## What the build cannot know
 
@@ -218,5 +245,14 @@ from the range, and it builds.
   enforces them; `control_plane_present: true` is the operator's statement that
   it does.
 - **The Secrets and the analytics store.** The Release names Secrets that already
-  exist in the namespace `langfuse`, and an analytics store that runs outside the
-  Aggregate. Create both before applying the files.
+  exist in the namespace `langfuse`, each holding its value under the key
+  `value`: `lf-db`, `lf-store-id`, `lf-store-key`, `lf-session`, `lf-enc`,
+  `lf-salt` and `lf-analytics`. The analytics store runs outside the Aggregate.
+  Create all of them before applying the files.
+- **What else limits the application.** Only `tracing` carries the two Features,
+  so `app` still reaches the database, the cache and the object store, and its
+  own connections are not limited. Attaching `core/caller-allowlist` to `db` and
+  to `queue` closes those two to it, and still admits the platform's parts. That
+  Feature does not apply to an object store, which its key guards. To limit what
+  `app` itself connects to, attach `core/egress-allowlist` to it: it then
+  reaches the console and the cluster's DNS only.

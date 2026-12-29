@@ -378,7 +378,7 @@ artifacts:
     {{- end }}
 ```
 
-For each part it writes one policy for each of the part's workloads, admitting the callers that connect to that part and the callers that connect to the whole component. A part that nothing connects to admits no one, and a part switched off has no workload and so gets no policy. Take the [Aggregate that connects `app` to `dify.api`](aggregate.md#connecting-to-one-exported-component) and add `ops`, connected to `dify`. The policy for the `api` pods then admits both, and the one for the `web` pods admits `ops` alone:
+For each part it writes one policy for each of the part's workloads, admitting the callers that connect to that part and the callers that connect to the whole component. A part that nothing connects to admits no one, and a part switched off has no workload and so gets no policy. Take the [Aggregate that connects `app` to `dify.api`](aggregate.md#connecting-to-one-exported-component) and add `ops`, connected to `dify`. The pods of `app` carry the label `component: app` and those of `ops` carry `component: ops`. The policy for the `api` pods then admits both, and the one for the `web` pods admits `ops` alone:
 
 ```yaml
 # spec of api-callers
