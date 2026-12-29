@@ -857,7 +857,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0355` | `inject-delivery-shape` | `` inject delivery: shape must be a list of entries, each `in:` with exactly one of `from:` or `value:` `` |
 | `E0356` | `suspend-requires-scheduled-form` | `suspend requires form: scheduled` |
 | `E0357` | `name-mapping-matched-nothing` | `a Manifest name mapping's key names no component instance or attachment in this build, so the entry binds nothing` |
-| `E0358` | `uses-target-not-exported` | `uses edge target names a component its module does not export` |
+| `E0358` | `uses-target-not-exported` | `uses edge target names a component its owner does not export` |
 | `E0359` | `source-adapter-not-registered` | `no source adapter is registered in this program for the source kind` |
 | `E0360` | `netrc-file-unreadable` | `the netrc file could not be read` |
 | `E0361` | `source-url-carries-credential` | `the source URL carries a credential` |
