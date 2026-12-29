@@ -394,7 +394,7 @@ policyTypes: [Ingress]
 ingress: [{"from":[{"podSelector":{"matchLabels":{"component":"ops"}}}]}]
 ```
 
-The example leaves out the traffic between the parts themselves, ports and namespaces; the catalog's `core/caller-allowlist` Feature does the whole of it.
+The example leaves out the traffic between the parts themselves, ports and namespaces; the catalog's `core/caller-allowlist` Feature does the whole of it, as the [chart-exported-components](../examples/chart-exported-components/README.md) example shows.
 
 A FeatureRecipe that reads none of this keeps working on the whole component.
 

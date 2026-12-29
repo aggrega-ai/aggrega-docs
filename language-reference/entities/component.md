@@ -329,6 +329,8 @@ The names belong to the Component, so they are the same for every Recipe that re
 
 A Component that declares `extends:` inherits its base's names, listed first, and adds its own. A name it declares again replaces the base's entry whole.
 
+A worked example connects an application to one part of a product installed from its own chart: [chart-exported-components](../examples/chart-exported-components/README.md).
+
 ## Presence mandates: `features.aggrega.ai/requiredType.<label>`
 
 A Component may declare that every instance of it **must** carry an attachment of a given Feature type. This is a **presence mandate**, and it is authored as a repeatable annotation on the Component's own metadata:

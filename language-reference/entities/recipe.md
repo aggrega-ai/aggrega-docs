@@ -648,6 +648,8 @@ Each entry is keyed by the component's name and takes these keys:
 
 `selector` and `when` are templates, evaluated against the context `valuesMapping:` is evaluated against. `sandbox` above is in `components` and not in `exportedComponents`, so nothing outside the component can target it.
 
+The [chart-exported-components](../examples/chart-exported-components/README.md) example builds with the catalog's Langfuse chart Recipe, which names its parts.
+
 **What a Recipe declaring `components:` has to hold.**
 
 - Every name the Component exports is declared. More may be.
