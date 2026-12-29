@@ -303,6 +303,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrParameterMissing()` | `parameter-missing` | `required parameter not supplied` |
 | `ErrPillarEntrySchemaDeclaresSensitive()` | `pillar-entry-schema-declares-sensitive` | `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold` |
 | `ErrProvidesKeyNotDeclared()` | `provides-key-not-declared` | `Recipe publishes a provides key its Component does not declare` |
+| `ErrRecipeComponentsMismatch()` | `recipe-components-mismatch` | `a Component's exported components or a Recipe's components do not agree with the Component's contract` |
 | `ErrReleaseChainComposesBothRoutingKeys()` | `release-chain-composes-both-routing-keys` | `release extends chain composes both named boundaries and top-level components` |
 | `ErrSchemaConformance()` | `schema-conformance` | `authored pillar does not conform to its declared schema` |
 | `ErrSchemaContractCompileFailure()` | `schema-contract-compile-failure` | `declared schema contract could not be compiled into a usable schema, so nothing was validated against it` |
@@ -895,6 +896,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0395` | `pillar-value-nests-too-deep` | `a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels)` |
 | `E0396` | `inject-entry-names-no-key` | `inject entry's in: is empty, so it names nothing to deliver under` |
 | `E0397` | `attachment-leaf-spelled-two-ways` | `an attachment's configuration writes one leaf both as a key holding a dot and as a nested path` |
+| `E0398` | `recipe-components-mismatch` | `a Component's exported components or a Recipe's components do not agree with the Component's contract` |
 
 - `E0002` is retired: nothing reports it now, and the number is never handed to a different condition. It named a catalog lookup that fails while the graph's static contracts are checked — a fault in the compiler rather than in an authored document — and the condition raised when a build resolves a component type the catalog it reads then holds no entry for reports that state now, and its code is `E0154`.
 - `E0134` is retired: nothing reports it now, and the number is never handed to a different condition. It named a publishable entity whose directory was not named after the version the entity declares; a publication does not judge a directory's name, and the condition raised when an entity shares its directory with another entity where its kind has a directory of its own is `E0303`.

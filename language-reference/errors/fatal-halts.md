@@ -1337,6 +1337,25 @@ The `compiled as` value appears only for an instance whose type names no version
 
 **How to fix:** either correct the Recipe's `spec.implements:` declaration so it matches the Manifest's component-type key, or change the Manifest entry to point at a Recipe whose `spec.implements:` does match the component-type key. For an instance a key reaches at another version, add a mapping key naming the instance's version, mapped to a Recipe that implements it, or point the reaching key at such a Recipe.
 
+### A Component's exported components and a Recipe's components disagree
+
+<!-- covers: pkg/resolver.ErrRecipeComponentsMismatch -->
+
+A Component lists the parts a connection may target on their own in `exportedComponents`, and a Recipe whose one render produces several workloads says which each one is in `components`. The two are held to the Component's contract, inherited entries included:
+
+- the Recipe declares `components` and leaves out a name the Component exports;
+- a `uses` entry names neither a socket of the Component nor another component declared beside it (a component naming itself names neither);
+- a `uses` entry is the name of both a socket and a component beside it;
+- a socket of the Component is in no component's `uses`;
+- an exported component's `provides` lists a key the Component does not declare under `provides`.
+
+The first four are faults of the Recipe and are asked only of one declaring `components`; the last is a fault of the Component. A `when` on a component exempts it from none of them. A build and a Release validation ask them of each component instance and the Recipe bound to it; validating the catalog asks them of every Component and of every Recipe against the Component it implements.
+
+Emitted message, with the entry at fault and what was admissible after it:
+> a Component's exported components or a Recipe's components do not agree with the Component's contract
+
+**How to fix:** edit the entry the message names: add the exported component to `spec.components`, correct the `uses` entry, rename the component that shares a socket's name, list the unused socket in the `uses` of the component that connects to it, or declare the `provides` key on the Component or drop it from the exported component.
+
 ### No version of a component or feature type satisfies every constraint on an instance
 
 <!-- covers: pkg/catalog.ErrConflictingVersionConstraints -->
@@ -7312,6 +7331,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0395` | `a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels)` | A node's values or infra nest deeper than the build reads |
 | `E0396` | `inject entry's in: is empty, so it names nothing to deliver under` | An `inject:` entry's `in:` is empty |
 | `E0397` | `an attachment's configuration writes one leaf both as a key holding a dot and as a nested path` | An attachment's configuration writes one leaf two ways |
+| `E0398` | `a Component's exported components or a Recipe's components do not agree with the Component's contract` | A Component's exported components and a Recipe's components disagree |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)
