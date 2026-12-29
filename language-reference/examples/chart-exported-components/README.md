@@ -122,7 +122,7 @@ them. An address can be admitted for one part by naming it:
 
 These are documentation addresses: replace them with yours. Each is a range,
 admitted on every port. A network policy names addresses, never a host name, so
-give a provider whose addresses change by the ranges it publishes.
+for a provider whose addresses change, list the ranges it publishes.
 
 ## The policies
 
@@ -131,21 +131,6 @@ Each Feature writes one policy for each of the platform's workloads.
 **Who may call.** The console admits its own pods and the application's. The
 worker admits its own pods and nothing else: the application connected to the
 console, not to the platform.
-
-People are not admitted either: a browser arriving through an ingress
-controller is refused until the Release names where it comes from. With the
-controller in the namespace `ingress-nginx`, this entry admits it to the console
-and changes the console's policy only:
-
-```yaml
-            caller-allowlist:
-              type: core/caller-allowlist:1.1.0
-              infra:
-                control_plane_present: true
-                admitted_sources:
-                  - namespace: ingress-nginx
-                    component: console
-```
 
 <!-- quotes: boundaries/platform/helm/tracing--caller-allowlist--networkpolicy.yaml -->
 ```yaml
@@ -191,6 +176,21 @@ and changes the console's policy only:
           protocol: "TCP"
 ```
 
+The console's policy above admits no browser: one arriving through an ingress
+controller is refused until the Release names where it comes from. With the
+controller in the namespace `ingress-nginx`, this entry admits it to the console
+and changes the console's policy only:
+
+```yaml
+            caller-allowlist:
+              type: core/caller-allowlist:1.1.0
+              infra:
+                control_plane_present: true
+                admitted_sources:
+                  - namespace: ingress-nginx
+                    component: console
+```
+
 **Where each may connect.** Each part reaches its own pods, the database, the
 cache, the object store, the cluster's DNS and the analytics store. Only the
 console also reaches the sign-in provider. Nothing else is reached:
@@ -231,7 +231,7 @@ The chart calls the console's workload `web`; the Component calls that part
 The catalog's other Kubernetes Recipe for this platform, `helm/langfuse:1.1.0`,
 renders one Deployment that is both the console and the worker, and declares no
 `components`. With it in the Manifest, this Release halts, because neither
-Feature can tell the parts apart. It builds after two edits:
+Feature can tell the parts apart. It builds after these edits:
 
 1. In `aggregate.yaml`, change the target `tracing.console` to `tracing`.
 2. In `release.yaml`, remove the line `component: console` from the range.
