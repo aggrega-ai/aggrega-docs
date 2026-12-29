@@ -167,7 +167,7 @@ A Feature that declares `extends:` prints its schema as the composed view, heade
 
 ### Recipe with `--show-implements`
 
-A Recipe's default view shows one section per input mode it declares, its capability, and its value mapping. `--show-implements` resolves the `spec.implements` reference against the catalog and renders the bound Component, together with the attachments that Component requires:
+A Recipe's default view shows its capability, one section per input mode it declares, its value mapping, its artifacts and, where it names any, its [components](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render), each with its `selector` and the `uses` and `when` it authors, as in [the example below](#recipe-naming-its-components). `--show-implements` resolves the `spec.implements` reference against the catalog and renders the bound Component, together with the attachments that Component requires:
 
 ```text
 $ aggrega inspect ./recipes/api-server-recipe.yaml --show-implements --catalog ./catalog
@@ -180,6 +180,31 @@ Capability: helm
 valuesMapping: (none)
 Implements Component: core/api-server:1.0.0
   requires attachment (observability): core/metrics
+```
+
+### Recipe naming its components
+
+The components are listed in the order the Recipe declares them. Each `selector` and `when` is shown as authored, a template included:
+
+```text
+$ aggrega inspect ./recipes/suite-chart.yaml
+
+Recipe: acme/suite-chart:1.0.0
+Implements: acme/suite
+Capability: helm
+## Sourced
+  source: oci://charts.example.com/suite:1.0.0
+valuesMapping: inline template
+Components:
+  worker
+    selector: "app=worker"
+    uses: api, database
+  api
+    selector: "app=api"
+  sandbox
+    selector: "app=sandbox"
+    uses: api
+    when: "{{ .values.sandbox }}"
 ```
 
 ### Recipe declaring several input modes
