@@ -4250,6 +4250,24 @@ The reference is quoted as in the entry above, and the field names the step by i
 
 A FeatureRecipe that renders once for a boundary (`executionScope: boundary`) is not checked here, for the reason the callers' entry above gives.
 
+### A Feature reads the render facts of an exported component its target's Recipe does not declare
+
+<!-- covers: internal/compiler/renderer.ErrComponentFactsUnavailable -->
+
+A component is connected to one its target exports, `<component>.<name>`, a Feature attached to it has a FeatureRecipe that sets `readsTargetRenderFacts: true`, and the Recipe rendering the target declares no `components`.
+
+A connection to an exported component carries the render facts of that component alone, and the Recipe's `components` are what say which of the rendered workloads it is. A Recipe declaring none reports one set of facts for everything it renders. Carrying all of it would describe more than the connection reaches, and carrying nothing would read as a component the build leaves out, so the build halts before anything renders. The connection is not at fault: with no Feature reading the facts on it, it builds. A connection to the whole component carries the facts of all of it, whatever the Recipe declares. A FeatureRecipe that renders once for a boundary (`executionScope: boundary`) is handed no connection's render facts, so it does not cause this halt.
+
+Emitted message, positioned at the connection's own entry:
+
+> an attached Feature reads the render facts of an exported component, but the Recipe rendering it declares no components (connection `"<alias>"`, target `"<component>"`, exported component `"<name>"`, Recipe `"<recipe>"`, read by `"<attachments>"`). Map the target to a Recipe that declares components, or connect to the whole component.
+
+The Recipe is the reference the Manifest maps the target to, and the attachments are the names they are written under in `features:`. Every connection at fault is reported in one build; where more than one is, the findings are grouped under `connections to an exported component whose render facts cannot be told apart`.
+
+The head carries this condition's short code, `E0403`.
+
+**How to fix:** map the target in the Manifest to a Recipe whose `spec.components` declares the components its Component exports, or connect to the whole component, `<component>`. Removing the Feature from the connecting component clears the halt as well, where the connection matters more than what the Feature writes.
+
 ### Cross-node type safety violation via `selector:`
 
 <!-- covers: internal/compiler/analyzer.ErrSelectorViolation -->
@@ -7427,6 +7445,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0400` | `a component's selector matched none of the workloads the Recipe renders` | A component's selector matched none of the workloads the Recipe renders |
 | `E0401` | `a workload the Recipe renders is not in exactly one of the components it declares` | A workload is not in exactly one of the Recipe's components |
 | `E0402` | `a provider's component report does not match the components it was handed` | A provider's component report does not match the components it was handed |
+| `E0403` | `an attached Feature reads the render facts of an exported component, but the Recipe rendering it declares no components` | A Feature reads the render facts of an exported component its target's Recipe does not declare |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)
