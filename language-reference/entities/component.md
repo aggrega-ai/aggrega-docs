@@ -322,7 +322,7 @@ An Aggregate that declares a component `dify` of this type connects an applicati
 
 A module uses the same word, `exportedComponents`, for its public names ([Reusable Aggregate Modules](aggregate.md#reusable-aggregate-modules)), with one difference. What a module exports are Components of their own, each with a Recipe of its own. What a Component exports are parts of what one Recipe renders, and that Recipe says which rendered workloads each one is ([Recipe](recipe.md#the-components-field--naming-the-parts-of-one-render)).
 
-The names belong to the Component, so they are the same for every Recipe that realizes it. Each entry takes two keys, both optional:
+The names belong to the Component, so they are the same for every Recipe that realizes it. Each entry takes these keys, each optional:
 
 - `description` says what the part is, for someone choosing which one to connect to.
 - `provides` lists the keys of the Component's `provides` that belong to the part. A connection to it reads these keys only, under the names the Component gives them. Without the list the connection reads every key the Component declares, and with a list written empty (`provides: []`) it reads none. A listed key that the Component does not declare under `provides` halts the build ([A Component's exported components and a Recipe's components disagree](../errors/fatal-halts.md#a-components-exported-components-and-a-recipes-components-disagree)).

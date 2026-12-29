@@ -1366,12 +1366,22 @@ A Component lists the parts a connection may target on their own in `exportedCom
 - an exported component's `provides` lists a key the Component does not declare under `provides`;
 - a component's `selector`, once rendered, is empty or is not a label selector.
 
-The first four are faults of the Recipe and are asked only of one declaring `components`; the fifth is a fault of the Component. The last is known only once the selector has rendered, so only a build finds it, before the provider is asked to render anything. A `when` on a component exempts it from the last alone, because the selector of a component switched off is never rendered. A build and a Release validation ask the first five of each component instance and the Recipe bound to it; validating the catalog asks them of every Component and of every Recipe against the Component it implements.
+The faults of the Recipe (an exported name left out, a `uses` entry naming neither or both, a socket that no component uses) are asked only of a Recipe declaring `components`. A `provides` key that the Component does not declare is a fault of the Component. A selector is judged only once it has rendered, so only a build finds it, before the provider is asked to render anything. A `when` on a component exempts it from the selector check alone, because the selector of a component switched off is never rendered. A build and a Release validation make the other checks on each component instance and the Recipe bound to it; validating the catalog makes them on every Component and on every Recipe against the Component it implements.
 
-Emitted message, with the entry at fault and what was admissible after it:
-> a Component's exported components or a Recipe's components do not agree with the Component's contract
+The head carries this condition's short code, `E0398`.
 
-**How to fix:** edit the entry the message names: add the exported component to `spec.components`, correct the `uses` entry, rename the component that shares a socket's name, list the unused socket in the `uses` of the component that connects to it, or declare the `provides` key on the Component or drop it from the exported component.
+Emitted message, for each case in the order of the list above, with the entry at fault and what was admissible:
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (Recipe `<recipe>`, at `.spec.components`, `"components"`, leaves out the exported component `"<name>"`, components declared `"<components>"`). declare the exported component under spec.components
+
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (Recipe `<recipe>`, at `.spec.components.<component>.uses`, `"components.<component>.uses"`, names `"<entry>"`, sockets `"<sockets>"`, components beside it `"<components>"`). name a socket of the Component or another component declared under spec.components
+
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (Recipe `<recipe>`, at `.spec.components.<component>.uses`, `"components.<component>.uses"`, names `"<entry>"`, sockets `"<sockets>"`, components beside it `"<components>"`). rename the component: the entry is both a socket of the Component and a component beside this one
+
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (Recipe `<recipe>`, at `.spec.components`, `"components"`, has no uses naming the socket `"<socket>"`, components declared `"<components>"`). list the socket in the uses of the component that connects to it
+
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (Component `<component-type>`, at `.spec.exportedComponents.<name>.provides`, `"exportedComponents.<name>.provides"`, lists the key `"<key>"`, keys the Component declares `"<keys>"`). declare the key under the Component's provides, or drop it from the list
+
+**How to fix:** edit the entry the message names: add the exported component to `spec.components`, correct the `uses` entry, rename the component that shares a socket's name, list the unused socket in the `uses` of the component that connects to it, or declare the `provides` key on the Component or drop it from the exported component. If the Component exports that name, rename it in `exportedComponents` too, and in the targets that use it.
 
 For a selector, the message names the component and what its selector rendered to, and is positioned at `.spec.components.<component>.selector` in the Recipe:
 > a Component's exported components or a Recipe's components do not agree with the Component's contract (component `"<component>"`, its selector resolved to `"<selector>"`). requirement `<position>` is not a label requirement: `<reason>`; write a label selector that picks this component's workloads; where a build renders none of them, give the component a when that is false in that build
@@ -3371,7 +3381,7 @@ The finding is positioned at the authored entry it is about, on the same paths t
 
 <!-- covers: internal/compiler/topology.ErrUsesTargetNotExported -->
 
-Two owners publish names a connection may use: a module, for the components inside it, and a component's type, for the components it is realized as. Both list them under `exportedComponents:`, and a target naming anything else is refused here.
+Modules and component types publish names a connection may use: a module, for the components inside it, and a component's type, for the components it is realized as. Both list them under `exportedComponents:`, and a target naming anything else is refused here.
 
 **A module's list.** A document importing a module connects to the module's components only through those names: the module's name, a dot, and one of its aliases. A `uses:` target that reaches a component inside a module any other way — by the component's name inside the module, or by a path through the module into a module nested inside it — halts the build, because the connection would bind to something the module's author did not publish and is free to rename or remove. A component's own `uses:` block, an attachment's, and a Release-wired connection are held to it alike. Which modules a connection passes into is read from where its consumer sits, so a connection between two components of one module — a Release wiring them to each other included — crosses no interface and is not refused. A target that answers to no component is reported by the dangling-target halt instead, so one mistyped name is reported once.
 
@@ -5387,13 +5397,13 @@ Where anything handed to the provider for the render a workload came from is sen
 
 The head carries this condition's short code, `E0401`.
 
-**How to fix:** for a workload in no component, extend the selector of the component it belongs to, or declare a component for it. Where the build should not have the workload at all, as with a chart's test hook, leave it out with an [`omits:` entry](../entities/recipe.md#the-omits-field--leaving-rendered-documents-out-of-a-source): a workload left out is neither matched nor reported. For a workload in several components, add a requirement to the selectors until only one matches it. A component switched off by its `when` matches nothing, so a workload the chart still renders for it is in no component while any other component is switched on.
+**How to fix:** for a workload in no component, extend the selector of the component it belongs to, or declare a component for it. Where the build should not have the workload at all, as with a chart's test hook, leave it out with an [`omits:` entry](../entities/recipe.md#the-omits-field--leaving-rendered-documents-out-of-a-source): a workload left out is neither matched nor reported. `omits:` leaves out only what the source renders, and cannot name an item of a `List`: a workload from `artifacts:` or `workload:`, or in a `List`, can only be matched by a selector, or removed where it is written. For a workload in several components, add a requirement to the selectors until only one matches it. A component switched off by its `when` matches nothing, so a workload the chart still renders for it is in no component while any other component is switched on.
 
 ### A provider's component report does not match the components it was handed
 
 <!-- covers: internal/compiler/renderer.ErrComponentReportMismatch -->
 
-A provider that declares it sorts its render into components returns, for each render it is handed them for, how many workloads each component matched, the workloads no component matched and the ones several did. A report that is missing, that lacks one of its three lists, that holds too few or too many counts or one below zero, or that comes back from a render handed no components, as an attached Feature's always is, leaves no way to tell whether a workload escaped every component, so the build stops. So does a render fact for a component the provider was not handed. Nothing you wrote causes this: it reports a provider whose returned output does not keep the contract it declares.
+A provider that declares it sorts its render into components returns, for each render it is handed them for, how many workloads each component matched, the workloads no component matched and the ones several did. A report that is missing, that lacks one of its lists, that holds too few or too many counts or one below zero, or that comes back from a render handed no components, as an attached Feature's always is, leaves no way to tell whether a workload escaped every component, so the build stops. So does a render fact for a component the provider was not handed. Nothing you wrote causes this: it reports a provider whose returned output does not keep the contract it declares.
 
 Emitted message. It names the node and the provider, then how many components were handed over and what came back:
 

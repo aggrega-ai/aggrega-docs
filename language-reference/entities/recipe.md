@@ -640,7 +640,7 @@ spec:
       when: "{{ .values.code_execution }}"
 ```
 
-Each entry is keyed by the component's name and takes three keys:
+Each entry is keyed by the component's name and takes these keys:
 
 - `selector` (required) says which rendered workloads the component is. It is a label selector in the grammar a [socket's `selector`](component.md#topology-sockets-usesschema) takes, and the provider matches it against labels of what it rendered. Which labels those are is the provider's contract; for a chart they are the [pod labels](../providers/helm.md#components). A selector that is empty once rendered, or outside the grammar, halts the build.
 - `uses` lists what the component connects to. Each entry is a socket of the Component or the name of another component declared here. A name that is neither, or that is both, halts the build.
@@ -659,7 +659,7 @@ Each of these halts the build when broken; see [A Component's exported component
 
 **Which providers honour it.** Only the provider knows which workloads it rendered, so matching them is part of its own declaration. Of the providers distributed with the compiler, `helm` honours `components:`; a Recipe declaring it for any other is [refused before anything renders](../errors/fatal-halts.md#the-provider-does-not-support-components) ([the capability grid](../../architecture/16-recipe-input-composition.md#provider-capability-matrix)).
 
-**A Recipe may declare no `components:`.** It still realizes the Component, and connections to its exported components still work, which is how a target with no notion of them, such as Docker Compose, realizes the same Component. What nobody can then tell is which workloads each one is: a Feature attached to it is handed no [components](featurerecipe.md#reading-a-hosts-components), and one that reads a target's render facts [halts the build](../errors/fatal-halts.md#a-feature-reads-the-render-facts-of-an-exported-component-its-targets-recipe-does-not-declare), naming the Recipe, where a connection names one of its exported components.
+**A Recipe may declare no `components:`.** It still realizes the Component, and connections to its exported components still work, which is how a target with no notion of them, such as Docker Compose, realizes the same Component. What nobody can then tell is which workloads each one is. A Feature attached to this component is handed no [components](featurerecipe.md#reading-a-hosts-components). And a Feature attached to a component that connects to one of its exported components, and that reads its targets' render facts, [halts the build](../errors/fatal-halts.md#a-feature-reads-the-render-facts-of-an-exported-component-its-targets-recipe-does-not-declare), naming this Recipe.
 
 ## The `omits:` field — leaving rendered documents out of a source
 

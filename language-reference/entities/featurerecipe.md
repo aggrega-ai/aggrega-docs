@@ -350,19 +350,55 @@ A FeatureRecipe that does not set the key sees no `.render_facts` on any connect
 A host whose Recipe declares [`components:`](recipe.md#the-components-field--naming-the-parts-of-one-render) gives an attachment each part separately, at [`.context.components`](../templates/template-context-contract.md#the-recipes-components--contextcomponents), and a connection to an [exported component](component.md#exported-components-exportedcomponents) says which one it names, at `exported_component`. So a policy can select one part and admit only those that connect to it:
 
 ```yaml
+readsCallerRenderFacts: true
 artifacts:
-  parts.yaml: |
-    parts:
+  policies.yaml: |
     {{- range $name, $part := .context.components }}
-      - name: {{ $name }}
-        exported: {{ $part.exported }}
-        pods: {{ len (default (list) $part.render_facts.pod_template_labels) }}
+    {{- $from := list }}
+    {{- range $caller := $.context.used_by }}
+    {{- $to := get $caller "exported_component" }}
+    {{- if or (not $to) (eq $to $name) }}
+    {{- range $caller.render_facts.pod_template_labels }}
+    {{- $from = append $from (dict "podSelector" (dict "matchLabels" .labels)) }}
+    {{- end }}
+    {{- end }}
+    {{- end }}
+    {{- range $part.render_facts.pod_template_labels }}
+    ---
+    apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: {{ .name }}-callers
+    spec:
+      podSelector:
+        matchLabels: {{ toJson .labels }}
+      policyTypes: [Ingress]
+      ingress: {{ if $from }}{{ toJson (list (dict "from" $from)) }}{{ else }}[]{{ end }}
+    {{- end }}
     {{- end }}
 ```
 
+For each part it writes one policy for each of the part's workloads, admitting the callers that connect to that part and the callers that connect to the whole component. A part that nothing connects to admits no one, and a part switched off has no workload and so gets no policy. Take the [Aggregate that connects `app` to `dify.api`](aggregate.md#connecting-to-one-exported-component) and add `ops`, connected to `dify`. The policy for the `api` pods then admits both, and the one for the `web` pods admits `ops` alone:
+
+```yaml
+# spec of api-callers
+podSelector:
+  matchLabels: {"component":"api"}
+policyTypes: [Ingress]
+ingress: [{"from":[{"podSelector":{"matchLabels":{"component":"app"}}},{"podSelector":{"matchLabels":{"component":"ops"}}}]}]
+---
+# spec of web-callers
+podSelector:
+  matchLabels: {"component":"web"}
+policyTypes: [Ingress]
+ingress: [{"from":[{"podSelector":{"matchLabels":{"component":"ops"}}}]}]
+```
+
+The example leaves out the traffic between the parts themselves, ports and namespaces; the catalog's `core/caller-allowlist` Feature does the whole of it.
+
 A FeatureRecipe that reads none of this keeps working on the whole component.
 
-A template reads these parts through a variable, `{{ range $name, $c := .context.components }}` with `$c.render_facts`. A relative `.render_facts` inside that range, in a template that also reads `.context.uses` or `.context.used_by`, is taken for reading a connection's facts and halts the build, with [`E0347`](../errors/fatal-halts.md#a-template-reads-its-targets-render-facts-without-declaring-it) or [`E0323`](../errors/fatal-halts.md#a-template-reads-its-callers-render-facts-without-declaring-it). `hasKey` answers `false` for a fact a part does not have, as `hasKey .context.components.sandbox.render_facts "pod_template_labels"` does where `sandbox` is switched off; but where the same template also writes that path in full, `.context.components.sandbox.render_facts.pod_template_labels`, it answers `true` and the path reads as an empty string.
+A template reads these parts through a variable, `{{ range $name, $c := .context.components }}` with `$c.render_facts`. A relative `.render_facts` inside that range, in a template that also reads `.context.uses` or `.context.used_by`, is taken for reading a connection's facts: unless the FeatureRecipe sets `readsTargetRenderFacts` or `readsCallerRenderFacts` respectively, the build halts with [`E0347`](../errors/fatal-halts.md#a-template-reads-its-targets-render-facts-without-declaring-it) or [`E0323`](../errors/fatal-halts.md#a-template-reads-its-callers-render-facts-without-declaring-it). `hasKey` answers `false` for a fact a part does not have, as `hasKey .context.components.sandbox.render_facts "pod_template_labels"` does where `sandbox` is switched off; but where the same template also writes that path in full, `.context.components.sandbox.render_facts.pod_template_labels`, it answers `true` and the path reads as an empty string.
 
 A Recipe may declare no `components:`. Where a component connects to an exported component of such a target and a FeatureRecipe attached to it sets `readsTargetRenderFacts: true`, the build [halts](../errors/fatal-halts.md#a-feature-reads-the-render-facts-of-an-exported-component-its-targets-recipe-does-not-declare) naming the Recipe: which workloads that component is cannot be told.
 

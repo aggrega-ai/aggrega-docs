@@ -410,11 +410,11 @@ A Recipe may name the parts of one render under [`components:`](../entities/reci
 
 A component whose `when` is false is not carried. The list accompanies every render of the component itself (a source, a synthesized workload, an artifact set) and no render of an attached Feature. A selection with `"sensitive": true` was built from a value an author declared sensitive: match by it, and keep the selector, and every label value it matches on, out of any text a person reads ([Values an input marks sensitive](#values-an-input-marks-sensitive)).
 
-A guest handed the list does three things:
+A guest handed the list does the following:
 
 - **Matches every selector** against what it rendered, in your format's terms. Document which labels it reads.
 - **Labels the facts it reports about a component** with the component's name, on the `component` field of each [render fact](#reporting-facts-about-what-a-guest-emitted), beside the unlabelled facts about the whole node.
-- **Returns a `component_report`** with three lists, all present, an empty one written as `[]`:
+- **Returns a `component_report`** with these lists, each present, an empty one written as `[]`:
 
 ```json
 {
@@ -427,7 +427,7 @@ A guest handed the list does three things:
 }
 ```
 
-`matched` holds one count per selection, in order: how many rendered units it matched. `unassigned` names the units no selector matched and `shared` those several did, each a sentence-ready string in your format's terms. A zero is a complete answer for one render.
+`matched` holds one count per selection, in order: how many rendered units it matched. `unassigned` names the units no selector matched and `shared` those several did, each a sentence-ready string in your format's terms. A count of zero is valid for one render; the host adds the counts across renders.
 
 Declare `components: true` on the contract to claim this. The `Plugin` entity records the same claim as `spec.provider.contract.components`, and where the two differ the load refuses the guest. A Recipe declaring `components:` for a provider that does not claim it is refused before anything renders.
 

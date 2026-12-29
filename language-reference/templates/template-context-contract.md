@@ -286,7 +286,7 @@ Where the component's Recipe declares [`components:`](../entities/recipe.md#the-
 
 - **`.exported` (boolean)** — whether the Component exports the name, so that a connection may target it.
 - **`.uses` (list)** — what the component connects to, as the Recipe lists it: sockets and other components. Empty where it lists nothing.
-- **`.render_facts` (map of lists)** — what the provider reported about this component's part of the output, keyed by fact name, as `.context.render_facts` is for the whole. A component whose `when` is false is still listed, with no key at all here; a rendered one has the names its provider reports, with empty lists for what it emitted none of. So `hasKey` tells the two apart.
+- **`.render_facts` (map of lists)** — what the provider reported about this component's part of the output, keyed by fact name, as `.context.render_facts` is for the whole. A component whose `when` is false is still listed, with no key at all here; a rendered one has the names its provider reports, with empty lists for what it emitted none of. So `hasKey` tells the two apart, unless the same template also writes that path in full; see [Reading a host's components](../entities/featurerecipe.md#reading-a-hosts-components).
 
 A range over `.context.components` meets them in key order. The facts of the whole component stay at `.context.render_facts`.
 
