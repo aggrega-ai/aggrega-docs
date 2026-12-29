@@ -3347,9 +3347,9 @@ The finding is positioned at the authored entry it is about, on the same paths t
 
 Two owners publish names a connection may use: a module, for the components inside it, and a component's type, for the components it is realized as. Both list them under `exportedComponents:`, and a target naming anything else is refused here.
 
-**A module's list.** A document importing a module reaches the module's components only through those names: the module's name, a dot, and one of its aliases. A `uses:` target that reaches a component inside a module any other way — by the component's name inside the module, or by a path through the module into a module nested inside it — halts the build, because the connection would bind to something the module's author did not publish and is free to rename or remove. A component's own `uses:` block, an attachment's, and a Release-wired connection are held to it alike. Which modules a connection passes into is read from where its consumer sits, so a connection between two components of one module — a Release wiring them to each other included — crosses no interface and is not refused. A target that answers to no component is reported by the dangling-target halt instead, so one mistyped name is reported once.
+**A module's list.** A document importing a module connects to the module's components only through those names: the module's name, a dot, and one of its aliases. A `uses:` target that reaches a component inside a module any other way — by the component's name inside the module, or by a path through the module into a module nested inside it — halts the build, because the connection would bind to something the module's author did not publish and is free to rename or remove. A component's own `uses:` block, an attachment's, and a Release-wired connection are held to it alike. Which modules a connection passes into is read from where its consumer sits, so a connection between two components of one module — a Release wiring them to each other included — crosses no interface and is not refused. A target that answers to no component is reported by the dangling-target halt instead, so one mistyped name is reported once.
 
-**An alias with a component's own name.** A module may list an alias under the name one of its components has, and that publishes the component when the alias stands for it: `dify: dify`. Where the alias stands for one component another exports, as in `dify: dify.api`, the name still reaches the component itself, whole, which the module did not publish. A target naming `dify` in that module, alone or followed by any name, is refused. A module re-publishing under a component's name what a module nested inside it exports, as in `dify: inner.web`, is held to the same rule where that stands for one exported component.
+**An alias with a component's own name.** A module may list an alias under the name one of its components has, and that publishes the component when the alias stands for it: `dify: dify`. Where the alias stands for one component another exports, as in `dify: dify.api`, the name still reaches the component itself, whole, which the module did not publish. A target naming `dify` in that module, alone or followed by any name, is refused. The refusal also applies where the component exports nothing by the name the alias gives, as with a misspelled `dify: dify.apii`, and where the alias stands for one component that a different component exports: `dify: web.api`, or `dify: inner.front`, where `front` is an alias of a module nested inside this one and stands for one exported component.
 
 **A component's list.** A component whose type exports components is reached whole by its own name, or in part by its name, a dot and one of the names its type lists: `dify` or `dify.api`. The rule is the same for a component reached through a module's alias, as in `suite-module.web.api`, where `web` is an alias the module exports. A name the type does not list halts the build, and so does any name after a component whose type exports nothing. A target past both a module's list and a component's is reported once, against the module.
 
@@ -3357,7 +3357,7 @@ Emitted message, for a module. The refusal comes first, then the target as writt
 > uses edge target names a component its owner does not export (`"<target>"`, module `"<module>"`, which exports `"<aliases>"`, wired into socket `"<socket>"`). Name the component through one of the module's exported aliases, or list it under the module's `exportedComponents`.
 
 For an alias with a component's own name, what the alias stands for takes the place of the list, by the component's name inside the module:
-> uses edge target names a component its owner does not export (`"<target>"`, module `"<module>"`, which lists the alias `"<alias>"`, standing for `"<component>.<name>"`, wired into socket `"<socket>"`). Give the alias a name none of the module's components has: under this one the target reaches the component itself.
+> uses edge target names a component its owner does not export (`"<target>"`, module `"<module>"`, which lists the alias `"<alias>"`, standing for `"<component>.<name>"`, wired into socket `"<socket>"`). Give the alias a name none of the module's components has, and check that what it stands for is exported: under its present name the target reaches the component itself.
 
 For a component, the component and the names its type exports take the module's place:
 > uses edge target names a component its owner does not export (`"<target>"`, component `"<component>"`, which exports `"<names>"`, wired into socket `"<socket>"`). Name one of the components it exports, or the component alone to reach the whole of it.
@@ -5296,6 +5296,58 @@ Emitted message. The message names the node and the provider, then how many entr
 The head carries this condition's short code, `E0336`.
 
 **How to fix:** report it to whoever publishes the plugin serving that provider, naming the component the message identifies. What a provider owes is set out in the plugin contract under [Leaving rendered units out](../plugins/plugin-contract.md#leaving-rendered-units-out).
+
+### A component's selector matched none of the workloads the Recipe renders
+
+<!-- covers: internal/compiler/renderer.ErrComponentSelectorMatchedNothing -->
+
+A Recipe that declares `components` says with a `selector` which of the workloads it renders each one is. The provider matches the selectors against the labels of what it rendered, for a chart the labels of each workload's pods, and reports how many workloads each matched. The workloads of the Recipe's source, of its `workload` and of its `artifacts` are counted together, and a component whose selector matched none of them stops the build.
+
+Such a component describes nothing: its render facts would be empty, and a network policy written from them would cover no pod while looking as if it did. The usual cause is a chart upgrade that changed its labels, or a typo.
+
+Emitted message. It names the component and its selector, then the workloads that are in no component, because the one the selector missed is usually among them; where there are none, that part is absent:
+
+> a component's selector matched none of the workloads the Recipe renders (node `"<node-id>"`, provider `"<provider>"`, `"<recipe>"` components.`<component>`, selector `"<selector>"`, in no component: `<workload>` with pod labels `<labels>`). correct the selector so that it matches the labels of this component's workloads; where a build renders none of them, give the component a when that is false in that build
+
+Where several components matched nothing, the first in the order the Recipe declares them is the one named. A selector whose template read a value declared sensitive is shown as `<redacted>`, and so is the value of every label that selector names. A component whose `when` is false is not handed to the provider and is not checked.
+
+The head carries this condition's short code, `E0400`.
+
+**How to fix:** compare the selector with the labels the message shows and correct it. A component whose workloads this build does not render, because an option of the chart is off or an `omits` entry leaves them out, needs a `when` that is false in the same case.
+
+### A workload is not in exactly one of the Recipe's components
+
+<!-- covers: internal/compiler/renderer.ErrWorkloadNotInOneComponent -->
+
+Every workload the Recipe's own render emits, from its source, its `workload` or its `artifacts`, has to be matched by exactly one of the `components` it declares. One in no component is in no component's render facts, so a network policy written for each component would leave its pods out without a word; one in several belongs to none of them alone. What an attached Feature renders is not judged: it is not part of the Recipe's render.
+
+Emitted message. It names every such workload with its labels, those in no component first:
+
+> a workload the Recipe renders is not in exactly one of the components it declares (node `"<node-id>"`, provider `"<provider>"`, `"<recipe>"` components `"<component>"`, `"<component>"`, in no component: `<workload>` with pod labels `<labels>`). extend a component's selector to a workload that is in none, declare a component for it, or leave it out of what the source renders with an omits entry
+
+For workloads that several components match, the message names the components of each:
+
+> a workload the Recipe renders is not in exactly one of the components it declares (node `"<node-id>"`, provider `"<provider>"`, `"<recipe>"` components `"<component>"`, `"<component>"`, in several components: `<workload>`, matched by components `"<component>"`, `"<component>"`, with pod labels `<labels>`). narrow the selectors that match the same workload until only one does
+
+The value of a label that a sensitive selector names is shown as `<redacted>`.
+
+The head carries this condition's short code, `E0401`.
+
+**How to fix:** for a workload in no component, extend the selector of the component it belongs to, or declare a component for it. Where the build should not have the workload at all, as with a chart's test hook, leave it out with an [`omits:` entry](../entities/recipe.md#the-omits-field--leaving-rendered-documents-out-of-a-source): a workload left out is neither matched nor reported. For a workload in several components, add a requirement to the selectors until only one matches it. A component switched off by its `when` matches nothing, so a workload the chart still renders for it is in no component.
+
+### A provider's component report does not match the components it was handed
+
+<!-- covers: internal/compiler/renderer.ErrComponentReportMismatch -->
+
+A provider that declares it sorts its render into components returns, for each render it is handed them for, how many workloads each component matched, the workloads no component matched and the ones several did. A report that is missing, that lacks one of its three lists, that holds too few or too many counts or one below zero, or that comes back from a render handed no components leaves no way to tell whether a workload escaped every component, so the build stops. So does a render fact for a component the provider was not handed. Nothing you wrote causes this: it reports a provider whose returned output does not keep the contract it declares.
+
+Emitted message. It names the node and the provider, then how many components were handed over and what came back:
+
+> a provider's component report does not match the components it was handed (node `"<node-id>"`, provider `"<provider>"`, handed `<n>` components, returned `<m>` matched counts for render `<i>` of `<k>`)
+
+The head carries this condition's short code, `E0402`.
+
+**How to fix:** report it to whoever publishes the plugin serving that provider, naming the component the message identifies.
 
 ### Assembled output still carries a cross-boundary placeholder
 
@@ -7349,6 +7401,9 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0396` | `inject entry's in: is empty, so it names nothing to deliver under` | An `inject:` entry's `in:` is empty |
 | `E0397` | `an attachment's configuration writes one leaf both as a key holding a dot and as a nested path` | An attachment's configuration writes one leaf two ways |
 | `E0398` | `a Component's exported components or a Recipe's components do not agree with the Component's contract` | A Component's exported components and a Recipe's components disagree |
+| `E0400` | `a component's selector matched none of the workloads the Recipe renders` | A component's selector matched none of the workloads the Recipe renders |
+| `E0401` | `a workload the Recipe renders is not in exactly one of the components it declares` | A workload is not in exactly one of the Recipe's components |
+| `E0402` | `a provider's component report does not match the components it was handed` | A provider's component report does not match the components it was handed |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)
