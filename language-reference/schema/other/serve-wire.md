@@ -1371,7 +1371,7 @@ One entity, by kind and name, with the document that declares it.
 | `kind` | string | yes | The entity kind. |
 | `name` | string | yes | The entity name. |
 | `file` | string | yes | The document declaring it, as a path relative to the workspace root. |
-| `description` | string | no | What the Component says of an exported component. Written only on a connection candidate named `<component>.<name>`, where the Component gives it one. |
+| `description` | string | no | What the Component says of an exported component. Written only on a connection candidate for an exported component, listed as `<Component>.<name>`, which is not a target: a connection names an instance of that Component, `<instance>.<name>`. |
 
 _Additional properties are not permitted._
 
@@ -1445,6 +1445,19 @@ One thing that may be written at the cursor.
 | `detail` | string | no | A short qualifier shown beside the label. |
 | `documentation` | string | no | What the thing is, at length. |
 | `sortText` | string | no | The value to order by, where it differs from the label. |
+| `filterText` | string | no | The value what is already written is matched against, where it differs from the label. |
+| `textEdit` | TextEdit | no | The change that accepting the item makes, where it replaces more than the client would by itself. |
+
+_Additional properties are not permitted._
+
+### `TextEdit`
+
+Text written over a span of the document the request named.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `range` | Range | yes | The span replaced, on one line and holding the position asked about. |
+| `newText` | string | yes | What is written there. |
 
 _Additional properties are not permitted._
 
