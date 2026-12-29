@@ -69,6 +69,7 @@ Because the labels arrive verbatim, a catalog author's own namespace reaches the
 - **`.context.self_inject` (map of mechanisms, see below).** For each name the developer wrote in the component's own `inject:` block, the own provides key that entry delivers or the one own value its template reads.
 - **`.context.used_by` (list, see below).** The components whose `uses` entries point at this one. Read by a FeatureRecipe attached to the component, on the templates that produce the attachment's own resources; empty everywhere else.
 - **`.context.render_facts` (map of lists, see below).** What the component's provider reported about the output it rendered, keyed by fact name. Read by a FeatureRecipe attached to the component, on every one of its templates that runs after the component has rendered; absent everywhere else.
+- **`.context.components` (map, [see below](#the-recipes-components--contextcomponents)).** The components the Recipe declares under `components:`. Read by a FeatureRecipe attached to the component, where `.context.render_facts` is; absent where the Recipe declares none.
 
 ### `.context.annotations` — three buckets
 
@@ -152,7 +153,8 @@ workload: |
 
 - **`.target` (string)** — target node's instance ID.
 - **`.socket` (string)** — caller-side socket name (the `usesSchema` key).
-- **`.provides` (string-valued map)** — target's resolved `provides:` keys (the public output strings the target Recipe exported at provides evaluation).
+- **`.exported_component` (string)** — the [exported component](../entities/component.md#exported-components-exportedcomponents) of the target that the connection names; `.target` is then the whole component. Absent for a connection to the whole component.
+- **`.provides` (string-valued map)** — target's resolved `provides:` keys (the public output strings the target Recipe exported at provides evaluation), narrowed to the exported component's keys where the connection names one.
 - **`.inject` (map of mechanism → map of key → value)** — caller-side inject directives for this edge (the `inject:` block on the `uses[].inject` declaration). Mechanism keys are `env`/`file`/`arg`/custom; per-mechanism map entries are local-key → target-provides-key references.
 - **`.labels` (string-valued map)** — the **target's** labels, never the consuming component's: the set the target's own `.context.labels` carries, its catalog-authored labels plus any `label-transform` additions made at topology construction.
 - **`.annotations` (three buckets)** — target's `release`/`catalog`/`aggregate` annotation buckets.
@@ -224,7 +226,8 @@ Each entry carries:
 
 - **`.component_id` (string)** — the connecting component's instance ID in its flattened form (`frontend`, `data-layer.etl`), the value a `subDirectory:` path template reads as `.component_id`.
 - **`.socket` (string)** — the socket the connection fills on the connecting component (its `usesSchema` key).
-- **`.provides` (string-valued map)** — what the connecting component publishes, narrowed to the keys its Component declares: the same values a consumer of that component reads at `.context.uses.<alias>.provides`. A key the component's Recipe publishes without its Component declaring it is not among them.
+- **`.exported_component` (string)** — the exported component of **this** component that the connection names. Absent for a connection to the whole component.
+- **`.provides` (string-valued map)** — what the connecting component publishes, narrowed to the keys its Component declares: the same values a consumer of the whole of that component reads at `.context.uses.<alias>.provides`. A key the component's Recipe publishes without its Component declaring it is not among them.
 - **`.source_namespace` (string)** — the namespace the connecting component is placed in: the `aggrega.ai/namespace` annotation that applies to it, cascaded down its boundaries, with its own entry in the Release taking precedence. A component whose Release entry sets the namespace, or clears it with `null`, carries its own setting rather than its boundary's, so the value names the namespace the component's own resources render into. Absent when no namespace applies to the component; read it through `with` or `if`, as the example does, rather than printing it bare.
 - **`.source_boundary_path` (string)** — the path of the Release boundary that holds the connecting component, with nested boundaries joined by `/` (`edge`, `edge/inner`).
 - **`.render_facts` (map of lists)** — what the connecting component's renders reported about the output they emitted, keyed by fact name, in the same shape as [`.context.render_facts`](#what-a-provider-reported-about-a-render--contextrender_facts). Every fact is a list, so a template always ranges over it, even when it holds one entry. Its entries can come from the connecting component's own render and from the renders of the Features attached to it: the lists one name gets from each are joined into one, the component's own provider calls first, then each of its Features in the order they rendered. Present only for a FeatureRecipe that sets [`readsCallerRenderFacts: true`](../entities/featurerecipe.md#rendering-after-the-callers--specreadscallerrenderfacts) — its attachments render once every component has rendered, so every caller's render is complete — and then on every entry, empty for a caller whose providers report nothing. A FeatureRecipe that does not set the key sees no `.render_facts` on any entry, and a template of it that reads them halts the build before anything renders.
@@ -276,6 +279,21 @@ artifacts:
 - **Empty rather than missing.** Where the component's provider reports nothing, `.context.render_facts` is an empty map, and a name nobody reported reads as nothing, so a `range` over it renders nothing rather than failing.
 - **Order.** A list keeps its entries in the order the provider reported them. An object entry is a keyed map like every other on the context, so a template that ranges one meets its keys in key order.
 - **Piped, never interpreted.** The compiler checks only that each fact's value is a list. It reads nothing of what a name or an entry means; the template decides what to do with it.
+
+### The Recipe's components — `.context.components`
+
+Where the component's Recipe declares [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render), an attached FeatureRecipe reads them at `.context.components.<name>`, on the same templates that read `.context.render_facts`:
+
+- **`.exported` (boolean)** — whether the Component exports the name, so that a connection may target it.
+- **`.uses` (list)** — what the component connects to, as the Recipe lists it: sockets and other components. Empty where it lists nothing.
+- **`.render_facts` (map of lists)** — what the provider reported about this component's part of the output, keyed by fact name, as `.context.render_facts` is for the whole. A component whose `when` is false is still listed, with no key at all here; a rendered one has the names its provider reports, with empty lists for what it emitted none of. So `hasKey` tells the two apart.
+
+A range over `.context.components` meets them in key order. The facts of the whole component stay at `.context.render_facts`.
+
+**Which facts a connection carries**, for a FeatureRecipe that [reads callers' or targets' facts](../entities/featurerecipe.md#reading-a-hosts-components):
+
+- On `.context.uses.<alias>`, a connection to an exported component carries the facts of that component alone. A connection to a whole component carries what the component and its attached Features reported.
+- On `.context.used_by[]`, a caller whose Recipe declares components carries, from its own render, the facts of those whose `uses` names the connection's socket, joined in the order the Recipe declares them, and then what its Features reported as for any caller. Where no component's `uses` names the socket, or an attached Feature drew the connection, it carries the caller's whole render facts.
 
 ### An assertion's `.uses` — keyed by socket, then by alias
 

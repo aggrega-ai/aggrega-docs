@@ -205,6 +205,38 @@ A `uses` edge is the Aggregate's statement that one component calls another. The
 
 Restricting who may call a component, and what it may call, is the operator's decision, made per environment in the Release. Where a Release attaches the standard-library catalog's `core/caller-allowlist` Feature to a component, the build writes a network policy admitting exactly the components whose `uses` edges point at it, that component's own pods and the sources the attachment names. Its outbound counterpart, `core/egress-allowlist`, lets the component it is attached to reach only the components its own `uses` edges point at, its own pods, the cluster's DNS and the address ranges the Release lists. A call the Aggregate does not declare as an edge can then be refused by the cluster at either end, wherever its network plugin enforces network policy. So write an edge for every call your components make, including one that injects no value: an edge that is missing is a call a fenced component may refuse. [model-server-caller-allowlist](../examples/model-server-caller-allowlist/README.md) shows a model server reachable only through the gateway in front of it.
 
+## Connecting to one exported component
+
+A Component may name parts of itself that a connection can reach on their own, its [`exportedComponents`](component.md#exported-components-exportedcomponents). A `uses` target names one as `<component>.<name>`: `dify.api` is the `api` part of the component `dify`, and `dify` alone is the whole component.
+
+```yaml
+spec:
+  components:
+    app:
+      type: example/chat-app:1.0.0
+      uses:
+        apis:
+          dify:
+            target: dify.api
+    dify:
+      type: example/dify:1.0.0
+      uses:
+        database: [db]
+        cache: [kv]
+    db:
+      type: example/postgres:1.0.0
+    kv:
+      type: example/redis:1.0.0
+```
+
+The connection is one to the component `dify`, narrowed to `api`: it reads the [`provides` keys of that part](component.md#exported-components-exportedcomponents), and a socket's `selector` is matched against the labels of the whole component. A Release entry configuring the connection may repeat the target as declared; naming another part there is a retarget.
+
+**How a target is resolved.** A target that names a component, or an alias a module exports, resolves to that. Only what is left is cut at its last dot: the first piece names a component, or a module's alias, and the second a name its Component exports. A name the Component does not export halts ([A `uses` target names a component its owner does not export](../errors/fatal-halts.md#a-uses-target-names-a-component-its-owner-does-not-export)). Only a name as its document wrote it is read this way, so inside a module the first piece is the module's own component, never one outside it that happens to share a module's name.
+
+**Through a module.** A module publishes a part as it publishes a component, `exportedComponents: { api: dify.api }`, and its importer targets `<module>.api`. A module alias that has the name of one of the module's own components and stands for a part of another component, or of that one (`dify: dify.api`), halts a target that reaches through it, because under that name the target would reach the component itself.
+
+**The alias of the list form.** The list form takes the target as the alias, so `uses: { apis: [dify.api] }` gives the alias `dify.api`. A template reads it as `index .context.uses "dify.api"`, and a Release, whose `uses` keys admit no dot, cannot configure it by that name. The keyed form, as above, gives the connection a name of your own.
+
 ## A connection's own attachments: `features` on a `uses` entry
 
 A connection a component draws in its verbose `uses:` form is an entry of its own, and beside `target`, `inject` and `values` it may carry **attachments**, under `features:`. Each one is keyed by a **slot the socket declares**: the consuming Component lists, in the socket's `featuresSchema`, the slots every connection wired through that socket may fill (see [Topology Sockets](component.md#topology-sockets-usesschema)). This is how one component holds a different credential for each component it reaches — a gateway calling two models with two keys, or an agent presenting a key of its own to a model.

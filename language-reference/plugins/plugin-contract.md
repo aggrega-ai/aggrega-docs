@@ -252,6 +252,7 @@ The host is a generic router. It reads the guest's `describe()` self-report — 
 - `artifact_delimiters` (optional) — the Go-template delimiter pair the guest applies to artifact bodies.
 - `reusable_instance` (optional) — whether one loaded instance may serve every crossing of the build (see [Determinism and instance reuse](#determinism-and-instance-reuse) below).
 - `omits` (optional) — whether the guest honours the omit entries a source render carries (see [Leaving rendered units out](#leaving-rendered-units-out) below).
+- `components` (optional) — whether the guest sorts its render into the components a Recipe declares (see [Sorting a render into components](#sorting-a-render-into-components) below).
 - `boundary_artifacts` (optional) — whether the guest's target accepts the files a Recipe contributes to its boundary's shared output (see [Accepting the files a Recipe contributes to the boundary](#accepting-the-files-a-recipe-contributes-to-the-boundary) below).
 - `source_ignore` (optional) — the files the guest's ecosystem never ships beside a source it renders (see [Declaring what a source's ecosystem never ships](#declaring-what-a-sources-ecosystem-never-ships) below).
 
@@ -391,6 +392,46 @@ A provider that does all three declares it with `omits: true` on its contract. T
 - **A document declaring `omits:` whose provider does not claim `omits: true` is refused before anything renders**, so an author learns at once that the key would have no effect rather than finding the document in the output. The compiler reads your claim from your `describe()` once every Recipe and FeatureRecipe in the build is bound, and refuses before the first component renders — so a guest that does not claim the key is never handed an entry. The refusal names the provider and the component the document renders for, or, for a FeatureRecipe that generates once for a boundary, the boundary and the attachment. See [The provider does not support omits](../errors/fatal-halts.md#the-provider-does-not-support-omits).
 
 **Status today:** **available**. The helm, compose, cloudformation and arm guests distributed with the compiler declare the claim and honour the entries. The helm guest writes no field of any entry into a text it returns. The compose, cloudformation and arm guests name an entry's kind, name and namespace when they refuse the entry, and the units an entry left out when they refuse a file or a template that still names them, and show every field of a marked entry as `<redacted>` there. The helm-chart and terraform guests do not declare the claim, so a document declaring `omits:` that one of them renders is refused.
+
+#### Sorting a render into components
+
+A Recipe may name the parts of one render under [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render), each with a selector. Which rendered unit a selector picks, and by which labels, is your provider's knowledge, so the host evaluates the templates and hands the selections to your guest, in the order the author declared them, on an optional `components` list of `render_node`'s input:
+
+```json
+{
+  "node": { "id": "dify" },
+  "context": { },
+  "components": [
+    { "name": "api", "selector": "component in (api, worker)" },
+    { "name": "console", "selector": "component=web" }
+  ]
+}
+```
+
+A component whose `when` is false is not carried. The list accompanies every render of the component itself (a source, a synthesized workload, an artifact set) and no render of an attached Feature. A selection with `"sensitive": true` was built from a value an author declared sensitive: match by it, and keep the selector, and every label value it matches on, out of any text a person reads ([Values an input marks sensitive](#values-an-input-marks-sensitive)).
+
+A guest handed the list does three things:
+
+- **Matches every selector** against what it rendered, in your format's terms. Document which labels it reads.
+- **Labels the facts it reports about a component** with the component's name, on the `component` field of each [render fact](#reporting-facts-about-what-a-guest-emitted), beside the unlabelled facts about the whole node.
+- **Returns a `component_report`** with three lists, all present, an empty one written as `[]`:
+
+```json
+{
+  "files": [ { "path": "api.yaml", "content": "..." } ],
+  "component_report": {
+    "matched": [2, 1],
+    "unassigned": [],
+    "shared": []
+  }
+}
+```
+
+`matched` holds one count per selection, in order: how many rendered units it matched. `unassigned` names the units no selector matched and `shared` those several did, each a sentence-ready string in your format's terms. A zero is a complete answer for one render.
+
+Declare `components: true` on the contract to claim this. The `Plugin` entity records the same claim as `spec.provider.contract.components`, and where the two differ the load refuses the guest. A Recipe declaring `components:` for a provider that does not claim it is refused before anything renders.
+
+The host sums the counts over the renders of the node and judges them together. It halts on a missing report or list, a count list of the wrong length or with a negative count, a report from a guest that was handed none, and a fact labelled with a component it did not hand over ([A provider's component report does not match the components it was handed](../errors/fatal-halts.md#a-providers-component-report-does-not-match-the-components-it-was-handed)). It halts too on a selector that matched nothing and on a unit in none or several of the components.
 
 #### Accepting the files a Recipe contributes to the boundary
 

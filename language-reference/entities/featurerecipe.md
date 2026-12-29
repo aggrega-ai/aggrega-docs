@@ -345,6 +345,25 @@ A FeatureRecipe that does not set the key sees no `.render_facts` on any connect
 
 **Scope.** As for the callers' key: it applies to a FeatureRecipe that renders once per component. A FeatureRecipe declaring `executionScope: boundary` renders where it always does whether or not it sets the key, and the connections it reads under `.boundary` carry no render facts.
 
+## Reading a host's components
+
+A host whose Recipe declares [`components:`](recipe.md#the-components-field--naming-the-parts-of-one-render) gives an attachment each part separately, at [`.context.components`](../templates/template-context-contract.md#the-recipes-components--contextcomponents), and a connection to an [exported component](component.md#exported-components-exportedcomponents) says which one it names, at `exported_component`. So a policy can select one part and admit only those that connect to it:
+
+```yaml
+artifacts:
+  parts.yaml: |
+    parts:
+    {{- range $name, $part := .context.components }}
+      - name: {{ $name }}
+        exported: {{ $part.exported }}
+        pods: {{ len (default (list) $part.render_facts.pod_template_labels) }}
+    {{- end }}
+```
+
+A FeatureRecipe that reads none of this keeps working on the whole component.
+
+A Recipe may declare no `components:`. An attachment that declares it reads its targets' or callers' facts, and meets a connection to an exported component of such a host, halts the build naming the Recipe: which workloads that component is cannot be told.
+
 ## The `locals:` block
 
 `FeatureRecipe.spec.locals:` is an optional **map of named Go template strings** whose rendered output exposes a `.locals.*` map to every other template inside the same FeatureRecipe. It is the FeatureRecipe-private equivalent of Recipe `locals:` — a place to compute derived strings once and reference them from `injectMapping`, `valuesMapping`, `pipeline[].with` and `provides` without recomputing. The FeatureRecipe's `assertions:` do not read them: an assertion's `.locals` are the host component's Recipe's, as [assertions-block.md](../templates/assertions-block.md) states. Each entry's rendered output is stored with its leading and trailing whitespace removed. The block is a map, not a single template body; a scalar in this position is schema-rejected.

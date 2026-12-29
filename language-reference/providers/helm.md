@@ -234,6 +234,17 @@ For a host `api` called by a component `web` whose Workload this provider synthe
 
 A `podSelector` in a policy's `from` matches pods in the policy's own namespace, so the policy above admits callers emitted into the namespace it is applied in. A caller whose entries carry another `namespace` is admitted by pairing its `podSelector` with a `namespaceSelector` on that namespace's `kubernetes.io/metadata.name` label, which Kubernetes sets on every namespace.
 
+## Components
+
+This provider sorts its render into the [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) a Recipe declares, and reports each one's [render facts](#render-facts) apart from those of the whole node.
+
+- **What a selector is matched against.** The labels of the pod template, `spec.template.metadata.labels` for a Deployment and its like, not the labels of the resource carrying it. A CronJob's is the pod template of its job template, and a bare Pod is its own.
+- **What is sorted.** Every resource with a pod template: the kinds the [render facts](#render-facts) read, any other resource whose `spec.template.spec.containers` is a list, the items of a `kind: List`, and Helm test hooks. Each has to be matched or left out. `omits:` cannot name a workload inside a `List`, so a selector has to match it.
+- **What gives no facts.** A custom kind, and an item of a `List`, is sorted and adds no fact. A custom kind that keeps its pod template somewhere other than `spec.template` is not seen at all.
+- **Services.** A Service goes to the component whose pods its `selector` picks, among those landing in the Service's namespace: the one a resource writes, or else the one the boundary declares, or `default`. One that picks the pods of several components, or of none, or has no selector, stays in the whole node's facts only.
+- **One render at a time.** Sorting reads the provider's own output, before the Recipe's `pipeline:` steps. A Service that one render emits and that picks pods another render of the same component emits (an `artifacts:` Service over a chart's pods, say) is in no component.
+- **Sensitive values.** Where anything handed to the provider for a render is sensitive, the messages that name workloads show no label value; see [A workload is not in exactly one of the Recipe's components](../errors/fatal-halts.md#a-workload-is-not-in-exactly-one-of-the-recipes-components).
+
 ## Provider-specific quirks
 
 - **Chart downloads use Helm's built-in handlers only.** A chart fetched from a Helm repository is downloaded with Helm's own built-in `http` and `https` handlers. A Helm downloader plugin — one installed for the `helm` command, or one sitting in the directory the build runs from — is never consulted, so what is in that directory cannot change how a chart is fetched.
