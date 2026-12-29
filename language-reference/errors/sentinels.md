@@ -897,6 +897,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0396` | `inject-entry-names-no-key` | `inject entry's in: is empty, so it names nothing to deliver under` |
 | `E0397` | `attachment-leaf-spelled-two-ways` | `an attachment's configuration writes one leaf both as a key holding a dot and as a nested path` |
 | `E0398` | `recipe-components-mismatch` | `a Component's exported components or a Recipe's components do not agree with the Component's contract` |
+| `E0399` | `unsupported-components` | `provider does not support components` |
 | `E0400` | `component-selector-matched-nothing` | `a component's selector matched none of the workloads the Recipe renders` |
 | `E0401` | `workload-not-in-one-component` | `a workload the Recipe renders is not in exactly one of the components it declares` |
 | `E0402` | `component-report-mismatch` | `a provider's component report does not match the components it was handed` |

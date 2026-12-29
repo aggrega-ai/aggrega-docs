@@ -162,6 +162,22 @@ The head carries this condition's short code, `E0335`.
 
 **How to fix:** remove the `omits:` key, or render the source through a provider that honours it. Where a `helm-chart` or `terraform` Recipe sources a local chart or module, a line in the `.aggregaignore` beside the Recipe leaves a file of that source out instead, from the next time the Recipe is pinned — see [`aggrega pin`](../cli/aggrega-pin.md).
 
+#### The provider does not support components
+
+<!-- covers: internal/compiler/renderer.ErrUnsupportedComponents -->
+
+A Recipe declares `components` and the provider rendering it does not declare that it sorts what it renders into them. Only the provider knows which workloads it rendered and which labels they carry, so it is the one that matches the selectors; a provider that does not would render the Recipe and say nothing of its components. The build refuses before anything renders instead. A component whose `when` is false counts, because whether the provider can sort its render does not depend on which components a build keeps.
+
+Whether a provider does is read from its own declaration, not from a list of providers the compiler keeps. Every Recipe at fault is reported in one build, once for each component of the Aggregate it renders; where more than one is, the findings are grouped under `Recipes declaring components whose provider does not sort its render into them`.
+
+Emitted message, positioned at the component's own key under `components:` in the Aggregate:
+
+> provider does not support components (`"<provider-name>"`, node `"<node-id>"`). this provider's contract does not declare that it sorts what it renders into components; remove the components key, or render the Recipe through a provider whose contract declares it
+
+The head carries this condition's short code, `E0399`.
+
+**How to fix:** render the Recipe through a provider that declares `components`, such as `helm`, or remove the `components:` key.
+
 #### The provider does not support boundary artifacts
 
 <!-- covers: internal/compiler/renderer.ErrUnsupportedBoundaryArtifacts -->
@@ -1347,14 +1363,20 @@ A Component lists the parts a connection may target on their own in `exportedCom
 - a `uses` entry names neither a socket of the Component nor another component declared beside it (a component naming itself names neither);
 - a `uses` entry is the name of both a socket and a component beside it;
 - a socket of the Component is in no component's `uses`;
-- an exported component's `provides` lists a key the Component does not declare under `provides`.
+- an exported component's `provides` lists a key the Component does not declare under `provides`;
+- a component's `selector`, once rendered, is empty or is not a label selector.
 
-The first four are faults of the Recipe and are asked only of one declaring `components`; the last is a fault of the Component. A `when` on a component exempts it from none of them. A build and a Release validation ask them of each component instance and the Recipe bound to it; validating the catalog asks them of every Component and of every Recipe against the Component it implements.
+The first four are faults of the Recipe and are asked only of one declaring `components`; the fifth is a fault of the Component. The last is known only once the selector has rendered, so only a build finds it, before the provider is asked to render anything. A `when` on a component exempts it from the last alone, because the selector of a component switched off is never rendered. A build and a Release validation ask the first five of each component instance and the Recipe bound to it; validating the catalog asks them of every Component and of every Recipe against the Component it implements.
 
 Emitted message, with the entry at fault and what was admissible after it:
 > a Component's exported components or a Recipe's components do not agree with the Component's contract
 
 **How to fix:** edit the entry the message names: add the exported component to `spec.components`, correct the `uses` entry, rename the component that shares a socket's name, list the unused socket in the `uses` of the component that connects to it, or declare the `provides` key on the Component or drop it from the exported component.
+
+For a selector, the message names the component and what its selector rendered to, and is positioned at `.spec.components.<component>.selector` in the Recipe:
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (component `"<component>"`, its selector resolved to `"<selector>"`). requirement `<position>` is not a label requirement: `<reason>`; write a label selector that picks this component's workloads; where a build renders none of them, give the component a when that is false in that build
+
+For an empty selector the part about the requirement is absent. A selector whose template read a value declared sensitive is shown as `<redacted>`, with the position of the requirement at fault and not the reason. Correct the value the template read, or the template.
 
 ### No version of a component or feature type satisfies every constraint on an instance
 
@@ -5309,7 +5331,7 @@ Emitted message, positioned at `.spec.components.<component>.selector` in the Re
 
 > a component's selector matched none of the workloads the Recipe renders (node `"<node-id>"`, provider `"<provider>"`, `"<recipe>"` components.`<component>`, selector `"<selector>"`, in no component: `<workload>` with pod labels `<labels>`). correct the selector so that it matches the labels of this component's workloads; where a build renders none of them, give the component a when that is false in that build
 
-Where several components matched nothing, the first in the order the Recipe declares them is the one named. A selector whose template read a value declared sensitive is shown as `<redacted>`, and so is the value of every label that selector names. A component whose `when` is false is not handed to the provider and is not checked.
+Where several components matched nothing, the first in the order the Recipe declares them is the one named. A selector whose template read a value declared sensitive is shown as `<redacted>`. Where anything handed to the provider for the render a workload came from is sensitive, whether a value, the Workload, an artifact or a selector, so is the value of every label, because a chart can put such a value under any label; and so is a label's key where only a sensitive selector names it. A component whose `when` is false is not handed to the provider and is not checked.
 
 The head carries this condition's short code, `E0400`.
 
@@ -5329,7 +5351,7 @@ For workloads that several components match, the message names the components of
 
 > a workload the Recipe renders is not in exactly one of the components it declares (node `"<node-id>"`, provider `"<provider>"`, `"<recipe>"` components `"<component>"`, `"<component>"`, in several components: `<workload>`, matched by components `"<component>"`, `"<component>"`, with pod labels `<labels>`). narrow the selectors that match the same workload until only one does
 
-The value of a label that a sensitive selector names is shown as `<redacted>`.
+Where anything handed to the provider for the render a workload came from is sensitive, whether a value, the Workload, an artifact or a selector, the value of every label is shown as `<redacted>`, and so is a label's key where only a sensitive selector names it. The workload's kind, name and namespace stay.
 
 The head carries this condition's short code, `E0401`.
 
@@ -7401,6 +7423,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0396` | `inject entry's in: is empty, so it names nothing to deliver under` | An `inject:` entry's `in:` is empty |
 | `E0397` | `an attachment's configuration writes one leaf both as a key holding a dot and as a nested path` | An attachment's configuration writes one leaf two ways |
 | `E0398` | `a Component's exported components or a Recipe's components do not agree with the Component's contract` | A Component's exported components and a Recipe's components disagree |
+| `E0399` | `provider does not support components` | The provider does not support components |
 | `E0400` | `a component's selector matched none of the workloads the Recipe renders` | A component's selector matched none of the workloads the Recipe renders |
 | `E0401` | `a workload the Recipe renders is not in exactly one of the components it declares` | A workload is not in exactly one of the Recipe's components |
 | `E0402` | `a provider's component report does not match the components it was handed` | A provider's component report does not match the components it was handed |
