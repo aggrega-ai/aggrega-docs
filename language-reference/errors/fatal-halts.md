@@ -4229,6 +4229,16 @@ The reference is the one the template wrote: beneath one connection's alias in f
 
 **How to fix:** set `readsTargetRenderFacts: true` in the FeatureRecipe's `spec` — `readsCallerRenderFacts: true` does not clear this halt, since it puts facts on the components connecting to the host rather than on the ones it is wired to. That renders its attachments after every component has rendered and puts each target's facts on its connection, and changes nothing else about what they render — see [the FeatureRecipe entity page](../entities/featurerecipe.md#rendering-after-the-targets--specreadstargetrenderfacts). The key is the contract, and this halt only helps you find a template that visibly needs it: the check reads the template as written, so a reference built while the template runs, or one written in content imported from a file or a library, does not halt — set the key on such a FeatureRecipe all the same. A template that reads `.context.uses` at all and also reads a field named `render_facts` off some other value — a caller's facts inside `{{ range .context.used_by }}` among them — halts as well; set the key, and `readsCallerRenderFacts` too where the template reads its callers' facts.
 
+One such value needs no key: the facts of the host's own components. A template that reads `.context.uses` and also reads `.render_facts` inside `{{ range .context.components }}` halts here, because the check cannot tell which of the two the element came from. Read them through a variable instead, which the check does not take for a target's facts, and the attachment goes on rendering right after its host:
+
+```gotemplate
+{{ range $name, $c := .context.components }}{{ range $c.render_facts.pod_template_labels }}{{ .name }}{{ end }}{{ end }}
+```
+
+Setting `readsTargetRenderFacts: true` clears the halt too, but renders the attachment after every component and can meet [a target whose Recipe declares no `components`](#a-feature-reads-the-render-facts-of-an-exported-component-its-targets-recipe-does-not-declare). Where the template reads `.context.components` and the reference reported is a relative one, the message ends with the variable form:
+
+> If these are the facts of the host's own components, read them through a variable, `{{ range $name, $c := .context.components }}` with `$c.render_facts`, which needs no key in the FeatureRecipe.
+
 A FeatureRecipe that renders once for a boundary (`executionScope: boundary`) is not checked here, for the reason the callers' entry above gives.
 
 ### A pipeline step reads its targets' render facts
@@ -4246,7 +4256,7 @@ The reference is quoted as in the entry above, and the field names the step by i
 
 > pipeline steps reading the render facts of the components their host is wired to
 
-**How to fix:** in a step, read the host's own render facts at `.context.render_facts`, written in full. Read the targets' facts in the templates that produce the attachment's own resources instead — its `valuesMapping:`, `workload:` or `artifacts:` — with `readsTargetRenderFacts: true` set, as [the FeatureRecipe entity page](../entities/featurerecipe.md#rendering-after-the-targets--specreadstargetrenderfacts) describes. Setting the key alone does not clear this halt. The check reads the template as written, with the limits the entry above describes.
+**How to fix:** in a step, read the host's own render facts at `.context.render_facts`, written in full. Read the targets' facts in the templates that produce the attachment's own resources instead — its `valuesMapping:`, `workload:` or `artifacts:` — with `readsTargetRenderFacts: true` set, as [the FeatureRecipe entity page](../entities/featurerecipe.md#rendering-after-the-targets--specreadstargetrenderfacts) describes. Setting the key alone does not clear this halt. The check reads the template as written, with the limits the entry above describes. A step that reads `.context.uses` and also reads the facts of its host's own components as `.render_facts`, inside `{{ range .context.components }}`, halts as well: read them through a variable, `{{ range $name, $c := .context.components }}` with `$c.render_facts`, as the message then says.
 
 A FeatureRecipe that renders once for a boundary (`executionScope: boundary`) is not checked here, for the reason the callers' entry above gives.
 
