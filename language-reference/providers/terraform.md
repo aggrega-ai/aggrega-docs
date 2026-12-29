@@ -228,7 +228,7 @@ The **synthesized** input kind is not offered. There is no faithful, capability-
 
 **A Recipe declaring `omits:` is refused.** The [`omits:`](../entities/recipe.md#the-omits-field--leaving-rendered-documents-out-of-a-source) key leaves documents a source renders out of the build, and this provider renders nothing from a sourced module at build time: it vendors the module's files verbatim, and Terraform evaluates them when the configuration is planned and applied. With nothing rendered there is nothing to leave out, so this provider does not declare that it honours the key, and a Recipe or FeatureRecipe declaring it is refused before anything is vendored — see [The provider does not support omits](../errors/fatal-halts.md#the-provider-does-not-support-omits). For a module you keep beside the Recipe, a line in the `.aggregaignore` there leaves a file of the module out instead, from the next time the Recipe is pinned.
 
-**A Recipe declaring `components:` is refused.** This provider does not honour the [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) key, so a Recipe declaring it for `terraform` is refused before anything renders.
+**A Recipe declaring `components:` is refused.** This provider does not honour the [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) key, so a Recipe declaring it for `terraform` is [refused before anything renders](../errors/fatal-halts.md#the-provider-does-not-support-components).
 
 ### Sourcing a module a registry publishes
 

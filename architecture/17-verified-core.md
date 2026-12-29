@@ -9,12 +9,12 @@ The claim is exactly this: theorems about a model, plus a test that compares the
 The theorems are proved of a **model of the shared core**: the part of the compiler that every build runs whatever the target. The model computes, from a record of what a build captured:
 
 - the flattened composition: which components the documents hold, each with its identity, which a false `active` toggle pruned, the export table, each component's scope features, and the verdict on the halts flattening raises (`Flatten.flatten`, `Flatten.verdict`);
-- the connections, derived whole from the documents and the Release's boundary tree, and the edges they draw (`Cascade.connections`, `Emission.edgeLoop`);
+- the connections, derived whole from the documents and the Release's boundary tree, and the edges they draw, each reaching a component or one of the components its Component exports (`Cascade.connections`, `Emission.edgeLoop`);
 - each component's attachment cascade: the contributions its declaration, its subsystems, the Release's boundaries and the Release's entries write, merged leaf by leaf with each leaf's value and origin, then the defaults its Feature declares (`Cascade.ofComposition`);
 - who produced each output path (`Emission.producersVerdict`);
 - each component's inject pipe and its `uses` view (`Wiring.nodePipes`, `Wiring.uses`).
 
-Its inputs are the composition's documents as flattening reads them, where each component is placed, the Release's boundary tree, the annotation side table and each Feature type's declared defaults. The record is a JSON document whose layout and reader live in `verification/AggregaModel/Record.lean`. Every ordered map in it is an array of `[key, value]` pairs, so author order survives the encoding. The list of theorems has one home, `verification/AggregaModel/Audit.lean`; building the model fails if a listed theorem is unproven, rests on an axiom beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`), or if the model declares an axiom of its own.
+Its inputs are the composition's documents as flattening reads them, where each component is placed, the Release's boundary tree, the annotation side table, each Feature type's declared defaults, and the [components each Component exports](../language-reference/entities/component.md#exported-components-exportedcomponents) with the keys each lists under `provides`. The record is a JSON document whose layout and reader live in `verification/AggregaModel/Record.lean`. Every ordered map in it is an array of `[key, value]` pairs, so author order survives the encoding. The list of theorems has one home, `verification/AggregaModel/Audit.lean`; building the model fails if a listed theorem is unproven, rests on an axiom beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`), or if the model declares an axiom of its own.
 
 ## The Theorems
 
@@ -51,8 +51,12 @@ The inject pipe's custom mechanisms keep author order: within one connection as 
 - `Cascade.leaf_precedence`: the narrowest declaring tier wins. A contribution's leaf is missing from the merged attachment only where another contribution writing a related leaf outranks it, or ranks alike and comes later; where every contribution writes a leaf in one shape, a leaf's value and provenance come from the last contribution, in tier order, among those writing it whose rank is greatest. The rank is origin (explicit above annotation expansion), then authority (the composing document above a module it composes), then reach (one component above a scope).
 - `Cascade.origin_exact`, `Cascade.order_first_sight`, `Cascade.inject_last_writer`: an attachment's origin is explicit when every leaf is explicit, annotation when every leaf comes from one expansion, and mixed otherwise; the attachments list each name once, where a contribution first names it; an attachment's inject block holds, per mechanism and key, the last contribution's entry.
 - `Cascade.type_mismatch_exact`: the cascade halts with `feature-type-mismatch` (E0013) exactly when two contributions to one attachment write different non-empty Feature types.
-- `Emission.edges_bijection`: the edges are in one-to-one correspondence with the connection entries that draw one; each edge's source, socket, alias and target come from its entry, and the target is the entry's address resolved through the boundary's exports.
-- `Emission.release_never_retargets`: a Release entry never changes the target of a connection an authored block draws.
+- `Emission.edges_bijection`: the edges are in one-to-one correspondence with the connection entries that draw one; each edge's source, socket, alias and written target come from its entry. The component it reaches, and the exported component where it reaches one, are that address resolved through the table of export aliases and then, where what is left ends in `.<name>`, as a component and one its Component exports, cut as the entry's document wrote it.
+- `Emission.resolveTarget_exported`: a target resolved to an exported component names a component the composition holds and a name that component's Component exports.
+- `Emission.resolveTarget_no_exports`, `Emission.edgeLoop_no_exports`: where no Component exports anything, every target resolves as through the table of export aliases alone.
+- `Emission.addressed_of_direct_exported`: a target that is no export alias and reaches an exported component records what precedes its last dot as the target it addressed.
+- `Flatten.exports_inside`, `Emission.resolveTarget_inside`, `Emission.edges_inside`: a name written in a module's document, and the edge drawn for it, reach nothing outside the module.
+- `Emission.release_never_retargets`: a Release entry never changes the target, or the exported component reached, of a connection an authored block draws.
 - `Emission.attachments_declared`: every attachment on a component is contributed by a declaration at some tier or by an annotation binding, and its origin (explicit, annotation or mixed) names which; it is proved over the cascade the model computes.
 - `Emission.verdict_unproduced`, `Emission.verdict_foreign`, `Emission.outputs_produced`: an output path is clean exactly when it has at least one producer and every producer is one the build's declarations admit.
 - `Emission.link_keeps_paths`: the cross-boundary link pass keeps the set of output paths.
@@ -64,8 +68,10 @@ The inject pipe's custom mechanisms keep author order: within one connection as 
 - `Wiring.selfPipe_sound`, `Wiring.edgePipe_sound`, `Wiring.attachmentPipe_sound`: the pipe holds a value under a mechanism and key only where an entry of that source maps the key to a provides key whose value is that value.
 - `Wiring.selfPipe_complete`, `Wiring.edgePipe_complete`, `Wiring.attachmentPipe_complete`: under the no-collision condition, every value an entry reads is in the pipe.
 - `Wiring.selfPipe_every_entry_delivered`, `Wiring.edgePipe_every_entry_delivered`, `Wiring.attachmentPipe_every_entry_delivered`: under the no-collision and published-key conditions, every entry is delivered.
-- `Wiring.noninterference`: a component's pipe and its `uses` read the provides of no component but itself and the targets of its connections.
-- `Wiring.uses_projection`: `uses` holds the component's connections to nodes, each under its alias, with the target's provides narrowed to the keys the target's Component declares.
+- `Wiring.noninterference`: a component's pipe and its `uses` read the provides of no component but itself and the targets of its connections, where two builds agree on what each target declares and exports.
+- `Wiring.uses_projection`: `uses` holds the component's connections to nodes, each under its alias, with the exported component it reaches, where it reaches one, and the target's provides narrowed to the keys the connection may read.
+- `Wiring.readable_iff`, `Wiring.mayRead_whole`, `Wiring.mayRead_unlisted`, `Wiring.mayRead_listed`, `Wiring.readable_empty_list`: a connection reads a key exactly where it may read it and the target publishes it. It may read the keys the target's Component declares. A connection to an exported component that lists keys may read only those of them on its list, and none where the list is empty.
+- `Wiring.edgePipe_reads_allowed`, `Wiring.noninterference_readable`: where every entry of a connection reads a key it may read, a component's pipe and its `uses` take nothing from a target beyond those keys.
 - `Wiring.stamp_only_delivered`, `Wiring.stamp_replaces_delivered`: the cross-boundary placeholder stamp changes only a value the pipe holds under a key a firing connection names.
 
 Underneath, `OMap.*` states the laws of the ordered map and `Tree.*` the laws of the value trees attachments carry, which every other theorem uses.
@@ -74,7 +80,7 @@ Underneath, `OMap.*` states the laws of the ordered map and `Tree.*` the laws of
 
 `Wiring.noninterference` covers the routes by which a component's own connections carry provides. Four further routes carry a component's provides, or rewrite what a pipe holds, and each stands as follows.
 
-- **Declared route.** A FeatureRecipe rendering once for its boundary, attached on a connection, reads the target's whole provides, and the connection reads its evaluation over them. The author declares the route by attaching the FeatureRecipe, and `noninterference` covers it.
+- **Declared route.** A FeatureRecipe rendering once for its boundary, attached on a connection, reads the target's whole provides, or the keys the exported component the connection reaches lists, and the connection reads its evaluation over them. The author declares the route by attaching the FeatureRecipe, and `noninterference` covers it.
 - **Named exception: a Feature attached to the target.** A Feature attached to a component reads the provides of each component that connects to it. The theorems do not cover it.
 - **Named exception: the provider's link exports.** They receive the provides of each connection the cross-boundary link pass wires. The theorems do not cover them.
 - **Named exception: `injectMapping`.** An attached FeatureRecipe's `injectMapping` may rewrite the pipe after the three deliveries. `Wiring.nodePipes` is the pipe before those overlays, and the stamp runs after them.
@@ -87,7 +93,7 @@ The flattening and cascade models take the following as given, each a named exce
 - **The `active` literal's reading.** The record carries a toggle as absent, a boolean, or the literal as written; how the compiler reads a document's text into one of those is outside the model, which halts on a literal that is not a boolean.
 - **Placement.** Each component's boundary path is an input the record carries; the model does not derive which boundary a component sits under.
 - **Annotation expansion and transforms.** The side table is an input: the model reads what the expansion and any transform wrote, the documents and the table, as the build hands them to the cascade.
-- **The facts the catalog gives.** Each Feature type's declared defaults, and the type a contribution names, are inputs the record carries.
+- **The facts the catalog gives.** Each Feature type's declared defaults, the type a contribution names, and the components each Component exports, with the keys each lists, are inputs the record carries.
 - **The checks over the merged attachments.** The model gives the attachments the cascade assembles; the build then checks each against the schema its Feature declares, the slot-shape rule over fills a broader scope contributed and the attachment socket rule over inherited dependency blocks, and the model asks none of them.
 
 The re-run report prints the same list from the model's own source.
@@ -102,6 +108,8 @@ Several theorems hold under a stated condition. A condition is enforced by a che
 | A connection names no key the component's own injection block already delivers | `Wiring.edgePipe_complete` | `self-inject-key-collision` (E0059) |
 | An attachment's block names no key a source before it holds | `Wiring.attachmentPipe_complete` | `attachment-inject-key-collision` (E0034) |
 | Every `from:` entry reads a key its source publishes | the `_every_entry_delivered` theorems | `invalid-inject-key` (E0156) for a component's own block, a connection's and an attachment's, with `provides-contract-unfulfilled` (E0055) for a declared key the Recipe does not publish. E0156 does not refuse an entry where the attachment's FeatureRecipe reads its own `inject` entries itself: **no check enforces the condition in that case.** An attachment rendering once for its boundary with no evaluation for the component does not arise: `boundary-scope-attachment-not-declared-at-a-boundary` (E0259) halts when no boundary holding the component declares it, and `feature-type-mismatch` (E0013) halts when the declarations of one attachment disagree on its Feature type. |
+| Every entry of a connection reads a key the connection may read (`Wiring.EdgesReadable`) | `Wiring.edgePipe_reads_allowed`, `Wiring.noninterference_readable` | `invalid-inject-key` (E0156) |
+| No name a module exports a component under holds a `.` (`Flatten.PlainAliases`) | `Flatten.exports_inside`, and through it `Emission.resolveTarget_inside` and `Emission.edges_inside` | **No check enforces it** |
 | A boundary-scope attachment is declared at a boundary that holds the component | the attachment theorems | `boundary-scope-attachment-not-declared-at-a-boundary` (E0259) |
 | Contributions to one attachment name agree on its Feature type | `Emission.attachments_declared` | `feature-type-mismatch` (E0013) |
 | A component's `inject` entry names a key | all inject theorems | `inject-entry-names-no-key` (E0396) |
@@ -115,7 +123,7 @@ Several theorems hold under a stated condition. A condition is enforced by a che
 
 A theorem about a model says nothing about the compiler until the two are compared. The comparison is a differential test:
 
-1. A build run with the `verification` build tag captures a record of what the compiler computed: the documents flattening read and the composition it built, where each component is placed, the Release's boundary tree, the annotation side table, each Feature type's declared defaults, each component's contributions in merge order and its merged attachments, the connection entries of the five authoring surfaces after templates, the attachments' inject blocks, each component's provides, the output paths with their producers.
+1. A build run with the `verification` build tag captures a record of what the compiler computed: the documents flattening read and the composition it built, where each component is placed, the Release's boundary tree, the annotation side table, each Feature type's declared defaults, the components each Component exports, each component's contributions in merge order and its merged attachments, the connection entries of the five authoring surfaces after templates, the attachments' inject blocks, each component's provides, the output paths with their producers.
 2. The model reads the record and computes its own answer: the flattened composition, the connections derived whole, each component's attachment cascade, the verdict on flattening's and the cascade's halts, the node list, the edge list, each inject pipe and `uses` view, the verdict on the output paths.
 3. The test compares the two section by section and fails on the first difference, naming the Release.
 

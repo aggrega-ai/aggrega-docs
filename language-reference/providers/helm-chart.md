@@ -78,7 +78,7 @@ file of the chart out instead, from the next time the Recipe is pinned; for a fe
 chart whose output must lose a document, render it through the `helm` provider, which
 honours the key.
 
-**A Recipe declaring `components:` is refused.** This provider does not honour the [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) key, so a Recipe declaring it for `helm-chart` is refused before anything renders.
+**A Recipe declaring `components:` is refused.** This provider does not honour the [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) key, so a Recipe declaring it for `helm-chart` is [refused before anything renders](../errors/fatal-halts.md#the-provider-does-not-support-components).
 
 ## Path-keyed composition — the umbrella shape
 

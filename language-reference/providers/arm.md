@@ -260,7 +260,7 @@ An entry's `kind` is a resource's `type`. Its `name` is the resource's symbolic 
 
 **What you leave out is yours to answer for.** Nothing in the build knows what a resource is for. Removing one the rest of the template reads at deploy time produces output that builds cleanly and fails when it deploys.
 
-**A Recipe declaring `components:` is refused.** This provider does not honour the [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) key, so a Recipe declaring it for `arm` is refused before anything renders.
+**A Recipe declaring `components:` is refused.** This provider does not honour the [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) key, so a Recipe declaring it for `arm` is [refused before anything renders](../errors/fatal-halts.md#the-provider-does-not-support-components).
 
 ## Deployment ordering
 

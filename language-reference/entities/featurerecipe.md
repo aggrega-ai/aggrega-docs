@@ -337,7 +337,7 @@ artifacts:
     {{- end }}
 ```
 
-A FeatureRecipe that does not set the key sees no `.render_facts` on any connection, whatever else it sets. Which fact names exist is each target's provider's documented contract — the helm provider's are its [render facts](../providers/helm.md#render-facts), which name the labels, controller selectors and container ports of the pods it rendered, and so what an egress policy needs to select exactly the pods its host may reach.
+A FeatureRecipe that does not set the key sees no `.render_facts` on any connection, whatever else it sets. Which fact names exist is each target's provider's documented contract — the helm provider's are its [render facts](../providers/helm.md#render-facts), which name the labels, controller selectors, container ports and volumes of the pods it rendered, and so what an egress policy needs to select exactly the pods its host may reach.
 
 **Declare it whenever a template reads the facts.** A template written inline in a FeatureRecipe that does not set the key — its `valuesMapping:`, its `workload:` or an `artifacts:` entry — that reads `render_facts` beneath `.context.uses` halts the build before anything renders, with the short code `E0347`, naming the reference and the field it was written in (see "A template reads its targets' render facts without declaring it" in [fatal-halts.md](../errors/fatal-halts.md)). Setting `readsCallerRenderFacts` does not clear it. The check reads the template as written, with the limits the callers' check has: it does not see a reference built while the template runs, or one written in content imported from a file or a library — and a template that reads `.context.uses` at all and also reads a field named `render_facts` off some other value, a caller's entry inside `{{ range .context.used_by }}` included, is treated as reading its targets' facts. A template reading both ends' facts sets both keys.
 
@@ -362,7 +362,9 @@ artifacts:
 
 A FeatureRecipe that reads none of this keeps working on the whole component.
 
-A Recipe may declare no `components:`. An attachment that declares it reads its targets' or callers' facts, and meets a connection to an exported component of such a host, halts the build naming the Recipe: which workloads that component is cannot be told.
+A template reads these parts through a variable, `{{ range $name, $c := .context.components }}` with `$c.render_facts`. A relative `.render_facts` inside that range, in a template that also reads `.context.uses` or `.context.used_by`, is taken for reading a connection's facts and halts the build, with [`E0347`](../errors/fatal-halts.md#a-template-reads-its-targets-render-facts-without-declaring-it) or [`E0323`](../errors/fatal-halts.md#a-template-reads-its-callers-render-facts-without-declaring-it). `hasKey` answers `false` for a fact a part does not have, as `hasKey .context.components.sandbox.render_facts "pod_template_labels"` does where `sandbox` is switched off; but where the same template also writes that path in full, `.context.components.sandbox.render_facts.pod_template_labels`, it answers `true` and the path reads as an empty string.
+
+A Recipe may declare no `components:`. Where a component connects to an exported component of such a target and a FeatureRecipe attached to it sets `readsTargetRenderFacts: true`, the build [halts](../errors/fatal-halts.md#a-feature-reads-the-render-facts-of-an-exported-component-its-targets-recipe-does-not-declare) naming the Recipe: which workloads that component is cannot be told.
 
 ## The `locals:` block
 

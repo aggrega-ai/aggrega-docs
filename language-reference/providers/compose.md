@@ -445,7 +445,7 @@ A service's `pre_start` hooks and each top-level `jobs:` entry are read too, for
 
 The check reads the declaring Recipe's or FeatureRecipe's own file alone, so a reference to a left-out service stops the build even where another contributor at the same assembly path declares a service of that name. To keep the reference, keep the unit. To drop it, change the referring entry through `valuesMapping:` — a list there replaces the base file's list, so `depends_on: []` clears one — or leave the referring service out as well.
 
-**A Recipe declaring `components:` is refused.** This provider does not honour the [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) key, so a Recipe declaring it for `compose` is refused before anything renders.
+**A Recipe declaring `components:` is refused.** This provider does not honour the [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) key, so a Recipe declaring it for `compose` is [refused before anything renders](../errors/fatal-halts.md#the-provider-does-not-support-components).
 
 ## Per-`(path, provider)` output
 
