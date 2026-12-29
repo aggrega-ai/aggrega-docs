@@ -1371,6 +1371,7 @@ One entity, by kind and name, with the document that declares it.
 | `kind` | string | yes | The entity kind. |
 | `name` | string | yes | The entity name. |
 | `file` | string | yes | The document declaring it, as a path relative to the workspace root. |
+| `description` | string | no | What the Component says of an exported component. Written only on a connection candidate named `<component>.<name>`, where the Component gives it one. |
 
 _Additional properties are not permitted._
 
