@@ -165,6 +165,8 @@ Per-edge configuration is consumer-scoped: it surfaces only in the context of th
 
 Each becomes an attachment of the **consuming** component named `<alias>.<slot>`, so it is consumer-scoped exactly as per-edge configuration is: its FeatureRecipe renders on the consumer's side, and the target's output does not change with it. It is kept out of the consuming Recipe's `.features`, which holds only the attachments the component's own block declares; the Recipe reads it under its connection instead, at `.context.uses.<alias>.features.<slot>`. A connection a Feature attachment draws carries no attachments. See [entities/aggregate.md](../entities/aggregate.md) §"A connection's own attachments" and [entities/component.md](../entities/component.md) §"Topology Sockets".
 
+**Exported components.** A Component may name parts of what it runs under [`exportedComponents`](../entities/component.md#exported-components-exportedcomponents), and a connection may target one as `<component>.<name>`, such as `dify.api`. The edge still runs to the whole component; it reads the part's `provides` keys and records which part it names. See [Connecting to one exported component](../entities/aggregate.md#connecting-to-one-exported-component).
+
 **A. Environment Variables (`env`) & Dynamic Destination Resolution**
 The standard delivery mechanism for modern cloud-native applications. For explicit topological edges (e.g., an Agent talking to a Database), Aggrega uses `.context.uses` to inject the environment variable mapping.
 

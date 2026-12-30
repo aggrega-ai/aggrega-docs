@@ -1,6 +1,6 @@
 # Component
 
-The conceptual role of the Component entity (the abstract compute-node interface in Domain 2) lives in [architecture/04-entity-taxonomy.md](../../architecture/04-entity-taxonomy.md). This page covers the Component authoring surface: the Semantic Label Taxonomy that Architects use to layer cognitive identity on top of the operational base ontology, the `schema:` declaration for the data pillars, the `usesSchema` and `featuresSchema` declarative tables for topology sockets and attachment slots, presence mandates, the `extends:` inheritance mechanism, and the `assertions:` cross-field rule block.
+The conceptual role of the Component entity (the abstract compute-node interface in Domain 2) lives in [architecture/04-entity-taxonomy.md](../../architecture/04-entity-taxonomy.md). This page covers the Component authoring surface: the Semantic Label Taxonomy that Architects use to layer cognitive identity on top of the operational base ontology, the `schema:` declaration for the data pillars, the `usesSchema` and `featuresSchema` declarative tables for topology sockets and attachment slots, presence mandates, the `exportedComponents:` a connection may target on their own, the `extends:` inheritance mechanism, and the `assertions:` cross-field rule block.
 
 ## The Semantic Label Taxonomy (The Standard Library Convention)
 
@@ -283,6 +283,53 @@ spec:
 **Contract evolution.** Renaming or removing a `provides` field is a breaking change for every caller relying on the old name. The Component's `metadata.version` (and the Recipe's `implements:` declaration) carries the contract evolution signal; downstream callers pinned to a specific major version see a stable `provides` shape.
 
 **Recipe-side teaching.** For the `provides:` template authoring grammar, the per-template availability matrix, and worked examples of cross-namespace and cross-region routing, see [entities/recipe.md](recipe.md) "The `provides:` block" and [architecture/06-data-taxonomy-and-composition.md §3](../../architecture/06-data-taxonomy-and-composition.md).
+
+## Exported components: `exportedComponents`
+
+Some Components are realized as several workloads at once, a product installed from one chart for example: an API, a web console and the workers behind them. `spec.exportedComponents` names the parts of such a Component that a connection may reach on their own:
+
+```yaml
+apiVersion: aggrega.ai/v1beta1
+kind: Component
+metadata:
+  name: example/dify
+  version: 1.0.0
+  labels:
+    component.aggrega.ai/type: server
+spec:
+  usesSchema:
+    database: { required: true, selector: "datastore.aggrega.ai/engine=relational" }
+    cache: { required: true, selector: "datastore.aggrega.ai/engine=kv" }
+  schema:
+    values:
+      code_execution: { type: boolean, default: true }
+    provides:
+      host: { type: string }
+      port: { type: integer }
+      protocol: { type: string }
+      console_host: { type: string }
+      console_port: { type: integer }
+  exportedComponents:
+    api:
+      description: The API an application calls.
+      provides: [host, port, protocol]
+    console:
+      description: The web console people sign in to.
+      provides: [console_host, console_port]
+```
+
+An Aggregate that declares a component `dify` of this type connects an application to `dify.api`, while `dify` alone still means the whole component ([Aggregate](aggregate.md#connecting-to-one-exported-component)).
+
+A module uses the same word, `exportedComponents`, for its public names ([Reusable Aggregate Modules](aggregate.md#reusable-aggregate-modules)), with one difference. What a module exports are Components of their own, each with a Recipe of its own. What a Component exports are parts of what one Recipe renders, and that Recipe says which rendered workloads each one is ([Recipe](recipe.md#the-components-field--naming-the-parts-of-one-render)).
+
+The names belong to the Component, so they are the same for every Recipe that realizes it. Each entry takes these keys, each optional:
+
+- `description` says what the part is, for someone choosing which one to connect to.
+- `provides` lists the keys of the Component's `provides` that belong to the part. A connection to it reads these keys only, under the names the Component gives them. Without the list the connection reads every key the Component declares, and with a list written empty (`provides: []`) it reads none. A listed key that the Component does not declare under `provides` halts the build ([A Component's exported components and a Recipe's components disagree](../errors/fatal-halts.md#a-components-exported-components-and-a-recipes-components-disagree)).
+
+A Component that declares `extends:` inherits its base's names, listed first, and adds its own. A name it declares again replaces the base's entry whole.
+
+A worked example connects an application to one part of a product installed from its own chart: [chart-exported-components](../examples/chart-exported-components/README.md).
 
 ## Presence mandates: `features.aggrega.ai/requiredType.<label>`
 
@@ -725,6 +772,7 @@ Platform Architects use the `extends` keyword to layer specialized interfaces on
 | `metadata.annotations` | merged per key, same precedence — which is why a base's presence mandate reaches every Component extending it |
 | `spec.featuresSchema` | attachment slots union; a slot the extending Component redeclares replaces the base's entry of that name |
 | `spec.usesSchema` | topology sockets union, same per-name replacement rule |
+| `spec.exportedComponents` | the names union, base names first; a name the extending Component redeclares replaces the base's entry whole |
 | `spec.inject` | the two self-inject allowlists concatenate, base entries first, duplicates dropped |
 | `spec.crossPillarKeys` | the two lists of keys declared in both pillars on purpose concatenate, base entries first, duplicates dropped; the list travels with the inherited schema it describes |
 | `spec.assertions` | named rules accumulate, base rules first — and this one surface admits **no** per-name replacement; see "Assertion inheritance is additive" below |

@@ -303,6 +303,7 @@ A few names appear in more than one package. Those are re-exports of one shared 
 | `ErrParameterMissing()` | `parameter-missing` | `required parameter not supplied` |
 | `ErrPillarEntrySchemaDeclaresSensitive()` | `pillar-entry-schema-declares-sensitive` | `a sensitivity declaration inside the entry schema of a pillar's own node marks no position a surface can withhold` |
 | `ErrProvidesKeyNotDeclared()` | `provides-key-not-declared` | `Recipe publishes a provides key its Component does not declare` |
+| `ErrRecipeComponentsMismatch()` | `recipe-components-mismatch` | `a Component's exported components or a Recipe's components do not agree with the Component's contract` |
 | `ErrReleaseChainComposesBothRoutingKeys()` | `release-chain-composes-both-routing-keys` | `release extends chain composes both named boundaries and top-level components` |
 | `ErrSchemaConformance()` | `schema-conformance` | `authored pillar does not conform to its declared schema` |
 | `ErrSchemaContractCompileFailure()` | `schema-contract-compile-failure` | `declared schema contract could not be compiled into a usable schema, so nothing was validated against it` |
@@ -602,7 +603,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0074` | `unbound-release-edge-config` | `release per-edge configuration has no edge to apply to` |
 | `E0075` | `aggregate-not-in-canonical-form` | `aggregate reached topology un-normalized (non-empty root components alongside a synthesized default subsystem)` |
 | `E0076` | `unplaced-sub-module` | `sub-module placed in no boundary` |
-| `E0077` | `uses-target-not-active` | `uses edge target was pruned because its active toggle resolved to false` |
+| `E0077` | `uses-target-not-active` | `uses edge target is switched off in this build` |
 | `E0078` | `wasm-nested-producer-consumption-denied` | `producer-consumption re-entry denied: a producer reached through the host may not issue a further producer-consumption call` |
 | `E0079` | `wasm-command-set-mismatch` | `wasm: recorded command mirror does not match plugin describe()` |
 | `E0080` | `wasm-contract-mismatch` | `wasm: entity contract claim does not match plugin describe()` |
@@ -856,7 +857,7 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0355` | `inject-delivery-shape` | `` inject delivery: shape must be a list of entries, each `in:` with exactly one of `from:` or `value:` `` |
 | `E0356` | `suspend-requires-scheduled-form` | `suspend requires form: scheduled` |
 | `E0357` | `name-mapping-matched-nothing` | `a Manifest name mapping's key names no component instance or attachment in this build, so the entry binds nothing` |
-| `E0358` | `uses-target-not-exported` | `uses edge target names a component its module does not export` |
+| `E0358` | `uses-target-not-exported` | `uses edge target names a component its owner does not export` |
 | `E0359` | `source-adapter-not-registered` | `no source adapter is registered in this program for the source kind` |
 | `E0360` | `netrc-file-unreadable` | `the netrc file could not be read` |
 | `E0361` | `source-url-carries-credential` | `the source URL carries a credential` |
@@ -895,6 +896,12 @@ A short code is deliberately opaque: four digits say nothing about a condition o
 | `E0395` | `pillar-value-nests-too-deep` | `a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels)` |
 | `E0396` | `inject-entry-names-no-key` | `inject entry's in: is empty, so it names nothing to deliver under` |
 | `E0397` | `attachment-leaf-spelled-two-ways` | `an attachment's configuration writes one leaf both as a key holding a dot and as a nested path` |
+| `E0398` | `recipe-components-mismatch` | `a Component's exported components or a Recipe's components do not agree with the Component's contract` |
+| `E0399` | `unsupported-components` | `provider does not support components` |
+| `E0400` | `component-selector-matched-nothing` | `a component's selector matched none of the workloads the Recipe renders` |
+| `E0401` | `workload-not-in-one-component` | `a workload the Recipe renders is not in exactly one of the components it declares` |
+| `E0402` | `component-report-mismatch` | `a provider's component report does not match the components it was handed` |
+| `E0403` | `component-facts-unavailable` | `an attached Feature reads the render facts of an exported component, but the Recipe rendering it declares no components` |
 
 - `E0002` is retired: nothing reports it now, and the number is never handed to a different condition. It named a catalog lookup that fails while the graph's static contracts are checked — a fault in the compiler rather than in an authored document — and the condition raised when a build resolves a component type the catalog it reads then holds no entry for reports that state now, and its code is `E0154`.
 - `E0134` is retired: nothing reports it now, and the number is never handed to a different condition. It named a publishable entity whose directory was not named after the version the entity declares; a publication does not judge a directory's name, and the condition raised when an entity shares its directory with another entity where its kind has a directory of its own is `E0303`.

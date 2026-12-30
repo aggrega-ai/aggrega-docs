@@ -337,13 +337,70 @@ artifacts:
     {{- end }}
 ```
 
-A FeatureRecipe that does not set the key sees no `.render_facts` on any connection, whatever else it sets. Which fact names exist is each target's provider's documented contract — the helm provider's are its [render facts](../providers/helm.md#render-facts), which name the labels, controller selectors and container ports of the pods it rendered, and so what an egress policy needs to select exactly the pods its host may reach.
+A FeatureRecipe that does not set the key sees no `.render_facts` on any connection, whatever else it sets. Which fact names exist is each target's provider's documented contract — the helm provider's are its [render facts](../providers/helm.md#render-facts), which name the labels, controller selectors, container ports and volumes of the pods it rendered, and so what an egress policy needs to select exactly the pods its host may reach.
 
 **Declare it whenever a template reads the facts.** A template written inline in a FeatureRecipe that does not set the key — its `valuesMapping:`, its `workload:` or an `artifacts:` entry — that reads `render_facts` beneath `.context.uses` halts the build before anything renders, with the short code `E0347`, naming the reference and the field it was written in (see "A template reads its targets' render facts without declaring it" in [fatal-halts.md](../errors/fatal-halts.md)). Setting `readsCallerRenderFacts` does not clear it. The check reads the template as written, with the limits the callers' check has: it does not see a reference built while the template runs, or one written in content imported from a file or a library — and a template that reads `.context.uses` at all and also reads a field named `render_facts` off some other value, a caller's entry inside `{{ range .context.used_by }}` included, is treated as reading its targets' facts. A template reading both ends' facts sets both keys.
 
 **A pipeline step reads only its host's own facts.** A step's `with:` and `when:` read the connections the host makes, as the host's own Recipe reads them, and never their targets' render facts — whether or not the FeatureRecipe sets the key. A step may rewrite the host component's own documents, and the host's own render reads what its targets publish, never what they emitted. A step's `with:` or `when:` written inline that reads `render_facts` beneath `.context.uses` therefore halts the build before anything renders, with the short code `E0348`, naming the reference and the step's field — rather than rendering an empty value. Read the targets' facts in the FeatureRecipe's `valuesMapping:`, `workload:` or `artifacts:`.
 
 **Scope.** As for the callers' key: it applies to a FeatureRecipe that renders once per component. A FeatureRecipe declaring `executionScope: boundary` renders where it always does whether or not it sets the key, and the connections it reads under `.boundary` carry no render facts.
+
+## Reading a host's components
+
+A host whose Recipe declares [`components:`](recipe.md#the-components-field--naming-the-parts-of-one-render) gives an attachment each part separately, at [`.context.components`](../templates/template-context-contract.md#the-recipes-components--contextcomponents), and a connection to an [exported component](component.md#exported-components-exportedcomponents) says which one it names, at `exported_component`. So a policy can select one part and admit only those that connect to it:
+
+```yaml
+readsCallerRenderFacts: true
+artifacts:
+  policies.yaml: |
+    {{- range $name, $part := .context.components }}
+    {{- $from := list }}
+    {{- range $caller := $.context.used_by }}
+    {{- $to := get $caller "exported_component" }}
+    {{- if or (not $to) (eq $to $name) }}
+    {{- range $caller.render_facts.pod_template_labels }}
+    {{- $from = append $from (dict "podSelector" (dict "matchLabels" .labels)) }}
+    {{- end }}
+    {{- end }}
+    {{- end }}
+    {{- range $part.render_facts.pod_template_labels }}
+    ---
+    apiVersion: networking.k8s.io/v1
+    kind: NetworkPolicy
+    metadata:
+      name: {{ .name }}-callers
+    spec:
+      podSelector:
+        matchLabels: {{ toJson .labels }}
+      policyTypes: [Ingress]
+      ingress: {{ if $from }}{{ toJson (list (dict "from" $from)) }}{{ else }}[]{{ end }}
+    {{- end }}
+    {{- end }}
+```
+
+For each part it writes one policy for each of the part's workloads, admitting the callers that connect to that part and the callers that connect to the whole component. A part that nothing connects to admits no one, and a part switched off has no workload and so gets no policy. Take the [Aggregate that connects `app` to `dify.api`](aggregate.md#connecting-to-one-exported-component) and add `ops`, connected to `dify`. The pods of `app` carry one label, `component: app`, and those of `ops` carry one label, `component: ops`. The policy for the `api` pods then admits both, and the one for the `web` pods admits `ops` alone:
+
+```yaml
+# spec of api-callers
+podSelector:
+  matchLabels: {"component":"api"}
+policyTypes: [Ingress]
+ingress: [{"from":[{"podSelector":{"matchLabels":{"component":"app"}}},{"podSelector":{"matchLabels":{"component":"ops"}}}]}]
+---
+# spec of web-callers
+podSelector:
+  matchLabels: {"component":"web"}
+policyTypes: [Ingress]
+ingress: [{"from":[{"podSelector":{"matchLabels":{"component":"ops"}}}]}]
+```
+
+The example leaves out the traffic between the parts themselves, ports and namespaces; the catalog's `core/caller-allowlist` Feature does the whole of it, as the [chart-exported-components](../examples/chart-exported-components/README.md) example shows.
+
+A FeatureRecipe that reads none of this keeps working on the whole component.
+
+A template reads these parts through a variable, `{{ range $name, $c := .context.components }}` with `$c.render_facts`. A relative `.render_facts` inside that range, in a template that also reads `.context.uses` or `.context.used_by`, is taken for reading a connection's facts: unless the FeatureRecipe sets `readsTargetRenderFacts` or `readsCallerRenderFacts` respectively, the build halts with [`E0347`](../errors/fatal-halts.md#a-template-reads-its-targets-render-facts-without-declaring-it) or [`E0323`](../errors/fatal-halts.md#a-template-reads-its-callers-render-facts-without-declaring-it). `hasKey` answers `false` for a fact a part does not have, as `hasKey .context.components.sandbox.render_facts "pod_template_labels"` does where `sandbox` is switched off; but where the same template also writes that path in full, `.context.components.sandbox.render_facts.pod_template_labels`, it answers `true` and the path reads as an empty string.
+
+A Recipe may declare no `components:`. Where a component connects to an exported component of such a target and a FeatureRecipe attached to it sets `readsTargetRenderFacts: true`, the build [halts](../errors/fatal-halts.md#a-feature-reads-the-render-facts-of-an-exported-component-its-targets-recipe-does-not-declare) naming the Recipe: which workloads that component is cannot be told.
 
 ## The `locals:` block
 

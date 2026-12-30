@@ -25,11 +25,11 @@ The compiler folds these into a synthesized `default` subsystem. Node identity i
 
 ## Reusable Aggregate Modules
 
-Aggregates serve as both the root Aggregate a Release builds and reusable modules. A parent Aggregate can declare a child Aggregate exactly like a component, passing `parameters` down into it. To prevent tight coupling, child Aggregates expose an **`exportedComponents:`** contract, establishing a stable public interface name. The parent reaches the module's components only through this interface: a `uses:` target is the module's name, a dot and one of its exported aliases, and the compiler wires the edge to the internal component the alias names. A target that reaches into a module by any other name — the component's name inside the module, or a path into a module nested inside it — halts the build, naming the module and the aliases it exports; see [A `uses` target names a module's component the module does not export](../errors/fatal-halts.md#a-uses-target-names-a-modules-component-the-module-does-not-export).
+Aggregates serve as both the root Aggregate a Release builds and reusable modules. A parent Aggregate can declare a child Aggregate exactly like a component, passing `parameters` down into it. To prevent tight coupling, child Aggregates expose an **`exportedComponents:`** contract, establishing a stable public interface name. The parent reaches the module's components only through this interface: a `uses:` target is the module's name, a dot and one of its exported aliases, and the compiler wires the edge to the internal component the alias names. A target that reaches into a module by any other name — the component's name inside the module, or a path into a module nested inside it — halts the build, naming the module and the aliases it exports; see [A `uses` target names a component its owner does not export](../errors/fatal-halts.md#a-uses-target-names-a-component-its-owner-does-not-export).
 
-**Why an explicit `exportedComponents:` list.** A module's authors decide which of its components form the public interface and which remain implementation detail. Because a parent can name only what the list publishes, the module's internals can be refactored — a component renamed, one component split into two, a worker swapped for a managed service — without breaking any parent, as long as each published name still points at a component. The list costs one entry per published component, and a component may be published under its own name (`store: store`) where that is the name importers should use. The same rule holds inside a composition: a module reaches a module it imports through that module's exported aliases. A Release may wire two components of one module to each other, since that connection crosses no module's interface.
+**Why an explicit `exportedComponents:` list.** A module's authors decide which of its components form the public interface and which remain implementation detail. Because a parent can name only what the list publishes, the module's internals can be refactored — a component renamed, one component split into two, a worker swapped for a managed service — without breaking any parent, as long as each published name still points at a component. The list costs one entry per published component, and a component may be published under its own name (`store: store`) where that is the name importers should use. The same rule holds inside a composition: a `uses:` target inside a module reaches a module it imports only through that module's exported aliases. A Release may wire two components of one module to each other, since that connection crosses no module's interface.
 
-**Re-exporting a nested module's interface.** An `exportedComponents:` entry may point at a nested sub-aggregate's exported alias rather than at a directly-declared component — a module re-publishing part of a module it imports, under its own interface name and optionally with a new name. A `uses:` edge that targets such a re-exported alias resolves transitively through the chain to the concrete internal node, so a module composes deeper modules into its own public interface without exposing their internal layout, and a consumer never needs to know how deeply the target is nested. The stable-interface discipline holds at every hop: each module re-exports only what it chooses to publish. A re-exported target that resolves to no internal node halts loudly the same way a direct dangling target does, and a re-export chain that closes back on itself is rejected rather than followed indefinitely.
+**Re-exporting a nested module's interface.** An `exportedComponents:` entry may point into a module this one imports: `x: inner.front`, where `front` is a name `inner` lists, publishes under `x` what `front` stands for, and `x: inner.dify.api` publishes one part of a component there. A `uses:` edge that targets `x` resolves through the chain to the node it stands for, so a consumer never needs to know how deeply the component is nested. An importer reaches only the names listed by the module it imports. The nested module's own list is not asked again for what the module around it re-exports: `y: inner.db` builds where `inner` does not list `db`, and `x: inner.dify` publishes the whole component even where `inner` lists `dify: dify.api`. So to know what an importer of a module can reach, read that module's list, entry by entry. The freedom to rename does not cover a re-export: renaming a component that an outer module re-exports, though your own list leaves it out, breaks that module. A re-exported target that resolves to no internal node halts loudly the same way a direct dangling target does, and a re-export chain that closes back on itself is rejected rather than followed indefinitely.
 
 **A module's declarations are checked as the Aggregate's are.** A module's document is read only when the composition that imports it is built, and its declarations are checked from that point, at any depth of nesting. A module component's own `inject:` block is held to its type's `spec.inject` allowlist, and to the rules against claiming one delivery key twice and against reading a key the type does not publish. An attachment written at one of the module's own subsystems may name only a socket its Feature declares, and so may an attachment the Release writes against a component a module contributes.
 
@@ -204,6 +204,40 @@ For the broader parameter-hoisting checklist (Aggregate declaration → values r
 A `uses` edge is the Aggregate's statement that one component calls another. The compiler pipes the values the target publishes into the caller and restricts nothing: on its own, an edge neither admits the caller nor refuses anyone else, and a workload that reaches the target's address without an edge reaches it all the same.
 
 Restricting who may call a component, and what it may call, is the operator's decision, made per environment in the Release. Where a Release attaches the standard-library catalog's `core/caller-allowlist` Feature to a component, the build writes a network policy admitting exactly the components whose `uses` edges point at it, that component's own pods and the sources the attachment names. Its outbound counterpart, `core/egress-allowlist`, lets the component it is attached to reach only the components its own `uses` edges point at, its own pods, the cluster's DNS and the address ranges the Release lists. A call the Aggregate does not declare as an edge can then be refused by the cluster at either end, wherever its network plugin enforces network policy. So write an edge for every call your components make, including one that injects no value: an edge that is missing is a call a fenced component may refuse. [model-server-caller-allowlist](../examples/model-server-caller-allowlist/README.md) shows a model server reachable only through the gateway in front of it.
+
+## Connecting to one exported component
+
+A Component may name parts of itself that a connection can reach on their own, its [`exportedComponents`](component.md#exported-components-exportedcomponents). A `uses` target names one as `<component>.<name>`: `dify.api` is the `api` part of the component `dify`, and `dify` alone is the whole component.
+
+```yaml
+spec:
+  components:
+    app:
+      type: example/chat-app:1.0.0
+      uses:
+        apis:
+          dify:
+            target: dify.api
+    dify:
+      type: example/dify:1.0.0
+      uses:
+        database: [db]
+        cache: [kv]
+    db:
+      type: example/postgres:1.0.0
+    kv:
+      type: example/redis:1.0.0
+```
+
+The connection is one to the component `dify`, narrowed to `api`: it reads the [`provides` keys of that part](component.md#exported-components-exportedcomponents), and a socket's `selector` is matched against the labels of the whole component. A Release entry configuring the connection may repeat the target as declared; naming another part there is a retarget.
+
+**How a target is resolved.** A target that names a component, or an alias a module exports, resolves to that. Only what is left is cut at its last dot: the first piece names a component, or a module's alias, and the second a name its Component exports. A name the Component does not export halts ([A `uses` target names a component its owner does not export](../errors/fatal-halts.md#a-uses-target-names-a-component-its-owner-does-not-export)). The cut is made on the name as you wrote it, so inside a module `db.read` means that module's own `db`, never a component outside it.
+
+**A part that is switched off.** The Recipe rendering `dify` can leave a part out of a build, such as an optional workload a value turns off. A connection that targets that part then halts, naming the part and the Recipe ([A `uses` edge targets something switched off in this build](../errors/fatal-halts.md#a-uses-edge-targets-something-switched-off-in-this-build)); one that targets the whole component builds.
+
+**Through a module.** A module publishes a part as it publishes a component, `exportedComponents: { api: dify.api }`, and its importer targets `<module>.api`. Do not name an alias after one of the module's components unless it stands for that whole component. With `dify: dify.api`, a target `<module>.dify` halts; write `api: dify.api`.
+
+**The alias of the list form.** The list form takes the target as the alias, so `uses: { apis: [dify.api] }` gives the alias `dify.api`. A template reads it as `index .context.uses "dify.api"`, and a Release, whose `uses` keys admit no dot, cannot configure it by that name. The keyed form, as above, gives the connection a name of your own.
 
 ## A connection's own attachments: `features` on a `uses` entry
 

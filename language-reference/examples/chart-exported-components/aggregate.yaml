@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Aggregate
+metadata:
+  name: chart-exported-components
+  version: "1.0.0"
+  description: >
+    A tracing platform installed from its own chart, and an application
+    connected to one part of it, the console.
+spec:
+  components:
+    db:
+      type: core/datastore/postgres:1.0.0
+    queue:
+      type: core/datastore/redis:1.0.0
+    events:
+      type: core/storage/s3-object-store:1.0.0
+      values:
+        bucket: langfuse
+    tracing:
+      type: core/observability/langfuse:1.1.0
+      uses:
+        backend:
+          db:
+            target: db
+            inject:
+              env:
+                - { in: DATABASE_HOST, from: host }
+                - { in: DATABASE_PORT, from: port }
+                - { in: DATABASE_USERNAME, from: user }
+                - { in: DATABASE_NAME, from: database }
+        cache:
+          queue:
+            target: queue
+            inject:
+              env:
+                - { in: REDIS_HOST, from: host }
+                - { in: REDIS_PORT, from: port }
+        event_store:
+          events:
+            target: events
+            values:
+              bucket: langfuse
+              access_key_id: langfuse
+    app:
+      type: core/compute/worker:1.0.0
+      uses:
+        tracing:
+          console:
+            # One part of the platform. `target: tracing` would be all of it.
+            target: tracing.console
+            inject:
+              env:
+                - { in: LANGFUSE_HOST, from: endpoint }

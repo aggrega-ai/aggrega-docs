@@ -603,6 +603,66 @@ The rule above is specific to Bitnami chart 20.x; it does not apply if a differe
 
 Recipe assertions evaluate after Recipe binding and before rendering, once every node's locals and provides are resolved. The template context includes the Recipe's `.provides`, `.locals`, and `.recipe.source` in addition to the entity-instance fields (`.values`, `.infra`, `.uses`, `.features`). `.uses` and `.features` there are the assertion surface's narrower shapes, not a Recipe template's: a connection's entry carries its target and alias, the target's `labels`, the connection's own `values` and the attachments written on it under `features`, but nothing the target publishes; and an attachment's entry, the component's own or a connection's, carries its `type`, `resolved_version` and `values` but neither its `infra` nor its `provides` — an attachment's FeatureRecipe has not resolved its provides when the assertion runs. A reference to `.features.<name>.provides` therefore halts, and a presence-aware read of it returns its fallback. For the full authoring grammar, the responsibility split between contract-level and implementation-level rules, and worked examples, see [templates/assertions-block.md](../templates/assertions-block.md).
 
+## The `components:` field — naming the parts of one render
+
+Most Recipes never need this. It is for a Recipe whose one render produces several workloads, as a product's own chart does. `spec.components` names those parts and says which rendered workloads each one is, so that what reads the build can tell them apart. The names the Component lists in [`exportedComponents`](component.md#exported-components-exportedcomponents) are the ones a connection may target.
+
+This Recipe realizes the `example/dify` Component of that section with one chart:
+
+```yaml
+apiVersion: aggrega.ai/v1beta1
+kind: Recipe
+metadata:
+  name: dify-helm
+  version: 1.0.0
+spec:
+  capability: helm
+  implements: example/dify:1.0.0
+  source:
+    kind: helm-oci-chart
+    url: oci://registry.example.com/charts/dify
+    version: "1.0.0"
+  provides:
+    host: "{{ .context.rendered_name }}-api"
+    port: "5001"
+    protocol: http
+    console_host: "{{ .context.rendered_name }}-web"
+    console_port: "3000"
+  components:
+    api:
+      selector: "component in (api, worker)"
+      uses: [database, cache, sandbox]
+    console:
+      selector: "component=web"
+      uses: [api]
+    sandbox:
+      selector: "component=sandbox"
+      when: "{{ .values.code_execution }}"
+```
+
+Each entry is keyed by the component's name and takes these keys:
+
+- `selector` (required) says which rendered workloads the component is. It is a label selector in the grammar a [socket's `selector`](component.md#topology-sockets-usesschema) takes, and the provider matches it against labels of what it rendered. Which labels those are is the provider's contract; for a chart they are the [pod labels](../providers/helm.md#components). A selector that is empty once rendered, or outside the grammar, halts the build.
+- `uses` lists what the component connects to. Each entry is a socket of the Component or the name of another component declared here. A name that is neither, or that is both, halts the build.
+- `when` is for a component that the render does not emit in this build, such as an optional part of a chart switched off by a value. When it renders a false value, read as a pipeline step's [`when:`](featurerecipe.md#conditional-steps--when) is, the selector is not evaluated and need not match anything. It removes nothing from the render: a workload that the selector would have matched still has to be matched by another. A connection from outside that targets the component on its own halts the build while it is switched off ([`E0077`](../errors/fatal-halts.md#a-uses-edge-targets-something-switched-off-in-this-build)). An absent or empty `when` keeps the component. With every component switched off this way, the provider is handed none and no workload is checked.
+
+`selector` and `when` are templates, evaluated against the context `valuesMapping:` is evaluated against. `sandbox` above is in `components` and not in `exportedComponents`, so nothing outside the component can target it.
+
+The [chart-exported-components](../examples/chart-exported-components/README.md) example builds with the catalog's Langfuse chart Recipe, which names its parts.
+
+**What a Recipe declaring `components:` has to hold.**
+
+- Every name the Component exports is declared. More may be.
+- Every socket of the Component is in the `uses` of at least one component.
+- Every workload that the component's own render emits, from `source:`, `workload:` and `artifacts:`, is matched by exactly one `selector`, or left out of a source with [`omits:`](#the-omits-field--leaving-rendered-documents-out-of-a-source).
+- Every selector of a component switched on matches at least one workload.
+
+Each of these halts the build when broken; see [A Component's exported components and a Recipe's components disagree](../errors/fatal-halts.md#a-components-exported-components-and-a-recipes-components-disagree), [A component's selector matched none of the workloads the Recipe renders](../errors/fatal-halts.md#a-components-selector-matched-none-of-the-workloads-the-recipe-renders) and [A workload is not in exactly one of the Recipe's components](../errors/fatal-halts.md#a-workload-is-not-in-exactly-one-of-the-recipes-components).
+
+**Which providers honour it.** Only the provider knows which workloads it rendered, so matching them is part of its own declaration. Of the providers distributed with the compiler, `helm` honours `components:`; a Recipe declaring it for any other is [refused before anything renders](../errors/fatal-halts.md#the-provider-does-not-support-components) ([the capability grid](../../architecture/16-recipe-input-composition.md#provider-capability-matrix)).
+
+**A Recipe may declare no `components:`.** It still realizes the Component, and connections to its exported components still work, which is how a target with no notion of them, such as Docker Compose, realizes the same Component. What nobody can then tell is which workloads each one is. A Feature attached to this component is handed no [components](featurerecipe.md#reading-a-hosts-components). And a Feature attached to a component that connects to one of its exported components, and that reads its targets' render facts, [halts the build](../errors/fatal-halts.md#a-feature-reads-the-render-facts-of-an-exported-component-its-targets-recipe-does-not-declare), naming this Recipe.
+
 ## The `omits:` field — leaving rendered documents out of a source
 
 Most Recipes never need this. It is for a source you take as it is — a chart fetched from a registry, most often — that renders a document your Release must not ship: a Secret the chart generates afresh on every render, say, which makes two builds differ and, once applied, overwrites the Secret the operator supplied. You do not edit a fetched chart, and no ignore rule reaches into one, so `omits:` is how a Recipe leaves such a document out of the build. A fetched compose file is the same case: it may bundle a service, a volume or a config the Release must not have, and a `valuesMapping:` overlay can change one but never remove it. So is a fetched CloudFormation template, which may declare a resource the Release must not create: a `valuesMapping:` can fill the parameters it declares but never remove one of its resources.

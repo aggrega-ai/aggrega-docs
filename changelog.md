@@ -6,6 +6,26 @@ This page lists the changes of each Aggrega release (the compiler, its documenta
 
 ## Aggrega releases
 
+### `0.10.10 - 2026-12-30`
+
+#### Added
+
+- A Component can export parts with `exportedComponents`; a connection reaches one as `dify.api`, reading only its keys, and halts if switched off.
+- A Recipe can name which rendered workloads each part is, under `components`; a workload in none or several halts the build.
+- A Feature can read each component's render facts at `.context.components`, and which exported component a connection reaches.
+- A provider plugin can sort its render into a Recipe's `components` by declaring that contract; the Helm provider does.
+- A Feature can read `also_selects` in a Helm component's controller facts: other components' workloads whose pods its selector also picks.
+- The editor, the assistant tools and the CLI offer, explain and show exported components as connection targets.
+- `aggrega inspect` on a Recipe lists the `components` it names, each with its selector, `uses` and `when`.
+
+#### Changed
+
+- A module alias named after one of its components, standing for one exported part, now halts a connection naming it; rename the alias.
+- The editor's welcome page now opens with the documentation's own description of Aggrega, in every published language.
+- The Dify on Kubernetes guide and its example run Dify 1.21.1, the version the guide is now tested against.
+- The Dify on Kubernetes guide runs an object store for Dify's files, so knowledge bases index documents and streamed chatflows answer.
+- The Dify on Kubernetes guide shows how to add the object store to an installation already running, keeping its files.
+
 ### `0.10.9 - 2026-12-18`
 
 #### Added
@@ -529,6 +549,12 @@ This page lists the changes of each Aggrega release (the compiler, its documenta
 Earlier releases are in the [full changelog](https://github.com/aggrega-ai/aggrega-cli/blob/main/CHANGELOG.md).
 
 ## Catalog releases
+
+### `2026.12.26 - 2026-12-26`
+
+#### Added
+
+- Dify's API server and worker share files through an S3-API object store on the `file_storage` connection, which knowledge bases and streamed workflows need.
 
 ### `2026.12.18 - 2026-12-18`
 

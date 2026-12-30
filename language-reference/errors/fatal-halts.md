@@ -162,6 +162,22 @@ The head carries this condition's short code, `E0335`.
 
 **How to fix:** remove the `omits:` key, or render the source through a provider that honours it. Where a `helm-chart` or `terraform` Recipe sources a local chart or module, a line in the `.aggregaignore` beside the Recipe leaves a file of that source out instead, from the next time the Recipe is pinned — see [`aggrega pin`](../cli/aggrega-pin.md).
 
+#### The provider does not support components
+
+<!-- covers: internal/compiler/renderer.ErrUnsupportedComponents -->
+
+A Recipe declares `components` and the provider rendering it does not declare that it sorts what it renders into them. Only the provider knows which workloads it rendered and which labels they carry, so it is the one that matches the selectors; a provider that does not would render the Recipe and say nothing of its components. The build refuses before anything renders instead. A component whose `when` is false counts, because whether the provider can sort its render does not depend on which components a build keeps.
+
+Whether a provider does is read from its own declaration, not from a list of providers the compiler keeps. Every Recipe at fault is reported in one build, once for each component of the Aggregate it renders; where more than one is, the findings are grouped under `Recipes declaring components whose provider does not sort its render into them`.
+
+Emitted message, positioned at the component's own key under `components:` in the Aggregate:
+
+> provider does not support components (`"<provider-name>"`, node `"<node-id>"`). this provider's contract does not declare that it sorts what it renders into components; remove the components key, or render the Recipe through a provider whose contract declares it
+
+The head carries this condition's short code, `E0399`.
+
+**How to fix:** render the Recipe through a provider that declares `components`, such as `helm`, or remove the `components:` key.
+
 #### The provider does not support boundary artifacts
 
 <!-- covers: internal/compiler/renderer.ErrUnsupportedBoundaryArtifacts -->
@@ -1336,6 +1352,41 @@ FeatureRecipe entries follow the same shape; the `features.type` mapping check e
 The `compiled as` value appears only for an instance whose type names no version; an instance naming one shows its version in `of type`. A key naming the instance's own version needs no second judgement, since the check over the entry already asked it, and an entry already refused on its key is reported once, as above, rather than once more for each instance. `aggrega build` and `aggrega pull` halt on it, and `aggrega validate --release` reports it and exits non-zero. `aggrega lint` judges a Manifest's mapping entries and not the instances they reach, so it does not report it.
 
 **How to fix:** either correct the Recipe's `spec.implements:` declaration so it matches the Manifest's component-type key, or change the Manifest entry to point at a Recipe whose `spec.implements:` does match the component-type key. For an instance a key reaches at another version, add a mapping key naming the instance's version, mapped to a Recipe that implements it, or point the reaching key at such a Recipe.
+
+### A Component's exported components and a Recipe's components disagree
+
+<!-- covers: pkg/resolver.ErrRecipeComponentsMismatch -->
+
+A Component lists the parts a connection may target on their own in `exportedComponents`, and a Recipe whose one render produces several workloads says which each one is in `components`. The two are held to the Component's contract, inherited entries included:
+
+- the Recipe declares `components` and leaves out a name the Component exports;
+- a `uses` entry names neither a socket of the Component nor another component declared beside it (a component naming itself names neither);
+- a `uses` entry is the name of both a socket and a component beside it;
+- a socket of the Component is in no component's `uses`;
+- an exported component's `provides` lists a key the Component does not declare under `provides`;
+- a component's `selector`, once rendered, is empty or is not a label selector.
+
+The faults of the Recipe (an exported name left out, a `uses` entry naming neither or both, a socket that no component uses) are asked only of a Recipe declaring `components`. A `provides` key that the Component does not declare is a fault of the Component. A selector is judged only once it has rendered, so only a build finds it, before the provider is asked to render anything. A `when` on a component exempts it from the selector check alone, because the selector of a component switched off is never rendered. A build and a Release validation make the other checks on each component instance and the Recipe bound to it; validating the catalog makes them on every Component and on every Recipe against the Component it implements.
+
+The head carries this condition's short code, `E0398`.
+
+Emitted message, for each case in the order of the list above, with the entry at fault and what was admissible:
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (Recipe `<recipe>`, at `.spec.components`, `"components"`, leaves out the exported component `"<name>"`, components declared `"<components>"`). declare the exported component under spec.components
+
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (Recipe `<recipe>`, at `.spec.components.<component>.uses`, `"components.<component>.uses"`, names `"<entry>"`, sockets `"<sockets>"`, components beside it `"<components>"`). name a socket of the Component or another component declared under spec.components
+
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (Recipe `<recipe>`, at `.spec.components.<component>.uses`, `"components.<component>.uses"`, names `"<entry>"`, sockets `"<sockets>"`, components beside it `"<components>"`). rename the component: the entry is both a socket of the Component and a component beside this one
+
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (Recipe `<recipe>`, at `.spec.components`, `"components"`, has no uses naming the socket `"<socket>"`, components declared `"<components>"`). list the socket in the uses of the component that connects to it
+
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (Component `<component-type>`, at `.spec.exportedComponents.<name>.provides`, `"exportedComponents.<name>.provides"`, lists the key `"<key>"`, keys the Component declares `"<keys>"`). declare the key under the Component's provides, or drop it from the list
+
+**How to fix:** edit the entry the message names: add the exported component to `spec.components`, correct the `uses` entry, rename the component that shares a socket's name, list the unused socket in the `uses` of the component that connects to it, or declare the `provides` key on the Component or drop it from the exported component. If the Component exports that name, rename it in `exportedComponents` too, and in the targets that use it.
+
+For a selector, the message names the component and what its selector rendered to, and is positioned at `.spec.components.<component>.selector` in the Recipe:
+> a Component's exported components or a Recipe's components do not agree with the Component's contract (component `"<component>"`, its selector resolved to `"<selector>"`). requirement `<position>` is not a label requirement: `<reason>`; write a label selector that picks this component's workloads; where a build renders none of them, give the component a when that is false in that build
+
+For an empty selector the part about the requirement is absent. A selector whose template read a value declared sensitive is shown as `<redacted>`, with the position of the requirement at fault and not the reason. Correct the value the template read, or the template.
 
 ### No version of a component or feature type satisfies every constraint on an instance
 
@@ -2998,9 +3049,13 @@ A `uses:` edge names a target component that does not exist in the resolved topo
 Emitted message. The refusal comes first, then the target that answers to nothing and the socket the connection was wired into — then what to do about it:
 > uses edge target does not exist (`"<target>"`, wired into socket `"<socket>"`). Point the target at a component the Aggregate declares, or declare a component under that name.
 
+
+Where the target was looked up through a module's alias, the message names the target as written and then what the alias stands for, which alone could read as a name your own document can use:
+> uses edge target does not exist (`"<target>"`, an alias of `"<name it stands for>"`, wired into socket `"<socket>"`). Point the target at a component the Aggregate declares, or declare a component under that name.
+
 The finding is positioned at the authored entry it is about, in the document that entry was written in, so a connection a component's own `uses:` block drew, one an attachment projected, and one a Release wired each report at their own block. Every offending connection is reported as its own finding, so one build names them all rather than stopping at the first.
 
-**How to fix:** declare the missing target component, or correct the target name in the `uses:` entry to match an existing component.
+**How to fix:** declare the missing target component, or correct the target name in the `uses:` entry to match an existing component. For an alias, the fix is in the module: correct what its `exportedComponents:` entry names.
 
 ### Two connections of one component under one alias
 
@@ -3307,33 +3362,50 @@ Emitted message:
 
 **How to fix:** compare the id the message quotes against the components the composition actually holds. A missing module prefix and a subsystem name written into the id are the two common causes; drop the subsystem, add the module prefix, or correct the spelling. Where the entry is left over from a component that has since been removed or renamed, delete it.
 
-### A `uses` edge targets a component an `active:` toggle removed
+### A `uses` edge targets something switched off in this build
 
 <!-- covers: internal/compiler/topology.ErrUsesPrunedComponent -->
 
-The sibling of the dangling-target halt above, reported separately so the author is told *why* the target is missing. The target is not absent because it was never declared — it is declared, and it was deliberately removed from this build because its `active:` toggle resolved to false, taking its edges with it. A component that survived still depends on it, and letting the edge vanish would leave that consumer's injected values silently empty at deploy time.
+The sibling of the dangling-target halt above, reported separately so the author is told *why* nothing answers the connection. The target is declared, and this build leaves it out on purpose. Letting the connection through would leave the consumer's injected values empty, or pointing at an address nothing serves. Two things switch a target off, and the message says which of them did.
 
-A connection may reach the removed component through a module's exported alias, whether the alias carries the component's own name or another, and whether the connection names the module's alias or an alias a module importing it re-publishes. The message then quotes the removed component by its id in the composition, such as `"q.m.db"` for a connection to `q.d`, so it names the component whose toggle to look at rather than the alias the connection was written against.
+**An `active:` toggle removed the component.** The toggle resolved to false, which took the component out of the composition with its own edges, and a component that survived still depends on it. A connection may reach the removed component through a module's exported alias, whether the alias carries the component's own name or another, and whether the connection names the module's alias or an alias a module importing it re-publishes. The message then quotes the removed component by its id in the composition, such as `"q.m.db"` for a connection to `q.d`, so it names the component whose toggle to look at rather than the alias the connection was written against.
 
-Emitted message. The refusal comes first, then the target the toggle removed and the socket the connection was wired into — then what to do about it:
-> uses edge target was pruned because its active toggle resolved to false (`"<target>"`, wired into socket `"<socket>"`). Keep the target's `active` toggle true, or drop the dependency on it.
+> uses edge target is switched off in this build (`"<target>"`, removed by a false `"active"`, wired into socket `"<socket>"`). The target's `active` toggle read false: switch the target on, or drop the dependency on it.
 
-The finding is positioned at the authored entry it is about, on the same paths the dangling-target halt above names, and every offending connection is reported rather than only the first.
+**A Recipe's `when` left out the exported component.** The connection targets one component of another, `<component>.<name>`, and the Recipe rendering that component gives `<name>` a [`when`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) that read false in this build. The rest of the component renders, but no workload of `<name>` does. The first value quoted is the target as its author wrote it, which through a module is the module's alias; the exported component and the component exporting it follow.
 
-**How to fix:** decide which of the two belongs in this environment. Switch the target back on — where its toggle reads a parameter, that means supplying the parameter for this Release. Or gate the consumer behind the same toggle, so the two leave together and no edge is left pointing at nothing. Or, where the consumer genuinely no longer needs it, remove the edge from the consumer's `uses:` block.
+> uses edge target is switched off in this build (`"<target>"`, connection `"<alias>"`, wired into socket `"<socket>"`, exported component `"<name>"`, exported by `"<component>"`, switched off by Recipe `"<recipe>"`). That Recipe's `when` for it read false: switch `"<name>"` on in the configuration of `"<component>"`, or drop the connection.
 
-### A `uses` target names a module's component the module does not export
+The value the `when` read is not quoted, since it can be one declared sensitive. A connection to the whole component builds, whatever its Recipe switches off.
+
+Either finding is positioned at the authored entry it is about, on the same paths the dangling-target halt above names, whether the Aggregate, a module, an attachment or the Release wrote it. Every offending connection to a removed component is reported rather than only the first, and so is every connection to the switched-off components of one Recipe, grouped under `connections to an exported component that is switched off` where there are several.
+
+**How to fix:** decide which of the two belongs in this environment. Switch the target back on: where its toggle or its `when` reads a parameter or a value, that means supplying it for this Release. Or gate the consumer behind the same parameter, so the two leave together and no edge is left pointing at nothing. Or, where the consumer no longer needs it, remove the edge from the consumer's `uses:` block.
+
+### A `uses` target names a component its owner does not export
 
 <!-- covers: internal/compiler/topology.ErrUsesTargetNotExported -->
 
-A module publishes its interface under `exportedComponents:`, and a document importing the module reaches the module's components only through those names: the module's name, a dot, and one of its aliases. A `uses:` target that reaches a component inside a module any other way — by the component's name inside the module, or by a path through the module into a module nested inside it — halts the build, because the connection would bind to something the module's author did not publish and is free to rename or remove. A component's own `uses:` block, an attachment's, and a Release-wired connection are held to it alike. Which modules a connection passes into is read from where its consumer sits, so a connection between two components of one module — a Release wiring them to each other included — crosses no interface and is not refused. A target that answers to no component is reported by the dangling-target halt instead, so one mistyped name is reported once.
+Modules and component types publish names a connection may use: a module, for the components inside it, and a component's type, for the components it is realized as. Both list them under `exportedComponents:`, and a target naming anything else is refused here.
 
-Emitted message. The refusal comes first, then the target as written, the module it passes into and the aliases that module exports, and the socket — then what to do about it:
-> uses edge target names a component its module does not export (`"<target>"`, module `"<module>"`, which exports `"<aliases>"`, wired into socket `"<socket>"`). Name the component through one of the module's exported aliases, or list it under the module's `exportedComponents`.
+**A module's list.** A document importing a module connects to the module's components only through those names: the module's name, a dot, and one of its aliases. A `uses:` target that reaches a component inside a module any other way — by the component's name inside the module, or by a path through the module into a module nested inside it — halts the build, because the connection would bind to something the module's author did not publish and is free to rename or remove. A component's own `uses:` block, an attachment's, and a Release-wired connection are held to it alike. Which modules a connection passes into is read from where its consumer sits, so a connection between two components of one module — a Release wiring them to each other included — crosses no interface and is not refused. A target that answers to no component is reported by the dangling-target halt instead, so one mistyped name is reported once.
 
-A module exporting nothing is named as exporting `"nothing"`. The finding is positioned at the authored entry in the document that drew the connection.
+**An alias with a component's own name.** A module may list an alias under the name one of its components has, and that publishes the component when the alias stands for it: `dify: dify`. Where the alias stands for one component another exports, as in `dify: dify.api`, the name still reaches the component itself, whole, which the module did not publish. A target naming `dify` in that module, alone or followed by any name, is refused. The refusal also applies where the component exports nothing by the name the alias gives, as with a misspelled `dify: dify.apii`, and where the alias stands for one component that a different component exports: `dify: web.api`, or `dify: inner.front`, where `front` is an alias of a module nested inside this one and stands for one exported component. It does not depend on whether that other component is active in the Release.
 
-**How to fix:** name the component through an alias the module exports — `finance-db-subsystem.primary_db` rather than `finance-db-subsystem.internal-pg-primary` — or, where you author the module and mean to publish the component, list it under the module's `exportedComponents`, under its own name if that is the name importers should use.
+**A component's list.** A component whose type exports components is reached whole by its own name, or in part by its name, a dot and one of the names its type lists: `dify` or `dify.api`. The rule is the same for a component reached through a module's alias, as in `suite-module.web.api`, where `web` is an alias the module exports. A name the type does not list halts the build, and so does any name after a component whose type exports nothing. A target past both a module's list and a component's is reported once, against the module.
+
+Emitted message, for a module. The refusal comes first, then the target as written, the module it passes into and the aliases that module exports, and the socket — then what to do about it:
+> uses edge target names a component its owner does not export (`"<target>"`, module `"<module>"`, which exports `"<aliases>"`, wired into socket `"<socket>"`). Name the component through one of the module's exported aliases, or list it under the module's `exportedComponents`.
+
+For an alias with a component's own name, what the alias stands for takes the place of the list, by the component's name inside the module:
+> uses edge target names a component its owner does not export (`"<target>"`, module `"<module>"`, which lists the alias `"<alias>"`, standing for `"<component>.<name>"`, wired into socket `"<socket>"`). Give the alias a name none of the module's components has, and check that what it stands for is exported: under its present name the target reaches the component itself.
+
+For a component, the component and the names its type exports take the module's place:
+> uses edge target names a component its owner does not export (`"<target>"`, component `"<component>"`, which exports `"<names>"`, wired into socket `"<socket>"`). Name one of the components it exports, or the component alone to reach the whole of it.
+
+Where the target is a module's alias that itself stands for such a name, the message also says which one, as an alias of `"<component>.<name>"`. An owner exporting nothing is named as exporting `"nothing"`. The finding is positioned at the authored entry in the document that drew the connection.
+
+**How to fix:** for a component, write one of the names listed, or the component's name alone to connect to the whole of it. For a module, name the component through an alias the module exports — `finance-db-subsystem.primary_db` rather than `finance-db-subsystem.internal-pg-primary` — or, where you author the module and mean to publish the component, list it under the module's `exportedComponents`, under its own name if that is the name importers should use. To publish one component another exports, list it under a name of its own, `api: dify.api` rather than `dify: dify.api`, and connect to that name.
 
 ### An `active:` toggle does not resolve to true or false
 
@@ -3511,7 +3583,7 @@ An `inject:` entry references a `from:` key that the source it reads from does n
 
 **The check applies wherever the connection was written.** A `uses:` connection reaches the built topology from more than one authoring surface — a Component's own `uses:` block, and the `uses:` block of a Feature attached to it, whether that attachment is written on the component, on a subsystem, on a Release boundary, or on a Release boundary's component entry — and the same misspelled key is refused on every one of them. The diagnostic points at the block whose author wrote it: an attachment's own `uses:` entry, at the site the attachment itself was declared, rather than at the consuming component's `uses:` block, which for a contributed connection holds nothing at all.
 
-Where the reference resolves depends on where it lives. A Component-level self-inject `from:` resolves against that same Component's own `provides:`. A `from:` on a `uses:` connection resolves against the `provides:` of the component that connection points at — and where two surfaces write one socket and one alias, each connection resolves against the target it itself names, in the same build that refuses the pair for sharing an alias. A Component that declares no `provides:` rejects every `from:` reference aimed at it.
+Where the reference resolves depends on where it lives. A Component-level self-inject `from:` resolves against that same Component's own `provides:`. A `from:` on a `uses:` connection resolves against the `provides:` of the component that connection points at — and where two surfaces write one socket and one alias, each connection resolves against the target it itself names, in the same build that refuses the pair for sharing an alias. A Component that declares no `provides:` rejects every `from:` reference aimed at it. A connection to a component the target exports, such as `dify.api`, resolves against the keys that exported component lists under its own `provides:`, so a key only the rest of the Component provides is refused. Where it carries no such list, every key the Component declares resolves; where the list is empty, none does.
 
 **An attached Feature's own `inject:` block.** A `from:` there resolves against the keys the Feature's FeatureRecipe publishes in its `provides:`, as evaluated for the component the Feature is attached to, and it is checked when that component renders. A key the FeatureRecipe does not publish would put nothing into the component's environment, file or argument, so the build halts instead — unless the FeatureRecipe reads the attached Feature's entries itself, at `.inject`, in a template it evaluates against the attached Feature's own render context — the one carrying `.inject`: its values mapping, its workload, its artifacts, its omits or a pipeline step's `with:` or `when:`, written inline or imported. Its `locals:`, `provides:`, `source:` and `assertions:` carry no `.inject`, and its `injectMapping:` is evaluated against the component's context, so a read in any of them does not count. Such a FeatureRecipe receives every entry as written and delivers it its own way, so its entries are not refused, and a key it does not publish delivers nothing through the component's own delivery and is the FeatureRecipe's to use. Whether a FeatureRecipe reads `.inject` is decided from the paths its templates name: a template handing on its whole context (`toJson .`) or reaching the entries through a function such as `index . "inject"` does not count as reading them, and its entries naming an unpublished key are refused. A Feature attached at a boundary whose FeatureRecipe renders once for that boundary is checked against that one evaluation; where no boundary holding the component made one, there is nothing to check its keys against and they are not refused. A `from:` that names a published key delivers as before. The finding is positioned at the attached Feature's own entry, in the document that wrote it — `.spec.components.<component>.features.<attachment>` in the Aggregate, for example — and an entry whose delivery key another inject source already holds as well is reported under "An attachment delivers a key another inject source already claimed" too, since each needs its own fix.
 
@@ -3526,6 +3598,11 @@ Emitted message, for a `from:` read on a Component's own `inject:` block. The re
 
 For a `from:` read on a `uses:` connection, the same refusal leads and the mechanism and delivery key the entry was written under come ahead of the key at fault:
 > invalid inject key: the from-key must name a provides key its source publishes (Aggregate `<name>`, at `.spec.components.<component>.uses.<socket>.<alias>`, `"<mechanism>"`, `"<delivery-key>"`, `"<from-key>"`, `"<component-type>"`, `"<key-1>"`)
+
+Where the connection names a component the target exports, that name and the keys it provides end the message:
+> invalid inject key: the from-key must name a provides key its source publishes (Aggregate `<name>`, at `.spec.components.<component>.uses.<socket>.<alias>`, `"<mechanism>"`, `"<delivery-key>"`, `"<from-key>"`, `"<component-type>"`, exported component `"<exported>"`, which provides `"<keys>"`)
+
+An exported component whose list is empty is named as providing `"none"`.
 
 For a `from:` read on an attached Feature's own `inject:` block, the key at fault comes first, then the entry's `in:` and mechanism, the FeatureRecipe it was resolved against, and each key that FeatureRecipe publishes, in sorted order:
 > invalid inject key: the from-key must name a provides key its source publishes (Aggregate `<name>`, at `.spec.components.<component>.features.<attachment>`, `"<from-key>"`, in `"<in>"`, mechanism `"<mechanism>"`, FeatureRecipe `"<feature-recipe>"`, publishes `"<key-1>"`, publishes `"<key-2>"`)
@@ -4131,7 +4208,7 @@ The reference is quoted relative to the connection it was read off — `.render_
 
 > attachment templates reading their callers' render facts without declaring it
 
-**How to fix:** set `readsCallerRenderFacts: true` in the FeatureRecipe's `spec`. That renders its attachments after every component has rendered and changes nothing else about what they render — see [the FeatureRecipe entity page](../entities/featurerecipe.md#rendering-after-the-callers--specreadscallerrenderfacts). The key is the contract, and this halt only helps you find a template that visibly needs it: the check reads the template as written, so a reference built while the template runs, or one written in content imported from a file or a library, does not halt — set the key on such a FeatureRecipe all the same. A template reading a field named `render_facts` off some other list next to `.context.used_by` halts as well, and so does one reading its host's own facts as `.render_facts` inside `{{ with .context }}` next to it — write the host's own as `.context.render_facts` in full, which is never taken for the callers'; setting the key clears either at no cost but the later render.
+**How to fix:** set `readsCallerRenderFacts: true` in the FeatureRecipe's `spec`. That renders its attachments after every component has rendered and changes nothing else about what they render — see [the FeatureRecipe entity page](../entities/featurerecipe.md#rendering-after-the-callers--specreadscallerrenderfacts). The key is the contract, and this halt only helps you find a template that visibly needs it: the check reads the template as written, so a reference built while the template runs, or one written in content imported from a file or a library, does not halt — set the key on such a FeatureRecipe all the same. A template reading a field named `render_facts` off some other list next to `.context.used_by` halts as well, and so does one reading its host's own facts as `.render_facts` inside `{{ with .context }}` next to it — write the host's own as `.context.render_facts` in full, which is never taken for the callers'; setting the key clears either at no cost but the later render. A template that reads its host's own components as `.render_facts` inside `{{ range .context.components }}` next to `.context.used_by` halts here too: read them through a variable, `{{ range $name, $c := .context.components }}` with `$c.render_facts`, which needs no key, as the message then says.
 
 A FeatureRecipe that renders once for a boundary (`executionScope: boundary`) is not checked here: the templates that produce its resources have no `.context` to read, and a reference to one is refused as a field outside its scope's allowlist instead.
 
@@ -4150,7 +4227,7 @@ The reference is quoted relative to the connection it was read off — `.render_
 
 > pipeline steps reading their callers' render facts
 
-**How to fix:** in a step, read the host's own render facts at `.context.render_facts`, written in full — they come from the host's own render, so reading them makes nothing depend on who connects to it. Read the callers' facts in the templates that produce the attachment's own resources instead — its `valuesMapping:`, `workload:` or `artifacts:` — with `readsCallerRenderFacts: true` set, as [the FeatureRecipe entity page](../entities/featurerecipe.md#rendering-after-the-callers--specreadscallerrenderfacts) describes. Setting the key alone does not clear this halt. The check reads the template as written, with the limits the entry above describes: a reference built while the template runs, or one written in content imported from a file or a library, does not halt, and a step reading a field named `render_facts` off some other list next to `.context.used_by`, or its host's own facts as `.render_facts` inside `{{ with .context }}` next to it, halts as well.
+**How to fix:** in a step, read the host's own render facts at `.context.render_facts`, written in full — they come from the host's own render, so reading them makes nothing depend on who connects to it. Read the callers' facts in the templates that produce the attachment's own resources instead — its `valuesMapping:`, `workload:` or `artifacts:` — with `readsCallerRenderFacts: true` set, as [the FeatureRecipe entity page](../entities/featurerecipe.md#rendering-after-the-callers--specreadscallerrenderfacts) describes. Setting the key alone does not clear this halt. The check reads the template as written, with the limits the entry above describes: a reference built while the template runs, or one written in content imported from a file or a library, does not halt, and a step reading a field named `render_facts` off some other list next to `.context.used_by`, or its host's own facts as `.render_facts` inside `{{ with .context }}` next to it, halts as well. A step that reads `.context.used_by` and also reads the facts of its host's own components as `.render_facts`, inside `{{ range .context.components }}`, halts too: read them through a variable, `{{ range $name, $c := .context.components }}` with `$c.render_facts`, as the message then says.
 
 A FeatureRecipe that renders once for a boundary (`executionScope: boundary`) is not checked here, for the reason the entry above gives.
 
@@ -4171,6 +4248,16 @@ The reference is the one the template wrote: beneath one connection's alias in f
 
 **How to fix:** set `readsTargetRenderFacts: true` in the FeatureRecipe's `spec` — `readsCallerRenderFacts: true` does not clear this halt, since it puts facts on the components connecting to the host rather than on the ones it is wired to. That renders its attachments after every component has rendered and puts each target's facts on its connection, and changes nothing else about what they render — see [the FeatureRecipe entity page](../entities/featurerecipe.md#rendering-after-the-targets--specreadstargetrenderfacts). The key is the contract, and this halt only helps you find a template that visibly needs it: the check reads the template as written, so a reference built while the template runs, or one written in content imported from a file or a library, does not halt — set the key on such a FeatureRecipe all the same. A template that reads `.context.uses` at all and also reads a field named `render_facts` off some other value — a caller's facts inside `{{ range .context.used_by }}` among them — halts as well; set the key, and `readsCallerRenderFacts` too where the template reads its callers' facts.
 
+One such value needs no key: the facts of the host's own components. A template that reads `.context.uses` and also reads `.render_facts` inside `{{ range .context.components }}` halts here, because the check cannot tell which of the two the element came from. Read them through a variable instead, which the check does not take for a target's facts, and the attachment goes on rendering right after its host:
+
+```gotemplate
+{{ range $name, $c := .context.components }}{{ range $c.render_facts.pod_template_labels }}{{ .name }}{{ end }}{{ end }}
+```
+
+Setting `readsTargetRenderFacts: true` clears the halt too, but renders the attachment after every component and can meet [a target whose Recipe declares no `components`](#a-feature-reads-the-render-facts-of-an-exported-component-its-targets-recipe-does-not-declare). Where the template reads `.context.components` and the reference reported is a relative one, the message ends with the variable form:
+
+> If these are the facts of the host's own components, read them through a variable, `{{ range $name, $c := .context.components }}` with `$c.render_facts`, which needs no key in the FeatureRecipe.
+
 A FeatureRecipe that renders once for a boundary (`executionScope: boundary`) is not checked here, for the reason the callers' entry above gives.
 
 ### A pipeline step reads its targets' render facts
@@ -4188,9 +4275,27 @@ The reference is quoted as in the entry above, and the field names the step by i
 
 > pipeline steps reading the render facts of the components their host is wired to
 
-**How to fix:** in a step, read the host's own render facts at `.context.render_facts`, written in full. Read the targets' facts in the templates that produce the attachment's own resources instead — its `valuesMapping:`, `workload:` or `artifacts:` — with `readsTargetRenderFacts: true` set, as [the FeatureRecipe entity page](../entities/featurerecipe.md#rendering-after-the-targets--specreadstargetrenderfacts) describes. Setting the key alone does not clear this halt. The check reads the template as written, with the limits the entry above describes.
+**How to fix:** in a step, read the host's own render facts at `.context.render_facts`, written in full. Read the targets' facts in the templates that produce the attachment's own resources instead — its `valuesMapping:`, `workload:` or `artifacts:` — with `readsTargetRenderFacts: true` set, as [the FeatureRecipe entity page](../entities/featurerecipe.md#rendering-after-the-targets--specreadstargetrenderfacts) describes. Setting the key alone does not clear this halt. The check reads the template as written, with the limits the entry above describes. A step that reads `.context.uses` and also reads the facts of its host's own components as `.render_facts`, inside `{{ range .context.components }}`, halts as well: read them through a variable, `{{ range $name, $c := .context.components }}` with `$c.render_facts`, as the message then says.
 
 A FeatureRecipe that renders once for a boundary (`executionScope: boundary`) is not checked here, for the reason the callers' entry above gives.
+
+### A Feature reads the render facts of an exported component its target's Recipe does not declare
+
+<!-- covers: internal/compiler/renderer.ErrComponentFactsUnavailable -->
+
+A component is connected to one its target exports, `<component>.<name>`, a Feature attached to it has a FeatureRecipe that sets `readsTargetRenderFacts: true`, and the Recipe rendering the target declares no `components`.
+
+A connection to an exported component carries the render facts of that component alone, and the Recipe's `components` are what say which of the rendered workloads it is. A Recipe declaring none reports one set of facts for everything it renders. Carrying all of it would describe more than the connection reaches, and carrying nothing would read as a component the build leaves out, so the build halts before anything renders. The connection is not at fault: with no Feature reading the facts on it, it builds. A connection to the whole component carries the facts of all of it, whatever the Recipe declares. A FeatureRecipe that renders once for a boundary (`executionScope: boundary`) is handed no connection's render facts, so it does not cause this halt.
+
+Emitted message, positioned at the connection's own entry:
+
+> an attached Feature reads the render facts of an exported component, but the Recipe rendering it declares no components (connection `"<alias>"`, target `"<component>"`, exported component `"<name>"`, Recipe `"<recipe>"`, read by `"<attachments>"`). Map the target to a Recipe that declares components, or connect to the whole component.
+
+The Recipe is the reference the Manifest maps the target to, and the attachments are the names they are written under in `features:`. Every connection at fault is reported in one build; where more than one is, the findings are grouped under `connections to an exported component whose render facts cannot be told apart`.
+
+The head carries this condition's short code, `E0403`.
+
+**How to fix:** map the target in the Manifest to a Recipe whose `spec.components` declares the components its Component exports, or connect to the whole component, `<component>`. Removing the Feature from the connecting component clears the halt as well, where the connection matters more than what the Feature writes.
 
 ### Cross-node type safety violation via `selector:`
 
@@ -5260,6 +5365,58 @@ Emitted message. The message names the node and the provider, then how many entr
 The head carries this condition's short code, `E0336`.
 
 **How to fix:** report it to whoever publishes the plugin serving that provider, naming the component the message identifies. What a provider owes is set out in the plugin contract under [Leaving rendered units out](../plugins/plugin-contract.md#leaving-rendered-units-out).
+
+### A component's selector matched none of the workloads the Recipe renders
+
+<!-- covers: internal/compiler/renderer.ErrComponentSelectorMatchedNothing -->
+
+A Recipe that declares `components` says with a `selector` which of the workloads it renders each one is. The provider matches the selectors against the labels of what it rendered, for a chart the labels of each workload's pods, and reports how many workloads each matched. The workloads of the Recipe's source, of its `workload` and of its `artifacts` are counted together, and a component whose selector matched none of them stops the build.
+
+Such a component describes nothing: its render facts would be empty, and a network policy written from them would cover no pod while looking as if it did. The usual cause is a chart upgrade that changed its labels, or a typo.
+
+Emitted message, positioned at `.spec.components.<component>.selector` in the Recipe. It names the component and its selector, then the workloads that are in no component, because the one the selector missed is usually among them; where there are none, that part is absent:
+
+> a component's selector matched none of the workloads the Recipe renders (node `"<node-id>"`, provider `"<provider>"`, `"<recipe>"` components.`<component>`, selector `"<selector>"`, in no component: `<workload>` with pod labels `<labels>`). correct the selector so that it matches the labels of this component's workloads; where a build renders none of them, give the component a when that is false in that build
+
+Where several components matched nothing, the first in the order the Recipe declares them is the one named. A selector whose template read a value declared sensitive is shown as `<redacted>`. Where anything handed to the provider for the render a workload came from is sensitive, whether a value, the Workload, an artifact or a selector, so is the value of every label, because a chart can put such a value under any label; and so is a label's key where only a sensitive selector names it. A component whose `when` is false is not handed to the provider and is not checked.
+
+The head carries this condition's short code, `E0400`.
+
+**How to fix:** compare the selector with the labels the message shows and correct it. A component whose workloads this build does not render, because an option of the chart is off or an `omits` entry leaves them out, needs a `when` that is false in the same case.
+
+### A workload is not in exactly one of the Recipe's components
+
+<!-- covers: internal/compiler/renderer.ErrWorkloadNotInOneComponent -->
+
+Every workload the Recipe's own render emits, from its source, its `workload` or its `artifacts`, has to be matched by exactly one of the `components` it declares. One in no component is in no component's render facts, so a network policy written for each component would leave its pods out without a word; one in several belongs to none of them alone. What an attached Feature renders is not judged: it is not part of the Recipe's render. The check needs at least one component switched on: where every component's `when` is false the provider is handed none, and no workload it still renders is judged.
+
+Emitted message. It names every such workload with its labels, those in no component first:
+
+> a workload the Recipe renders is not in exactly one of the components it declares (node `"<node-id>"`, provider `"<provider>"`, `"<recipe>"` components `"<component>"`, `"<component>"`, in no component: `<workload>` with pod labels `<labels>`). extend a component's selector to a workload that is in none, declare a component for it, or leave it out of what the source renders with an omits entry
+
+For workloads that several components match, the message names the components of each:
+
+> a workload the Recipe renders is not in exactly one of the components it declares (node `"<node-id>"`, provider `"<provider>"`, `"<recipe>"` components `"<component>"`, `"<component>"`, in several components: `<workload>`, matched by components `"<component>"`, `"<component>"`, with pod labels `<labels>`). narrow the selectors that match the same workload until only one does
+
+Where anything handed to the provider for the render a workload came from is sensitive, whether a value, the Workload, an artifact or a selector, the value of every label is shown as `<redacted>`, and so is a label's key where only a sensitive selector names it. The workload's kind, name and namespace stay.
+
+The head carries this condition's short code, `E0401`.
+
+**How to fix:** for a workload in no component, extend the selector of the component it belongs to, or declare a component for it. Where the build should not have the workload at all, as with a chart's test hook, leave it out with an [`omits:` entry](../entities/recipe.md#the-omits-field--leaving-rendered-documents-out-of-a-source): a workload left out is neither matched nor reported. `omits:` leaves out only what the source renders, and cannot name an item of a `List`: a workload from `artifacts:` or `workload:`, or in a `List`, can only be matched by a selector, or removed where it is written. For a workload in several components, add a requirement to the selectors until only one matches it. A component switched off by its `when` matches nothing, so a workload the chart still renders for it is in no component while any other component is switched on.
+
+### A provider's component report does not match the components it was handed
+
+<!-- covers: internal/compiler/renderer.ErrComponentReportMismatch -->
+
+A provider that declares it sorts its render into components returns, for each render it is handed them for, how many workloads each component matched, the workloads no component matched and the ones several did. A report that is missing, that lacks one of its lists, that holds too few or too many counts or one below zero, or that comes back from a render handed no components, as an attached Feature's always is, leaves no way to tell whether a workload escaped every component, so the build stops. So does a render fact for a component the provider was not handed. Nothing you wrote causes this: it reports a provider whose returned output does not keep the contract it declares.
+
+Emitted message. It names the node and the provider, then how many components were handed over and what came back:
+
+> a provider's component report does not match the components it was handed (node `"<node-id>"`, provider `"<provider>"`, handed `<n>` components, returned `<m>` matched counts for render `<i>` of `<k>`)
+
+The head carries this condition's short code, `E0402`.
+
+**How to fix:** report it to whoever publishes the plugin serving that provider, naming the component the message identifies.
 
 ### Assembled output still carries a cross-boundary placeholder
 
@@ -7019,7 +7176,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0074` | `release per-edge configuration has no edge to apply to` | Release per-edge configuration has no edge to apply to |
 | `E0075` | `aggregate reached topology un-normalized (non-empty root components alongside a synthesized default subsystem)` | An Aggregate reached graph building without being normalised |
 | `E0076` | `sub-module placed in no boundary` | A sub-module's components are placed in no boundary |
-| `E0077` | `uses edge target was pruned because its active toggle resolved to false` | A `uses` edge targets a component an `active:` toggle removed |
+| `E0077` | `uses edge target is switched off in this build` | A `uses` edge targets something switched off in this build |
 | `E0078` | `producer-consumption re-entry denied: a producer reached through the host may not issue a further producer-consumption call` | A plugin asks the host to parse a source while a parse is already running for it |
 | `E0079` | `wasm: recorded command mirror does not match plugin describe()` | A Plugin entity's recorded command set does not match the plugin |
 | `E0080` | `wasm: entity contract claim does not match plugin describe()` | A Plugin entity's claims disagree with the plugin's own self-report |
@@ -7273,7 +7430,7 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0355` | `` inject delivery: shape must be a list of entries, each `in:` with exactly one of `from:` or `value:` `` | An `inject:` delivery is not a list of entries |
 | `E0356` | `suspend requires form: scheduled` | A workload `suspend:` is set on a form other than `scheduled` |
 | `E0357` | `a Manifest name mapping's key names no component instance or attachment in this build, so the entry binds nothing` | A Manifest `name` mapping names nothing in the build |
-| `E0358` | `uses edge target names a component its module does not export` | A `uses` target names a module's component the module does not export |
+| `E0358` | `uses edge target names a component its owner does not export` | A `uses` target names a component its owner does not export |
 | `E0359` | `no source adapter is registered in this program for the source kind` | No source adapter is registered in this program for a source kind |
 | `E0360` | `the netrc file could not be read` | The netrc file cannot be read |
 | `E0361` | `the source URL carries a credential` | A source URL carries a credential |
@@ -7312,6 +7469,12 @@ Where one entry appears against two short codes, it covers two distinct conditio
 | `E0395` | `a component's values or infra, with the defaults its Component's schema declares, nest deeper than the build reads (100 levels)` | A node's values or infra nest deeper than the build reads |
 | `E0396` | `inject entry's in: is empty, so it names nothing to deliver under` | An `inject:` entry's `in:` is empty |
 | `E0397` | `an attachment's configuration writes one leaf both as a key holding a dot and as a nested path` | An attachment's configuration writes one leaf two ways |
+| `E0398` | `a Component's exported components or a Recipe's components do not agree with the Component's contract` | A Component's exported components and a Recipe's components disagree |
+| `E0399` | `provider does not support components` | The provider does not support components |
+| `E0400` | `a component's selector matched none of the workloads the Recipe renders` | A component's selector matched none of the workloads the Recipe renders |
+| `E0401` | `a workload the Recipe renders is not in exactly one of the components it declares` | A workload is not in exactly one of the Recipe's components |
+| `E0402` | `a provider's component report does not match the components it was handed` | A provider's component report does not match the components it was handed |
+| `E0403` | `an attached Feature reads the render facts of an exported component, but the Recipe rendering it declares no components` | A Feature reads the render facts of an exported component its target's Recipe does not declare |
 <!-- END GENERATED: halt-condition-sentences -->
 
 ## The linter domain (not fatal)

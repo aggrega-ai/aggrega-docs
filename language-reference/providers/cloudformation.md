@@ -241,6 +241,8 @@ Some values only look like references and are not read as one. `${!StoreLogs}` i
 
 **The check reads the declaring Recipe's or FeatureRecipe's own templates, together.** They assemble into one stack, so a reference to a logical ID another of those templates still declares is not stopped. Nothing else is read: a reference to a left-out resource stops the build even where another component declares a resource of that logical ID, and a reference made by anything else that assembles into the stack — another component, an attached Feature, or the Recipe's own `artifacts:` entries — is not one this check sees, so CloudFormation refuses the stack when it is deployed. To keep a reference, keep the resource. A value bound to a parameter replaces only a reference to that parameter, so a reference to a resource is the template's own and cannot be changed by one: leave out the resource making it as well, or remove the entry. An output is not a resource and no entry names one, so a resource the template's `Outputs` name cannot be left out of it: leaving it out stops the build.
 
+**A Recipe declaring `components:` is refused.** This provider does not honour the [`components:`](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render) key, so a Recipe declaring it for `cloudformation` is [refused before anything renders](../errors/fatal-halts.md#the-provider-does-not-support-components).
+
 ## Cloud-target annotations
 
 Three boundary annotations tell the provider where a stack deploys, so it can wire cross-stack references correctly:

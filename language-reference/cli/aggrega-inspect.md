@@ -17,7 +17,7 @@ A single positional argument routes by content shape; no subcommand is needed. T
 `--list`, the default, and `--detail` form a uniform three-level verbosity discipline that every kind honors. `--list` and `--detail` are mutually exclusive — passing both is refused rather than silently resolved.
 
 - **`--list`** — identifiers only. A Component lists its name and its uses-socket names; a MappingLibrary lists its mapping names; an Aggregate lists its component names with their types.
-- **default** — a structured overview tuned for interactive use. It opens with the entity's identity and, for every kind but a Manifest and a Release, with its description where the entity authors one; an entity with no description prints none rather than an empty line. The rest of the shape is per-kind: a Component shows its schema and sockets; an Aggregate shows components, their values and edges with the attachments each connection carries, and the dependency graph; a Release shows the per-boundary node tree with Feature attachments, each one written on a connection listed beneath that connection.
+- **default** — a structured overview tuned for interactive use. It opens with the entity's identity and, for every kind but a Manifest and a Release, with its description where the entity authors one; an entity with no description prints none rather than an empty line. The rest of the shape is per-kind: a Component shows its schema and sockets; an Aggregate shows components, their values and edges with the attachments each connection carries, and the dependency graph, a connection to an exported component written with its name, as in `dify → dify.api`; a Release shows the per-boundary node tree with Feature attachments, each one written on a connection listed beneath that connection.
 - **`--detail`** — full field bodies. Everything the kind carries: a Component adds its self-inject mechanisms, required Features, and labels; a MappingLibrary expands each mapping's full template body; a Recipe adds its workload body, provides, and assertions.
 
 A few kinds use the levels to surface progressively more of an authored body. A MappingLibrary at `--list` shows mapping names; at the default level it adds each mapping's synthesized usage example; at `--detail` it expands the full template body.
@@ -141,7 +141,7 @@ Uses sockets:
   db: selector="component.aggrega.ai/type=stateful-server"
 ```
 
-The default view shows the Component's description where it authors one, then the resolved schema (after any `extends:` merge) and the declared uses-sockets. The Component above authors no description, which is why the transcript opens straight at the schema. `--detail` adds the self-inject mechanisms, required Features, and labels; `--list` shows just the Component identifier and its socket names.
+The default view shows the Component's description where it authors one, then the resolved schema (after any `extends:` merge), the declared uses-sockets and, where it exports any, its [exported components](../entities/component.md#exported-components-exportedcomponents). The Component above authors no description, which is why the transcript opens straight at the schema. `--detail` adds the self-inject mechanisms, required Features, and labels; `--list` shows just the Component identifier and its socket names.
 
 ### Feature
 
@@ -167,7 +167,7 @@ A Feature that declares `extends:` prints its schema as the composed view, heade
 
 ### Recipe with `--show-implements`
 
-A Recipe's default view shows one section per input mode it declares, its capability, and its value mapping. `--show-implements` resolves the `spec.implements` reference against the catalog and renders the bound Component, together with the attachments that Component requires:
+A Recipe's default view shows its capability, one section per input mode it declares, its value mapping, its artifacts and, where it names any, its [components](../entities/recipe.md#the-components-field--naming-the-parts-of-one-render), each with its `selector` and the `uses` and `when` it authors, as in [the example below](#recipe-naming-its-components). `--show-implements` resolves the `spec.implements` reference against the catalog and renders the bound Component, together with the attachments that Component requires:
 
 ```text
 $ aggrega inspect ./recipes/api-server-recipe.yaml --show-implements --catalog ./catalog
@@ -180,6 +180,31 @@ Capability: helm
 valuesMapping: (none)
 Implements Component: core/api-server:1.0.0
   requires attachment (observability): core/metrics
+```
+
+### Recipe naming its components
+
+The components are listed in the order the Recipe declares them. Each `selector` and `when` is shown as authored, a template included:
+
+```text
+$ aggrega inspect ./recipes/suite-chart.yaml
+
+Recipe: acme/suite-chart:1.0.0
+Implements: acme/suite
+Capability: helm
+## Sourced
+  source: oci://charts.example.com/suite:1.0.0
+valuesMapping: inline template
+Components:
+  worker
+    selector: "app=worker"
+    uses: api, database
+  api
+    selector: "app=api"
+  sandbox
+    selector: "app=sandbox"
+    uses: api
+    when: "{{ .values.sandbox }}"
 ```
 
 ### Recipe declaring several input modes

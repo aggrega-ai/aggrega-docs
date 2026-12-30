@@ -1,0 +1,88 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Cognitio s.r.l.
+
+apiVersion: aggrega.ai/v1beta1
+kind: Release
+metadata:
+  name: chart-exported-components-release
+  environment: production
+  version: "1.0.0"
+spec:
+  aggregate: chart-exported-components
+  manifest: chart-exported-components-manifest
+  boundaries:
+    platform:
+      annotations:
+        aggrega.ai/namespace: langfuse
+      components:
+        db:
+          features:
+            password:
+              type: core/referenced-secret
+              infra:
+                origin: lf-db
+        queue: {}
+        events:
+          features:
+            access_key_id:
+              type: core/referenced-secret
+              infra:
+                origin: lf-store-id
+            secret_access_key:
+              type: core/referenced-secret
+              infra:
+                origin: lf-store-key
+        app:
+          infra:
+            image: redis:8.8.2-alpine
+        tracing:
+          infra:
+            # The analytics store runs outside the Aggregate.
+            analytics_store_url: http://192.0.2.1:8123
+            analytics_store_migration_url: clickhouse://192.0.2.1:9000
+          features:
+            session_secret:
+              type: core/referenced-secret
+              infra:
+                origin: lf-session
+            encryption_key:
+              type: core/referenced-secret
+              infra:
+                origin: lf-enc
+            salt:
+              type: core/referenced-secret
+              infra:
+                origin: lf-salt
+            analytics_store_password:
+              type: core/referenced-secret
+              infra:
+                origin: lf-analytics
+            egress-allowlist:
+              type: core/egress-allowlist:1.2.0
+              infra:
+                control_plane_present: true
+                admitted_destinations:
+                  # The analytics store, for every part of the platform.
+                  - cidr: 192.0.2.1/32
+                  # A sign-in provider, for the console alone.
+                  - cidr: 198.51.100.10/32
+                    component: console
+            caller-allowlist:
+              type: core/caller-allowlist:1.1.0
+              infra:
+                control_plane_present: true
+          uses:
+            backend:
+              db:
+                features:
+                  credential:
+                    type: core/referenced-secret
+                    infra:
+                      origin: lf-db
+            event_store:
+              events:
+                features:
+                  credential:
+                    type: core/referenced-secret
+                    infra:
+                      origin: lf-store-key
