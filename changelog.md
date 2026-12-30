@@ -550,6 +550,14 @@ Earlier releases are in the [full changelog](https://github.com/aggrega-ai/aggre
 
 ## Catalog releases
 
+### `2026.12.30 - 2026-12-30`
+
+#### Added
+
+- `core/observability/langfuse` 1.1.0 exports `console` and `worker` for connections to target; on an older compiler pin `core/observability/langfuse:1.0.0`.
+- `core/egress-allowlist` 1.2.0 and `core/caller-allowlist` 1.1.0 write a policy per component of a chart; `component:` narrows a range or source.
+- Those allowlist versions halt where a controller selector would admit more components than declared; give each component its own selector.
+
 ### `2026.12.26 - 2026-12-26`
 
 #### Added
