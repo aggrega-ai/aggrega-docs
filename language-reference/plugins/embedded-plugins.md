@@ -8,19 +8,19 @@ The Version column is the version the build in front of you reports for each plu
 
 | Type | Name | Capabilities | Version |
 | --- | --- | --- | --- |
-| governance | `governance/cel` | — | `0.10.9 (commit 7a1184b2a)` |
-| governance | `governance/label-injector` | — | `0.10.9 (commit 7a1184b2a)` |
-| governance | `governance/rego` | — | `0.10.9 (commit 7a1184b2a)` |
-| governance | `governance/selector-tagger` | — | `0.10.9 (commit 7a1184b2a)` |
-| linter | `linter/publishing` | — | `0.10.9 (commit 7a1184b2a)` |
-| parser | `parser/hcl` | parse:hcl | `0.10.9 (commit 7a1184b2a)` |
-| parser | `parser/json` | parse:json | `0.10.9 (commit 7a1184b2a)` |
-| parser | `parser/jsonc` | parse:jsonc | `0.10.9 (commit 7a1184b2a)` |
-| parser | `parser/toml` | parse:toml | `0.10.9 (commit 7a1184b2a)` |
-| parser | `parser/yaml` | parse:yaml | `0.10.9 (commit 7a1184b2a)` |
-| provider | `provider/arm` | arm | `0.10.9 (commit 7a1184b2a)` |
-| provider | `provider/cloudformation` | cloudformation | `0.10.9 (commit 7a1184b2a)` |
-| provider | `provider/compose` | compose | `0.10.9 (commit 7a1184b2a)` |
-| provider | `provider/helm` | helm | `0.10.9 (commit 7a1184b2a)` |
-| provider | `provider/helm-chart` | helm-chart | `0.10.9 (commit 7a1184b2a)` |
-| provider | `provider/terraform` | terraform | `0.10.9 (commit 7a1184b2a)` |
+| governance | `governance/cel` | — | `0.10.10 (commit 86b9a4a48)` |
+| governance | `governance/label-injector` | — | `0.10.10 (commit 86b9a4a48)` |
+| governance | `governance/rego` | — | `0.10.10 (commit 86b9a4a48)` |
+| governance | `governance/selector-tagger` | — | `0.10.10 (commit 86b9a4a48)` |
+| linter | `linter/publishing` | — | `0.10.10 (commit 86b9a4a48)` |
+| parser | `parser/hcl` | parse:hcl | `0.10.10 (commit 86b9a4a48)` |
+| parser | `parser/json` | parse:json | `0.10.10 (commit 86b9a4a48)` |
+| parser | `parser/jsonc` | parse:jsonc | `0.10.10 (commit 86b9a4a48)` |
+| parser | `parser/toml` | parse:toml | `0.10.10 (commit 86b9a4a48)` |
+| parser | `parser/yaml` | parse:yaml | `0.10.10 (commit 86b9a4a48)` |
+| provider | `provider/arm` | arm | `0.10.10 (commit 86b9a4a48)` |
+| provider | `provider/cloudformation` | cloudformation | `0.10.10 (commit 86b9a4a48)` |
+| provider | `provider/compose` | compose | `0.10.10 (commit 86b9a4a48)` |
+| provider | `provider/helm` | helm | `0.10.10 (commit 86b9a4a48)` |
+| provider | `provider/helm-chart` | helm-chart | `0.10.10 (commit 86b9a4a48)` |
+| provider | `provider/terraform` | terraform | `0.10.10 (commit 86b9a4a48)` |
