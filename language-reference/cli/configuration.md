@@ -304,12 +304,13 @@ for a machine slower than the plugin's author measured on, or for a chart or a m
 entity's limits allow for; lower one so that a pipeline stops a plugin that runs away sooner. A
 limit the entry leaves out keeps the entity's own value, or the platform default where the entity
 declares none. When a call runs past its execution ceiling, the build halts and the message names
-both ways of raising it: the plugin's own `spec.runtime.timeoutMs`, and this list. A call that fails
-with the plugin's memory standing at half of its `maxMemoryPages` limit or more says so and names the
-same two ways of raising that limit. A growth that would pass the limit is refused whole, so the
-memory can stand below it: the message states the size it observed and the limit, and does not claim
-that the plugin ran out of memory, since the compiler sees a refused growth only as the failure that
-follows it.
+both ways of raising it: the plugin's own `spec.runtime.timeoutMs`, and this list. A call in which
+the plugin traps or exits with its memory standing at half of its `maxMemoryPages` limit or more says
+so and names the same two ways of raising that limit. A growth that would pass the limit is refused
+whole, so the memory can stand below it: the message states the size it observed and the limit, and
+does not claim that the plugin ran out of memory, since the compiler sees a refused growth only as the
+failure that follows it. An error the plugin reports itself, such as one a chart's template raises,
+says this only where the memory stands at the limit.
 
 **It reaches every plugin loaded through its Plugin entity** — a provider, a governance, linter or
 importer attachment, a parser and a pipeline step, from your catalog or carried inside the compiler
